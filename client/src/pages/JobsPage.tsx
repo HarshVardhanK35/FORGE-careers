@@ -1,7 +1,9 @@
-import { NavLink, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { NavLink } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Briefcase, ChevronRight, Plus } from "lucide-react";
 
+import AddJobModal from "../components/jobs/AddJobModal";
 import JobFacts from "../components/jobs/JobFacts";
 import AutoOpenFirst from "../components/layout/AutoOpenFirst";
 import SplitLayout from "../components/layout/SplitLayout";
@@ -15,14 +17,14 @@ import type { JobSummary } from "../lib/types";
 
 // the left side: the saved jobs, newest first, with a button to add one
 function JobList() {
-  const navigate = useNavigate();
+  const [adding, setAdding] = useState(false); // the Add job modal is open
 
   const { data, isPending, isError, refetch } = useQuery({
     queryKey: ["jobs"],
     queryFn: () => api.get<JobSummary[]>("/jobs"),
   });
 
-  const addJob = () => navigate("/jobs/new");
+  const addJob = () => setAdding(true);
 
   return (
     <div className="flex flex-1 flex-col">
@@ -87,6 +89,8 @@ function JobList() {
         </ul>
       )}
 
+      {adding && <AddJobModal onClose={() => setAdding(false)} />}
+
       {/* phone: a long bar that stays at the bottom, above the tabs */}
       {data && data.length > 0 && (
         <MobileActionBar>
@@ -100,7 +104,7 @@ function JobList() {
   );
 }
 
-// the Jobs page: the list on the left and the chosen job (or the add and edit form) on the right
+// the Jobs page: the list on the left and the chosen job (or the edit form) on the right
 export default function JobsPage() {
   return <SplitLayout basePath="/jobs" list={<JobList />} />;
 }

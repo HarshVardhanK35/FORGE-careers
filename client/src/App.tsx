@@ -38,7 +38,6 @@ export default function App() {
           {/* Jobs and Resumes are split pages: the list is the parent, the chosen item is the child */}
           <Route path="jobs" element={<JobsPage />}>
             <Route index element={<JobsIndex />} />
-            <Route path="new" element={<JobFormPage />} />
             <Route path=":id" element={<JobPage />} />
             <Route path=":id/edit" element={<JobFormPage />} />
           </Route>

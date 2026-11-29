@@ -15,6 +15,7 @@ interface JobFormProps {
   error: string; // the message of a failed save, or an empty text
   onSubmit: (values: JobInput) => void;
   onCancel: () => void;
+  inModal?: boolean; // true inside a modal: no card and no heading (the modal has them), and the buttons stick to the bottom of the modal
 }
 
 // true when the text is a full link, for example https://example.com/job/1
@@ -30,7 +31,7 @@ function isLink(text: string): boolean {
 
 // The form used to add a job and to edit one. The page decides what happens on submit.
 // The fields sit in a card, and the buttons stay at the bottom of the screen while the form scrolls.
-export default function JobForm({ heading, initial, submitLabel, saving, error, onSubmit, onCancel }: JobFormProps) {
+export default function JobForm({ heading, initial, submitLabel, saving, error, onSubmit, onCancel, inModal = false }: JobFormProps) {
   const [values, setValues] = useState<JobInput>(initial);
   const [tried, setTried] = useState(false); // after the first submit, problems are shown
 
@@ -76,8 +77,8 @@ export default function JobForm({ heading, initial, submitLabel, saving, error, 
 
   return (
     <form onSubmit={handleSubmit} noValidate className="flex flex-1 flex-col gap-4">
-      <div className="flex flex-col gap-4 rounded-xl border border-line bg-panel p-4 md:p-6">
-        <h2 className="text-lg font-semibold">{heading}</h2>
+      <div className={inModal ? "flex flex-col gap-4" : "flex flex-col gap-4 rounded-xl border border-line bg-panel p-4 md:p-6"}>
+        {!inModal && <h2 className="text-lg font-semibold">{heading}</h2>}
 
         <div className="grid gap-4 md:grid-cols-2">
           <Input
@@ -137,7 +138,7 @@ export default function JobForm({ heading, initial, submitLabel, saving, error, 
           counter={`${values.description.length.toLocaleString()} / ${JOB_LIMITS.description.toLocaleString()}`}
           error={shown(problems.description)}
           // field-sizing-content: the box grows with the text, between these two heights
-          className="field-sizing-content max-h-96 min-h-48"
+          className={inModal ? "field-sizing-content max-h-72 min-h-32" : "field-sizing-content max-h-96 min-h-48"}
           onChange={(event) => change("description", event.target.value)}
         />
 
@@ -158,7 +159,13 @@ export default function JobForm({ heading, initial, submitLabel, saving, error, 
       </div>
 
       {/* the buttons stay visible at the bottom; on a phone the bar reaches the screen edges */}
-      <div className="sticky bottom-0 z-10 mt-auto flex justify-end gap-2 border-t border-line bg-canvas py-3 max-md:-bottom-4 max-md:-mx-4 max-md:-mb-4 max-md:bg-panel max-md:px-4">
+      <div
+        className={
+          inModal
+            ? "sticky -bottom-3 z-10 -mx-4 -mb-3 mt-auto flex justify-end gap-2 border-t border-line bg-panel px-4 py-3 md:-bottom-4 md:-mx-5 md:-mb-4 md:px-5"
+            : "sticky bottom-0 z-10 mt-auto flex justify-end gap-2 border-t border-line bg-canvas py-3 max-md:-bottom-4 max-md:-mx-4 max-md:-mb-4 max-md:bg-panel max-md:px-4"
+        }
+      >
         {/* on a phone the two buttons share the width equally */}
         <Button variant="secondary" className="max-md:flex-1" onClick={onCancel}>
           Cancel

@@ -11,12 +11,14 @@ interface ModalProps {
   compact?: boolean;
   // a wide box for reading long content (the Learn notes)
   wide?: boolean;
+  // a taller and a little wider box for a long form (Add job)
+  large?: boolean;
 }
 
 // A box in the centre of a dimmed page, with a margin around it (also on a phone).
 // The parent shows it only while it is open: {open && <Modal ...>}.
 // Escape or a click on the dark area closes it; the Tab key stays inside it.
-export default function Modal({ title, onClose, children, compact = false, wide = false }: ModalProps) {
+export default function Modal({ title, onClose, children, compact = false, wide = false, large = false }: ModalProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-5 backdrop-blur-md"
@@ -32,8 +34,8 @@ export default function Modal({ title, onClose, children, compact = false, wide 
           if (event.key === "Escape") onClose();
           else keepFocusInside(event);
         }}
-        className={`flex max-h-[85dvh] w-full flex-col rounded-xl border border-line bg-panel shadow-2xl ${
-          compact ? "max-w-md" : wide ? "max-w-3xl" : "max-w-xl"
+        className={`flex w-full flex-col rounded-xl border border-line bg-panel shadow-2xl ${large ? "max-h-[94dvh]" : "max-h-[85dvh]"} ${
+          compact ? "max-w-md" : wide ? "max-w-3xl" : large ? "max-w-2xl" : "max-w-xl"
         }`}
       >
         {compact ? (
