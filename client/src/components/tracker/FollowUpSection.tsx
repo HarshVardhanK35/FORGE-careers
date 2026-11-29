@@ -25,6 +25,10 @@ export default function FollowUpSection({ followUpDate, busy, onSave }: FollowUp
         )}
       </div>
 
+      <p className="text-sm text-muted">
+        Set a reminder date. You will see it as Due now when the day comes.
+      </p>
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
         <div className="sm:w-64">
           <Input label="Follow-up date" type="date" value={date} onChange={(event) => setDate(event.target.value)} />

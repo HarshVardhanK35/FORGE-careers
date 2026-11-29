@@ -7,6 +7,7 @@ import FollowUpSection from "../components/tracker/FollowUpSection";
 import MatchSummary from "../components/tracker/MatchSummary";
 import RoundsSection from "../components/tracker/RoundsSection";
 import StageBadge from "../components/tracker/StageBadge";
+import StageChangeSection from "../components/tracker/StageChangeSection";
 import StageSection from "../components/tracker/StageSection";
 import ConfirmModal from "../components/ui/ConfirmModal";
 import { LoadingText } from "../components/ui/Spinner";
@@ -120,25 +121,31 @@ export default function ApplicationPage() {
         </p>
       </div>
 
-      <StageSection
-        key={data.stage}
-        stage={data.stage}
-        history={data.history}
-        busy={changeStage.isPending}
-        onUpdate={(stage) => changeStage.mutate(stage)}
-      />
+      <StageSection stage={data.stage} history={data.history} />
 
-      {/* the follow-up and the match side by side (a final application needs no follow-up, so the match fills the row) */}
-      <div className="grid items-start gap-4 md:grid-cols-2">
-        {!final && (
-          <FollowUpSection
-            key={data.followUpDate ?? "none"}
-            followUpDate={data.followUpDate}
-            busy={saveFollowUp.isPending}
-            onSave={(date) => saveFollowUp.mutate(date)}
+      {/* on the left the change of stage above the follow-up (a final application needs no follow-up), on the right the match;
+          on a desktop the match box takes the height of the two boxes on the left and scrolls inside when it has more to show */}
+      <div className="grid gap-4 md:grid-cols-2">
+        <div className="flex flex-col gap-4">
+          <StageChangeSection
+            key={data.stage}
+            stage={data.stage}
+            history={data.history}
+            busy={changeStage.isPending}
+            onUpdate={(stage) => changeStage.mutate(stage)}
           />
-        )}
-        <MatchSummary jobId={data.jobId._id} className={final ? "md:col-span-2" : ""} />
+          {!final && (
+            <FollowUpSection
+              key={data.followUpDate ?? "none"}
+              followUpDate={data.followUpDate}
+              busy={saveFollowUp.isPending}
+              onSave={(date) => saveFollowUp.mutate(date)}
+            />
+          )}
+        </div>
+        <div className="md:relative">
+          <MatchSummary jobId={data.jobId._id} className={final ? "md:h-full" : "md:absolute md:inset-0 md:overflow-y-auto"} />
+        </div>
       </div>
 
       <RoundsSection applicationId={data._id} rounds={data.rounds} />

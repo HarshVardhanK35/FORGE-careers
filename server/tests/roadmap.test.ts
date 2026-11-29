@@ -48,8 +48,8 @@ describe("the start", () => {
 
   it("never opens the tests of a skill that has no topics yet", () => {
     const progress = withJsTicked();
-    unlockSkill(progress, "node-express"); // Node and Express has no topics yet
-    expect(buildView(progress, NOW).skills[5].levels[0].reason).toBe("Topics coming soon");
+    unlockSkill(progress, "rest"); // REST has no topics yet
+    expect(buildView(progress, NOW).skills[6].levels[0].reason).toBe("Topics coming soon");
   });
 });
 

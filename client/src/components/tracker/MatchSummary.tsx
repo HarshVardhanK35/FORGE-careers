@@ -8,7 +8,7 @@ import { LoadingText } from "../ui/Spinner";
 
 interface MatchSummaryProps {
   jobId: string;
-  className?: string;
+  className?: string; // extra classes for the box (the page uses them to fit the box to the height of its neighbours)
 }
 
 // The newest match of the job of an application: the percent, the advice and the missing skills
@@ -22,10 +22,7 @@ export default function MatchSummary({ jobId, className = "" }: MatchSummaryProp
   const latest = matches.data?.[0]; // the server sends the newest first
 
   return (
-    <section
-      className={`flex flex-col gap-4 rounded-xl border border-line bg-panel p-4 ${className}`}
-      aria-label="Match"
-    >
+    <section className={`flex flex-col gap-4 rounded-xl border border-line bg-panel p-4 ${className}`} aria-label="Match">
       <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Match with your resume</h3>
 
       {matches.isPending && <LoadingText>Loading the match…</LoadingText>}
