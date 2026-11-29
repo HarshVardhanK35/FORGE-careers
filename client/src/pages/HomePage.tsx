@@ -1,9 +1,11 @@
-import { Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { BellRing, ChevronRight, Plus } from "lucide-react";
 import type { ReactNode } from "react";
 
 import StatCard from "../components/home/StatCard";
+import AddJobModal from "../components/jobs/AddJobModal";
 import StageBadge from "../components/tracker/StageBadge";
 import Button from "../components/ui/Button";
 import MobileActionBar from "../components/ui/MobileActionBar";
@@ -34,7 +36,7 @@ function lastSevenDays(perDay: ApplicationStats["perDay"]): number {
 // The Home page: a few numbers, the follow-ups that are due, the stages, and the latest 3 applications.
 export default function HomePage() {
   usePageTitle("Home");
-  const navigate = useNavigate();
+  const [adding, setAdding] = useState(false); // the Add job modal is open
 
   const stats = useQuery({
     queryKey: ["applications", "stats"],
@@ -58,7 +60,7 @@ export default function HomePage() {
     queryFn: () => api.get<ApplicationSummary[]>("/applications"),
   });
 
-  const addJob = () => navigate("/jobs/new");
+  const addJob = () => setAdding(true);
 
   return (
     <div className="flex min-h-full flex-col gap-4">
@@ -71,6 +73,8 @@ export default function HomePage() {
           </Button>
         </div>
       </HeaderAction>
+
+      {adding && <AddJobModal onClose={() => setAdding(false)} />}
 
       {stats.isPending && <LoadingText>Loading your numbers…</LoadingText>}
       {stats.isError && (

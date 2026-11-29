@@ -89,6 +89,15 @@ describe("topic notes", () => {
     }
   });
 
+  it("covers every TanStack Query topic, with React code in every example", () => {
+    const query = ROADMAP_SKILLS.find((skill) => skill.id === "tanstack-query");
+    expect(query?.topics.length).toBe(16);
+    for (const topic of query?.topics ?? []) {
+      expect(hasNotes(topic.id)).toBe(true);
+      for (const example of getNotes(topic.id)?.examples ?? []) expect(["jsx", "tsx", "javascript"]).toContain(example.language);
+    }
+  });
+
   it("gives a browser example the page it runs on (except an HTML example, which is the page)", () => {
     for (const notes of allNotes()) {
       for (const example of notes.examples) {
