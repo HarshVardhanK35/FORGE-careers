@@ -69,7 +69,9 @@ export default function QuestionPanel({
               ? "The page, opened in a browser window 800 px wide and 600 px high"
               : question.environment === "react"
                 ? "The React component, shown in an empty page (the page does not use Strict Mode)"
-                : undefined
+                : question.environment === "typescript"
+                  ? "TypeScript file, checked with strict mode on"
+                  : undefined
         }
       />
 
@@ -96,7 +98,7 @@ export default function QuestionPanel({
               id="part-a"
               rows={3}
               maxLength={300}
-              placeholder={question.environment === "page" || question.environment === "react" ? "Type your answer" : "Type the exact output"}
+              placeholder={question.environment === "page" || question.environment === "react" || question.environment === "typescript" ? "Type your answer" : "Type the exact output"}
               value={draftA}
               onChange={(event) => onDraftA(event.target.value)}
               className={`${TEXTAREA} min-h-22 font-mono`}

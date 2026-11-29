@@ -8,7 +8,7 @@ export interface TopicNotes {
   // The code is valid in its language, with ordinary names where a placeholder would be (for example dependencies).
   syntax?: {
     title: string; // for example "With a cleanup function"
-    language: "javascript" | "jsx" | "html" | "css";
+    language: "javascript" | "jsx" | "html" | "css" | "typescript" | "tsx";
     code: string;
     parts: { part: string; meaning: string }[];
   }[];
@@ -17,7 +17,7 @@ export interface TopicNotes {
   examples: {
     title: string;
     environment: "node" | "browser";
-    language?: "javascript" | "html" | "css" | "jsx"; // what the code is; JavaScript when left out (HTML and CSS topics use html and css, React uses jsx: one file that defines App)
+    language?: "javascript" | "html" | "css" | "jsx" | "typescript" | "tsx"; // what the code is; JavaScript when left out (HTML and CSS topics use html and css, React uses jsx: one file that defines App, TypeScript uses typescript, or tsx for React code)
     html?: string; // for a browser example: the page the code runs on (for CSS: the markup the CSS styles)
     code: string;
     walkthrough: string[]; // the code explained step by step, in running order

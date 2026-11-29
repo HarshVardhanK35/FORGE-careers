@@ -2,7 +2,7 @@
 // Written with Codex from the prompts in FORGE/prompts, then checked: every code example was run and every fact read.
 // A correction is made here, in the data, with no change to the code.
 
-import type { TopicNotes } from "./types";
+import type { TopicNotes } from "../../content/types";
 
 export const JAVASCRIPT_NOTES: TopicNotes[] = [
   {

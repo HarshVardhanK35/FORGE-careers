@@ -86,15 +86,15 @@ export default function TopicRow({ number, topic, locked, onTick, onSaveResource
         </span>
       </button>
 
-      {/* the title sits beside the tick, with the small "Good to know" mark under it (only the less important topics have one);
-          on a phone the notes go on their own line below, from the left edge */}
-      <div className={`flex min-h-8 min-w-0 flex-1 flex-col justify-center gap-1 text-sm md:flex-[1_1_200px] ${locked ? "text-muted" : ""}`}>
+      {/* the title sits beside the tick, with the small "Good to know" mark under it on a phone and beside it on a larger screen
+          (only the less important topics have one); on a phone the notes go on their own line below, from the left edge */}
+      <div className={`flex min-h-8 min-w-0 flex-1 flex-col justify-center gap-1 text-sm md:flex-[1_1_200px] md:flex-row md:flex-wrap md:items-center md:justify-start md:gap-x-2 ${locked ? "text-muted" : ""}`}>
         <span className="flex items-baseline gap-2">
           <span className="min-w-[18px] text-muted tabular-nums">{number}</span>
           <span>{topic.title}</span>
         </span>
         {topic.priority === "common" && (
-          <span className="flex items-center gap-1 pl-[26px]">
+          <span className="flex items-center gap-1">
             <span className="rounded-full border border-line px-2 py-0.5 text-xs text-muted">Good to know</span>
             <InfoTip label="About the Good to know tag" text="Asked less often in interviews. Study it after the other topics." />
           </span>

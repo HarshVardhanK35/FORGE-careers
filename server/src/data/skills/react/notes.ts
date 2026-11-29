@@ -3,7 +3,7 @@
 // were run; every link was opened; every fact was read. Four links were replaced by hand. The server component example is an illustration and cannot run.
 // A correction is made here, in the data, with no change to the code.
 
-import type { TopicNotes } from "./types";
+import type { TopicNotes } from "../../content/types";
 
 export const REACT_NOTES: TopicNotes[] = [
     {

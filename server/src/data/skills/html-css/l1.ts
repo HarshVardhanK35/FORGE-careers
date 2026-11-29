@@ -3,7 +3,7 @@
 // answers; the answer options were balanced so that neither their length nor their wording gives a clue.
 // A correction is made here, in the data.
 
-import type { QuestionBank } from "./types";
+import type { QuestionBank } from "../../questions/types";
 
 export const HTML_CSS_LEVEL_1: QuestionBank = {
   skillId: "css",

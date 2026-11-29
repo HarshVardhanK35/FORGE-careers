@@ -2,7 +2,7 @@
 // Written with Codex, then checked: every snippet was run and every option read; the answer options were polished so that
 // neither their length nor their wording gives a clue. A correction is made here, in the data.
 
-import type { QuestionBank } from "./types";
+import type { QuestionBank } from "../../questions/types";
 
 export const JAVASCRIPT_LEVEL_1: QuestionBank = {
   skillId: "javascript",

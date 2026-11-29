@@ -48,8 +48,8 @@ describe("the start", () => {
 
   it("never opens the tests of a skill that has no topics yet", () => {
     const progress = withJsTicked();
-    unlockSkill(progress, "typescript"); // TypeScript has no topics yet
-    expect(buildView(progress, NOW).skills[3].levels[0].reason).toBe("Topics coming soon");
+    unlockSkill(progress, "tanstack-query"); // TanStack Query has no topics yet
+    expect(buildView(progress, NOW).skills[4].levels[0].reason).toBe("Topics coming soon");
   });
 });
 

@@ -3,7 +3,7 @@
 // Mode) and equals one of the accepted answers; the answer options were checked so that neither their length nor their wording gives a
 // clue. A correction is made here, in the data.
 
-import type { QuestionBank } from "./types";
+import type { QuestionBank } from "../../questions/types";
 
 export const REACT_LEVEL_2: QuestionBank = {
   skillId: "react",

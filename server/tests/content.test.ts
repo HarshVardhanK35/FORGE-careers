@@ -12,7 +12,7 @@ const notesSchema = z.object({
     .array(
       z.object({
         title: z.string().min(1),
-        language: z.enum(["javascript", "jsx", "html", "css"]),
+        language: z.enum(["javascript", "jsx", "html", "css", "typescript", "tsx"]),
         code: z.string().min(3),
         parts: z.array(z.object({ part: z.string().min(1), meaning: z.string().min(5) })).min(1),
       })
@@ -27,7 +27,7 @@ const notesSchema = z.object({
       z.object({
         title: z.string().min(1),
         environment: z.enum(["node", "browser"]),
-        language: z.enum(["javascript", "html", "css", "jsx"]).optional(),
+        language: z.enum(["javascript", "html", "css", "jsx", "typescript", "tsx"]).optional(),
         html: z.string().optional(),
         code: z.string().min(1),
         walkthrough: z.array(z.string().min(3)).min(1),
@@ -79,11 +79,21 @@ describe("topic notes", () => {
     }
   });
 
+  it("covers every TypeScript topic, with the language of every example and syntax form set", () => {
+    const typescript = ROADMAP_SKILLS.find((skill) => skill.id === "typescript");
+    expect(typescript?.topics.length).toBe(34);
+    for (const topic of typescript?.topics ?? []) {
+      expect(hasNotes(topic.id)).toBe(true);
+      for (const example of getNotes(topic.id)?.examples ?? []) expect(["typescript", "tsx"]).toContain(example.language);
+      for (const form of getNotes(topic.id)?.syntax ?? []) expect(["typescript", "tsx"]).toContain(form.language);
+    }
+  });
+
   it("gives a browser example the page it runs on (except an HTML example, which is the page)", () => {
     for (const notes of allNotes()) {
       for (const example of notes.examples) {
         // an HTML example is the page itself and a React example is one file that defines App; every other browser example needs its page
-        if (example.environment === "browser" && example.language !== "html" && example.language !== "jsx") expect(example.html).toBeTruthy();
+        if (example.environment === "browser" && example.language !== "html" && example.language !== "jsx" && example.language !== "tsx") expect(example.html).toBeTruthy();
       }
     }
   });
