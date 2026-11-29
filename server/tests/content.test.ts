@@ -98,6 +98,18 @@ describe("topic notes", () => {
     }
   });
 
+  it("covers every Node and Express topic, with a Node example in each", () => {
+    const node = ROADMAP_SKILLS.find((skill) => skill.id === "node-express");
+    expect(node?.topics.length).toBe(22);
+    for (const topic of node?.topics ?? []) {
+      expect(hasNotes(topic.id)).toBe(true);
+      for (const example of getNotes(topic.id)?.examples ?? []) {
+        expect(example.language).toBe("javascript");
+        expect(example.environment).toBe("node");
+      }
+    }
+  });
+
   it("gives a browser example the page it runs on (except an HTML example, which is the page)", () => {
     for (const notes of allNotes()) {
       for (const example of notes.examples) {

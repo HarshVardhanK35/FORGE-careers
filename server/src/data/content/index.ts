@@ -3,11 +3,12 @@
 import { HTML_CSS_NOTES } from "../skills/html-css/notes";
 import { JAVASCRIPT_NOTES } from "../skills/javascript/notes";
 import { REACT_NOTES } from "../skills/react/notes";
+import { NODE_EXPRESS_NOTES } from "../skills/node-express/notes";
 import { TANSTACK_QUERY_NOTES } from "../skills/tanstack-query/notes";
 import { TYPESCRIPT_NOTES } from "../skills/typescript/notes";
 import type { TopicNotes } from "./types";
 
-const ALL_NOTES: TopicNotes[] = [...JAVASCRIPT_NOTES, ...HTML_CSS_NOTES, ...REACT_NOTES, ...TYPESCRIPT_NOTES, ...TANSTACK_QUERY_NOTES];
+const ALL_NOTES: TopicNotes[] = [...JAVASCRIPT_NOTES, ...HTML_CSS_NOTES, ...REACT_NOTES, ...TYPESCRIPT_NOTES, ...TANSTACK_QUERY_NOTES, ...NODE_EXPRESS_NOTES];
 
 const NOTES_BY_TOPIC = new Map<string, TopicNotes>(ALL_NOTES.map((notes) => [notes.topicId, notes]));
 
