@@ -17,9 +17,9 @@ export function normalizeOutput(text: string): string {
 
 export function isPartACorrect(question: Question, answer: string | undefined): boolean {
   if (answer === undefined) return false;
-  // a page question (HTML and CSS) or a React question is about a word, a number or a short text shown on a page,
+  // a page, React or TypeScript question is about a word, a number, an error code or a short text,
   // so capital letters do not matter there (a JavaScript output keeps them)
-  const ignoresCase = question.environment === "page" || question.environment === "react";
+  const ignoresCase = question.environment === "page" || question.environment === "react" || question.environment === "typescript";
   const same = (text: string) => (ignoresCase ? normalizeOutput(text).toLowerCase() : normalizeOutput(text));
   return question.partA.accepted.some((accepted) => same(accepted) === same(answer));
 }

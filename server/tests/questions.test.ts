@@ -8,7 +8,7 @@ const questionSchema = z.object({
   id: z.string().min(1),
   topicId: z.string().min(1),
   set: z.number().int().min(1).max(3),
-  environment: z.enum(["node", "browser", "page", "react"]),
+  environment: z.enum(["node", "browser", "page", "react", "typescript"]),
   html: z.string().optional(),
   code: z.string().min(1),
   check: z.string().optional(),
@@ -46,8 +46,8 @@ describe("question banks", () => {
     }
   });
 
-  it("has the sets of HTML+CSS and React level 2 (3 of 18) and level 3 (3 of 15), with 4 and 5 Part C questions in each", () => {
-    for (const skillId of ["css", "react"]) {
+  it("has the sets of HTML+CSS, React and TypeScript level 2 (3 of 18) and level 3 (3 of 15), with 4 and 5 Part C questions in each", () => {
+    for (const skillId of ["css", "react", "typescript"]) {
       for (const [level, size, partC] of [[2, 18, 4], [3, 15, 5]] as const) {
         const bank = getQuestionBank(skillId, level);
         expect(bank?.questions).toHaveLength(size * 3);
@@ -60,13 +60,15 @@ describe("question banks", () => {
     }
   });
 
-  it("has the three sets of 21 questions of React level 1, with 3 Part C questions in each", () => {
-    const bank = getQuestionBank("react", 1);
-    expect(bank?.questions).toHaveLength(63);
-    for (const set of [1, 2, 3]) {
-      const inSet = bank?.questions.filter((question) => question.set === set) ?? [];
-      expect(inSet).toHaveLength(21);
-      expect(inSet.filter((question) => question.partC)).toHaveLength(3);
+  it("has the three sets of 21 questions of React and TypeScript level 1, with 3 Part C questions in each", () => {
+    for (const skillId of ["react", "typescript"]) {
+      const bank = getQuestionBank(skillId, 1);
+      expect(bank?.questions).toHaveLength(63);
+      for (const set of [1, 2, 3]) {
+        const inSet = bank?.questions.filter((question) => question.set === set) ?? [];
+        expect(inSet).toHaveLength(21);
+        expect(inSet.filter((question) => question.partC)).toHaveLength(3);
+      }
     }
   });
 
@@ -105,13 +107,13 @@ describe("question banks", () => {
     }
   });
 
-  it("gives every page and React question a check and keeps it off the screen", () => {
+  it("gives every page, React and TypeScript question a check and keeps it off the screen", () => {
     const questions = allBanks()
-      .filter((bank) => bank.skillId === "css" || bank.skillId === "react")
+      .filter((bank) => bank.skillId === "css" || bank.skillId === "react" || bank.skillId === "typescript")
       .flatMap((bank) => bank.questions);
-    expect(questions).toHaveLength((63 + 54 + 45) * 2);
+    expect(questions).toHaveLength((63 + 54 + 45) * 3);
     for (const question of questions) {
-      expect(["page", "react"]).toContain(question.environment);
+      expect(["page", "react", "typescript"]).toContain(question.environment);
       expect(question.check).toBeTruthy();
       const view = buildAttemptView(
         { skillId: "css", level: 1, attemptNumber: 1, set: 1, questionIds: [question.id], optionOrders: [[0, 1, 2, 3]], answers: [], startedAt: new Date() },
@@ -131,7 +133,7 @@ describe("question banks", () => {
     expect(getQuestion("javascript", 1, "js-closures-l1-s1-q14")?.topicId).toBe("js-closures");
     expect(getQuestion("javascript", 1, "nope")).toBeUndefined();
     expect(getQuestionBank("javascript", 4 as never)).toBeUndefined();
-    expect(getQuestionBank("typescript", 1)).toBeUndefined(); // a skill without questions yet
+    expect(getQuestionBank("tanstack-query", 1)).toBeUndefined(); // a skill without questions yet
   });
 
   it("has the sets of JavaScript level 2 (3 of 18) and level 3 (3 of 15), with 4 and 5 Part C questions in each", () => {

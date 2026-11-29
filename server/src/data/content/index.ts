@@ -1,11 +1,12 @@
-// All topic notes, found by topic id. A new skill's notes file is added to the list below.
+// All topic notes, found by topic id. The notes of each skill are in data/skills/<skill>/notes.ts; a new skill's notes are added to the list below.
 
-import { HTML_CSS_NOTES } from "./htmlcss";
-import { JAVASCRIPT_NOTES } from "./javascript";
-import { REACT_NOTES } from "./react";
+import { HTML_CSS_NOTES } from "../skills/html-css/notes";
+import { JAVASCRIPT_NOTES } from "../skills/javascript/notes";
+import { REACT_NOTES } from "../skills/react/notes";
+import { TYPESCRIPT_NOTES } from "../skills/typescript/notes";
 import type { TopicNotes } from "./types";
 
-const ALL_NOTES: TopicNotes[] = [...JAVASCRIPT_NOTES, ...HTML_CSS_NOTES, ...REACT_NOTES];
+const ALL_NOTES: TopicNotes[] = [...JAVASCRIPT_NOTES, ...HTML_CSS_NOTES, ...REACT_NOTES, ...TYPESCRIPT_NOTES];
 
 const NOTES_BY_TOPIC = new Map<string, TopicNotes>(ALL_NOTES.map((notes) => [notes.topicId, notes]));
 

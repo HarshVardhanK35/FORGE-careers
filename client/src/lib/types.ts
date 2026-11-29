@@ -27,48 +27,6 @@ export interface Settings {
   aiUsedToday: number; // AI calls made today
 }
 
-export type Bucket = "primary" | "secondary" | "later";
-export type Layer = "technical" | "professional";
-
-// one skill as GET /onboarding sends it
-export interface OnboardingSkill {
-  skillId: string;
-  name: string;
-  description: string;
-  layer: Layer;
-  category: string;
-  order: number;
-  suggestedBucket: Bucket;
-  tag: "P" | "S" | null; // the suggested level, shown on a skill that sits in Later
-  recommended: boolean;
-  bucket: Bucket; // the current choice (or the preselection before onboarding)
-}
-
-export interface Category {
-  id: string;
-  label: string;
-}
-
-// how many skills fill each focus slot
-export interface FocusCounts {
-  technicalPrimary: number;
-  technicalSecondary: number;
-  professional: number;
-}
-
-export type FocusLimits = FocusCounts;
-
-export interface OnboardingData {
-  onboardingComplete: boolean;
-  categories: Category[];
-  focus: {
-    counts: FocusCounts;
-    limits: FocusLimits;
-    minimumTechnicalPrimary: number;
-  };
-  skills: OnboardingSkill[];
-}
-
 // one resume version in the list (GET /resumes leaves the text out)
 export interface ResumeSummary {
   _id: string;
@@ -246,13 +204,6 @@ export interface RoundInput {
   feedback?: string; // only when a round is edited
 }
 
-// what the onboarding form sends to PUT /profile
-export interface ProfileInput {
-  name: string;
-  yearsOfExperience?: number;
-  hoursPerDay: number;
-}
-
 // ---- the skill roadmap (what GET /roadmap sends) ----
 
 export type SkillTier = "required" | "moderate" | "skippable";
@@ -315,13 +266,13 @@ export interface Roadmap {
 export interface TopicNotes {
   topicId: string;
   summary: string;
-  syntax?: { title: string; language: "javascript" | "jsx" | "html" | "css"; code: string; parts: { part: string; meaning: string }[] }[];
+  syntax?: { title: string; language: "javascript" | "jsx" | "html" | "css" | "typescript" | "tsx"; code: string; parts: { part: string; meaning: string }[] }[];
   explanation: { heading: string; points: string[] }[];
   terms: { term: string; meaning: string }[];
   examples: {
     title: string;
     environment: "node" | "browser";
-    language?: "javascript" | "html" | "css" | "jsx"; // what the code is; JavaScript when left out
+    language?: "javascript" | "html" | "css" | "jsx" | "typescript" | "tsx"; // what the code is; JavaScript when left out
     html?: string; // for a browser example: the page the code runs on (for CSS: the markup the CSS styles)
     code: string;
     walkthrough: string[];
@@ -339,7 +290,7 @@ export interface TestQuestion {
   number: number;
   topicId: string;
   topicTitle: string;
-  environment: "node" | "browser" | "page" | "react"; // page: a small HTML and CSS page; react: one file of React code
+  environment: "node" | "browser" | "page" | "react" | "typescript"; // page: a small HTML and CSS page; react: one file of React code; typescript: one TypeScript file
   html?: string; // for a browser question: the page the code runs on
   code: string;
   partA: { ask: string; answer?: string; locked: boolean };

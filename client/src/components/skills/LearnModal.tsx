@@ -98,7 +98,11 @@ function Notes({ notes }: { notes: TopicNotes }) {
                     ? "HTML"
                     : language === "jsx"
                       ? "React code (one file)"
-                      : example.environment === "browser"
+                      : language === "tsx"
+                        ? "React code with types (one file)"
+                        : language === "typescript"
+                          ? "TypeScript code"
+                          : example.environment === "browser"
                       ? "Code (runs in the browser)"
                       : "Code (runs in Node)"
               }

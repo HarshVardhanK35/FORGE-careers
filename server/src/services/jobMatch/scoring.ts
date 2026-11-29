@@ -1,4 +1,4 @@
-import { SKILL_ALIASES } from "../../data/skillAliases";
+import { SKILL_ALIASES } from "./skillAliases";
 
 export const REQUIRED_WEIGHT = 2;
 export const NICE_TO_HAVE_WEIGHT = 1;

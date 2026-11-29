@@ -1,17 +1,20 @@
-// All question banks, found by skill and level. A new bank (another level or skill) is added to the list below.
+// All question banks, found by skill and level. The banks of each skill are in data/skills/<skill>/l1.ts to l3.ts; a new bank (another level or skill) is added to the list below.
 
-import { HTML_CSS_LEVEL_1 } from "./html-css-l1";
-import { HTML_CSS_LEVEL_2 } from "./html-css-l2";
-import { HTML_CSS_LEVEL_3 } from "./html-css-l3";
-import { JAVASCRIPT_LEVEL_1 } from "./javascript-l1";
-import { JAVASCRIPT_LEVEL_2 } from "./javascript-l2";
-import { JAVASCRIPT_LEVEL_3 } from "./javascript-l3";
-import { REACT_LEVEL_1 } from "./react-l1";
-import { REACT_LEVEL_2 } from "./react-l2";
-import { REACT_LEVEL_3 } from "./react-l3";
+import { HTML_CSS_LEVEL_1 } from "../skills/html-css/l1";
+import { HTML_CSS_LEVEL_2 } from "../skills/html-css/l2";
+import { HTML_CSS_LEVEL_3 } from "../skills/html-css/l3";
+import { JAVASCRIPT_LEVEL_1 } from "../skills/javascript/l1";
+import { JAVASCRIPT_LEVEL_2 } from "../skills/javascript/l2";
+import { JAVASCRIPT_LEVEL_3 } from "../skills/javascript/l3";
+import { REACT_LEVEL_1 } from "../skills/react/l1";
+import { REACT_LEVEL_2 } from "../skills/react/l2";
+import { REACT_LEVEL_3 } from "../skills/react/l3";
+import { TYPESCRIPT_LEVEL_1 } from "../skills/typescript/l1";
+import { TYPESCRIPT_LEVEL_2 } from "../skills/typescript/l2";
+import { TYPESCRIPT_LEVEL_3 } from "../skills/typescript/l3";
 import type { Question, QuestionBank } from "./types";
 
-const BANKS: QuestionBank[] = [JAVASCRIPT_LEVEL_1, JAVASCRIPT_LEVEL_2, JAVASCRIPT_LEVEL_3, HTML_CSS_LEVEL_1, HTML_CSS_LEVEL_2, HTML_CSS_LEVEL_3, REACT_LEVEL_1, REACT_LEVEL_2, REACT_LEVEL_3];
+const BANKS: QuestionBank[] = [JAVASCRIPT_LEVEL_1, JAVASCRIPT_LEVEL_2, JAVASCRIPT_LEVEL_3, HTML_CSS_LEVEL_1, HTML_CSS_LEVEL_2, HTML_CSS_LEVEL_3, REACT_LEVEL_1, REACT_LEVEL_2, REACT_LEVEL_3, TYPESCRIPT_LEVEL_1, TYPESCRIPT_LEVEL_2, TYPESCRIPT_LEVEL_3];
 
 export function getQuestionBank(skillId: string, level: number): QuestionBank | undefined {
   return BANKS.find((bank) => bank.skillId === skillId && bank.level === level);

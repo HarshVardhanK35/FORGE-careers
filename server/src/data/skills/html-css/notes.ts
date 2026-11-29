@@ -2,7 +2,7 @@
 // Written with Codex, then checked: every CSS example was loaded in a real browser and measured, and every fact was read.
 // A correction is made here, in the data, with no change to the code.
 
-import type { TopicNotes } from "./types";
+import type { TopicNotes } from "../../content/types";
 
 export const HTML_CSS_NOTES: TopicNotes[] = [
   {
