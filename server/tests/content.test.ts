@@ -122,6 +122,18 @@ describe("topic notes", () => {
     }
   });
 
+  it("covers every MongoDB and Mongoose topic, with a Node example in each", () => {
+    const mongo = ROADMAP_SKILLS.find((skill) => skill.id === "mongodb-mongoose");
+    expect(mongo?.topics.length).toBe(26);
+    for (const topic of mongo?.topics ?? []) {
+      expect(hasNotes(topic.id)).toBe(true);
+      for (const example of getNotes(topic.id)?.examples ?? []) {
+        expect(["javascript", "typescript"]).toContain(example.language);
+        expect(example.environment).toBe("node");
+      }
+    }
+  });
+
   it("gives a browser example the page it runs on (except an HTML example, which is the page)", () => {
     for (const notes of allNotes()) {
       for (const example of notes.examples) {
