@@ -110,6 +110,18 @@ describe("topic notes", () => {
     }
   });
 
+  it("covers every REST topic, with a Node example in each", () => {
+    const rest = ROADMAP_SKILLS.find((skill) => skill.id === "rest");
+    expect(rest?.topics.length).toBe(18);
+    for (const topic of rest?.topics ?? []) {
+      expect(hasNotes(topic.id)).toBe(true);
+      for (const example of getNotes(topic.id)?.examples ?? []) {
+        expect(example.language).toBe("javascript");
+        expect(example.environment).toBe("node");
+      }
+    }
+  });
+
   it("gives a browser example the page it runs on (except an HTML example, which is the page)", () => {
     for (const notes of allNotes()) {
       for (const example of notes.examples) {

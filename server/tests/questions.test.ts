@@ -46,8 +46,8 @@ describe("question banks", () => {
     }
   });
 
-  it("has the sets of HTML+CSS, React, TypeScript, TanStack Query and Node and Express level 2 (3 of 18) and level 3 (3 of 15), with 4 and 5 Part C questions in each", () => {
-    for (const skillId of ["css", "react", "typescript", "tanstack-query", "node-express"]) {
+  it("has the sets of HTML+CSS, React, TypeScript, TanStack Query, Node and Express and REST level 2 (3 of 18) and level 3 (3 of 15), with 4 and 5 Part C questions in each", () => {
+    for (const skillId of ["css", "react", "typescript", "tanstack-query", "node-express", "rest"]) {
       for (const [level, size, partC] of [[2, 18, 4], [3, 15, 5]] as const) {
         const bank = getQuestionBank(skillId, level);
         expect(bank?.questions).toHaveLength(size * 3);
@@ -60,8 +60,8 @@ describe("question banks", () => {
     }
   });
 
-  it("has the three sets of 21 questions of React, TypeScript, TanStack Query and Node and Express level 1, with 3 Part C questions in each", () => {
-    for (const skillId of ["react", "typescript", "tanstack-query", "node-express"]) {
+  it("has the three sets of 21 questions of React, TypeScript, TanStack Query, Node and Express and REST level 1, with 3 Part C questions in each", () => {
+    for (const skillId of ["react", "typescript", "tanstack-query", "node-express", "rest"]) {
       const bank = getQuestionBank(skillId, 1);
       expect(bank?.questions).toHaveLength(63);
       for (const set of [1, 2, 3]) {
@@ -133,7 +133,7 @@ describe("question banks", () => {
     expect(getQuestion("javascript", 1, "js-closures-l1-s1-q14")?.topicId).toBe("js-closures");
     expect(getQuestion("javascript", 1, "nope")).toBeUndefined();
     expect(getQuestionBank("javascript", 4 as never)).toBeUndefined();
-    expect(getQuestionBank("rest", 1)).toBeUndefined(); // a skill without questions yet
+    expect(getQuestionBank("mongodb-mongoose", 1)).toBeUndefined(); // a skill without questions yet
   });
 
   it("has the sets of JavaScript level 2 (3 of 18) and level 3 (3 of 15), with 4 and 5 Part C questions in each", () => {

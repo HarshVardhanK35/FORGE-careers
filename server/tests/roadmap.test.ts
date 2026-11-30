@@ -48,8 +48,8 @@ describe("the start", () => {
 
   it("never opens the tests of a skill that has no topics yet", () => {
     const progress = withJsTicked();
-    unlockSkill(progress, "rest"); // REST has no topics yet
-    expect(buildView(progress, NOW).skills[6].levels[0].reason).toBe("Topics coming soon");
+    unlockSkill(progress, "mongodb-mongoose"); // MongoDB and Mongoose has no topics yet
+    expect(buildView(progress, NOW).skills[7].levels[0].reason).toBe("Topics coming soon");
   });
 });
 
