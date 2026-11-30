@@ -134,6 +134,18 @@ describe("topic notes", () => {
     }
   });
 
+  it("covers every JWT authentication topic, with a Node or React example in each", () => {
+    const jwt = ROADMAP_SKILLS.find((skill) => skill.id === "jwt-auth");
+    expect(jwt?.topics.length).toBe(22);
+    for (const topic of jwt?.topics ?? []) {
+      expect(hasNotes(topic.id)).toBe(true);
+      for (const example of getNotes(topic.id)?.examples ?? []) {
+        expect(["javascript", "jsx"]).toContain(example.language);
+        expect(["node", "browser"]).toContain(example.environment);
+      }
+    }
+  });
+
   it("gives a browser example the page it runs on (except an HTML example, which is the page)", () => {
     for (const notes of allNotes()) {
       for (const example of notes.examples) {
