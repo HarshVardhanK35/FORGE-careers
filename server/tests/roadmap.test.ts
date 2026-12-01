@@ -211,7 +211,8 @@ describe("the sections after the skills", () => {
     expect(new Set(projects.map((project) => project.id)).size).toBe(projects.length);
     expect([...new Set(projects.map((project) => project.group))]).toEqual(["castwise", "machine-coding", "system-design", "dsa"]);
     // the parts with practice items count tasks (the classic tasks are written); every other part is still "coming soon"
-    for (const project of projects.filter((item) => item.id !== "mc-classic")) expect(project).toMatchObject({ flowsStudied: 0, flowsTotal: 0, ready: false });
+    const withItems = ["mc-classic", "sd-designs"];
+    for (const project of projects.filter((item) => !withItems.includes(item.id))) expect(project).toMatchObject({ flowsStudied: 0, flowsTotal: 0, ready: false });
     expect(projects.find((project) => project.id === "mc-classic")).toMatchObject({ flowsStudied: 0, flowsTotal: 15, ready: false });
   });
 });

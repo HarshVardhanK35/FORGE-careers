@@ -32,7 +32,7 @@ export default function PracticeList({ partId }: { partId: string }) {
         <h2 className="text-base font-semibold">{PART_NAMES[partId] ?? "Practice"}</h2>
         {data && (
           <p className="-mt-2 text-xs text-muted">
-            Done {passed} of {data.items.length}. A task is done when your explanation scores {data.passPercent}% or more.
+            Done {passed} of {data.items.length}. An item is done when your explanation scores {data.passPercent}% or more.
           </p>
         )}
       </div>
@@ -85,14 +85,13 @@ export default function PracticeList({ partId }: { partId: string }) {
                   <div className="break-words text-sm font-medium">{item.title}</div>
                   <div className="text-xs text-muted">
                     {LEVEL_LABELS[item.level]}
-                    {item.timeMinutes ? ` · ${item.timeMinutes} min` : ""}
                     {item.attempts > 0 ? ` · best ${item.bestScore}%` : ""}
                   </div>
                 </div>
               </NavLink>
             </li>
           ))}
-          {items.length === 0 && <li className="text-sm text-muted">No task at this level.</li>}
+          {items.length === 0 && <li className="text-sm text-muted">Nothing at this level.</li>}
         </ul>
       )}
     </div>

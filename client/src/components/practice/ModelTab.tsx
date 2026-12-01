@@ -4,6 +4,7 @@ import { Copy, Lock } from "lucide-react";
 import CodeBlock from "../test/CodeBlock";
 import Button from "../ui/Button";
 import { useToast } from "../../context/ToastContext";
+import { isDesign } from "../../lib/practice";
 import type { PracticeItemDetail } from "../../lib/types";
 
 function List({ title, points }: { title: string; points: string[] }) {
@@ -36,6 +37,7 @@ export default function ModelTab({ item }: { item: PracticeItemDetail }) {
   const [ticks, setTicks] = useState<number[]>(() => readTicks(storageKey));
 
   const model = item.model;
+  const design = isDesign(item.partId);
 
   if (!model) {
     return (
@@ -78,18 +80,18 @@ export default function ModelTab({ item }: { item: PracticeItemDetail }) {
       {model.code && (
         <section className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-3">
-            <h3 className="text-sm font-semibold">Model solution</h3>
+            <h3 className="text-sm font-semibold">{design ? "Diagram" : "Model solution"}</h3>
             <Button variant="secondary" size="sm" onClick={copyCode}>
               <Copy size={14} aria-hidden="true" />
               Copy
             </Button>
           </div>
-          <CodeBlock code={model.code} label="One file, plain React" />
+          <CodeBlock code={model.code} label={model.codeLabel ?? "One file, plain React"} lineNumbers={!design} />
         </section>
       )}
 
-      <List title="How it works" points={model.explanation} />
-      <List title="Common mistakes" points={model.commonMistakes} />
+      <List title={design ? "The deep dive" : "How it works"} points={model.explanation} />
+      <List title={design ? "Common mistakes and limits to state if asked" : "Common mistakes"} points={model.commonMistakes} />
 
       <section className="flex flex-col gap-2">
         <h3 className="text-sm font-semibold">Follow-up questions</h3>
@@ -106,7 +108,7 @@ export default function ModelTab({ item }: { item: PracticeItemDetail }) {
       </section>
 
       <section className="flex flex-col gap-2">
-        <h3 className="text-sm font-semibold">Check your own solution</h3>
+        <h3 className="text-sm font-semibold">{design ? "Check your own answer" : "Check your own solution"}</h3>
         <ul className="flex flex-col gap-2">
           {model.selfCheck.map((question, index) => (
             <li key={question}>

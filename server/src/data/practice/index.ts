@@ -1,12 +1,20 @@
 // Lookups for the practice items of the Machine coding section (more parts can be added the same way).
 
 import { CLASSIC_TASKS } from "./classic";
+import { SYSTEM_DESIGN_HINT } from "./framework";
+import type { PartHint } from "./framework";
+import { SYSTEM_DESIGN_ITEMS } from "./systemDesign";
 import type { PracticeItem, PracticePartId } from "./types";
 
-const ITEMS: PracticeItem[] = [...CLASSIC_TASKS];
+const ITEMS: PracticeItem[] = [...CLASSIC_TASKS, ...SYSTEM_DESIGN_ITEMS];
 
 export function getPracticeItems(partId: string): PracticeItem[] {
   return ITEMS.filter((item) => item.partId === partId);
+}
+
+// a hint that a part shows above its list (the answer framework on the Common designs page), or null
+export function getPartHint(partId: string): PartHint | null {
+  return partId === "sd-designs" ? SYSTEM_DESIGN_HINT : null;
 }
 
 export function getPracticeItem(itemId: string): PracticeItem | undefined {
@@ -18,4 +26,5 @@ export function practicePartIds(): PracticePartId[] {
   return [...new Set(ITEMS.map((item) => item.partId))];
 }
 
+export type { PartHint } from "./framework";
 export type { PracticeItem, PracticePartId } from "./types";

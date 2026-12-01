@@ -3,47 +3,26 @@ import { Timer } from "lucide-react";
 
 import { formatClock } from "../../lib/practice";
 
-// An optional, quiet timer for a task with a time box. Start counts down; nothing happens at zero except a soft message.
-// The page gives it a new key for every task, so a new task starts with a fresh timer.
-export default function TimerButton({ minutes }: { minutes: number }) {
-  const [secondsLeft, setSecondsLeft] = useState(minutes * 60);
+// An optional, quiet stopwatch: it counts up from 00:00 with no limit, so he sees how long a task really takes him.
+// Start, Pause and Resume; a long press is not needed. The page gives it a new key for every item, so a new item starts at 00:00.
+export default function TimerButton() {
+  const [elapsed, setElapsed] = useState(0);
   const [running, setRunning] = useState(false);
 
   useEffect(() => {
     if (!running) return;
-    const timer = setInterval(() => {
-      setSecondsLeft((left) => {
-        if (left <= 1) {
-          setRunning(false);
-          return 0;
-        }
-        return left - 1;
-      });
-    }, 1000);
+    const timer = setInterval(() => setElapsed((seconds) => seconds + 1), 1000);
     return () => clearInterval(timer);
   }, [running]);
-
-  const finished = secondsLeft === 0;
-  const lowTime = running && secondsLeft <= 300;
-
-  function toggle() {
-    if (finished) {
-      setSecondsLeft(minutes * 60);
-      return;
-    }
-    setRunning((value) => !value);
-  }
 
   return (
     <button
       type="button"
-      onClick={toggle}
-      className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium focus-visible:outline-2 focus-visible:outline-accent ${
-        lowTime ? "border-warn text-warn" : "border-line text-muted hover:text-fg"
-      }`}
+      onClick={() => setRunning((value) => !value)}
+      className="inline-flex items-center gap-2 rounded-lg border border-line px-3 py-1.5 text-xs font-medium text-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
     >
       <Timer size={14} aria-hidden="true" />
-      {finished ? "Time is up. Reset" : running ? `${formatClock(secondsLeft)} · Pause` : secondsLeft === minutes * 60 ? `Start ${formatClock(secondsLeft)} timer` : `${formatClock(secondsLeft)} · Resume`}
+      {running ? `${formatClock(elapsed)} · Pause` : elapsed === 0 ? "Start timer" : `${formatClock(elapsed)} · Resume`}
     </button>
   );
 }

@@ -353,7 +353,6 @@ export const ROADMAP_PROJECTS: RoadmapProject[] = [
   { id: "castwise-ai-review", name: "AI-written code review", group: "castwise", flows: [] },
   { id: "castwise-interview", name: "Trade-offs, interview questions and STAR stories", group: "castwise", flows: [] },
   { id: "mc-classic", name: "Classic tasks with a time box", group: "machine-coding", flows: [] },
-  { id: "sd-framework", name: "Answer framework", group: "system-design", flows: [] },
   { id: "sd-designs", name: "Common designs", group: "system-design", flows: [] },
   { id: "dsa-topics", name: "Core topics and patterns", group: "dsa", flows: [] },
   { id: "dsa-problems", name: "Problem list", group: "dsa", flows: [] },

@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 
 import AnswerTab from "../components/practice/AnswerTab";
+import FrameworkButton from "../components/practice/FrameworkButton";
 import ModelTab from "../components/practice/ModelTab";
 import TaskTab, { PlanTab } from "../components/practice/TaskTab";
 import TimerButton from "../components/practice/TimerButton";
@@ -78,10 +79,12 @@ function PracticeItemView() {
           </h2>
           <p className="text-xs text-muted">
             {LEVEL_LABELS[data.level]}
-            {data.timeMinutes ? ` · ${data.timeMinutes} minutes` : ""}
           </p>
         </div>
-        {data.timeMinutes && <TimerButton key={data.id} minutes={data.timeMinutes} />}
+        <div className="flex flex-wrap items-center gap-2">
+          {list.data?.hint && <FrameworkButton hint={list.data.hint} />}
+          <TimerButton key={data.id} />
+        </div>
       </header>
 
       <div role="tablist" aria-label="Task sections" className="flex gap-1 overflow-x-auto overflow-y-hidden border-b border-line">

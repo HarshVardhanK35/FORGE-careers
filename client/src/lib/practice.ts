@@ -5,7 +5,13 @@ import type { PracticeLevel } from "./types";
 // the part ids are the ones of the server (data/roadmap.ts)
 export const PART_NAMES: Record<string, string> = {
   "mc-classic": "Classic tasks with a time box",
+  "sd-designs": "Common designs",
 };
+
+// the system design items are explained as a design, not as code that was built
+export function isDesign(partId: string): boolean {
+  return partId.startsWith("sd-");
+}
 
 export const LEVEL_LABELS: Record<PracticeLevel, string> = {
   basic: "Basic",
