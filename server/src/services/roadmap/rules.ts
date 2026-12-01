@@ -3,11 +3,13 @@
 // (his ticks, results and unlocks), every time; none of it is stored.
 
 import { hasNotes } from "../../data/content";
+import { DSA_PROBLEM_IDS } from "../../data/dsa/problems";
 import { getPracticeItems } from "../../data/practice";
 import { ROADMAP_PROJECTS, ROADMAP_SKILLS } from "../../data/roadmap";
 import type { ProjectGroup, RoadmapSkill, Tier } from "../../data/roadmap";
 
 import type { ILevelProgress } from "../../models/RoadmapProgress";
+import { countSolved } from "../dsa/rules";
 import { passedCount } from "../practice/rules";
 import type { PracticeProgress } from "../practice/rules";
 
@@ -22,6 +24,7 @@ export interface ProgressData {
   manualUnlocks: string[];
   studiedFlows: string[];
   practice: PracticeProgress[]; // his tries at the practice items (Machine coding)
+  dsaSolved: string[]; // the DSA problems he ticked as solved
 }
 
 // the fixed rules of the three levels
@@ -43,7 +46,7 @@ export class RuleError extends Error {
 }
 
 export function emptyProgress(): ProgressData {
-  return { doneTopics: [], resources: [], levels: [], manualUnlocks: [], studiedFlows: [], practice: [] };
+  return { doneTopics: [], resources: [], levels: [], manualUnlocks: [], studiedFlows: [], practice: [], dsaSolved: [] };
 }
 
 function levelOf(progress: ProgressData, skillId: string, level: LevelNumber): LevelData {
@@ -197,6 +200,12 @@ export function buildView(progress: ProgressData, now: Date = new Date()): Roadm
   });
 
   const projects = ROADMAP_PROJECTS.map((project) => {
+    // the DSA problem list counts the problems he solved
+    if (project.id === "dsa-problems") {
+      const solved = countSolved(progress.dsaSolved, DSA_PROBLEM_IDS);
+      return { id: project.id, name: project.name, group: project.group, flowsStudied: solved, flowsTotal: DSA_PROBLEM_IDS.length, ready: solved === DSA_PROBLEM_IDS.length };
+    }
+
     // a part with practice items counts the items he passed; the other parts count the flows he studied
     const practiceIds = getPracticeItems(project.id).map((item) => item.id);
     const usesPractice = practiceIds.length > 0;
