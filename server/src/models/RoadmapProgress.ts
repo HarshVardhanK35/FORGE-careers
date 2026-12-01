@@ -29,6 +29,7 @@ export interface IRoadmapProgress {
   manualUnlocks: string[]; // the skills opened with "Unlock anyway"
   studiedFlows: string[]; // the ids of the project flows he studied
   practice: IPracticeProgress[]; // his tries at the practice items (Machine coding)
+  dsaSolved: string[]; // the ids of the DSA problems he ticked as solved
 }
 
 const roadmapProgressSchema = new Schema<IRoadmapProgress>(
@@ -55,6 +56,7 @@ const roadmapProgressSchema = new Schema<IRoadmapProgress>(
     ],
     manualUnlocks: { type: [String], default: [] },
     studiedFlows: { type: [String], default: [] },
+    dsaSolved: { type: [String], default: [] },
     practice: [
       {
         _id: false,

@@ -261,6 +261,27 @@ export interface Roadmap {
   projects: RoadmapProject[];
 }
 
+// ---- the DSA problem list (what GET /dsa sends) ----
+
+export interface DsaProblem {
+  id: string;
+  title: string;
+  url: string;
+  difficulty: "easy" | "medium";
+}
+
+export interface DsaPattern {
+  id: string;
+  name: string;
+  whenToUse: string;
+  problems: DsaProblem[];
+}
+
+export interface DsaList {
+  patterns: DsaPattern[];
+  solved: string[]; // the ids he ticked
+}
+
 // ---- the practice items of the Machine coding section (what GET /practice/... sends) ----
 
 export type PracticeLevel = "basic" | "intermediate" | "hard";
