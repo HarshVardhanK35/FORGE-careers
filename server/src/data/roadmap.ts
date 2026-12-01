@@ -352,8 +352,6 @@ export const ROADMAP_PROJECTS: RoadmapProject[] = [
   { id: "castwise-design", name: "System design and decisions", group: "castwise", flows: [] },
   { id: "castwise-ai-review", name: "AI-written code review", group: "castwise", flows: [] },
   { id: "castwise-interview", name: "Trade-offs, interview questions and STAR stories", group: "castwise", flows: [] },
-  { id: "mc-client", name: "Client components (basic and intermediate)", group: "machine-coding", flows: [] },
-  { id: "mc-server", name: "Server logic (basic and intermediate)", group: "machine-coding", flows: [] },
   { id: "mc-classic", name: "Classic tasks with a time box", group: "machine-coding", flows: [] },
   { id: "sd-framework", name: "Answer framework", group: "system-design", flows: [] },
   { id: "sd-designs", name: "Common designs", group: "system-design", flows: [] },

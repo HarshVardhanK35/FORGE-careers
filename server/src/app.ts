@@ -12,6 +12,7 @@ import jobsRouter from "./routes/jobs";
 import applicationsRouter from "./routes/applications";
 import resumeChecksRouter from "./routes/resumeChecks";
 import jobMatchesRouter from "./routes/jobMatches";
+import practiceRouter from "./routes/practice";
 import roadmapRouter from "./routes/roadmap";
 import testsRouter from "./routes/tests";
 
@@ -60,6 +61,7 @@ api.use("/jobs", jobsRouter);
 api.use("/applications", applicationsRouter);
 api.use("/resume-checks", resumeChecksRouter);
 api.use("/job-matches", jobMatchesRouter);
+api.use("/practice", practiceRouter);
 api.use("/roadmap", roadmapRouter);
 api.use("/tests", testsRouter);
 

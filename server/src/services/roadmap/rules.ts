@@ -3,10 +3,13 @@
 // (his ticks, results and unlocks), every time; none of it is stored.
 
 import { hasNotes } from "../../data/content";
+import { getPracticeItems } from "../../data/practice";
 import { ROADMAP_PROJECTS, ROADMAP_SKILLS } from "../../data/roadmap";
 import type { ProjectGroup, RoadmapSkill, Tier } from "../../data/roadmap";
 
 import type { ILevelProgress } from "../../models/RoadmapProgress";
+import { passedCount } from "../practice/rules";
+import type { PracticeProgress } from "../practice/rules";
 
 export type LevelNumber = 1 | 2 | 3;
 export type LevelData = ILevelProgress;
@@ -18,6 +21,7 @@ export interface ProgressData {
   levels: LevelData[];
   manualUnlocks: string[];
   studiedFlows: string[];
+  practice: PracticeProgress[]; // his tries at the practice items (Machine coding)
 }
 
 // the fixed rules of the three levels
@@ -39,7 +43,7 @@ export class RuleError extends Error {
 }
 
 export function emptyProgress(): ProgressData {
-  return { doneTopics: [], resources: [], levels: [], manualUnlocks: [], studiedFlows: [] };
+  return { doneTopics: [], resources: [], levels: [], manualUnlocks: [], studiedFlows: [], practice: [] };
 }
 
 function levelOf(progress: ProgressData, skillId: string, level: LevelNumber): LevelData {
@@ -193,10 +197,15 @@ export function buildView(progress: ProgressData, now: Date = new Date()): Roadm
   });
 
   const projects = ROADMAP_PROJECTS.map((project) => {
-    const flowsStudied = project.flows.filter((flow) => progress.studiedFlows.includes(flow.id)).length;
-    const flowsTotal = project.flows.length;
-    // ready = every flow studied (the 80% question mark comes with the project questions, later)
-    return { id: project.id, name: project.name, group: project.group, flowsStudied, flowsTotal, ready: false };
+    // a part with practice items counts the items he passed; the other parts count the flows he studied
+    const practiceIds = getPracticeItems(project.id).map((item) => item.id);
+    const usesPractice = practiceIds.length > 0;
+    const flowsStudied = usesPractice
+      ? passedCount(progress.practice, practiceIds)
+      : project.flows.filter((flow) => progress.studiedFlows.includes(flow.id)).length;
+    const flowsTotal = usesPractice ? practiceIds.length : project.flows.length;
+    // ready = everything done (a practice part: every item passed)
+    return { id: project.id, name: project.name, group: project.group, flowsStudied, flowsTotal, ready: usesPractice && flowsStudied === flowsTotal };
   });
 
   return { skills, projects };

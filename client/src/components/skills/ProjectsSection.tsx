@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Check, CircleDashed, Folder } from "lucide-react";
 
 import type { RoadmapProject } from "../../lib/types";
@@ -21,19 +22,22 @@ export default function ProjectsSection({ projects, title, note }: ProjectsSecti
       <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
         {projects.map((project) => {
           const percent = project.flowsTotal === 0 ? 0 : Math.round((project.flowsStudied / project.flowsTotal) * 100);
-          return (
-            <div key={project.id} className="flex min-h-16 flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 md:min-h-14">
+          // a Machine coding part that has tasks opens its own page; every other part is still "coming soon"
+          const practice = project.group === "machine-coding" && project.flowsTotal > 0;
+          const rowClass = "flex min-h-16 flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 md:min-h-14";
+          const row = (
+            <>
               <div className="flex min-w-0 flex-[1_1_180px] items-center gap-3 text-sm font-medium">
                 <Folder size={20} className="shrink-0 text-muted" aria-hidden="true" />
                 {project.name}
               </div>
 
-              <div className="flex items-center gap-4">
-                <div className="flex w-36 flex-col gap-1">
+              <div className="flex w-full items-center justify-between gap-4 md:w-auto md:justify-start">
+                <div className="flex flex-1 flex-col gap-1 md:w-36 md:flex-none">
                   <span className="text-xs text-muted">
                     {project.flowsTotal === 0
                       ? "Coming soon"
-                      : `Flows studied ${project.flowsStudied} of ${project.flowsTotal}`}
+                      : `${practice ? "Done" : "Flows studied"} ${project.flowsStudied} of ${project.flowsTotal}`}
                   </span>
                   <div className="h-1 overflow-hidden rounded-sm bg-line">
                     <div className={`h-full ${project.ready ? "bg-ok" : "bg-accent"}`} style={{ width: `${percent}%` }} />
@@ -48,6 +52,15 @@ export default function ProjectsSection({ projects, title, note }: ProjectsSecti
                   {project.ready ? "Ready" : "Not ready"}
                 </span>
               </div>
+            </>
+          );
+          return practice ? (
+            <Link key={project.id} to={`/skills/practice/${project.id}`} className={`${rowClass} hover:bg-line/30 focus-visible:outline-2 focus-visible:outline-accent`}>
+              {row}
+            </Link>
+          ) : (
+            <div key={project.id} className={rowClass}>
+              {row}
             </div>
           );
         })}

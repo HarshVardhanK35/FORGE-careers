@@ -22,6 +22,7 @@ export async function loadProgress(userId: string | undefined): Promise<Progress
     })),
     manualUnlocks: [...saved.manualUnlocks],
     studiedFlows: [...saved.studiedFlows],
+    practice: saved.practice.map(({ itemId, attempts, bestScore, passed, lastAnswer }) => ({ itemId, attempts, bestScore, passed, lastAnswer })),
   };
 }
 

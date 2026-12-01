@@ -13,6 +13,8 @@ import ResumePage from "./pages/ResumePage";
 import ResumesPage, { ResumesIndex } from "./pages/ResumesPage";
 import SignupPage from "./pages/SignupPage";
 import SkillPracticePage from "./pages/SkillPracticePage";
+import PracticeItemPage from "./pages/PracticeItemPage";
+import PracticePage, { PracticeIndex } from "./pages/PracticePage";
 import SkillsPage from "./pages/SkillsPage";
 import SkillTestPage from "./pages/SkillTestPage";
 import TrackerPage, { TrackerIndex } from "./pages/TrackerPage";
@@ -50,6 +52,11 @@ export default function App() {
             <Route path=":id" element={<ApplicationPage />} />
           </Route>
           <Route path="skills" element={<SkillsPage />} />
+          {/* a practice part of the Machine coding section: the list is the parent, the chosen task is the child */}
+          <Route path="skills/practice/:partId" element={<PracticePage />}>
+            <Route index element={<PracticeIndex />} />
+            <Route path=":itemId" element={<PracticeItemPage />} />
+          </Route>
           <Route path="profile" element={<ProfilePage />} />
         </Route>
       </Route>
