@@ -261,6 +261,60 @@ export interface Roadmap {
   projects: RoadmapProject[];
 }
 
+// ---- the practice items of the Machine coding section (what GET /practice/... sends) ----
+
+export type PracticeLevel = "basic" | "intermediate" | "hard";
+
+export interface PracticeListItem {
+  id: string;
+  title: string;
+  level: PracticeLevel;
+  timeMinutes: number | null;
+  attempts: number;
+  bestScore: number;
+  passed: boolean;
+}
+
+export interface PracticePartList {
+  passPercent: number;
+  items: PracticeListItem[];
+}
+
+export interface PracticeModel {
+  code?: string;
+  explanation: string[];
+  commonMistakes: string[];
+  followUps: { question: string; answer: string }[];
+  selfCheck: string[];
+  spoken: string;
+}
+
+export interface PracticeItemDetail {
+  id: string;
+  partId: string;
+  title: string;
+  level: PracticeLevel;
+  timeMinutes: number | null;
+  requirements: string[];
+  mustHave: string[];
+  niceToHave: string[];
+  plan: string[];
+  keyPointCount: number;
+  progress: { attempts: number; bestScore: number; passed: boolean; lastAnswer: string; modelAnswerUnlocked: boolean };
+  model: PracticeModel | null; // null while the model answer is locked
+}
+
+export interface PracticeMarkResult {
+  percent: number;
+  passed: boolean;
+  coveredPoints: string[];
+  missedPoints: string[];
+  attempts: number;
+  bestScore: number;
+  itemPassed: boolean;
+  modelAnswerUnlocked: boolean;
+}
+
 // ---- the learning notes of one topic (what GET /roadmap/topics/:id/learn sends) ----
 
 export interface TopicNotes {

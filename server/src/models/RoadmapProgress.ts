@@ -12,6 +12,15 @@ export interface ILevelProgress {
   nextAttemptAt: Date | null; // set after a failed attempt (the wait)
 }
 
+// his tries at one practice item: he explains how he built it, one AI call marks it against the key points
+export interface IPracticeProgress {
+  itemId: string;
+  attempts: number;
+  bestScore: number; // a percent
+  passed: boolean; // 85 percent or more at least once
+  lastAnswer: string;
+}
+
 export interface IRoadmapProgress {
   userId: Types.ObjectId;
   doneTopics: string[]; // the ids of the topics he ticked
@@ -19,6 +28,7 @@ export interface IRoadmapProgress {
   levels: ILevelProgress[];
   manualUnlocks: string[]; // the skills opened with "Unlock anyway"
   studiedFlows: string[]; // the ids of the project flows he studied
+  practice: IPracticeProgress[]; // his tries at the practice items (Machine coding)
 }
 
 const roadmapProgressSchema = new Schema<IRoadmapProgress>(
@@ -45,6 +55,16 @@ const roadmapProgressSchema = new Schema<IRoadmapProgress>(
     ],
     manualUnlocks: { type: [String], default: [] },
     studiedFlows: { type: [String], default: [] },
+    practice: [
+      {
+        _id: false,
+        itemId: { type: String, required: true },
+        attempts: { type: Number, default: 0, min: 0 },
+        bestScore: { type: Number, default: 0, min: 0, max: 100 },
+        passed: { type: Boolean, default: false },
+        lastAnswer: { type: String, default: "", maxlength: 1500 },
+      },
+    ],
   },
   { timestamps: true }
 );
