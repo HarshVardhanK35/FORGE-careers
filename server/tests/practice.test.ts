@@ -1,4 +1,4 @@
-import { getPracticeItem, getPracticeItems } from "../src/data/practice";
+import { getPartHint, getPracticeItem, getPracticeItems } from "../src/data/practice";
 import { buildPracticePrompt, coveredNumbers } from "../src/services/practice/mark";
 import { addAttempt, isPass, modelAnswerUnlocked, passedCount, scorePercent } from "../src/services/practice/rules";
 import type { PracticeProgress } from "../src/services/practice/rules";
@@ -29,6 +29,38 @@ describe("the classic machine coding tasks", () => {
   it("finds one item by its id", () => {
     expect(getPracticeItem("mc-todo")?.title).toBe("Todo list");
     expect(getPracticeItem("nothing")).toBeUndefined();
+  });
+});
+
+describe("the system design items", () => {
+  it("has six designs and the answer framework as a hint of the page, not as an item", () => {
+    expect(getPracticeItems("sd-designs")).toHaveLength(6);
+    expect(getPracticeItem("sd-framework")).toBeUndefined();
+    const hint = getPartHint("sd-designs");
+    expect(hint?.steps).toHaveLength(7);
+    expect(hint?.timeSplit).toContain("Clarify");
+    expect(getPartHint("mc-classic")).toBeNull();
+  });
+
+  it("gives every design a 45 minute time box, the 7 framework steps, 3 or 4 key points, a diagram and a four sentence opening", () => {
+    for (const item of getPracticeItems("sd-designs")) {
+      expect(item.timeMinutes).toBe(45);
+      expect(item.plan).toHaveLength(7);
+      item.plan.forEach((step, index) => expect(step.startsWith(`${index + 1}. `)).toBe(true));
+      expect(item.keyPoints.length).toBeGreaterThanOrEqual(3);
+      expect(item.keyPoints.length).toBeLessThanOrEqual(4);
+      expect(item.model.code?.split("\n").length).toBeGreaterThanOrEqual(8);
+      expect(Math.max(...(item.model.code ?? "").split("\n").map((line) => line.length))).toBeLessThanOrEqual(70);
+      expect(item.model.followUps).toHaveLength(3);
+      expect(item.model.spoken.split(/(?<=[.!?])\s+/).filter(Boolean)).toHaveLength(4);
+    }
+  });
+
+  it("keeps the weak points of the signage design out of its key points and its spoken answer", () => {
+    const signage = getPracticeItem("sd-signage")!;
+    const said = [...signage.keyPoints, signage.model.spoken].join(" ").toLowerCase();
+    expect(said).not.toContain("shared broker");
+    expect(said).not.toContain("anyone holding");
   });
 });
 

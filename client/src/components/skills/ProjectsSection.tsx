@@ -22,8 +22,8 @@ export default function ProjectsSection({ projects, title, note }: ProjectsSecti
       <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
         {projects.map((project) => {
           const percent = project.flowsTotal === 0 ? 0 : Math.round((project.flowsStudied / project.flowsTotal) * 100);
-          // a Machine coding part that has tasks opens its own page; every other part is still "coming soon"
-          const practice = project.group === "machine-coding" && project.flowsTotal > 0;
+          // a Machine coding or System design part that has items opens its own page; every other part is still "coming soon"
+          const practice = (project.group === "machine-coding" || project.group === "system-design") && project.flowsTotal > 0;
           const rowClass = "flex min-h-16 flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 md:min-h-14";
           const row = (
             <>

@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { z } from "zod";
 
-import { getPracticeItem, getPracticeItems } from "../data/practice";
+import { getPartHint, getPracticeItem, getPracticeItems } from "../data/practice";
 import type { PracticeItem } from "../data/practice";
 import { protect, AuthRequest } from "../middleware/protect";
 import { callAi } from "../services/ai/callAi";
@@ -50,6 +50,7 @@ router.get("/parts/:partId", async (req: AuthRequest, res) => {
   const progress = await loadProgress(req.userId);
   res.json({
     passPercent: PRACTICE_PASS_PERCENT,
+    hint: getPartHint(String(req.params.partId)),
     items: items.map((item) => {
       const mine = progress.practice.find((entry) => entry.itemId === item.id);
       return {
@@ -131,7 +132,8 @@ router.post("/items/:itemId/mark", async (req: AuthRequest, res) => {
 export default router;
 
 /**
- * GET /parts/:partId lists the items of a part (Machine coding) with how he did.
+ * GET /parts/:partId lists the items of a part (Machine coding, System design) with how he did, and the hint of the part if it has one
+ *  (the answer framework on the Common designs page).
  * GET /items/:itemId gives the Task and Plan tabs and his progress; the model answer is sent only when it is unlocked
  *  (he passed, or tried twice), so the server decides what is locked, never the client.
  * POST /items/:itemId/mark marks his typed explanation with one AI call (which key points it covers), stores the try and

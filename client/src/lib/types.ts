@@ -275,13 +275,24 @@ export interface PracticeListItem {
   passed: boolean;
 }
 
+// a hint a part shows above its list (the answer framework on the Common designs page)
+export interface PracticeHint {
+  title: string;
+  alwaysHas: string[];
+  steps: string[];
+  timeSplit: string;
+  tips: string[];
+}
+
 export interface PracticePartList {
   passPercent: number;
+  hint: PracticeHint | null;
   items: PracticeListItem[];
 }
 
 export interface PracticeModel {
   code?: string;
+  codeLabel?: string; // the label above the code box (a text diagram for a design)
   explanation: string[];
   commonMistakes: string[];
   followUps: { question: string; answer: string }[];

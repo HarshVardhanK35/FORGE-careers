@@ -1,12 +1,13 @@
 // The practice items of the Machine coding section (the Components Lab can use the same shape later): what the Task and Plan tabs show,
 // the key points that his typed explanation is marked against, and the model answer (locked until he passes or tries twice).
 
-export type PracticePartId = "mc-classic"; // more parts (the Components Lab) are added later
+export type PracticePartId = "mc-classic" | "sd-designs"; // more parts (the Components Lab) are added later
 
 export type PracticeLevel = "basic" | "intermediate" | "hard";
 
 export interface PracticeModelAnswer {
-  code?: string; // the verified model solution (one file), shown as plain text
+  code?: string; // the verified model solution (one file) or, for a design, a text diagram; shown as plain text
+  codeLabel?: string; // the label above the code box (the client has a default for code)
   explanation: string[]; // how it works
   commonMistakes: string[];
   followUps: { question: string; answer: string }[];
