@@ -26,7 +26,9 @@ export default function ProjectsSection({ projects, title, note }: ProjectsSecti
           const practice = (project.group === "machine-coding" || project.group === "system-design") && project.flowsTotal > 0;
           // the DSA problem list has its own page too
           const dsa = project.group === "dsa" && project.flowsTotal > 0;
-          const opens = practice || dsa;
+          // a CastWise part with notes opens a page of notes (its typed questions are at the bottom of that page)
+          const notes = project.notes;
+          const opens = practice || dsa || notes;
           const rowClass = "flex min-h-16 flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3 md:min-h-14";
           const row = (
             <>
@@ -39,8 +41,10 @@ export default function ProjectsSection({ projects, title, note }: ProjectsSecti
                 <div className="flex flex-1 flex-col gap-1 md:w-36 md:flex-none">
                   <span className="text-xs text-muted">
                     {project.flowsTotal === 0
-                      ? "Coming soon"
-                      : `${dsa ? "Solved" : practice ? "Done" : "Flows studied"} ${project.flowsStudied} of ${project.flowsTotal}`}
+                      ? notes
+                        ? "Notes"
+                        : "Coming soon"
+                      : `${dsa ? "Solved" : notes ? "Questions done" : practice ? "Done" : "Flows studied"} ${project.flowsStudied} of ${project.flowsTotal}`}
                   </span>
                   <div className="h-1 overflow-hidden rounded-sm bg-line">
                     <div className={`h-full ${project.ready ? "bg-ok" : "bg-accent"}`} style={{ width: `${percent}%` }} />
@@ -58,7 +62,7 @@ export default function ProjectsSection({ projects, title, note }: ProjectsSecti
             </>
           );
           return opens ? (
-            <Link key={project.id} to={dsa ? "/skills/dsa" : `/skills/practice/${project.id}`} className={`${rowClass} hover:bg-line/30 focus-visible:outline-2 focus-visible:outline-accent`}>
+            <Link key={project.id} to={dsa ? "/skills/dsa" : notes ? `/skills/castwise/${project.id}` : `/skills/practice/${project.id}`} className={`${rowClass} hover:bg-line/30 focus-visible:outline-2 focus-visible:outline-accent`}>
               {row}
             </Link>
           ) : (

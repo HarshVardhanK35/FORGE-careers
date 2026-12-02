@@ -347,8 +347,7 @@ export interface RoadmapProject {
 
 export const ROADMAP_PROJECTS: RoadmapProject[] = [
   { id: "castwise-pitch", name: "Project pitch and architecture", group: "castwise", flows: [] },
-  { id: "castwise-client", name: "Client", group: "castwise", flows: [] },
-  { id: "castwise-server", name: "Server", group: "castwise", flows: [] },
+  { id: "castwise-how", name: "How CastWise works", group: "castwise", flows: [] },
   { id: "castwise-design", name: "System design and decisions", group: "castwise", flows: [] },
   { id: "castwise-ai-review", name: "AI-written code review", group: "castwise", flows: [] },
   { id: "castwise-interview", name: "Trade-offs, interview questions and STAR stories", group: "castwise", flows: [] },

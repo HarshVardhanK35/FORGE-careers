@@ -5,6 +5,7 @@ import { CloudOff, GraduationCap, LockOpen, RefreshCw } from "lucide-react";
 import ProjectsSection from "../components/skills/ProjectsSection";
 import SkillPanel from "../components/skills/SkillPanel";
 import SkillRow from "../components/skills/SkillRow";
+import BackToTop from "../components/ui/BackToTop";
 import Button from "../components/ui/Button";
 import ConfirmModal from "../components/ui/ConfirmModal";
 import { usePageTitle } from "../context/PageHeaderContext";
@@ -173,6 +174,7 @@ export default function SkillsPage() {
           projects={projects.filter((project) => project.group === section.group)}
         />
       ))}
+      <BackToTop />
 
       {unlockTarget && unlockPrevious && (
         <ConfirmModal

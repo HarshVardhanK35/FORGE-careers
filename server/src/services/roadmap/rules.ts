@@ -3,6 +3,7 @@
 // (his ticks, results and unlocks), every time; none of it is stored.
 
 import { hasNotes } from "../../data/content";
+import { hasCastwiseNotes } from "../../data/castwise";
 import { DSA_PROBLEM_IDS } from "../../data/dsa/problems";
 import { getPracticeItems } from "../../data/practice";
 import { ROADMAP_PROJECTS, ROADMAP_SKILLS } from "../../data/roadmap";
@@ -150,7 +151,7 @@ export interface SkillView {
 
 export interface RoadmapView {
   skills: SkillView[];
-  projects: { id: string; name: string; group: ProjectGroup; flowsStudied: number; flowsTotal: number; ready: boolean }[];
+  projects: { id: string; name: string; group: ProjectGroup; flowsStudied: number; flowsTotal: number; ready: boolean; notes: boolean }[];
 }
 
 export function buildView(progress: ProgressData, now: Date = new Date()): RoadmapView {
@@ -203,7 +204,7 @@ export function buildView(progress: ProgressData, now: Date = new Date()): Roadm
     // the DSA problem list counts the problems he solved
     if (project.id === "dsa-problems") {
       const solved = countSolved(progress.dsaSolved, DSA_PROBLEM_IDS);
-      return { id: project.id, name: project.name, group: project.group, flowsStudied: solved, flowsTotal: DSA_PROBLEM_IDS.length, ready: solved === DSA_PROBLEM_IDS.length };
+      return { id: project.id, name: project.name, group: project.group, flowsStudied: solved, flowsTotal: DSA_PROBLEM_IDS.length, ready: solved === DSA_PROBLEM_IDS.length, notes: false };
     }
 
     // a part with practice items counts the items he passed; the other parts count the flows he studied
@@ -214,7 +215,8 @@ export function buildView(progress: ProgressData, now: Date = new Date()): Roadm
       : project.flows.filter((flow) => progress.studiedFlows.includes(flow.id)).length;
     const flowsTotal = usesPractice ? practiceIds.length : project.flows.length;
     // ready = everything done (a practice part: every item passed)
-    return { id: project.id, name: project.name, group: project.group, flowsStudied, flowsTotal, ready: usesPractice && flowsStudied === flowsTotal };
+    // notes = the part is read as a page of notes (CastWise parts); its typed questions, if any, are the practice items counted above
+    return { id: project.id, name: project.name, group: project.group, flowsStudied, flowsTotal, ready: usesPractice && flowsStudied === flowsTotal, notes: hasCastwiseNotes(project.id) };
   });
 
   return { skills, projects };

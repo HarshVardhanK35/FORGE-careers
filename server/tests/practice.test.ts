@@ -134,7 +134,7 @@ describe("the Machine coding part rows", () => {
   });
 
   it("leaves the parts without items as coming soon", () => {
-    const castwise = buildView(emptyProgress()).projects.find((project) => project.id === "castwise-client");
+    const castwise = buildView(emptyProgress()).projects.find((project) => project.id === "castwise-how");
     expect(castwise).toMatchObject({ flowsTotal: 0, ready: false });
   });
 

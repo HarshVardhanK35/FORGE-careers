@@ -1,4 +1,4 @@
-import { isDesign } from "../../lib/practice";
+import { isDesign, isTalk } from "../../lib/practice";
 import type { PracticeItemDetail } from "../../lib/types";
 
 // a step of a design starts with its number and name ("1. Clarify: ..."): the list shows the number, so it is removed here
@@ -44,9 +44,11 @@ export function PlanTab({ item }: { item: PracticeItemDetail }) {
   return (
     <div className="flex flex-col gap-2">
       <p className="text-sm text-muted">
-        {isDesign(item.partId)
-          ? "Answer in these seven steps, in this order, and say each step aloud. Then explain your design in the next tab."
-          : "Build it in this order. Code it in your own editor, then explain it in the next tab."}
+        {isTalk(item.partId)
+          ? "Cover these points in this order, and say each one aloud. Then type your answer in the next tab."
+          : isDesign(item.partId)
+            ? "Answer in these seven steps, in this order, and say each step aloud. Then explain your design in the next tab."
+            : "Build it in this order. Code it in your own editor, then explain it in the next tab."}
       </p>
       <Block title="The steps" points={item.plan} ordered boldName={isDesign(item.partId)} />
     </div>

@@ -6,7 +6,7 @@ import { ArrowLeft, CheckCircle2, Circle } from "lucide-react";
 import Button from "../ui/Button";
 import { LoadingText } from "../ui/Spinner";
 import { api } from "../../lib/api";
-import { LEVEL_FILTERS, LEVEL_LABELS, PART_NAMES } from "../../lib/practice";
+import { isTalk, LEVEL_FILTERS, LEVEL_LABELS, PART_NAMES } from "../../lib/practice";
 import type { PracticeLevel, PracticePartList } from "../../lib/types";
 
 // The left side of a practice part: a way back, the level filter and the items with a mark each.
@@ -37,7 +37,7 @@ export default function PracticeList({ partId }: { partId: string }) {
         )}
       </div>
 
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by level">
+      <div className={`flex flex-wrap gap-2 ${isTalk(partId) ? "hidden" : ""}`} role="group" aria-label="Filter by level">
         {LEVEL_FILTERS.map((option) => (
           <button
             key={option.value}
@@ -84,8 +84,7 @@ export default function PracticeList({ partId }: { partId: string }) {
                 <div className="min-w-0 flex-1">
                   <div className="break-words text-sm font-medium">{item.title}</div>
                   <div className="text-xs text-muted">
-                    {LEVEL_LABELS[item.level]}
-                    {item.attempts > 0 ? ` · best ${item.bestScore}%` : ""}
+                    {[isTalk(partId) ? null : LEVEL_LABELS[item.level], item.attempts > 0 ? `best ${item.bestScore}%` : null].filter(Boolean).join(" · ")}
                   </div>
                 </div>
               </NavLink>

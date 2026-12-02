@@ -5,7 +5,7 @@ import { CheckCircle2, CircleAlert } from "lucide-react";
 import Button from "../ui/Button";
 import Textarea from "../ui/Textarea";
 import { api, errorMessage } from "../../lib/api";
-import { isDesign } from "../../lib/practice";
+import { isDesign, isTalk } from "../../lib/practice";
 import type { PracticeItemDetail, PracticeMarkResult } from "../../lib/types";
 
 const ANSWER_MIN = 30;
@@ -30,23 +30,26 @@ export default function AnswerTab({ item, passPercent }: { item: PracticeItemDet
 
   const long = text.trim().length >= ANSWER_MIN;
   const design = isDesign(item.partId);
+  const talk = isTalk(item.partId);
 
   return (
     <div className="flex flex-col gap-5">
       <p className="text-sm text-muted">
-        {design
+        {talk
+          ? "Say it aloud first, as you would to the interviewer, then type it in your own words. Cover the points the question asks for, and keep it short."
+          : design
           ? "Answer as you would in the round, starting with the first minute in four sentences: what it does and the key number, the main boxes and the key decision, the biggest risk, and what you would change at ten times the load."
           : "You built it in your own editor. Now explain it as you would to the interviewer, in four sentences: what it does, how you built it, the risk, and what you would do next."}
       </p>
 
       <Textarea
-        label={design ? "My design answer" : "How I built it"}
+        label={talk ? "My answer" : design ? "My design answer" : "How I built it"}
         rows={8}
         maxLength={ANSWER_MAX}
         value={text}
         onChange={(event) => setText(event.target.value)}
         counter={`${text.length} / ${ANSWER_MAX}`}
-        hint={`${design ? "It ... The design is ... The risk is ... At ten times the load I would ..." : "It ... I built it by ... The risk is ... Next I would ..."} (at least ${ANSWER_MIN} characters)`}
+        hint={`${talk ? "Say it the way you would in the interview" : design ? "It ... The design is ... The risk is ... At ten times the load I would ..." : "It ... I built it by ... The risk is ... Next I would ..."} (at least ${ANSWER_MIN} characters)`}
       />
 
       <div className="flex flex-wrap items-center gap-3">

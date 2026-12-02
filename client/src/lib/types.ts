@@ -254,11 +254,43 @@ export interface RoadmapProject {
   flowsStudied: number;
   flowsTotal: number;
   ready: boolean;
+  notes: boolean; // the part is read as a page of notes (a CastWise part)
 }
 
 export interface Roadmap {
   skills: RoadmapSkill[];
   projects: RoadmapProject[];
+}
+
+// ---- the CastWise parts read as notes (what GET /castwise/:partId sends) ----
+
+export type CastwiseBlock =
+  | { type: "p"; text: string }
+  | { type: "h4"; text: string }
+  | { type: "note"; label: string; text: string }
+  | { type: "say"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "steps"; title?: string; items: string[] }
+  | { type: "diagram"; label: string; text: string }
+  | { type: "table"; head: string[]; rows: string[][] }
+  | { type: "relations"; label: string; rows: { from: string; field: string; to: string; note?: string }[] }
+  | { type: "sequence"; label: string; steps: { from: string; to: string; text: string }[] }
+  | { type: "graph"; label: string; width: number; height: number; nodes: { id: string; label: string; sub?: string; x: number; y: number; w?: number }[]; edges: { from: string; to: string; label?: string; lx?: number; ly?: number; elbow?: boolean }[] }
+  | { type: "lifelines"; label: string; actors: string[]; steps: { from: string; to: string; text: string; reply?: boolean }[] };
+
+export interface CastwiseSection {
+  id: string;
+  heading: string;
+  short: string; // a short name for the "On this page" navigation
+  blocks: CastwiseBlock[];
+}
+
+export interface CastwisePart {
+  id: string;
+  title: string;
+  intro: string;
+  chapters?: boolean;
+  sections: CastwiseSection[];
 }
 
 // ---- the DSA problem list (what GET /dsa sends) ----
