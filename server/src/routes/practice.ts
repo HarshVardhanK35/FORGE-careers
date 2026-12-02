@@ -56,6 +56,7 @@ router.get("/parts/:partId", async (req: AuthRequest, res) => {
       return {
         id: item.id,
         title: item.title,
+        group: item.group ?? null,
         level: item.level,
         timeMinutes: item.timeMinutes ?? null,
         attempts: mine?.attempts ?? 0,

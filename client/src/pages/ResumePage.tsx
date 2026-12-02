@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Check, Pencil, Play, Trash2 } from "lucide-react";
+import { Check, Pencil, Play, Trash2 } from "lucide-react";
 
 import CheckPanel from "../components/resumes/CheckPanel";
 import EditNoteModal from "../components/resumes/EditNoteModal";
@@ -14,6 +14,7 @@ import { useToast } from "../context/ToastContext";
 import { api, errorMessage, isApiFailure } from "../lib/api";
 import { versionTitle } from "../lib/resumes";
 import type { Resume, ResumeCheck } from "../lib/types";
+import BackLink from "../components/ui/BackLink";
 
 // One resume version: its note, its AI checks (newest first), its text (collapsed) and its actions.
 export default function ResumePage() {
@@ -103,10 +104,9 @@ export default function ResumePage() {
       </HeaderAction>
 
       {/* the list is on the left on a desktop, so the back link is for a phone only */}
-      <Link to="/resumes" className="flex w-fit items-center gap-1 text-sm text-muted hover:text-fg md:hidden">
-        <ArrowLeft size={14} aria-hidden="true" />
+      <BackLink to="/resumes" phoneOnly muted>
         All versions
-      </Link>
+      </BackLink>
 
       {/* the note with its edit icon, and the trash icon at the far right on the same line */}
       <div className="flex items-center gap-1">

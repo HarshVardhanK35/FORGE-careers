@@ -1,12 +1,13 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, CheckCircle2, Circle } from "lucide-react";
+import { CheckCircle2, Circle } from "lucide-react";
 
+import BackLink from "../ui/BackLink";
 import Button from "../ui/Button";
 import { LoadingText } from "../ui/Spinner";
 import { api } from "../../lib/api";
-import { isTalk, LEVEL_FILTERS, LEVEL_LABELS, PART_NAMES } from "../../lib/practice";
+import { isTalk, LEVEL_FILTERS, LEVEL_LABELS, NOTES_NAMES, PART_NAMES } from "../../lib/practice";
 import type { PracticeLevel, PracticePartList } from "../../lib/types";
 
 // The left side of a practice part: a way back, the level filter and the items with a mark each.
@@ -24,11 +25,9 @@ export default function PracticeList({ partId }: { partId: string }) {
 
   return (
     <div className="flex flex-1 flex-col gap-4">
+      {/* a CastWise part read as notes goes back to its notes; every other part goes back to the Skills page */}
+      <BackLink to={NOTES_NAMES[partId] ? `/skills/castwise/${partId}` : "/skills"}>{NOTES_NAMES[partId] ?? "Skills"}</BackLink>
       <div className="flex flex-col gap-3">
-        <Link to="/skills" className="inline-flex w-fit items-center gap-1.5 text-xs text-accent hover:underline">
-          <ArrowLeft size={14} aria-hidden="true" />
-          Skills
-        </Link>
         <h2 className="text-base font-semibold">{PART_NAMES[partId] ?? "Practice"}</h2>
         {data && (
           <p className="-mt-2 text-xs text-muted">
@@ -66,8 +65,11 @@ export default function PracticeList({ partId }: { partId: string }) {
 
       {data && (
         <ul className="flex flex-col gap-2">
-          {items.map((item) => (
-            <li key={item.id}>
+          {items.map((item, index) => (
+            <li key={item.id} className="flex flex-col gap-2">
+              {item.group && item.group !== items[index - 1]?.group && (
+                <h3 className={`text-xs font-semibold uppercase tracking-wide text-muted ${index > 0 ? "pt-3" : ""}`}>{item.group}</h3>
+              )}
               <NavLink
                 to={`/skills/practice/${partId}/${item.id}`}
                 className={({ isActive }) =>

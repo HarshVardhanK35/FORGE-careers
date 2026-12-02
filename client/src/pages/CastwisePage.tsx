@@ -1,10 +1,11 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import NotesBlock from "../components/castwise/NotesBlocks";
 import OnThisPage, { useActiveSection } from "../components/layout/OnThisPage";
+import BackLink from "../components/ui/BackLink";
 import BackToTop from "../components/ui/BackToTop";
 import Button from "../components/ui/Button";
 import { LoadingText } from "../components/ui/Spinner";
@@ -64,22 +65,29 @@ export default function CastwisePage() {
   const done = questions.data ? questions.data.items.filter((item) => item.passed).length : 0;
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-4 pb-10 lg:flex-row lg:gap-10">
+    <div id="castwise-top" className="mx-auto flex w-full max-w-5xl scroll-mt-4 flex-col gap-4 pb-10">
+      {/* a wide screen shows this link in the side navigation instead */}
+      <BackLink to="/skills" className="lg:hidden">
+        Skills
+      </BackLink>
+
+      <div className="flex flex-col gap-4 lg:flex-row lg:gap-10">
       {isChapters ? (
         <OnThisPage
           title="Chapters"
-          items={part.data.sections.map((section) => ({ id: section.id, label: section.short, to: chapterLink(section.id) }))}
+          back={<BackLink inline to="/skills">Skills</BackLink>}
+          items={part.data.sections.map((section) => ({ id: section.id, label: section.short, to: chapterLink(section.id), group: section.group }))}
           activeId={part.data.sections[chapterIndex].id}
         />
       ) : (
-        <OnThisPage items={part.data.sections.map((section) => ({ id: section.id, label: section.short }))} activeId={activeId} />
+        <OnThisPage
+          back={<BackLink inline to="/skills">Skills</BackLink>}
+          items={part.data.sections.map((section) => ({ id: section.id, label: section.short }))}
+          activeId={activeId}
+        />
       )}
       <div className="flex min-w-0 max-w-3xl flex-1 flex-col gap-8">
-      <div id="castwise-top" className="flex scroll-mt-4 flex-col gap-3">
-        <Link to="/skills" className="inline-flex w-fit items-center gap-1.5 text-xs text-accent hover:underline">
-          <ArrowLeft size={14} aria-hidden="true" />
-          Skills
-        </Link>
+      <div className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold">{part.data.title}</h2>
         <p className="text-sm text-muted">{part.data.intro}</p>
       </div>
@@ -132,6 +140,7 @@ export default function CastwisePage() {
           <ChevronRight size={18} className="shrink-0 text-muted" aria-hidden="true" />
         </Link>
       )}
+      </div>
       </div>
       <BackToTop />
     </div>

@@ -1,13 +1,14 @@
 import { useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 
 import AnswerTab from "../components/practice/AnswerTab";
 import FrameworkButton from "../components/practice/FrameworkButton";
 import ModelTab from "../components/practice/ModelTab";
 import TaskTab, { PlanTab } from "../components/practice/TaskTab";
 import TimerButton from "../components/practice/TimerButton";
+import BackLink from "../components/ui/BackLink";
 import BackToTop from "../components/ui/BackToTop";
 import Button from "../components/ui/Button";
 import { LoadingText } from "../components/ui/Spinner";
@@ -67,10 +68,9 @@ function PracticeItemView() {
   return (
     <div className="flex flex-col gap-5 pb-8">
       {/* on a phone the list is a page of its own, so this is the way back */}
-      <Link to={`/skills/practice/${partId}`} className="inline-flex w-fit items-center gap-1.5 text-xs text-accent hover:underline md:hidden">
-        <ArrowLeft size={14} aria-hidden="true" />
+      <BackLink to={`/skills/practice/${partId}`} phoneOnly>
         {PART_NAMES[partId] ?? "Back"}
-      </Link>
+      </BackLink>
 
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">

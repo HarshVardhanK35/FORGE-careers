@@ -123,3 +123,42 @@ describe("the CastWise rows of the Skills page", () => {
     expect(row()).toMatchObject({ flowsStudied: 5, ready: true });
   });
 });
+
+describe("the course AI-written code review", () => {
+  const part = getCastwisePart("castwise-ai-review")!;
+  const questions = getPracticeItems("castwise-ai-review");
+
+  it("is a part of lessons, each on its own page, in the order of the course", () => {
+    expect(part.chapters).toBe(true);
+    expect(part.sections.map((section) => section.id)).toEqual(["m1-why", "m1-method", "m2-reading", "m3-mass-assignment", "m3-owner-check", "m3-secrets", "m3-tokens-sandbox", "m4-races", "m4-integrity", "m4-errors", "m5-structure", "m5-tests", "m5-dependencies", "m6-tools", "m6-react", "m6-process", "m6-capstone"]);
+    expect(hasCastwiseNotes("castwise-ai-review")).toBe(true);
+    expect(part.sections.every((section) => /^[1-6]. /.test(section.group ?? ""))).toBe(true); // every lesson names its module for the side navigation
+  });
+
+  it("gives every lesson a try-first question with a hidden answer and a sentence to say", () => {
+    for (const section of part.sections) {
+      const reveals = section.blocks.filter((block) => block.type === "reveal");
+      expect(reveals.length).toBeGreaterThanOrEqual(1);
+      const inside = reveals.flatMap((block) => (block.type === "reveal" ? block.blocks : []));
+      const say = [...section.blocks, ...inside].filter((block) => block.type === "say");
+      expect(say.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("does not name a previous employer or claim the code was written by hand", () => {
+    const text = JSON.stringify(part).toLowerCase();
+    expect(text).not.toContain("device fleet");
+    expect(text).not.toContain("hand-written");
+    expect(text).not.toContain("i wrote the backend");
+  });
+
+  it("has typed questions in groups named after the modules, with 4 key points, 3 follow-ups and a spoken answer", () => {
+    expect(questions.length).toBeGreaterThanOrEqual(5);
+    for (const question of questions) {
+      expect(question.group).toMatch(/^(Module [0-9]|Final test):/);
+      expect(question.keyPoints).toHaveLength(4);
+      expect(question.model.followUps).toHaveLength(3);
+      expect(question.model.spoken.length).toBeGreaterThan(200);
+    }
+  });
+});

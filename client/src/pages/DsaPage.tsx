@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, ChevronDown, ExternalLink } from "lucide-react";
+import { ChevronDown, ExternalLink } from "lucide-react";
 
 import Button from "../components/ui/Button";
 import { LoadingText } from "../components/ui/Spinner";
@@ -9,6 +8,7 @@ import { usePageTitle } from "../context/PageHeaderContext";
 import { useToast } from "../context/ToastContext";
 import { api, errorMessage } from "../lib/api";
 import type { DsaList } from "../lib/types";
+import BackLink from "../components/ui/BackLink";
 
 // The DSA problem list: 10 patterns with 3 problems each. He solves a problem on the free site (the link opens in a new tab)
 // and ticks it here. There are only two states: not solved and solved.
@@ -49,11 +49,8 @@ export default function DsaPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 pb-8">
+      <BackLink to="/skills">Skills</BackLink>
       <div className="flex flex-col gap-3">
-        <Link to="/skills" className="inline-flex w-fit items-center gap-1.5 text-xs text-accent hover:underline">
-          <ArrowLeft size={14} aria-hidden="true" />
-          Skills
-        </Link>
         <h2 className="text-base font-semibold">DSA problem list</h2>
         <p className="-mt-2 text-xs text-muted">
           Solve each problem on LeetCode, in JavaScript, then tick it here. Open a pattern to see when to use it.
