@@ -8,6 +8,7 @@ import type { Round, RoundResult } from "../../lib/types";
 import Button from "../ui/Button";
 import ClampedText from "./ClampedText";
 import RoundModal from "./RoundModal";
+import Panel from "../ui/Panel";
 
 const RESULTS: Record<RoundResult, { tone: string; Icon: LucideIcon }> = {
   pending: { tone: "bg-line text-muted", Icon: Clock },
@@ -29,14 +30,15 @@ export default function RoundsSection({ applicationId, rounds }: RoundsSectionPr
   const ordered = [...rounds].sort((a, b) => a.number - b.number);
 
   return (
-    <section className="flex flex-col gap-4 rounded-xl border border-line bg-panel p-4" aria-label="Interview rounds">
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Interview rounds</h3>
+    <Panel
+      title="Interview rounds"
+      action={
         <Button variant="secondary" size="sm" onClick={() => setAdding(true)}>
           <Plus size={14} aria-hidden="true" />
           Add round
         </Button>
-      </div>
+      }
+    >
 
       {ordered.length === 0 ? (
         <p className="text-sm text-muted">No rounds yet. Add one when an interview is scheduled.</p>
@@ -92,6 +94,6 @@ export default function RoundsSection({ applicationId, rounds }: RoundsSectionPr
 
       {adding && <RoundModal applicationId={applicationId} onClose={() => setAdding(false)} />}
       {editing && <RoundModal applicationId={applicationId} round={editing} onClose={() => setEditing(null)} />}
-    </section>
+    </Panel>
   );
 }

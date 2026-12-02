@@ -3,7 +3,7 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { ArrowLeft, ArrowRight, Check, CornerDownRight, Lock, TriangleAlert, WifiOff } from "lucide-react";
 
-import CenteredCard from "../components/test/CenteredCard";
+import CenteredCard from "../components/ui/CenteredCard";
 import QuestionPanel from "../components/test/QuestionPanel";
 import StepRow from "../components/test/StepRow";
 import { ExitModal, FinishModal, MarkingModal, ResultModal } from "../components/test/TestModals";

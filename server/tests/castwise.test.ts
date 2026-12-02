@@ -42,7 +42,7 @@ describe("the pitch and architecture notes", () => {
   it("knows which parts are notes", () => {
     expect(hasCastwiseNotes("castwise-pitch")).toBe(true);
     expect(hasCastwiseNotes("castwise-how")).toBe(true);
-    expect(hasCastwiseNotes("castwise-design")).toBe(false);
+    expect(hasCastwiseNotes("castwise-design")).toBe(true);
   });
 });
 
@@ -130,13 +130,17 @@ describe("the course AI-written code review", () => {
 
   it("is a part of lessons, each on its own page, in the order of the course", () => {
     expect(part.chapters).toBe(true);
-    expect(part.sections.map((section) => section.id)).toEqual(["m1-why", "m1-method", "m2-reading", "m3-mass-assignment", "m3-owner-check", "m3-secrets", "m3-tokens-sandbox", "m4-races", "m4-integrity", "m4-errors", "m5-structure", "m5-tests", "m5-dependencies", "m6-tools", "m6-react", "m6-process", "m6-capstone"]);
+    expect(part.sections.map((section) => section.id)).toEqual(["m1-why", "m1-method", "m2-reading", "m3-mass-assignment", "m3-owner-check", "m3-secrets", "m3-tokens-sandbox", "m4-races", "m4-integrity", "m4-errors", "m5-structure", "m5-tests", "m5-dependencies", "m6-tools", "m6-react", "m6-process", "m6-capstone", "glossary"]);
     expect(hasCastwiseNotes("castwise-ai-review")).toBe(true);
-    expect(part.sections.every((section) => /^[1-6]. /.test(section.group ?? ""))).toBe(true); // every lesson names its module for the side navigation
+    const lessons = part.sections.filter((section) => section.id !== "glossary");
+    expect(lessons.every((section) => /^[1-6]. /.test(section.group ?? ""))).toBe(true); // every lesson names its module for the side navigation
+    expect(lessons.every((section) => section.level === "core" || section.level === "deeper")).toBe(true);
+    expect(lessons.filter((section) => section.level === "core").length).toBeGreaterThanOrEqual(8); // a real beginner path
   });
 
   it("gives every lesson a try-first question with a hidden answer and a sentence to say", () => {
     for (const section of part.sections) {
+      if (section.id === "glossary") continue; // a reference page, not a lesson
       const reveals = section.blocks.filter((block) => block.type === "reveal");
       expect(reveals.length).toBeGreaterThanOrEqual(1);
       const inside = reveals.flatMap((block) => (block.type === "reveal" ? block.blocks : []));
@@ -156,6 +160,54 @@ describe("the course AI-written code review", () => {
     expect(questions.length).toBeGreaterThanOrEqual(5);
     for (const question of questions) {
       expect(question.group).toMatch(/^(Module [0-9]|Final test):/);
+      expect(question.keyPoints).toHaveLength(4);
+      expect(question.model.followUps).toHaveLength(3);
+      expect(question.model.spoken.length).toBeGreaterThan(200);
+    }
+  });
+});
+
+describe("the part System design and decisions", () => {
+  const part = getCastwisePart("castwise-design")!;
+  const questions = getPracticeItems("castwise-design");
+  const decisions = part.sections.filter((section) => /^d[0-9]+-/.test(section.id) && !["d0-start", "d12-scale", "d13-scratch"].includes(section.id));
+
+  it("is a part of pages, each on its own page, with the start page first", () => {
+    expect(part.chapters).toBe(true);
+    expect(part.sections[0].id).toBe("d0-start");
+    expect(part.sections).toHaveLength(14);
+  });
+
+  it("has the 11 decisions, each with the same interview material", () => {
+    expect(decisions).toHaveLength(11);
+    for (const section of decisions) {
+      const headings = section.blocks.filter((block) => block.type === "h4").map((block) => (block.type === "h4" ? block.text : ""));
+      for (const start of ["The problem", "The options", "What was chosen", "The trade-offs", "At 100 times", "In the interview"]) {
+        expect(headings.some((text) => text.startsWith(start))).toBe(true);
+      }
+      expect(section.blocks.filter((block) => block.type === "reveal").length).toBeGreaterThanOrEqual(3); // the follow-ups
+      expect(section.blocks.some((block) => block.type === "say")).toBe(true);
+      expect(section.blocks.some((block) => block.type === "note" && block.label === "Say it honestly")).toBe(true);
+    }
+  });
+
+  it("names a module and a level on every page", () => {
+    for (const section of part.sections) {
+      expect(section.group).toBeTruthy();
+      expect(section.level === "core" || section.level === "deeper").toBe(true);
+    }
+  });
+
+  it("does not name a previous employer or claim the code was written by hand", () => {
+    const text = JSON.stringify(part).toLowerCase() + JSON.stringify(questions).toLowerCase();
+    expect(text).not.toContain("device fleet");
+    expect(text).not.toContain("hand-written");
+  });
+
+  it("has typed questions in groups named after the modules, with 4 key points, 3 follow-ups and a spoken answer", () => {
+    expect(questions).toHaveLength(12);
+    for (const question of questions) {
+      expect(question.group).toMatch(/^[1-4]. /);
       expect(question.keyPoints).toHaveLength(4);
       expect(question.model.followUps).toHaveLength(3);
       expect(question.model.spoken.length).toBeGreaterThan(200);

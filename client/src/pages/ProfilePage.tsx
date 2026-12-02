@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CloudOff, LogOut, RefreshCw, TriangleAlert } from "lucide-react";
+import { CloudOff, LogOut, TriangleAlert } from "lucide-react";
 
 import AccountCard from "../components/profile/AccountCard";
 import ProfileCard from "../components/profile/ProfileCard";
 import ProfileSkeleton from "../components/profile/ProfileSkeleton";
 import SaveBar from "../components/profile/SaveBar";
 import SettingsCard from "../components/profile/SettingsCard";
-import Button from "../components/ui/Button";
 import ConfirmModal from "../components/ui/ConfirmModal";
 import { useAuth } from "../context/AuthContext";
 import { usePageTitle } from "../context/PageHeaderContext";
@@ -17,6 +16,7 @@ import { api } from "../lib/api";
 import { sortGaps, toForm, toProfileBody, toSettingsBody, validate } from "../lib/profileForm";
 import type { FieldKey, ProfileFormState } from "../lib/profileForm";
 import type { ApplicationStats, Profile, Settings } from "../lib/types";
+import CenteredCard from "../components/ui/CenteredCard";
 
 // the editor: the form, the checks, the save, and the "Leave without saving?" question
 function ProfileEditor({ profile, settings }: { profile: Profile; settings: Settings }) {
@@ -175,25 +175,17 @@ export default function ProfilePage() {
 
   if (profile.isError || settings.isError) {
     return (
-      <div role="alert" className="flex max-w-120 flex-col items-start gap-3 rounded-xl border border-line bg-panel p-6">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-bad/15 text-bad">
-          <CloudOff size={20} aria-hidden="true" />
-        </div>
-        <h2 className="text-lg font-semibold">Couldn't load your profile</h2>
-        <p className="text-sm text-muted">
-          The server didn't answer. Check your connection, then try again. Nothing you saved before is lost.
-        </p>
-        <Button
-          variant="secondary"
-          onClick={() => {
-            profile.refetch();
-            settings.refetch();
-          }}
-        >
-          <RefreshCw size={16} aria-hidden="true" />
-          Try again
-        </Button>
-      </div>
+      <CenteredCard
+        icon={CloudOff}
+        tone="bad"
+        title="Couldn't load your profile"
+        message="The server didn't answer. Check your connection, then try again. Nothing you saved before is lost."
+        actionLabel="Try again"
+        onAction={() => {
+          profile.refetch();
+          settings.refetch();
+        }}
+      />
     );
   }
 

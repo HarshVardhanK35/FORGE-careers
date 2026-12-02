@@ -11,6 +11,7 @@ import { useAuth } from "../context/AuthContext";
 import { isApiFailure } from "../lib/api";
 import { isPasswordValid, isValidEmail } from "../lib/validation";
 import type { ApiFailure } from "../lib/api";
+import FormError from "../components/ui/FormError";
 
 // turns the server's answer into a plain sentence for the user
 function signupMessage(failure: ApiFailure): string {
@@ -107,11 +108,7 @@ export default function SignupPage() {
           error={errors.secret}
         />
 
-        {formError && (
-          <p role="alert" className="text-sm text-bad">
-            {formError}
-          </p>
-        )}
+        <FormError message={formError} />
 
         <Button type="submit" loading={submitting}>
           {submitting ? "Creating the account…" : "Create account"}

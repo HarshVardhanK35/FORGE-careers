@@ -10,6 +10,7 @@ import type { CastwiseSection } from "./types";
 export const LESSON_3_1: CastwiseSection = {
   id: "m3-mass-assignment",
   group: "3. Security review",
+  level: "core",
   heading: "3.1 Mass assignment: copying the whole request into a record",
   short: "3.1 Mass assignment",
   blocks: [
@@ -118,6 +119,7 @@ export const LESSON_3_1: CastwiseSection = {
 export const LESSON_3_2: CastwiseSection = {
   id: "m3-owner-check",
   group: "3. Security review",
+  level: "core",
   heading: "3.2 The missing owner check: broken object-level authorization",
   short: "3.2 The missing owner check",
   blocks: [
@@ -238,6 +240,7 @@ export const LESSON_3_2: CastwiseSection = {
 export const LESSON_3_3: CastwiseSection = {
   id: "m3-secrets",
   group: "3. Security review",
+  level: "core",
   heading: "3.3 Secrets in the browser, and randomness that is not random",
   short: "3.3 Secrets and randomness",
   blocks: [
@@ -361,6 +364,7 @@ export const LESSON_3_3: CastwiseSection = {
 export const LESSON_3_4: CastwiseSection = {
   id: "m3-tokens-sandbox",
   group: "3. Security review",
+  level: "deeper",
   heading: "3.4 Tokens in URLs, and a sandbox that is not a sandbox",
   short: "3.4 Tokens and sandboxes",
   blocks: [

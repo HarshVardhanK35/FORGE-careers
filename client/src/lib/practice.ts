@@ -8,12 +8,20 @@ export const PART_NAMES: Record<string, string> = {
   "sd-designs": "Common designs",
   "castwise-pitch": "Pitch and architecture: questions",
   "castwise-ai-review": "AI-written code review: questions",
+  "castwise-design": "System design and decisions: questions",
+};
+
+// the section of the Skills page that a practice part belongs to, so that the back link returns to it
+export const SKILLS_SECTION: Record<string, string> = {
+  "mc-classic": "machine-coding",
+  "sd-designs": "system-design",
 };
 
 // the CastWise parts that are read as notes: their practice list goes back to the notes, not to the Skills page
 export const NOTES_NAMES: Record<string, string> = {
   "castwise-pitch": "Pitch and architecture",
   "castwise-ai-review": "AI-written code review",
+  "castwise-design": "System design and decisions",
 };
 
 // the CastWise questions are talked through as an interview answer, not built or designed

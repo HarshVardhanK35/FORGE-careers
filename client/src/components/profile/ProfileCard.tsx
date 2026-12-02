@@ -2,6 +2,8 @@ import GapsEditor from "./GapsEditor";
 import Input from "../ui/Input";
 import { NAME_MAX, ROLE_MAX } from "../../lib/profileForm";
 import type { FieldKey, FormErrors, ProfileFormState } from "../../lib/profileForm";
+import FormCard from "./FormCard";
+import NumberInput from "../ui/NumberInput";
 
 export interface CardProps {
   form: ProfileFormState;
@@ -19,11 +21,7 @@ function ErrorLine({ text }: { text: string }) {
 // The first card: name, role, experience, hours a day and the career gaps.
 export default function ProfileCard({ form, errors, shown, onChange }: CardProps) {
   return (
-    <section aria-labelledby="title-profile" className="flex flex-col gap-5 rounded-xl border border-line bg-panel p-4 md:p-5">
-      <h2 id="title-profile" className="text-base font-semibold">
-        Profile
-      </h2>
-
+    <FormCard id="profile" title="Profile">
       <Input
         label="Your name"
         autoComplete="given-name"
@@ -48,26 +46,20 @@ export default function ProfileCard({ form, errors, shown, onChange }: CardProps
           <legend className="mb-2 text-sm font-medium">Years of experience</legend>
           <div className="flex gap-3">
             <div className="w-22">
-              <Input
+              <NumberInput
                 label="Years"
-                type="number"
-                inputMode="numeric"
                 min={0}
                 max={40}
-                counter="0–40"
                 value={form.years}
                 onChange={(event) => onChange({ years: event.target.value })}
                 invalid={!!shown("years")}
               />
             </div>
             <div className="w-22">
-              <Input
+              <NumberInput
                 label="Months"
-                type="number"
-                inputMode="numeric"
                 min={0}
                 max={11}
-                counter="0–11"
                 value={form.months}
                 onChange={(event) => onChange({ months: event.target.value })}
                 invalid={!!shown("months")}
@@ -82,13 +74,10 @@ export default function ProfileCard({ form, errors, shown, onChange }: CardProps
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 text-sm font-medium">Hours a day</legend>
           <div className="w-22">
-            <Input
+            <NumberInput
               label="Hours"
-              type="number"
-              inputMode="numeric"
               min={0}
               max={24}
-              counter="0–24"
               value={form.hours}
               onChange={(event) => onChange({ hours: event.target.value })}
               invalid={!!shown("hours")}
@@ -99,6 +88,6 @@ export default function ProfileCard({ form, errors, shown, onChange }: CardProps
       </div>
 
       <GapsEditor gaps={form.gaps} errors={errors.gaps} onChange={(gaps) => onChange({ gaps })} />
-    </section>
+    </FormCard>
   );
 }

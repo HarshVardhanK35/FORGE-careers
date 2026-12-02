@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Pencil, Play, Trash2 } from "lucide-react";
 
@@ -11,10 +11,12 @@ import MobileActionBar from "../components/ui/MobileActionBar";
 import { LoadingText } from "../components/ui/Spinner";
 import { HeaderAction, usePageTitle } from "../context/PageHeaderContext";
 import { useToast } from "../context/ToastContext";
-import { api, errorMessage, isApiFailure } from "../lib/api";
+import { api, errorMessage } from "../lib/api";
 import { versionTitle } from "../lib/resumes";
 import type { Resume, ResumeCheck } from "../lib/types";
 import BackLink from "../components/ui/BackLink";
+import DetailError from "../components/ui/DetailError";
+import TextToggle from "../components/ui/TextToggle";
 
 // One resume version: its note, its AI checks (newest first), its text (collapsed) and its actions.
 export default function ResumePage() {
@@ -76,17 +78,7 @@ export default function ResumePage() {
   }
 
   if (resume.isError) {
-    const notFound = isApiFailure(resume.error) && resume.error.status === 404;
-    return (
-      <div className="flex flex-col items-start gap-3">
-        <p className="text-sm text-bad">
-          {notFound ? "This resume version was not found." : "This resume version could not be loaded."}
-        </p>
-        <Link to="/resumes" className="text-sm text-accent hover:underline">
-          Back to all versions
-        </Link>
-      </div>
-    );
+    return <DetailError error={resume.error} subject="resume version" backTo="/resumes" backLabel="Back to all versions" />;
   }
 
   const version = resume.data;
@@ -166,15 +158,7 @@ export default function ResumePage() {
         onSelect={setSelectedCheckId}
       />
 
-      {/* a plain HTML element that opens and closes: the text stays hidden until it is wanted */}
-      <details className="rounded-xl border border-line bg-panel">
-        <summary className="cursor-pointer px-4 py-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-accent">
-          Show resume text
-        </summary>
-        <pre className="whitespace-pre-wrap break-words border-t border-line px-4 py-3 font-sans text-sm text-muted">
-          {version.text}
-        </pre>
-      </details>
+      <TextToggle label="Show resume text" text={version.text} />
 
       <MobileActionBar>
         <Button className="w-full" loading={runCheck.isPending} onClick={() => runCheck.mutate()}>

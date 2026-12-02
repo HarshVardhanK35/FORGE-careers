@@ -10,6 +10,7 @@ import type { CastwiseSection } from "./types";
 export const LESSON_1_1: CastwiseSection = {
   id: "m1-why",
   group: "1. The mindset and the method",
+  level: "core",
   heading: "1.1 Why AI-written code needs a reviewer",
   short: "1.1 Why review AI code",
   blocks: [
@@ -121,6 +122,7 @@ export const LESSON_1_1: CastwiseSection = {
 export const LESSON_1_2: CastwiseSection = {
   id: "m1-method",
   group: "1. The mindset and the method",
+  level: "core",
   heading: "1.2 The method: seven steps you can say in a minute",
   short: "1.2 The seven steps",
   blocks: [
@@ -257,6 +259,7 @@ export const LESSON_1_2: CastwiseSection = {
 export const LESSON_2_1: CastwiseSection = {
   id: "m2-reading",
   group: "2. Reading AI code",
+  level: "core",
   heading: "2.1 Reading AI code: follow the data and find the trust boundaries",
   short: "2.1 Reading AI code",
   blocks: [

@@ -13,11 +13,12 @@ import ConfirmModal from "../components/ui/ConfirmModal";
 import { LoadingText } from "../components/ui/Spinner";
 import { usePageTitle } from "../context/PageHeaderContext";
 import { useToast } from "../context/ToastContext";
-import { api, errorMessage, isApiFailure } from "../lib/api";
+import { api, errorMessage } from "../lib/api";
 import { formatDate } from "../lib/dates";
 import { STAGE_LABELS, isFinalStage } from "../lib/stages";
 import type { ApplicationDetail, Stage } from "../lib/types";
 import BackLink from "../components/ui/BackLink";
+import DetailError from "../components/ui/DetailError";
 
 // One application: the stage with its history, the follow-up date and the interview rounds.
 export default function ApplicationPage() {
@@ -70,17 +71,7 @@ export default function ApplicationPage() {
   }
 
   if (application.isError) {
-    const notFound = isApiFailure(application.error) && application.error.status === 404;
-    return (
-      <div className="flex flex-col items-start gap-3">
-        <p className="text-sm text-bad">
-          {notFound ? "This application was not found." : "This application could not be loaded."}
-        </p>
-        <Link to="/tracker" className="text-sm text-accent hover:underline">
-          Back to the tracker
-        </Link>
-      </div>
-    );
+    return <DetailError error={application.error} subject="application" backTo="/tracker" backLabel="Back to the tracker" />;
   }
 
   const data = application.data;

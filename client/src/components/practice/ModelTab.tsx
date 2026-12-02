@@ -6,6 +6,7 @@ import Button from "../ui/Button";
 import { useToast } from "../../context/ToastContext";
 import { isDesign, isTalk } from "../../lib/practice";
 import type { PracticeItemDetail } from "../../lib/types";
+import EmptyState from "../ui/EmptyState";
 
 function List({ title, points }: { title: string; points: string[] }) {
   return (
@@ -42,13 +43,12 @@ export default function ModelTab({ item }: { item: PracticeItemDetail }) {
 
   if (!model) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-line px-6 py-12 text-center">
-        <Lock size={28} className="text-muted" aria-hidden="true" />
+      <EmptyState icon={Lock}>
         <p className="text-sm font-medium">The model answer is locked</p>
         <p className="max-w-md text-sm text-muted">
           It opens when your explanation scores 85% or more, or after your second try. Tries so far: {item.progress.attempts}.
         </p>
-      </div>
+      </EmptyState>
     );
   }
 

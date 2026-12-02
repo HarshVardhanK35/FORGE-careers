@@ -1,8 +1,8 @@
 import type { LucideIcon } from "lucide-react";
 
-import Button from "../ui/Button";
+import Button from "./Button";
 
-// A card in the middle of the page: the load error and the "not open yet" message.
+// A card in the middle of the page: a load error and the "not open yet" message of the test page.
 export default function CenteredCard({
   icon: Icon,
   tone,

@@ -8,6 +8,7 @@ export interface OnThisPageItem {
   label: string;
   to?: string; // a chapter: the address of its own page (when left out, the item scrolls to a section of this page)
   group?: string; // the module it belongs to; when the items have groups, the list is an accordion of modules
+  tag?: string; // a small note after the label (for a lesson that is read later: "deeper")
 }
 
 // Scroll-spy: the id of the section being read. A section counts as "being read" while its top part is in the upper part of the
@@ -53,12 +54,14 @@ const desktopItemClass = (active: boolean) =>
 const phoneItemClass = (active: boolean) => `block py-2 text-sm ${active ? "font-medium text-fg" : "text-muted hover:text-fg"}`;
 
 // One entry of the list: a link to another page (a chapter) or a scroll to a section of this page.
-function ItemLink({ item, active, phone }: { item: OnThisPageItem; active: boolean; phone: boolean }) {
-  const className = phone ? phoneItemClass(active) : desktopItemClass(active);
+function ItemLink({ item, active, phone, indent = false, onPick }: { item: OnThisPageItem; active: boolean; phone: boolean; indent?: boolean; onPick?: () => void }) {
+  // a lesson under a module heading is indented to start under the heading's text
+  const className = `${phone ? phoneItemClass(active) : desktopItemClass(active)} ${phone && indent ? "pl-4 pr-2" : ""}`;
   if (item.to) {
     return (
-      <Link to={item.to} aria-current={active ? "page" : undefined} className={className}>
+      <Link to={item.to} aria-current={active ? "page" : undefined} className={className} onClick={onPick}>
         {item.label}
+      {item.tag && <span className="ml-1.5 text-[10px] font-normal uppercase tracking-wide text-muted">{item.tag}</span>}
       </Link>
     );
   }
@@ -68,18 +71,22 @@ function ItemLink({ item, active, phone }: { item: OnThisPageItem; active: boole
       aria-current={active ? "location" : undefined}
       onClick={(event) => {
         event.preventDefault();
-        goTo(item.id);
+        onPick?.();
+        // the list closes first and the page moves up, so the scroll waits a moment
+        if (onPick) setTimeout(() => goTo(item.id), 60);
+        else goTo(item.id);
       }}
       className={className}
     >
       {item.label}
+      {item.tag && <span className="ml-1.5 text-[10px] font-normal uppercase tracking-wide text-muted">{item.tag}</span>}
     </a>
   );
 }
 
 // The list: flat when the items have no groups, otherwise an accordion of modules where opening one closes the others.
 // The module of the lesson being read is open; reading another module's lesson opens that module instead.
-function NavList({ items, activeId, phone }: { items: OnThisPageItem[]; activeId: string; phone: boolean }) {
+function NavList({ items, activeId, phone, onPick }: { items: OnThisPageItem[]; activeId: string; phone: boolean; onPick?: () => void }) {
   const activeGroup = items.find((item) => item.id === activeId)?.group ?? null;
   const [open, setOpen] = useState<string | null>(activeGroup);
 
@@ -92,7 +99,7 @@ function NavList({ items, activeId, phone }: { items: OnThisPageItem[]; activeId
       <ul className={`flex flex-col ${phone ? "" : "gap-1 overflow-y-auto"}`}>
         {items.map((item) => (
           <li key={item.id}>
-            <ItemLink item={item} active={item.id === activeId} phone={phone} />
+            <ItemLink item={item} active={item.id === activeId} phone={phone} onPick={onPick} />
           </li>
         ))}
       </ul>
@@ -132,10 +139,10 @@ function NavList({ items, activeId, phone }: { items: OnThisPageItem[]; activeId
               <ChevronDown size={14} aria-hidden="true" className={`shrink-0 transition-transform ${isOpen ? "rotate-180" : ""}`} />
             </button>
             {isOpen && (
-              <ul id={panelId} className="ml-3 flex flex-col border-l border-line">
+              <ul id={panelId} className="ml-[26px] flex flex-col border-l border-line">
                 {group.items.map((item) => (
                   <li key={item.id}>
-                    <ItemLink item={item} active={item.id === activeId} phone={phone} />
+                    <ItemLink item={item} active={item.id === activeId} phone={phone} indent onPick={onPick} />
                   </li>
                 ))}
               </ul>
@@ -151,16 +158,17 @@ function NavList({ items, activeId, phone }: { items: OnThisPageItem[]; activeId
 // A desktop shows it beside the text and keeps it in view; a phone has no room, so it is a closed list at the top.
 export default function OnThisPage({ items, activeId, title = "On this page", back }: { items: OnThisPageItem[]; activeId: string; title?: string; back?: ReactNode }) {
   const activeLabel = items.find((item) => item.id === activeId)?.label;
+  const [phoneOpen, setPhoneOpen] = useState(false); // the list on a phone closes by itself when something is chosen
   return (
     <>
-      <nav aria-label={title} className="sticky top-4 hidden max-h-[calc(100dvh-5rem)] w-56 shrink-0 flex-col self-start lg:flex">
+      <nav aria-label={title} className="sticky top-4 hidden max-h-[calc(100dvh-5rem)] w-60 shrink-0 flex-col self-start lg:flex xl:w-72">
         {/* on a wide screen the way back sits in this panel, so it never covers the list */}
         {back}
         <h2 className="mb-3 shrink-0 text-xs font-semibold uppercase tracking-wide text-muted">{title}</h2>
         <NavList items={items} activeId={activeId} phone={false} />
       </nav>
 
-      <details className="rounded-xl border border-line bg-panel px-4 py-3 lg:hidden">
+      <details open={phoneOpen} onToggle={(event) => setPhoneOpen(event.currentTarget.open)} className="rounded-xl border border-line bg-panel px-4 py-3 lg:hidden">
         <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium focus-visible:outline-2 focus-visible:outline-accent">
           <span className="flex min-w-0 flex-col">
             {title}
@@ -169,7 +177,7 @@ export default function OnThisPage({ items, activeId, title = "On this page", ba
           <ChevronDown size={16} className="shrink-0 text-muted" aria-hidden="true" />
         </summary>
         <div className="mt-2">
-          <NavList items={items} activeId={activeId} phone />
+          <NavList items={items} activeId={activeId} phone onPick={() => setPhoneOpen(false)} />
         </div>
       </details>
     </>

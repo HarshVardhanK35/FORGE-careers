@@ -9,6 +9,7 @@ import Input from "../components/ui/Input";
 import { useAuth } from "../context/AuthContext";
 import { errorMessage } from "../lib/api";
 import { isValidEmail } from "../lib/validation";
+import FormError from "../components/ui/FormError";
 
 export default function LoginPage() {
   const { login, sessionEnded } = useAuth();
@@ -73,11 +74,7 @@ export default function LoginPage() {
           error={passwordError}
         />
 
-        {formError && (
-          <p role="alert" className="text-sm text-bad">
-            {formError}
-          </p>
-        )}
+        <FormError message={formError} />
 
         <Button type="submit" loading={submitting}>
           {submitting ? "Signing in…" : "Sign in"}

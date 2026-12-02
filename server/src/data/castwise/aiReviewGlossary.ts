@@ -1,0 +1,56 @@
+// AI-written code review, a course. The glossary: the words the lessons use, in plain language, with the lesson that teaches each.
+
+import type { CastwiseSection } from "./types";
+
+export const GLOSSARY: CastwiseSection = {
+  id: "glossary",
+  group: "Glossary",
+  heading: "Glossary: the words of this course in plain language",
+  short: "Glossary",
+  blocks: [
+    {
+      type: "p",
+      text: "Open this page whenever a word is new. Each entry is one or two sentences, and the last column names the lesson that teaches it. The words are in alphabetical order.",
+    },
+    {
+      type: "table",
+      head: ["Word", "In plain words", "Lesson"],
+      rows: [
+        ["Allow-list", "A list of what is permitted. Everything that is not on it is refused. Safer than a deny-list", "3.1"],
+        ["Atomic", "A change that happens as **one single step**, so nothing else can happen in between", "4.1"],
+        ["Authentication", "Proving **who you are**, with a password or a token", "1.2, 3.2"],
+        ["Authorization", "Deciding **what you are allowed to do**, for example whether this record is yours", "3.2"],
+        ["Broken object-level authorization (BOLA, IDOR)", "A route that checks that you are signed in but not that the record is yours, so you can reach other people's records by their id", "3.2"],
+        ["Cleanup of an effect", "The function that a React effect returns to undo what it started: a timer, a listener, a connection", "5.1, 6.2"],
+        ["Cryptographically secure random", "Random values that cannot be predicted, from `crypto.randomInt` or `crypto.randomBytes`, unlike `Math.random`", "3.3"],
+        ["Dependency", "A package your project uses that somebody else wrote", "5.3"],
+        ["Deny-list", "A list of what is forbidden. Everything else is allowed, which is weak, because new things are not on the list", "3.1"],
+        ["Edge case", "An unusual input or moment: empty, huge, repeated, two at once, offline", "1.2"],
+        ["Idempotent", "Safe to repeat: doing it twice gives the same result as doing it once", "4.3"],
+        ["Invariant", "A rule that must always be true, such as \"only the owner may change a screen\"", "2.1"],
+        ["Lockfile", "The file (`package-lock.json`) that records the exact version of every package that was installed", "5.3"],
+        ["Mass assignment", "Copying the whole request body into a record, so the client chooses which fields change", "3.1"],
+        ["Middleware", "Code that runs before a route, for example the check that a user is signed in", "1.2"],
+        ["Mutation testing", "Changing the code on purpose to see whether a test fails. If no test fails, that line is not protected", "5.2"],
+        ["Origin", "The combination of the scheme, the host and the port of a page. A browser treats pages of different origins as separate", "3.4"],
+        ["Outbox", "A small record of messages that still have to be sent, which a worker retries until they are sent", "4.3"],
+        ["Prompt injection", "Text in something an AI reads (a file, a web page) that the AI treats as an instruction, so it can be steered", "6.3"],
+        ["Pure function", "A function that depends only on what is given to it and changes nothing outside itself. The same input always gives the same output", "6.2"],
+        ["Race condition", "A bug that appears only when two requests run at the same moment", "4.1"],
+        ["Rate limit", "A cap on how many requests one client may make in a period of time", "1.1"],
+        ["Sandbox", "A restricted space in which untrusted code runs, with limits on what it may do", "3.4"],
+        ["Secret", "A value that must stay private, such as a password or a key. A value that ships to the browser is not a secret", "3.3"],
+        ["Slopsquatting", "An attacker registers a package name that AI models tend to invent, so a developer who trusts the suggestion installs harmful code", "1.1, 5.3"],
+        ["Soft delete", "Marking a record as deleted and hiding it, instead of removing it, so links to it stay valid", "4.2"],
+        ["Strict Mode", "A development mode of React that runs some things twice to expose bugs", "6.2"],
+        ["Supply chain", "Everything you build on that you did not write: packages, tools and build systems", "6.3"],
+        ["TOCTOU (time of check to time of use)", "A race where something changes between the moment you check it and the moment you use it", "4.1"],
+        ["Transaction", "A group of database changes that **all** happen or **none** happen", "4.2"],
+        ["Trust boundary", "The line where data comes from something you do not control (a browser, a message) into your code", "2.1"],
+        ["Unique index", "A database rule that refuses a second record with the same value. The database enforces it, even when two requests arrive together", "4.1"],
+        ["Validation", "Checking that an input has the expected type, shape and limits before you use it", "3.1"],
+        ["XSS (cross-site scripting)", "An attacker's script runs inside your page, for example through unsafe HTML", "6.2"],
+      ],
+    },
+  ],
+};

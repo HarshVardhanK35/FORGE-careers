@@ -1,5 +1,6 @@
 import type { Stage, StageChange } from "../../lib/types";
 import StageProgress from "./StageProgress";
+import Panel from "../ui/Panel";
 
 interface StageSectionProps {
   stage: Stage; // the stage now
@@ -10,9 +11,8 @@ interface StageSectionProps {
 // Changing the stage is in its own section (StageChangeSection).
 export default function StageSection({ stage, history }: StageSectionProps) {
   return (
-    <section className="flex flex-col gap-4 rounded-xl border border-line bg-panel p-4" aria-label="Stage">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Stage</h3>
+    <Panel title="Stage">
       <StageProgress stage={stage} history={history} />
-    </section>
+    </Panel>
   );
 }

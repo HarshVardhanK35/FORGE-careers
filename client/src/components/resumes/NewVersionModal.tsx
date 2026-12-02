@@ -5,10 +5,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useToast } from "../../context/ToastContext";
 import { api, errorMessage } from "../../lib/api";
 import type { NewResumeInput, Resume } from "../../lib/types";
-import Button from "../ui/Button";
 import Modal from "../ui/Modal";
 import Textarea from "../ui/Textarea";
 import NoteInput from "./NoteInput";
+import FormError from "../ui/FormError";
+import FormActions from "../ui/FormActions";
 
 const MAX_TEXT = 20000; // the same limit as the server
 const MIN_CHECK_TEXT = 300; // a shorter text is saved, but the AI check refuses it
@@ -64,20 +65,11 @@ export default function NewVersionModal({ nextNumber, onClose }: NewVersionModal
 
         <p className="text-xs text-muted">It is saved as v{nextNumber} and becomes the current version.</p>
 
-        {save.isError && (
-          <p role="alert" className="text-sm text-bad">
-            {errorMessage(save.error)}
-          </p>
-        )}
+        <FormError message={save.isError ? errorMessage(save.error) : ""} />
 
-        <div className="flex justify-end gap-2">
-          <Button variant="secondary" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button type="submit" loading={save.isPending} disabled={length === 0 || tooLong || note.trim().length === 0}>
-            Save version
-          </Button>
-        </div>
+        <FormActions onCancel={onClose} loading={save.isPending} disabled={length === 0 || tooLong || note.trim().length === 0}>
+          Save version
+        </FormActions>
       </form>
     </Modal>
   );

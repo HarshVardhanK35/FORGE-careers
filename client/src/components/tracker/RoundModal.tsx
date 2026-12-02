@@ -7,11 +7,12 @@ import { api, errorMessage } from "../../lib/api";
 import { istDateKey } from "../../lib/dates";
 import { ROUND_RESULT_LABELS, ROUND_TYPE_LABELS } from "../../lib/stages";
 import type { Round, RoundInput, RoundResult, RoundType } from "../../lib/types";
-import Button from "../ui/Button";
 import Input from "../ui/Input";
 import Modal from "../ui/Modal";
 import SelectMenu from "../ui/SelectMenu";
 import Textarea from "../ui/Textarea";
+import FormError from "../ui/FormError";
+import FormActions from "../ui/FormActions";
 
 const MAX_NOTES = 300; // the same limits as the server
 const MAX_FEEDBACK = 500;
@@ -101,20 +102,11 @@ export default function RoundModal({ applicationId, round, onClose }: RoundModal
           </>
         )}
 
-        {save.isError && (
-          <p role="alert" className="text-sm text-bad">
-            {errorMessage(save.error)}
-          </p>
-        )}
+        <FormError message={save.isError ? errorMessage(save.error) : ""} />
 
-        <div className="flex justify-end gap-2">
-          <Button variant="secondary" className="max-md:flex-1" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button type="submit" className="max-md:flex-1" loading={save.isPending} disabled={!date}>
-            {editing ? "Save round" : "Add round"}
-          </Button>
-        </div>
+        <FormActions onCancel={onClose} loading={save.isPending} disabled={!date} fillOnPhone>
+          {editing ? "Save round" : "Add round"}
+        </FormActions>
       </form>
     </Modal>
   );

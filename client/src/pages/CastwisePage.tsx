@@ -7,11 +7,18 @@ import NotesBlock from "../components/castwise/NotesBlocks";
 import OnThisPage, { useActiveSection } from "../components/layout/OnThisPage";
 import BackLink from "../components/ui/BackLink";
 import BackToTop from "../components/ui/BackToTop";
-import Button from "../components/ui/Button";
 import { LoadingText } from "../components/ui/Spinner";
 import { usePageTitle } from "../context/PageHeaderContext";
 import { api } from "../lib/api";
 import type { CastwisePart, PracticePartList } from "../lib/types";
+import LoadError from "../components/ui/LoadError";
+
+// A heading is split before its last word, so that the last word and the badge can stay together
+const headingStart = (heading: string) => {
+  const cut = heading.lastIndexOf(" ");
+  return cut < 0 ? "" : heading.slice(0, cut + 1);
+};
+const headingEnd = (heading: string) => heading.slice(heading.lastIndexOf(" ") + 1);
 
 // A CastWise part that is read as notes: sections made of simple blocks. If the part has typed questions, a card at the
 // bottom opens them (the same screen as Machine coding).
@@ -49,25 +56,21 @@ export default function CastwisePage() {
 
   if (part.isError) {
     return (
-      <div className="flex flex-col items-start gap-3">
-        <p className="text-sm text-bad">The notes could not be loaded.</p>
-        <Button variant="secondary" size="sm" onClick={() => part.refetch()}>
-          Try again
-        </Button>
-      </div>
+      <LoadError message="The notes could not be loaded." onRetry={() => part.refetch()} />
     );
   }
 
   const sections = isChapters ? [part.data.sections[chapterIndex]] : part.data.sections;
   const previous = isChapters ? part.data.sections[chapterIndex - 1] : undefined;
   const next = isChapters ? part.data.sections[chapterIndex + 1] : undefined;
+  const noun = part.data.sections.some((section) => section.group) ? "lesson" : "chapter"; // a course has lessons in modules
   const chapterLink = (id: string) => `/skills/castwise/${partId}/${id}`;
   const done = questions.data ? questions.data.items.filter((item) => item.passed).length : 0;
 
   return (
-    <div id="castwise-top" className="mx-auto flex w-full max-w-5xl scroll-mt-4 flex-col gap-4 pb-10">
+    <div id="castwise-top" className="mx-auto flex w-full max-w-6xl scroll-mt-4 flex-col gap-4 pb-10 xl:max-w-7xl">
       {/* a wide screen shows this link in the side navigation instead */}
-      <BackLink to="/skills" className="lg:hidden">
+      <BackLink to="/skills#castwise" className="lg:hidden">
         Skills
       </BackLink>
 
@@ -75,18 +78,18 @@ export default function CastwisePage() {
       {isChapters ? (
         <OnThisPage
           title="Chapters"
-          back={<BackLink inline to="/skills">Skills</BackLink>}
-          items={part.data.sections.map((section) => ({ id: section.id, label: section.short, to: chapterLink(section.id), group: section.group }))}
+          back={<BackLink inline to="/skills#castwise">Skills</BackLink>}
+          items={part.data.sections.map((section) => ({ id: section.id, label: section.short, to: chapterLink(section.id), group: section.group, tag: section.level === "deeper" ? "deeper" : undefined }))}
           activeId={part.data.sections[chapterIndex].id}
         />
       ) : (
         <OnThisPage
-          back={<BackLink inline to="/skills">Skills</BackLink>}
+          back={<BackLink inline to="/skills#castwise">Skills</BackLink>}
           items={part.data.sections.map((section) => ({ id: section.id, label: section.short }))}
           activeId={activeId}
         />
       )}
-      <div className="flex min-w-0 max-w-3xl flex-1 flex-col gap-8">
+      <div className="flex min-w-0 max-w-3xl flex-1 flex-col gap-8 xl:max-w-4xl">
       <div className="flex flex-col gap-3">
         <h2 className="text-xl font-semibold">{part.data.title}</h2>
         <p className="text-sm text-muted">{part.data.intro}</p>
@@ -94,7 +97,22 @@ export default function CastwisePage() {
 
       {sections.map((section) => (
         <section key={section.id} id={section.id} className="flex scroll-mt-4 flex-col gap-4">
-          <h3 className="border-b border-line pb-2 text-base font-semibold">{section.heading}</h3>
+          <h3 className="break-words border-b border-line pb-2 text-[clamp(0.95rem,3.8vw,1.125rem)] font-semibold leading-snug md:text-base">
+            {/* the badge belongs to the last word, so it follows the title on the same line and never stands alone on the next one */}
+            {headingStart(section.heading)}
+            <span className="whitespace-nowrap">
+              {headingEnd(section.heading)}
+              {section.level && (
+                <span
+                  className={`ml-2 inline-block rounded-full border px-2 py-0.5 align-middle text-[11px] font-medium leading-none ${
+                    section.level === "core" ? "border-accent/40 bg-accent/10 text-accent" : "border-line text-muted"
+                  }`}
+                >
+                  {section.level === "core" ? "Core" : "Going deeper"}
+                </span>
+              )}
+            </span>
+          </h3>
           {section.blocks.map((block, index) => (
             <NotesBlock key={index} block={block} />
           ))}
@@ -102,25 +120,29 @@ export default function CastwisePage() {
       ))}
 
       {isChapters && (previous || next) && (
-        <nav aria-label="Chapters" className="grid gap-3 sm:grid-cols-2">
-          {previous ? (
-            <Link to={chapterLink(previous.id)} className="flex items-center gap-2 rounded-xl border border-line bg-panel px-4 py-3 hover:border-muted focus-visible:outline-2 focus-visible:outline-accent">
-              <ChevronLeft size={18} className="shrink-0 text-muted" aria-hidden="true" />
+        <nav aria-label={noun === "lesson" ? "Lessons" : "Chapters"} className="grid grid-cols-2 gap-3">
+          {previous && (
+            <Link
+              to={chapterLink(previous.id)}
+              className={`flex items-center gap-2 rounded-xl border border-line bg-panel px-3 py-3 hover:border-muted focus-visible:outline-2 focus-visible:outline-accent sm:px-4 ${next ? "" : "col-span-2"}`}
+            >
+              <ChevronLeft size={16} className="shrink-0 text-muted" aria-hidden="true" />
               <span className="flex min-w-0 flex-col">
-                <span className="text-xs text-muted">Previous chapter</span>
-                <span className="truncate text-sm font-semibold">{previous.short}</span>
+                <span className="text-xs text-muted">Previous {noun}</span>
+                <span className="line-clamp-2 text-[13px] font-semibold leading-snug sm:text-sm">{previous.short}</span>
               </span>
             </Link>
-          ) : (
-            <span className="hidden sm:block" />
           )}
           {next && (
-            <Link to={chapterLink(next.id)} className="flex items-center justify-end gap-2 rounded-xl border border-line bg-panel px-4 py-3 text-right hover:border-muted focus-visible:outline-2 focus-visible:outline-accent">
+            <Link
+              to={chapterLink(next.id)}
+              className={`flex items-center justify-end gap-2 rounded-xl border border-line bg-panel px-3 py-3 text-right hover:border-muted focus-visible:outline-2 focus-visible:outline-accent sm:px-4 ${previous ? "" : "col-span-2"}`}
+            >
               <span className="flex min-w-0 flex-col">
-                <span className="text-xs text-muted">Next chapter</span>
-                <span className="truncate text-sm font-semibold">{next.short}</span>
+                <span className="text-xs text-muted">Next {noun}</span>
+                <span className="line-clamp-2 text-[13px] font-semibold leading-snug sm:text-sm">{next.short}</span>
               </span>
-              <ChevronRight size={18} className="shrink-0 text-muted" aria-hidden="true" />
+              <ChevronRight size={16} className="shrink-0 text-muted" aria-hidden="true" />
             </Link>
           )}
         </nav>
