@@ -10,6 +10,7 @@ import type { CastwiseSection } from "./types";
 export const LESSON_4_1: CastwiseSection = {
   id: "m4-races",
   group: "4. Correctness and robustness",
+  level: "deeper",
   heading: "4.1 Race conditions: when two requests arrive together",
   short: "4.1 Race conditions",
   blocks: [
@@ -141,6 +142,7 @@ export const LESSON_4_1: CastwiseSection = {
 export const LESSON_4_2: CastwiseSection = {
   id: "m4-integrity",
   group: "4. Correctness and robustness",
+  level: "deeper",
   heading: "4.2 Data integrity: what is left behind, and where the data lives",
   short: "4.2 Data integrity",
   blocks: [
@@ -236,6 +238,7 @@ export const LESSON_4_2: CastwiseSection = {
 export const LESSON_4_3: CastwiseSection = {
   id: "m4-errors",
   group: "4. Correctness and robustness",
+  level: "core",
   heading: "4.3 Error handling: what the user sees, and what is left half done",
   short: "4.3 Error handling",
   blocks: [

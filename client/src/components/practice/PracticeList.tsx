@@ -4,11 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 import { CheckCircle2, Circle } from "lucide-react";
 
 import BackLink from "../ui/BackLink";
-import Button from "../ui/Button";
 import { LoadingText } from "../ui/Spinner";
 import { api } from "../../lib/api";
-import { isTalk, LEVEL_FILTERS, LEVEL_LABELS, NOTES_NAMES, PART_NAMES } from "../../lib/practice";
+import { isTalk, LEVEL_FILTERS, LEVEL_LABELS, NOTES_NAMES, PART_NAMES, SKILLS_SECTION } from "../../lib/practice";
 import type { PracticeLevel, PracticePartList } from "../../lib/types";
+import LoadError from "../ui/LoadError";
 
 // The left side of a practice part: a way back, the level filter and the items with a mark each.
 // passed = a tick, not tried yet = an empty circle. The open one is highlighted by its address.
@@ -26,7 +26,7 @@ export default function PracticeList({ partId }: { partId: string }) {
   return (
     <div className="flex flex-1 flex-col gap-4">
       {/* a CastWise part read as notes goes back to its notes; every other part goes back to the Skills page */}
-      <BackLink to={NOTES_NAMES[partId] ? `/skills/castwise/${partId}` : "/skills"}>{NOTES_NAMES[partId] ?? "Skills"}</BackLink>
+      <BackLink pane to={NOTES_NAMES[partId] ? `/skills/castwise/${partId}` : SKILLS_SECTION[partId] ? `/skills#${SKILLS_SECTION[partId]}` : "/skills"}>{NOTES_NAMES[partId] ?? "Skills"}</BackLink>
       <div className="flex flex-col gap-3">
         <h2 className="text-base font-semibold">{PART_NAMES[partId] ?? "Practice"}</h2>
         {data && (
@@ -55,12 +55,7 @@ export default function PracticeList({ partId }: { partId: string }) {
       {isPending && <LoadingText>Loading the tasks…</LoadingText>}
 
       {isError && (
-        <div className="flex flex-col items-start gap-3">
-          <p className="text-sm text-bad">The tasks could not be loaded.</p>
-          <Button variant="secondary" size="sm" onClick={() => refetch()}>
-            Try again
-          </Button>
-        </div>
+        <LoadError message="The tasks could not be loaded." onRetry={() => refetch()} />
       )}
 
       {data && (

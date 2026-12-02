@@ -4,15 +4,16 @@ import { Check, CircleDashed, Folder } from "lucide-react";
 import type { RoadmapProject } from "../../lib/types";
 
 interface ProjectsSectionProps {
+  id: string; // the address of the section on the Skills page (for example #castwise), so a page can send the reader back to it
   projects: RoadmapProject[];
   title: string; // the name of the section, for example CASTWISE
   note?: string; // one line under the title
 }
 
 // A group of project parts: how many study flows are done, and whether the part is ready.
-export default function ProjectsSection({ projects, title, note }: ProjectsSectionProps) {
+export default function ProjectsSection({ id, projects, title, note }: ProjectsSectionProps) {
   return (
-    <section className="flex flex-col gap-2">
+    <section id={id} className="flex scroll-mt-4 flex-col gap-2">
       <h2 className="flex items-baseline gap-2 text-xs font-semibold tracking-widest text-muted">
         {title}
         <span className="font-normal tracking-normal">{projects.length} parts</span>

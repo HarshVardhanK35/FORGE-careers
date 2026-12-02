@@ -2,11 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { AlertTriangle, CheckCircle2, ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 
-import Button from "../ui/Button";
 import Modal from "../ui/Modal";
 import { LoadingText } from "../ui/Spinner";
 import { api } from "../../lib/api";
 import type { TopicNotes } from "../../lib/types";
+import LoadError from "../ui/LoadError";
 
 // a heading for a part of the notes
 function Part({ title, children }: { title: string; children: ReactNode }) {
@@ -181,12 +181,7 @@ export default function LearnModal({ topicId, title, onClose }: { topicId: strin
       {notes.isPending && <LoadingText>Loading the notes…</LoadingText>}
 
       {notes.isError && (
-        <div className="flex flex-col items-start gap-3">
-          <p className="text-sm text-bad">The notes could not be loaded.</p>
-          <Button variant="secondary" size="sm" onClick={() => notes.refetch()}>
-            Try again
-          </Button>
-        </div>
+        <LoadError message="The notes could not be loaded." onRetry={() => notes.refetch()} />
       )}
 
       {notes.data && <Notes notes={notes.data} />}

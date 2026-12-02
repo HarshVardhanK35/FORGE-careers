@@ -2,13 +2,13 @@ import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ChevronDown, ExternalLink } from "lucide-react";
 
-import Button from "../components/ui/Button";
 import { LoadingText } from "../components/ui/Spinner";
 import { usePageTitle } from "../context/PageHeaderContext";
 import { useToast } from "../context/ToastContext";
 import { api, errorMessage } from "../lib/api";
 import type { DsaList } from "../lib/types";
 import BackLink from "../components/ui/BackLink";
+import LoadError from "../components/ui/LoadError";
 
 // The DSA problem list: 10 patterns with 3 problems each. He solves a problem on the free site (the link opens in a new tab)
 // and ticks it here. There are only two states: not solved and solved.
@@ -34,12 +34,7 @@ export default function DsaPage() {
 
   if (list.isError) {
     return (
-      <div className="flex flex-col items-start gap-3">
-        <p className="text-sm text-bad">The problem list could not be loaded.</p>
-        <Button variant="secondary" size="sm" onClick={() => list.refetch()}>
-          Try again
-        </Button>
-      </div>
+      <LoadError message="The problem list could not be loaded." onRetry={() => list.refetch()} />
     );
   }
 
@@ -49,7 +44,7 @@ export default function DsaPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 pb-8">
-      <BackLink to="/skills">Skills</BackLink>
+      <BackLink to="/skills#dsa">Skills</BackLink>
       <div className="flex flex-col gap-3">
         <h2 className="text-base font-semibold">DSA problem list</h2>
         <p className="-mt-2 text-xs text-muted">

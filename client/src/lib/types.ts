@@ -284,6 +284,7 @@ export interface CastwiseSection {
   id: string;
   heading: string;
   short: string; // a short name for the "On this page" navigation
+  level?: "core" | "deeper"; // the beginner path (core) or to be read later (deeper)
   group?: string; // the module of a course the lesson belongs to
   blocks: CastwiseBlock[];
 }

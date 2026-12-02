@@ -4,9 +4,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { useToast } from "../../context/ToastContext";
 import { api, errorMessage } from "../../lib/api";
-import Button from "../ui/Button";
 import Modal from "../ui/Modal";
 import NoteInput from "./NoteInput";
+import FormError from "../ui/FormError";
+import FormActions from "../ui/FormActions";
 
 interface EditNoteModalProps {
   resumeId: string;
@@ -43,20 +44,11 @@ export default function EditNoteModal({ resumeId, currentNote, onClose }: EditNo
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <NoteInput value={note} onChange={setNote} />
 
-        {save.isError && (
-          <p role="alert" className="text-sm text-bad">
-            {errorMessage(save.error)}
-          </p>
-        )}
+        <FormError message={save.isError ? errorMessage(save.error) : ""} />
 
-        <div className="flex justify-end gap-2">
-          <Button variant="secondary" onClick={onClose}>
-            Cancel
-          </Button>
-          <Button type="submit" loading={save.isPending} disabled={empty || note.trim() === currentNote}>
-            Save note
-          </Button>
-        </div>
+        <FormActions onCancel={onClose} loading={save.isPending} disabled={empty || note.trim() === currentNote}>
+          Save note
+        </FormActions>
       </form>
     </Modal>
   );

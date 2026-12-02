@@ -3,6 +3,7 @@ import { useState } from "react";
 import { isDue, istDateKey } from "../../lib/dates";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
+import Panel from "../ui/Panel";
 
 interface FollowUpSectionProps {
   followUpDate?: string; // the saved date, if there is one
@@ -17,14 +18,10 @@ export default function FollowUpSection({ followUpDate, busy, onSave }: FollowUp
   const [date, setDate] = useState(saved);
 
   return (
-    <section className="flex flex-col gap-4 rounded-xl border border-line bg-panel p-4" aria-label="Follow-up">
-      <div className="flex items-center justify-between gap-3">
-        <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Follow-up</h3>
-        {isDue(followUpDate) && (
-          <span className="rounded-full bg-warn/15 px-2 py-0.5 text-xs font-medium text-warn">Due now</span>
-        )}
-      </div>
-
+    <Panel
+      title="Follow-up"
+      action={isDue(followUpDate) && <span className="rounded-full bg-warn/15 px-2 py-0.5 text-xs font-medium text-warn">Due now</span>}
+    >
       <p className="text-sm text-muted">
         Set a reminder date. You will see it as Due now when the day comes.
       </p>
@@ -44,6 +41,6 @@ export default function FollowUpSection({ followUpDate, busy, onSave }: FollowUp
           )}
         </div>
       </div>
-    </section>
+    </Panel>
   );
 }

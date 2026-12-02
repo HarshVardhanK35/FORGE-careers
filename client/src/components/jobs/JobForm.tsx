@@ -6,6 +6,7 @@ import type { JobInput } from "../../lib/types";
 import Button from "../ui/Button";
 import Input from "../ui/Input";
 import Textarea from "../ui/Textarea";
+import FormError from "../ui/FormError";
 
 interface JobFormProps {
   heading: string; // "Add a job" or "Edit job"
@@ -151,11 +152,7 @@ export default function JobForm({ heading, initial, submitLabel, saving, error, 
           onChange={(event) => change("note", event.target.value)}
         />
 
-        {error && (
-          <p role="alert" className="text-sm text-bad">
-            {error}
-          </p>
-        )}
+        <FormError message={error} />
       </div>
 
       {/* the buttons stay visible at the bottom; on a phone the bar reaches the screen edges */}

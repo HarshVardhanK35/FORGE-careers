@@ -1,12 +1,12 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CloudOff, GraduationCap, LockOpen, RefreshCw } from "lucide-react";
+import { CloudOff, GraduationCap, LockOpen } from "lucide-react";
 
 import ProjectsSection from "../components/skills/ProjectsSection";
 import SkillPanel from "../components/skills/SkillPanel";
 import SkillRow from "../components/skills/SkillRow";
 import BackToTop from "../components/ui/BackToTop";
-import Button from "../components/ui/Button";
 import ConfirmModal from "../components/ui/ConfirmModal";
 import { usePageTitle } from "../context/PageHeaderContext";
 import { useToast } from "../context/ToastContext";
@@ -14,6 +14,7 @@ import { useNow } from "../hooks/useNow";
 import { api, errorMessage } from "../lib/api";
 import { PROJECT_SECTIONS, TIER_LABELS, TIERS } from "../lib/roadmap";
 import type { Roadmap } from "../lib/types";
+import CenteredCard from "../components/ui/CenteredCard";
 
 // grey blocks while the roadmap loads
 function Skeleton() {
@@ -48,6 +49,12 @@ export default function SkillsPage() {
   const now = useNow();
 
   const roadmap = useQuery({ queryKey: ["roadmap"], queryFn: () => api.get<Roadmap>("/roadmap") });
+
+  // coming back from a part (the back link says #castwise, #dsa ...): the page opens at that section, not at the top
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (hash && roadmap.isSuccess) document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
+  }, [hash, roadmap.isSuccess]);
 
   // the skill that is open (null = all closed, which is how the page starts)
   const [openId, setOpenId] = useState<string | null>(null);
@@ -87,17 +94,14 @@ export default function SkillsPage() {
 
   if (roadmap.isError) {
     return (
-      <div role="alert" className="mx-auto mt-8 flex max-w-100 flex-col items-start gap-3 rounded-xl border border-line bg-panel p-6">
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-bad/15 text-bad">
-          <CloudOff size={20} aria-hidden="true" />
-        </div>
-        <h2 className="text-base font-semibold">Couldn't load your skills</h2>
-        <p className="text-sm text-muted">Check your connection, then try again.</p>
-        <Button variant="secondary" onClick={() => roadmap.refetch()}>
-          <RefreshCw size={14} aria-hidden="true" />
-          Try again
-        </Button>
-      </div>
+      <CenteredCard
+        icon={CloudOff}
+        tone="bad"
+        title="Couldn't load your skills"
+        message="Check your connection, then try again."
+        actionLabel="Try again"
+        onAction={() => roadmap.refetch()}
+      />
     );
   }
 
@@ -169,6 +173,7 @@ export default function SkillsPage() {
       {PROJECT_SECTIONS.map((section) => (
         <ProjectsSection
           key={section.group}
+          id={section.group}
           title={section.title}
           note={section.note}
           projects={projects.filter((project) => project.group === section.group)}

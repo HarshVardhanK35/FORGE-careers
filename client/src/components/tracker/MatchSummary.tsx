@@ -5,6 +5,7 @@ import { api } from "../../lib/api";
 import type { JobMatch } from "../../lib/types";
 import SkillChips from "../jobs/SkillChips";
 import { LoadingText } from "../ui/Spinner";
+import Panel from "../ui/Panel";
 
 interface MatchSummaryProps {
   jobId: string;
@@ -22,8 +23,7 @@ export default function MatchSummary({ jobId, className = "" }: MatchSummaryProp
   const latest = matches.data?.[0]; // the server sends the newest first
 
   return (
-    <section className={`flex flex-col gap-4 rounded-xl border border-line bg-panel p-4 ${className}`} aria-label="Match">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Match with your resume</h3>
+    <Panel title="Match with your resume" className={className}>
 
       {matches.isPending && <LoadingText>Loading the match…</LoadingText>}
       {matches.isError && <p className="text-sm text-bad">The match could not be loaded.</p>}
@@ -57,6 +57,6 @@ export default function MatchSummary({ jobId, className = "" }: MatchSummaryProp
           )}
         </>
       )}
-    </section>
+    </Panel>
   );
 }

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, ExternalLink, Pencil, Trash2 } from "lucide-react";
 
@@ -11,10 +11,12 @@ import MobileActionBar from "../components/ui/MobileActionBar";
 import { LoadingText } from "../components/ui/Spinner";
 import { HeaderAction, usePageTitle } from "../context/PageHeaderContext";
 import { useToast } from "../context/ToastContext";
-import { api, errorMessage, isApiFailure } from "../lib/api";
+import { api, errorMessage } from "../lib/api";
 import { safeLink } from "../lib/jobs";
 import type { ApplicationSummary, Job } from "../lib/types";
 import BackLink from "../components/ui/BackLink";
+import DetailError from "../components/ui/DetailError";
+import TextToggle from "../components/ui/TextToggle";
 
 // One job: its details, the match with a resume, "Mark as applied", edit and delete.
 export default function JobPage() {
@@ -64,15 +66,7 @@ export default function JobPage() {
   }
 
   if (job.isError) {
-    const notFound = isApiFailure(job.error) && job.error.status === 404;
-    return (
-      <div className="flex flex-col items-start gap-3">
-        <p className="text-sm text-bad">{notFound ? "This job was not found." : "This job could not be loaded."}</p>
-        <Link to="/jobs" className="text-sm text-accent hover:underline">
-          Back to all jobs
-        </Link>
-      </div>
-    );
+    return <DetailError error={job.error} subject="job" backTo="/jobs" backLabel="Back to all jobs" />;
   }
 
   const data = job.data;
@@ -148,15 +142,7 @@ export default function JobPage() {
 
       <MatchPanel jobId={id} />
 
-      {/* a plain HTML element that opens and closes: the text stays hidden until it is wanted */}
-      <details className="rounded-xl border border-line bg-panel">
-        <summary className="cursor-pointer px-4 py-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-accent">
-          Show job description
-        </summary>
-        <pre className="whitespace-pre-wrap break-words border-t border-line px-4 py-3 font-sans text-sm text-muted">
-          {data.description}
-        </pre>
-      </details>
+      <TextToggle label="Show job description" text={data.description} />
 
       {applications.isSuccess && (
         <MobileActionBar>

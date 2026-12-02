@@ -10,12 +10,12 @@ import TaskTab, { PlanTab } from "../components/practice/TaskTab";
 import TimerButton from "../components/practice/TimerButton";
 import BackLink from "../components/ui/BackLink";
 import BackToTop from "../components/ui/BackToTop";
-import Button from "../components/ui/Button";
 import { LoadingText } from "../components/ui/Spinner";
 import { usePageTitle } from "../context/PageHeaderContext";
 import { api } from "../lib/api";
 import { isTalk, LEVEL_LABELS, PART_NAMES } from "../lib/practice";
 import type { PracticeItemDetail, PracticePartList } from "../lib/types";
+import LoadError from "../components/ui/LoadError";
 
 type TabId = "task" | "plan" | "answer" | "model";
 
@@ -54,12 +54,7 @@ function PracticeItemView() {
 
   if (item.isError) {
     return (
-      <div className="flex flex-col items-start gap-3">
-        <p className="text-sm text-bad">The task could not be loaded.</p>
-        <Button variant="secondary" size="sm" onClick={() => item.refetch()}>
-          Try again
-        </Button>
-      </div>
+      <LoadError message="The task could not be loaded." onRetry={() => item.refetch()} />
     );
   }
 

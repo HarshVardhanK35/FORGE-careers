@@ -10,6 +10,7 @@ import type { CastwiseSection } from "./types";
 export const LESSON_6_1: CastwiseSection = {
   id: "m6-tools",
   group: "6. Tools, process and the capstone",
+  level: "core",
   heading: "6.1 The tools: let the machine find what a person should not have to",
   short: "6.1 The tools",
   blocks: [
@@ -102,6 +103,7 @@ export const LESSON_6_1: CastwiseSection = {
 export const LESSON_6_2: CastwiseSection = {
   id: "m6-react",
   group: "6. Tools, process and the capstone",
+  level: "deeper",
   heading: "6.2 Reviewing AI-written React code",
   short: "6.2 Reviewing React code",
   blocks: [
@@ -192,6 +194,7 @@ export const LESSON_6_2: CastwiseSection = {
 export const LESSON_6_3: CastwiseSection = {
   id: "m6-process",
   group: "6. Tools, process and the capstone",
+  level: "deeper",
   heading: "6.3 Pull requests, an AI as a second reviewer, and what supply-chain cases teach",
   short: "6.3 Pull requests and AI critics",
   blocks: [
@@ -299,6 +302,7 @@ export const LESSON_6_3: CastwiseSection = {
 export const LESSON_6_4: CastwiseSection = {
   id: "m6-capstone",
   group: "6. Tools, process and the capstone",
+  level: "core",
   heading: "6.4 The capstone: review two pieces of code you have not studied",
   short: "6.4 The capstone",
   blocks: [

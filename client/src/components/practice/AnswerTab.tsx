@@ -7,6 +7,7 @@ import Textarea from "../ui/Textarea";
 import { api, errorMessage } from "../../lib/api";
 import { isDesign, isTalk } from "../../lib/practice";
 import type { PracticeItemDetail, PracticeMarkResult } from "../../lib/types";
+import FormError from "../ui/FormError";
 
 const ANSWER_MIN = 30;
 const ANSWER_MAX = 1500;
@@ -63,11 +64,7 @@ export default function AnswerTab({ item, passPercent }: { item: PracticeItemDet
         )}
       </div>
 
-      {mark.isError && (
-        <p role="alert" className="text-sm text-bad">
-          {errorMessage(mark.error)}
-        </p>
-      )}
+      <FormError message={mark.isError ? errorMessage(mark.error) : ""} />
 
       {result && (
         <section aria-live="polite" className={`flex flex-col gap-3 rounded-xl border p-4 ${result.passed ? "border-ok" : "border-line"}`}>

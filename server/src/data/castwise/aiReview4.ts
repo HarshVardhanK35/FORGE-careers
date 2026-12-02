@@ -9,6 +9,7 @@ import type { CastwiseSection } from "./types";
 export const LESSON_5_1: CastwiseSection = {
   id: "m5-structure",
   group: "5. Quality and tests",
+  level: "deeper",
   heading: "5.1 Size and structure: the code that only grows",
   short: "5.1 Size and structure",
   blocks: [
@@ -112,6 +113,7 @@ export const LESSON_5_1: CastwiseSection = {
 export const LESSON_5_2: CastwiseSection = {
   id: "m5-tests",
   group: "5. Quality and tests",
+  level: "deeper",
   heading: "5.2 Reviewing tests: does this test prove anything?",
   short: "5.2 Reviewing tests",
   blocks: [
@@ -240,6 +242,7 @@ export const LESSON_5_2: CastwiseSection = {
 export const LESSON_5_3: CastwiseSection = {
   id: "m5-dependencies",
   group: "5. Quality and tests",
+  level: "core",
   heading: "5.3 Dependencies and versions: what the AI added, and what it assumed",
   short: "5.3 Dependencies",
   blocks: [

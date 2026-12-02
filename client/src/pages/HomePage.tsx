@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { BellRing, ChevronRight, Plus } from "lucide-react";
-import type { ReactNode } from "react";
 
 import StatCard from "../components/home/StatCard";
 import AddJobModal from "../components/jobs/AddJobModal";
@@ -15,16 +14,8 @@ import { api } from "../lib/api";
 import { formatDate, istDateKey } from "../lib/dates";
 import { STAGE_LABELS, STAGE_ORDER } from "../lib/stages";
 import type { ApplicationStats, ApplicationSummary, FollowUp, Settings } from "../lib/types";
-
-// a titled box
-function Section({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-3 rounded-xl border border-line bg-panel p-4" aria-label={title}>
-      <h2 className="text-xs font-semibold uppercase tracking-wide text-muted">{title}</h2>
-      {children}
-    </section>
-  );
-}
+import LoadError from "../components/ui/LoadError";
+import Panel from "../components/ui/Panel";
 
 // how many applications went out in the last 7 days (today included), counted in India time
 function lastSevenDays(perDay: ApplicationStats["perDay"]): number {
@@ -78,12 +69,7 @@ export default function HomePage() {
 
       {stats.isPending && <LoadingText>Loading your numbers…</LoadingText>}
       {stats.isError && (
-        <div className="flex flex-col items-start gap-3">
-          <p className="text-sm text-bad">The numbers could not be loaded.</p>
-          <Button variant="secondary" size="sm" onClick={() => stats.refetch()}>
-            Try again
-          </Button>
-        </div>
+        <LoadError message="The numbers could not be loaded." onRetry={() => stats.refetch()} />
       )}
 
       {stats.data && (
@@ -97,7 +83,7 @@ export default function HomePage() {
           <div className="grid items-start gap-4 lg:grid-cols-3">
             {/* on a phone these two boxes come first; on a wide screen they sit on the right */}
             <div className="flex flex-col gap-4 lg:order-2">
-            <Section title="Follow-ups due">
+            <Panel as="h2" compact title="Follow-ups due">
               {followUps.isPending && <LoadingText>Loading…</LoadingText>}
               {followUps.isError && <p className="text-sm text-bad">The follow-ups could not be loaded.</p>}
               {followUps.data && followUps.data.length === 0 && (
@@ -124,9 +110,9 @@ export default function HomePage() {
                   ))}
                 </ul>
               )}
-            </Section>
+            </Panel>
 
-            <Section title="Stages">
+            <Panel as="h2" compact title="Stages">
               <ul className="flex flex-col">
                 {STAGE_ORDER.map((stage) => (
                   <li key={stage}>
@@ -141,11 +127,11 @@ export default function HomePage() {
                   </li>
                 ))}
               </ul>
-            </Section>
+            </Panel>
             </div>
 
             <div className="lg:order-1 lg:col-span-2">
-          <Section title="Recent applications">
+          <Panel as="h2" compact title="Recent applications">
             {recent.isPending && <LoadingText>Loading…</LoadingText>}
             {recent.isError && <p className="text-sm text-bad">The applications could not be loaded.</p>}
             {recent.data && recent.data.length === 0 && (
@@ -179,7 +165,7 @@ export default function HomePage() {
                 ))}
               </ul>
             )}
-          </Section>
+          </Panel>
             </div>
           </div>
         </>

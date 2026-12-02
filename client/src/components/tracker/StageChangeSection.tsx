@@ -6,6 +6,7 @@ import type { Stage, StageChange } from "../../lib/types";
 import Button from "../ui/Button";
 import ConfirmModal from "../ui/ConfirmModal";
 import SelectMenu from "../ui/SelectMenu";
+import Panel from "../ui/Panel";
 
 interface StageChangeSectionProps {
   stage: Stage; // the stage now
@@ -28,8 +29,7 @@ export default function StageChangeSection({ stage, history, busy, onUpdate }: S
   }
 
   return (
-    <section className="flex flex-col gap-4 rounded-xl border border-line bg-panel p-4" aria-label="Change stage">
-      <h3 className="text-xs font-semibold uppercase tracking-wide text-muted">Change stage</h3>
+    <Panel title="Change stage">
 
       {isFinalStage(stage) ? (
         <p className="text-sm text-muted">
@@ -69,6 +69,6 @@ export default function StageChangeSection({ stage, history, busy, onUpdate }: S
           onClose={() => setConfirming(null)}
         />
       )}
-    </section>
+    </Panel>
   );
 }
