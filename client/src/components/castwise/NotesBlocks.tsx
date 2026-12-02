@@ -63,6 +63,29 @@ export default function NotesBlock({ block }: { block: CastwiseBlock }) {
     case "diagram":
       return <CodeBlock code={block.text} label={block.label} lineNumbers={false} />;
 
+    case "code":
+      return <CodeBlock code={block.text} label={block.label} />;
+
+    case "reveal":
+      return (
+        <details className="group rounded-xl border border-line bg-panel">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-accent">
+            <span>{block.summary}</span>
+            <span aria-hidden="true" className="text-xs font-medium text-accent group-open:hidden">
+              Show the answer
+            </span>
+            <span aria-hidden="true" className="hidden text-xs font-medium text-muted group-open:inline">
+              Hide
+            </span>
+          </summary>
+          <div className="flex flex-col gap-4 border-t border-line px-4 py-4">
+            {block.blocks.map((inner, index) => (
+              <NotesBlock key={index} block={inner} />
+            ))}
+          </div>
+        </details>
+      );
+
     case "graph":
       return <GraphDiagram label={block.label} width={block.width} height={block.height} nodes={block.nodes} edges={block.edges} />;
 

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Trash2 } from "lucide-react";
+import { Trash2 } from "lucide-react";
 
 import FollowUpSection from "../components/tracker/FollowUpSection";
 import MatchSummary from "../components/tracker/MatchSummary";
@@ -17,6 +17,7 @@ import { api, errorMessage, isApiFailure } from "../lib/api";
 import { formatDate } from "../lib/dates";
 import { STAGE_LABELS, isFinalStage } from "../lib/stages";
 import type { ApplicationDetail, Stage } from "../lib/types";
+import BackLink from "../components/ui/BackLink";
 
 // One application: the stage with its history, the follow-up date and the interview rounds.
 export default function ApplicationPage() {
@@ -88,10 +89,9 @@ export default function ApplicationPage() {
   return (
     <div className="flex w-full flex-1 flex-col gap-4">
       {/* the list is on the left on a desktop, so the back link is for a phone only */}
-      <Link to="/tracker" className="flex w-fit items-center gap-1 text-sm text-muted hover:text-fg md:hidden">
-        <ArrowLeft size={14} aria-hidden="true" />
+      <BackLink to="/tracker" phoneOnly muted>
         All applications
-      </Link>
+      </BackLink>
 
       <div className="flex flex-col gap-2">
         {/* the title, with the delete icon at the far right on the same line */}

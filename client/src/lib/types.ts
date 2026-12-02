@@ -276,12 +276,15 @@ export type CastwiseBlock =
   | { type: "relations"; label: string; rows: { from: string; field: string; to: string; note?: string }[] }
   | { type: "sequence"; label: string; steps: { from: string; to: string; text: string }[] }
   | { type: "graph"; label: string; width: number; height: number; nodes: { id: string; label: string; sub?: string; x: number; y: number; w?: number }[]; edges: { from: string; to: string; label?: string; lx?: number; ly?: number; elbow?: boolean }[] }
-  | { type: "lifelines"; label: string; actors: string[]; steps: { from: string; to: string; text: string; reply?: boolean }[] };
+  | { type: "lifelines"; label: string; actors: string[]; steps: { from: string; to: string; text: string; reply?: boolean }[] }
+  | { type: "code"; label: string; text: string }
+  | { type: "reveal"; summary: string; blocks: CastwiseBlock[] };
 
 export interface CastwiseSection {
   id: string;
   heading: string;
   short: string; // a short name for the "On this page" navigation
+  group?: string; // the module of a course the lesson belongs to
   blocks: CastwiseBlock[];
 }
 
@@ -321,6 +324,7 @@ export type PracticeLevel = "basic" | "intermediate" | "hard";
 export interface PracticeListItem {
   id: string;
   title: string;
+  group: string | null; // the heading the list shows above it (the module of a course)
   level: PracticeLevel;
   timeMinutes: number | null;
   attempts: number;

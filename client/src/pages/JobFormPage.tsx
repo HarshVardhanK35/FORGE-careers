@@ -1,6 +1,5 @@
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft } from "lucide-react";
 
 import JobForm from "../components/jobs/JobForm";
 import { LoadingText } from "../components/ui/Spinner";
@@ -8,6 +7,7 @@ import { usePageTitle } from "../context/PageHeaderContext";
 import { useToast } from "../context/ToastContext";
 import { api, errorMessage } from "../lib/api";
 import type { Job, JobInput } from "../lib/types";
+import BackLink from "../components/ui/BackLink";
 
 // The page to edit a job (/jobs/:id/edit). A new job is added in a modal (components/jobs/AddJobModal.tsx).
 export default function JobFormPage() {
@@ -67,10 +67,9 @@ export default function JobFormPage() {
 
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4">
-      <Link to={`/jobs/${id}`} className="flex w-fit items-center gap-1 text-sm text-muted hover:text-fg">
-        <ArrowLeft size={14} aria-hidden="true" />
+      <BackLink to={`/jobs/${id}`} muted>
         Back to the job
-      </Link>
+      </BackLink>
       {content}
     </div>
   );

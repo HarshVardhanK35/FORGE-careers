@@ -7,6 +7,13 @@ export const PART_NAMES: Record<string, string> = {
   "mc-classic": "Classic tasks with a time box",
   "sd-designs": "Common designs",
   "castwise-pitch": "Pitch and architecture: questions",
+  "castwise-ai-review": "AI-written code review: questions",
+};
+
+// the CastWise parts that are read as notes: their practice list goes back to the notes, not to the Skills page
+export const NOTES_NAMES: Record<string, string> = {
+  "castwise-pitch": "Pitch and architecture",
+  "castwise-ai-review": "AI-written code review",
 };
 
 // the CastWise questions are talked through as an interview answer, not built or designed

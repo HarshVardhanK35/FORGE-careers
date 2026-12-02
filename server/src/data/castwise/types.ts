@@ -13,12 +13,15 @@ export type CastwiseBlock =
   | { type: "relations"; label: string; rows: { from: string; field: string; to: string; note?: string }[] } // who holds whose id: each row is a small card
   | { type: "sequence"; label: string; steps: { from: string; to: string; text: string }[] } // the steps of a conversation as a numbered list, with a coloured badge for who acts
   | { type: "graph"; label: string; width: number; height: number; nodes: { id: string; label: string; sub?: string; x: number; y: number; w?: number }[]; edges: { from: string; to: string; label?: string; lx?: number; ly?: number; elbow?: boolean }[] } // boxes joined by arrows, drawn as a picture (x and y are the centre of a box in the picture's own units)
-  | { type: "lifelines"; label: string; actors: string[]; steps: { from: string; to: string; text: string; reply?: boolean }[] }; // one line for each part and the steps between them (from equal to to: the part works alone)
+  | { type: "lifelines"; label: string; actors: string[]; steps: { from: string; to: string; text: string; reply?: boolean }[] }
+  | { type: "code"; label: string; text: string } // a short piece of real code, with line numbers
+  | { type: "reveal"; summary: string; blocks: CastwiseBlock[] }; // a "Show the answer" button: its blocks stay hidden until it is pressed // one line for each part and the steps between them (from equal to to: the part works alone)
 
 export interface CastwiseSection {
   id: string;
   heading: string;
   short: string; // a short name for the "On this page" navigation
+  group?: string; // the module of a course the lesson belongs to; the side navigation then groups the lessons into an accordion
   blocks: CastwiseBlock[];
 }
 
