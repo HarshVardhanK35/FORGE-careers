@@ -85,7 +85,7 @@ export const LESSON_1_1: CastwiseSection = {
     { type: "h4", text: "Who is responsible?" },
     {
       type: "p",
-      text: "The person who ships the code. When something fails in production, \"the AI wrote it\" is not an answer to a customer, a manager or an interviewer. This is also why the way you describe your own role matters. For CastWise, the true description is: **the AI wrote the code from your instructions; you designed it, directed it, reviewed it, tested it and deployed it**. Say exactly that. For a part you rebuilt yourself from a blank file, you may say so, but only for that part.",
+      text: "The person who ships the code. When something fails in production, \"the AI wrote it\" is not an answer to a customer, a manager or an interviewer. This is also why the way you describe your own role matters. For CastWise, the true description is: **the AI wrote the code from your instructions; you designed it, directed it, reviewed it, tested it and deployed it**. Say exactly that. For the parts you built yourself from a blank file, say so, but only for those parts.",
     },
 
     { type: "h4", text: "Try first" },
