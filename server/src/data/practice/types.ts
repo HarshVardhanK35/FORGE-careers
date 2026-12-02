@@ -1,7 +1,7 @@
 // The practice items of the Machine coding section (the Components Lab can use the same shape later): what the Task and Plan tabs show,
 // the key points that his typed explanation is marked against, and the model answer (locked until he passes or tries twice).
 
-export type PracticePartId = "mc-classic" | "sd-designs" | "castwise-pitch" | "castwise-ai-review" | "castwise-design"; // more parts (the Components Lab) are added later
+export type PracticePartId = "mc-classic" | "sd-designs" | "castwise-pitch" | "castwise-ai-review" | "castwise-design" | "castwise-interview"; // more parts (the Components Lab) are added later
 
 export type PracticeLevel = "basic" | "intermediate" | "hard";
 

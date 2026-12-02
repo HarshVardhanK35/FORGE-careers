@@ -214,3 +214,55 @@ describe("the part System design and decisions", () => {
     }
   });
 });
+
+describe("the part Trade-offs, interview questions and STAR stories", () => {
+  const part = getCastwisePart("castwise-interview")!;
+  const questions = getPracticeItems("castwise-interview");
+
+  it("is a part of pages: five question pages, four STAR stories and four pages of the parts he built", () => {
+    expect(part.chapters).toBe(true);
+    expect(part.sections.map((section) => section.id)).toEqual([
+      "q-project", "q-realtime", "q-security", "q-data", "q-quality",
+      "star-1-signed-in", "star-3-old-tvs", "star-4-offline", "star-6-session-warning",
+      "built-auth", "built-devices", "built-realtime", "built-client",
+    ]);
+    for (const section of part.sections) {
+      expect(section.group).toMatch(/^[1-3]. /);
+      expect(section.level === "core" || section.level === "deeper").toBe(true);
+    }
+  });
+
+  it("has the 23 questions, each with a model answer, key points and three follow-ups behind a button", () => {
+    const pages = part.sections.filter((section) => section.id.startsWith("q-"));
+    expect(pages.flatMap((section) => section.blocks.filter((block) => block.type === "say"))).toHaveLength(23);
+    expect(pages.flatMap((section) => section.blocks.filter((block) => block.type === "reveal"))).toHaveLength(69);
+  });
+
+  it("gives every STAR story the seven parts and a short version in four lines", () => {
+    for (const section of part.sections.filter((item) => item.id.startsWith("star-"))) {
+      const headings = section.blocks.filter((block) => block.type === "h4").map((block) => (block.type === "h4" ? block.text : ""));
+      for (const start of ["How I noticed it", "How I tested it", "What I sent", "What the AI found", "What was changed", "How I re-tested", "How it ended"]) {
+        expect(headings.some((text) => text.startsWith(start))).toBe(true);
+      }
+      const table = section.blocks.find((block) => block.type === "table");
+      expect(table && table.type === "table" ? table.rows.map((row) => row[0]) : []).toEqual(["Situation", "Task", "Action", "Result"]);
+    }
+  });
+
+  it("has 23 typed questions in the five groups, with 4 key points, 3 follow-ups and a spoken answer", () => {
+    expect(questions).toHaveLength(23);
+    for (const question of questions) {
+      expect(question.group).toMatch(/^[A-E]. /);
+      expect(question.keyPoints).toHaveLength(4);
+      expect(question.model.followUps).toHaveLength(3);
+      expect(question.model.spoken.length).toBeGreaterThan(200);
+    }
+  });
+
+  it("does not name a previous employer, claim the code was written by hand or tell him to wait for a rebuild", () => {
+    const text = JSON.stringify(part).toLowerCase() + JSON.stringify(questions).toLowerCase();
+    expect(text).not.toContain("device fleet");
+    expect(text).not.toContain("hand-written");
+    expect(text).not.toContain("after the rebuild");
+  });
+});

@@ -26,14 +26,14 @@ export const PITCH_PART: CastwisePart = {
           type: "list",
           items: [
             'Never say "I wrote the backend" or "I coded it by hand". The first sentence above stays true for CastWise itself.',
-            'Say the second sentence above ("I also built some parts of it on my own") only AFTER you have rebuilt those parts and explained them back without looking. Until then say: "I am rebuilding the core parts myself from a blank file, to understand them properly." Name only the parts you have really finished.',
-            'A technology goes on the resume as "built by me" only for a part you rebuilt from a blank file and explained back. Everything else is "designed and directed an AI assistant, reviewed, tested and deployed".',
-            "**The parts you are rebuilding (5 on the client, 10 on the server):** client: the password rules checklist, the toast provider, the auth context and protected route, the fetch wrapper, and multi-select with select-all; server: the auth middleware, register and login, the access and refresh tokens, ownership checks, uploads, pairing codes, the manifest composer, the MQTT publisher, the heartbeat listener with the offline checker, and the RSS proxy with the SSRF guard.",
+            'Keep the two claims apart: the first sentence is about CastWise itself, the second is about the practice project. Name only the parts you built there.',
+            'A technology goes on the resume as "built by me" only for a part you built on your own in the practice project. Everything else is "designed and directed an AI assistant, reviewed, tested and deployed".',
+            "**The parts you built on your own (5 on the client, 10 on the server):** client: the password rules checklist, the toast provider, the auth context and protected route, the fetch wrapper, and multi-select with select-all; server: the auth middleware, register and login, the access and refresh tokens, ownership checks, uploads, pairing codes, the manifest composer, the MQTT publisher, the heartbeat listener with the offline checker, and the RSS proxy with the SSRF guard.",
           ],
         },
         {
           type: "p",
-          text: 'If you are asked why you used AI, say: "It let me ship a complete product alone. The cost is that I must understand and review what it writes, so I am rebuilding the core parts myself to learn them." After you have finished some parts, say: "I rebuilt these parts myself: ..." and name them.',
+          text: 'If you are asked why you used AI, say: "It let me ship a complete product alone. The cost is that I must understand and review what it writes, so I rebuilt the core parts myself to learn them." Then name them: "I built these parts myself: ..."',
         },
       ],
     },

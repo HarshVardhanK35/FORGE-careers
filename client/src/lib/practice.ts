@@ -9,6 +9,7 @@ export const PART_NAMES: Record<string, string> = {
   "castwise-pitch": "Pitch and architecture: questions",
   "castwise-ai-review": "AI-written code review: questions",
   "castwise-design": "System design and decisions: questions",
+  "castwise-interview": "Interview questions: typed tests",
 };
 
 // the section of the Skills page that a practice part belongs to, so that the back link returns to it
@@ -22,6 +23,7 @@ export const NOTES_NAMES: Record<string, string> = {
   "castwise-pitch": "Pitch and architecture",
   "castwise-ai-review": "AI-written code review",
   "castwise-design": "System design and decisions",
+  "castwise-interview": "Trade-offs, interview questions and STAR stories",
 };
 
 // the CastWise questions are talked through as an interview answer, not built or designed

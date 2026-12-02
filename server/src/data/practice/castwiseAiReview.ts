@@ -1138,7 +1138,7 @@ export const CASTWISE_AI_REVIEW_QUESTIONS: PracticeItem[] = [
       "Say that tools run first and a person reads for what tools cannot judge.",
       "Say plainly that the AI wrote the code from your instructions and that you designed, directed, reviewed, tested and deployed it.",
     ],
-    niceToHave: ["Say what the AI did well first.", "Say the parts you rebuilt yourself, only if you really did."],
+    niceToHave: ["Say what the AI did well first.", "Name the parts you built yourself."],
     plan: [
       "Open with what the AI does well and the honest role.",
       "The method in seven short steps.",
