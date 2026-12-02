@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 import { RedirectIfSignedIn, RequireAuth } from "./components/auth/RouteGuards";
 import AppShell from "./components/layout/AppShell";
 import ApplicationPage from "./pages/ApplicationPage";
+import CastwisePage from "./pages/CastwisePage";
 import DsaPage from "./pages/DsaPage";
 import HomePage from "./pages/HomePage";
 import JobFormPage from "./pages/JobFormPage";
@@ -54,6 +55,8 @@ export default function App() {
           </Route>
           <Route path="skills" element={<SkillsPage />} />
           <Route path="skills/dsa" element={<DsaPage />} />
+          <Route path="skills/castwise/:partId" element={<CastwisePage />} />
+          <Route path="skills/castwise/:partId/:chapterId" element={<CastwisePage />} />
           {/* a practice part of the Machine coding section: the list is the parent, the chosen task is the child */}
           <Route path="skills/practice/:partId" element={<PracticePage />}>
             <Route index element={<PracticeIndex />} />

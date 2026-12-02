@@ -6,7 +6,13 @@ import type { PracticeLevel } from "./types";
 export const PART_NAMES: Record<string, string> = {
   "mc-classic": "Classic tasks with a time box",
   "sd-designs": "Common designs",
+  "castwise-pitch": "Pitch and architecture: questions",
 };
+
+// the CastWise questions are talked through as an interview answer, not built or designed
+export function isTalk(partId: string): boolean {
+  return partId.startsWith("castwise-");
+}
 
 // the system design items are explained as a design, not as code that was built
 export function isDesign(partId: string): boolean {

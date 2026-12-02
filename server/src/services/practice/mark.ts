@@ -12,7 +12,7 @@ export const practiceMarkSchema = z.object({
 
 export function buildPracticePrompt(item: PracticeItem, answer: string) {
   const system = [
-    "You mark a short spoken-style explanation by a developer: how they built a small piece of code (a component or some server logic), or how they would design a system.",
+    "You mark a short spoken-style explanation by a developer: how they built a small piece of code (a component or some server logic), how they would design a system, or how they explain their project in an interview.",
     "You get the task, the key points a good explanation contains, and the learner's explanation.",
     "Rules:",
     "- List the numbers (starting at 1) of the key points that the explanation clearly covers, in any words. The exact words do not matter; the idea must be there.",

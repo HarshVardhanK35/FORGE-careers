@@ -1,12 +1,13 @@
 // Lookups for the practice items of the Machine coding section (more parts can be added the same way).
 
 import { CLASSIC_TASKS } from "./classic";
+import { CASTWISE_PITCH_QUESTIONS } from "./castwisePitch";
 import { SYSTEM_DESIGN_HINT } from "./framework";
 import type { PartHint } from "./framework";
 import { SYSTEM_DESIGN_ITEMS } from "./systemDesign";
 import type { PracticeItem, PracticePartId } from "./types";
 
-const ITEMS: PracticeItem[] = [...CLASSIC_TASKS, ...SYSTEM_DESIGN_ITEMS];
+const ITEMS: PracticeItem[] = [...CLASSIC_TASKS, ...SYSTEM_DESIGN_ITEMS, ...CASTWISE_PITCH_QUESTIONS];
 
 export function getPracticeItems(partId: string): PracticeItem[] {
   return ITEMS.filter((item) => item.partId === partId);

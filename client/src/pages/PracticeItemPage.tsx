@@ -8,11 +8,12 @@ import FrameworkButton from "../components/practice/FrameworkButton";
 import ModelTab from "../components/practice/ModelTab";
 import TaskTab, { PlanTab } from "../components/practice/TaskTab";
 import TimerButton from "../components/practice/TimerButton";
+import BackToTop from "../components/ui/BackToTop";
 import Button from "../components/ui/Button";
 import { LoadingText } from "../components/ui/Spinner";
 import { usePageTitle } from "../context/PageHeaderContext";
 import { api } from "../lib/api";
-import { LEVEL_LABELS, PART_NAMES } from "../lib/practice";
+import { isTalk, LEVEL_LABELS, PART_NAMES } from "../lib/practice";
 import type { PracticeItemDetail, PracticePartList } from "../lib/types";
 
 type TabId = "task" | "plan" | "answer" | "model";
@@ -77,9 +78,7 @@ function PracticeItemView() {
             {data.title}
             {data.progress.passed && <CheckCircle2 size={18} className="shrink-0 text-ok" aria-label="Done" />}
           </h2>
-          <p className="text-xs text-muted">
-            {LEVEL_LABELS[data.level]}
-          </p>
+          {!isTalk(data.partId) && <p className="text-xs text-muted">{LEVEL_LABELS[data.level]}</p>}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           {list.data?.hint && <FrameworkButton hint={list.data.hint} />}
@@ -112,6 +111,7 @@ function PracticeItemView() {
         {tab === "answer" && <AnswerTab key={data.id} item={data} passPercent={list.data?.passPercent ?? 85} />}
         {tab === "model" && <ModelTab key={data.id} item={data} />}
       </div>
+      <BackToTop />
     </div>
   );
 }

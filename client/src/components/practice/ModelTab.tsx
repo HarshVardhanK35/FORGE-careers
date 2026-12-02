@@ -4,7 +4,7 @@ import { Copy, Lock } from "lucide-react";
 import CodeBlock from "../test/CodeBlock";
 import Button from "../ui/Button";
 import { useToast } from "../../context/ToastContext";
-import { isDesign } from "../../lib/practice";
+import { isDesign, isTalk } from "../../lib/practice";
 import type { PracticeItemDetail } from "../../lib/types";
 
 function List({ title, points }: { title: string; points: string[] }) {
@@ -38,6 +38,7 @@ export default function ModelTab({ item }: { item: PracticeItemDetail }) {
 
   const model = item.model;
   const design = isDesign(item.partId);
+  const talk = isTalk(item.partId);
 
   if (!model) {
     return (
@@ -90,7 +91,7 @@ export default function ModelTab({ item }: { item: PracticeItemDetail }) {
         </section>
       )}
 
-      <List title={design ? "The deep dive" : "How it works"} points={model.explanation} />
+      <List title={talk ? "The key facts" : design ? "The deep dive" : "How it works"} points={model.explanation} />
       <List title={design ? "Common mistakes and limits to state if asked" : "Common mistakes"} points={model.commonMistakes} />
 
       <section className="flex flex-col gap-2">
@@ -108,7 +109,7 @@ export default function ModelTab({ item }: { item: PracticeItemDetail }) {
       </section>
 
       <section className="flex flex-col gap-2">
-        <h3 className="text-sm font-semibold">{design ? "Check your own answer" : "Check your own solution"}</h3>
+        <h3 className="text-sm font-semibold">{design || talk ? "Check your own answer" : "Check your own solution"}</h3>
         <ul className="flex flex-col gap-2">
           {model.selfCheck.map((question, index) => (
             <li key={question}>
