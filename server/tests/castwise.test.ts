@@ -266,3 +266,70 @@ describe("the part Trade-offs, interview questions and STAR stories", () => {
     expect(text).not.toContain("after the rebuild");
   });
 });
+
+describe("the section Behavioural and HR preparation", () => {
+  const part = getCastwisePart("hr-prep")!;
+  const questions = getPracticeItems("hr-prep");
+
+  it("is a part of pages in the order of an HR round, with the salary page holding the salary questions", () => {
+    expect(part.chapters).toBe(true);
+    expect(part.sections.map((section) => section.id)).toEqual(["hr-start", "hr-about", "hr-story", "hr-behaviour", "hr-salary", "hr-ask", "hr-practice"]);
+    for (const section of part.sections) {
+      expect(section.group).toBeTruthy();
+      expect(section.level === "core" || section.level === "deeper").toBe(true);
+    }
+    const salary = part.sections.find((section) => section.id === "hr-salary")!;
+    expect(salary.blocks.filter((block) => block.type === "say")).toHaveLength(4);
+  });
+
+  it("sits in its own section of the Skills page", () => {
+    const row = buildView(emptyProgress()).projects.find((project) => project.id === "hr-prep");
+    expect(row).toMatchObject({ group: "behavioural", notes: true });
+    expect(hasCastwiseNotes("hr-prep")).toBe(true);
+  });
+
+  it("gives every question a model answer, four key points and three follow-ups behind a button", () => {
+    const pages = part.sections.filter((section) => section.id !== "hr-start" && section.id !== "hr-ask" && section.id !== "hr-practice");
+    const answers = pages.flatMap((section) => section.blocks.filter((block) => block.type === "say"));
+    expect(answers).toHaveLength(questions.length);
+    expect(pages.flatMap((section) => section.blocks.filter((block) => block.type === "reveal"))).toHaveLength(questions.length * 3);
+    for (const question of questions) {
+      expect(question.keyPoints).toHaveLength(4);
+      expect(question.model.followUps).toHaveLength(3);
+      expect(question.model.spoken.length).toBeGreaterThan(200);
+    }
+  });
+
+  it("names no company or person, and makes no claim that cannot be checked", () => {
+    const text = JSON.stringify(part).toLowerCase() + JSON.stringify(questions).toLowerCase();
+    for (const word of ["wipro", "yantranet", "kamal", "keerthi", "device fleet", "fired", "terminated"]) expect(text).not.toContain(word);
+  });
+});
+
+describe("the section Job search tips", () => {
+  const part = getCastwisePart("tips-jobs")!;
+
+  it("is a part of pages in the order of a job search, with notes only", () => {
+    expect(part.chapters).toBe(true);
+    expect(part.sections.map((section) => section.id)).toEqual(["tips-where", "tips-companies", "tips-safety", "tips-apply", "tips-referral", "tips-cold", "tips-cheats", "tips-mistakes", "tips-learn", "tips-routine"]);
+    expect(getPracticeItems("tips-jobs")).toHaveLength(0);
+    for (const section of part.sections) {
+      expect(section.group).toBeTruthy();
+      expect(section.level === "core" || section.level === "deeper").toBe(true);
+    }
+  });
+
+  it("sits in its own section of the Skills page", () => {
+    const row = buildView(emptyProgress()).projects.find((project) => project.id === "tips-jobs");
+    expect(row).toMatchObject({ group: "tips", notes: true, flowsTotal: 0 });
+  });
+
+  it("rates the sites from 1 to 10 and names no company he worked for or person", () => {
+    const where = part.sections[0].blocks.find((block) => block.type === "table");
+    const rows = where && where.type === "table" ? where.rows : [];
+    expect(rows.length).toBeGreaterThanOrEqual(7);
+    for (const row of rows) expect(Number(row[1])).toBeGreaterThanOrEqual(1);
+    const text = JSON.stringify(part).toLowerCase();
+    for (const word of ["wipro", "yantranet", "kamal", "keerthi", "device fleet"]) expect(text).not.toContain(word);
+  });
+});

@@ -10,6 +10,7 @@ export const PART_NAMES: Record<string, string> = {
   "castwise-ai-review": "AI-written code review: questions",
   "castwise-design": "System design and decisions: questions",
   "castwise-interview": "Interview questions: typed tests",
+  "hr-prep": "Behavioural and HR: questions",
 };
 
 // the section of the Skills page that a practice part belongs to, so that the back link returns to it
@@ -24,11 +25,12 @@ export const NOTES_NAMES: Record<string, string> = {
   "castwise-ai-review": "AI-written code review",
   "castwise-design": "System design and decisions",
   "castwise-interview": "Trade-offs, interview questions and STAR stories",
+  "hr-prep": "Behavioural and HR preparation",
 };
 
 // the CastWise questions are talked through as an interview answer, not built or designed
 export function isTalk(partId: string): boolean {
-  return partId.startsWith("castwise-");
+  return partId.startsWith("castwise-") || partId.startsWith("hr-");
 }
 
 // the system design items are explained as a design, not as code that was built
