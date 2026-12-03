@@ -336,7 +336,7 @@ export const ROADMAP_SKILLS: RoadmapSkill[] = [
 // castwise: one package. He rebuilds chosen client components and server logic from a blank file and the assistant reviews them, so
 //   the resume says exactly what he built; the rest is written from the real code and labelled as built with AI help.
 // machine-coding, system-design and dsa: notes and practice lists, with no tests.
-export type ProjectGroup = "castwise" | "machine-coding" | "system-design" | "dsa";
+export type ProjectGroup = "castwise" | "machine-coding" | "system-design" | "dsa" | "behavioural" | "tips";
 
 export interface RoadmapProject {
   id: string;
@@ -353,5 +353,7 @@ export const ROADMAP_PROJECTS: RoadmapProject[] = [
   { id: "castwise-interview", name: "Trade-offs, interview questions and STAR stories", group: "castwise", flows: [] },
   { id: "mc-classic", name: "Classic tasks with a time box", group: "machine-coding", flows: [] },
   { id: "sd-designs", name: "Common designs", group: "system-design", flows: [] },
+  { id: "hr-prep", name: "Behavioural and HR preparation", group: "behavioural", flows: [] },
+  { id: "tips-jobs", name: "Job search tips", group: "tips", flows: [] },
   { id: "dsa-problems", name: "Problem list", group: "dsa", flows: [] }, // the problems are in data/dsa/problems.ts
 ];

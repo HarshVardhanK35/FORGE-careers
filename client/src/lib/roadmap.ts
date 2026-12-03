@@ -16,6 +16,8 @@ export const PROJECT_SECTIONS: { group: RoadmapProject["group"]; title: string; 
   { group: "castwise", title: "CASTWISE", note: "Your project. You rebuild chosen parts from a blank file, and the rest is reviewed code." },
   { group: "machine-coding", title: "MACHINE CODING", note: "Notes and practice tasks, with no tests. You code in your own editor." },
   { group: "system-design", title: "SYSTEM DESIGN", note: "Notes and practice answers, with no tests." },
+  { group: "behavioural", title: "BEHAVIOURAL AND HR", note: "Scripts to say aloud for HR rounds, your story and salary, with typed practice and a speaking routine." },
+  { group: "tips", title: "JOB SEARCH TIPS", note: "Where to apply, safety checks, referrals, cold messages, honest shortcuts, and how to learn and take notes." },
   { group: "dsa", title: "DSA", note: "Last and light: notes and a problem list you solve in your own editor." },
 ];
 

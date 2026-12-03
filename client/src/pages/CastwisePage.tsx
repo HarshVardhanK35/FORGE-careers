@@ -65,12 +65,13 @@ export default function CastwisePage() {
   const next = isChapters ? part.data.sections[chapterIndex + 1] : undefined;
   const noun = part.data.sections.some((section) => section.group) ? "lesson" : "chapter"; // a course has lessons in modules
   const chapterLink = (id: string) => `/skills/castwise/${partId}/${id}`;
+  const skillsLink = partId.startsWith("hr-") ? "/skills#behavioural" : partId.startsWith("tips-") ? "/skills#tips" : "/skills#castwise"; // the section of the Skills page this part belongs to
   const done = questions.data ? questions.data.items.filter((item) => item.passed).length : 0;
 
   return (
     <div id="castwise-top" className="mx-auto flex w-full max-w-6xl scroll-mt-4 flex-col gap-4 pb-10 xl:max-w-7xl">
       {/* a wide screen shows this link in the side navigation instead */}
-      <BackLink to="/skills#castwise" className="lg:hidden">
+      <BackLink to={skillsLink} className="lg:hidden">
         Skills
       </BackLink>
 
@@ -78,13 +79,13 @@ export default function CastwisePage() {
       {isChapters ? (
         <OnThisPage
           title="Chapters"
-          back={<BackLink inline to="/skills#castwise">Skills</BackLink>}
+          back={<BackLink inline to={skillsLink}>Skills</BackLink>}
           items={part.data.sections.map((section) => ({ id: section.id, label: section.short, to: chapterLink(section.id), group: section.group, tag: section.level === "deeper" ? "deeper" : undefined }))}
           activeId={part.data.sections[chapterIndex].id}
         />
       ) : (
         <OnThisPage
-          back={<BackLink inline to="/skills#castwise">Skills</BackLink>}
+          back={<BackLink inline to={skillsLink}>Skills</BackLink>}
           items={part.data.sections.map((section) => ({ id: section.id, label: section.short }))}
           activeId={activeId}
         />

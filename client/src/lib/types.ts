@@ -250,7 +250,7 @@ export interface RoadmapSkill {
 export interface RoadmapProject {
   id: string;
   name: string;
-  group: "castwise" | "machine-coding" | "system-design" | "dsa"; // the section the part belongs to
+  group: "castwise" | "machine-coding" | "system-design" | "dsa" | "behavioural" | "tips"; // the section the part belongs to
   flowsStudied: number;
   flowsTotal: number;
   ready: boolean;
