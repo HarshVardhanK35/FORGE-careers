@@ -12,6 +12,9 @@ import { REACT_LEVEL_3 } from "../skills/react/l3";
 import { NODE_EXPRESS_LEVEL_1 } from "../skills/node-express/l1";
 import { NODE_EXPRESS_LEVEL_2 } from "../skills/node-express/l2";
 import { NODE_EXPRESS_LEVEL_3 } from "../skills/node-express/l3";
+import { JEST_LEVEL_1 } from "../skills/jest/l1";
+import { JEST_LEVEL_2 } from "../skills/jest/l2";
+import { JEST_LEVEL_3 } from "../skills/jest/l3";
 import { REST_LEVEL_1 } from "../skills/rest/l1";
 import { REST_LEVEL_2 } from "../skills/rest/l2";
 import { REST_LEVEL_3 } from "../skills/rest/l3";
@@ -29,7 +32,7 @@ import { TYPESCRIPT_LEVEL_2 } from "../skills/typescript/l2";
 import { TYPESCRIPT_LEVEL_3 } from "../skills/typescript/l3";
 import type { Question, QuestionBank } from "./types";
 
-const BANKS: QuestionBank[] = [JAVASCRIPT_LEVEL_1, JAVASCRIPT_LEVEL_2, JAVASCRIPT_LEVEL_3, HTML_CSS_LEVEL_1, HTML_CSS_LEVEL_2, HTML_CSS_LEVEL_3, REACT_LEVEL_1, REACT_LEVEL_2, REACT_LEVEL_3, TYPESCRIPT_LEVEL_1, TYPESCRIPT_LEVEL_2, TYPESCRIPT_LEVEL_3, TANSTACK_QUERY_LEVEL_1, TANSTACK_QUERY_LEVEL_2, TANSTACK_QUERY_LEVEL_3, NODE_EXPRESS_LEVEL_1, NODE_EXPRESS_LEVEL_2, NODE_EXPRESS_LEVEL_3, REST_LEVEL_1, REST_LEVEL_2, REST_LEVEL_3, MONGODB_MONGOOSE_LEVEL_1, MONGODB_MONGOOSE_LEVEL_2, MONGODB_MONGOOSE_LEVEL_3, JWT_AUTH_LEVEL_1, JWT_AUTH_LEVEL_2, JWT_AUTH_LEVEL_3];
+const BANKS: QuestionBank[] = [JAVASCRIPT_LEVEL_1, JAVASCRIPT_LEVEL_2, JAVASCRIPT_LEVEL_3, HTML_CSS_LEVEL_1, HTML_CSS_LEVEL_2, HTML_CSS_LEVEL_3, REACT_LEVEL_1, REACT_LEVEL_2, REACT_LEVEL_3, TYPESCRIPT_LEVEL_1, TYPESCRIPT_LEVEL_2, TYPESCRIPT_LEVEL_3, TANSTACK_QUERY_LEVEL_1, TANSTACK_QUERY_LEVEL_2, TANSTACK_QUERY_LEVEL_3, NODE_EXPRESS_LEVEL_1, NODE_EXPRESS_LEVEL_2, NODE_EXPRESS_LEVEL_3, REST_LEVEL_1, REST_LEVEL_2, REST_LEVEL_3, MONGODB_MONGOOSE_LEVEL_1, MONGODB_MONGOOSE_LEVEL_2, MONGODB_MONGOOSE_LEVEL_3, JWT_AUTH_LEVEL_1, JWT_AUTH_LEVEL_2, JWT_AUTH_LEVEL_3, JEST_LEVEL_1, JEST_LEVEL_2, JEST_LEVEL_3];
 
 export function getQuestionBank(skillId: string, level: number): QuestionBank | undefined {
   return BANKS.find((bank) => bank.skillId === skillId && bank.level === level);
