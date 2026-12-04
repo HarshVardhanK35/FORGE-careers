@@ -209,7 +209,7 @@ describe("the sections after the skills", () => {
   it("sends every part with its section, in the order of the sections", () => {
     const projects = buildView(emptyProgress(), NOW).projects;
     expect(new Set(projects.map((project) => project.id)).size).toBe(projects.length);
-    expect([...new Set(projects.map((project) => project.group))]).toEqual(["castwise", "machine-coding", "system-design", "behavioural", "tips", "dsa"]);
+    expect([...new Set(projects.map((project) => project.group))]).toEqual(["castwise", "machine-coding", "system-design", "behavioural", "tips", "career", "dsa"]);
     // the parts with practice items count tasks (the classic tasks are written); every other part is still "coming soon"
     const withItems = ["mc-classic", "sd-designs", "dsa-problems", "castwise-pitch", "castwise-ai-review", "castwise-design", "castwise-interview", "hr-prep"];
     for (const project of projects.filter((item) => !withItems.includes(item.id))) expect(project).toMatchObject({ flowsStudied: 0, flowsTotal: 0, ready: false });

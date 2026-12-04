@@ -65,7 +65,7 @@ export default function CastwisePage() {
   const next = isChapters ? part.data.sections[chapterIndex + 1] : undefined;
   const noun = part.data.sections.some((section) => section.group) ? "lesson" : "chapter"; // a course has lessons in modules
   const chapterLink = (id: string) => `/skills/castwise/${partId}/${id}`;
-  const skillsLink = partId.startsWith("hr-") ? "/skills#behavioural" : partId.startsWith("tips-") ? "/skills#tips" : "/skills#castwise"; // the section of the Skills page this part belongs to
+  const skillsLink = partId.startsWith("hr-") ? "/skills#behavioural" : partId.startsWith("tips-") ? "/skills#tips" : partId.startsWith("career-") ? "/skills#career" : "/skills#castwise"; // the section of the Skills page this part belongs to
   const done = questions.data ? questions.data.items.filter((item) => item.passed).length : 0;
 
   return (

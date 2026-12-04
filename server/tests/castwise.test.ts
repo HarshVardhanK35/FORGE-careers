@@ -112,7 +112,7 @@ describe("the five typed questions of the pitch part", () => {
 describe("the CastWise rows of the Skills page", () => {
   it("has the five parts in order, without the old Client and Server parts", () => {
     const parts = buildView(emptyProgress()).projects.filter((project) => project.group === "castwise");
-    expect(parts.map((project) => project.id)).toEqual(["castwise-pitch", "castwise-how", "castwise-design", "castwise-ai-review", "castwise-interview"]);
+    expect(parts.map((project) => project.id)).toEqual(["castwise-pitch", "castwise-how", "castwise-design", "castwise-ai-review", "castwise-interview", "castwise-lab"]);
   });
 
   it("opens the pitch as notes and counts its questions done", () => {
@@ -331,5 +331,69 @@ describe("the section Job search tips", () => {
     for (const row of rows) expect(Number(row[1])).toBeGreaterThanOrEqual(1);
     const text = JSON.stringify(part).toLowerCase();
     for (const word of ["wipro", "yantranet", "kamal", "keerthi", "device fleet"]) expect(text).not.toContain(word);
+  });
+});
+
+describe("the practice project: the Components Lab", () => {
+  const part = getCastwisePart("castwise-lab")!;
+
+  it("is a part of pages, one for each step, in the order of the roadmap", () => {
+    expect(part.chapters).toBe(true);
+    expect(part.sections[0].id).toBe("lab-step-1");
+    for (const section of part.sections) {
+      expect(section.group).toBeTruthy();
+      expect(section.level === "core" || section.level === "deeper").toBe(true);
+    }
+  });
+
+  it("gives every step the same shape: a goal, the steps, a done-when test, an error table, questions and notes", () => {
+    for (const section of part.sections) {
+      const headings = section.blocks.filter((block) => block.type === "h4").map((block) => (block.type === "h4" ? block.text : ""));
+      for (const start of ["Done when", "If it fails", "Check yourself", "Your notes"]) expect(headings.some((text) => text.startsWith(start))).toBe(true);
+      expect(section.blocks.some((block) => block.type === "reveal")).toBe(true);
+    }
+  });
+
+  it("never gives the finished code: a skeleton with blanks, and names no company or person", () => {
+    const text = JSON.stringify(part);
+    expect(text).toContain("____");
+    for (const word of ["wipro", "yantranet", "kamal", "keerthi"]) expect(text.toLowerCase()).not.toContain(word);
+  });
+});
+
+describe("the section Career growth", () => {
+  const part = getCastwisePart("career-growth")!;
+
+  it("is a part of pages: the five parts of the report, then five roles with a roadmap each", () => {
+    expect(part.chapters).toBe(true);
+    expect(part.sections.map((section) => section.id)).toEqual([
+      "career-future", "career-pay", "career-plan", "career-rules", "career-roles",
+      "career-role-fullstack", "career-role-ai", "career-role-fde", "career-role-platform", "career-role-security",
+    ]);
+    for (const section of part.sections) {
+      expect(section.group).toBeTruthy();
+      expect(section.level === "core" || section.level === "deeper").toBe(true);
+    }
+    expect(getPracticeItems("career-growth")).toHaveLength(0);
+  });
+
+  it("sits in its own section of the Skills page", () => {
+    const row = buildView(emptyProgress()).projects.find((project) => project.id === "career-growth");
+    expect(row).toMatchObject({ group: "career", notes: true, flowsTotal: 0 });
+  });
+
+  it("gives every role a roadmap table and the proof file page its template", () => {
+    for (const section of part.sections.filter((item) => item.id.startsWith("career-role-"))) {
+      const table = section.blocks.find((block) => block.type === "table");
+      expect(table && table.type === "table" ? table.head : []).toEqual(["When", "What to do", "Proof to keep"]);
+    }
+    const rules = JSON.stringify(part.sections.find((item) => item.id === "career-rules"));
+    expect(rules).toContain("The proof file");
+    expect(rules).toContain("What must never go in the file");
+  });
+
+  it("names no company or person, and promises nothing", () => {
+    const text = JSON.stringify(part).toLowerCase();
+    for (const word of ["wipro", "yantranet", "kamal", "keerthi", "guaranteed", "you will earn"]) expect(text).not.toContain(word);
   });
 });
