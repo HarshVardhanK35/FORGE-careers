@@ -15,7 +15,8 @@ const ITEM_CLASS =
 export default function AccountMenu() {
   const { user, logout } = useAuth();
   const profile = useQuery({ queryKey: ["profile"], queryFn: () => api.get<Profile>("/profile") });
-  const initial = (profile.data?.name.trim() || user?.email || "?").charAt(0).toUpperCase();
+  const firstName = profile.data?.name.trim().split(/\s+/)[0] ?? ""; // the first word of the name; empty until the profile is loaded or when it has no name
+  const initial = (firstName || user?.email || "?").charAt(0).toUpperCase();
 
   return (
     <Dropdown
@@ -36,7 +37,7 @@ export default function AccountMenu() {
     >
       {(close) => (
         <div role="menu">
-          <p className="truncate px-3 py-2 text-xs text-muted">{user?.email}</p>
+          <p className="truncate px-3 py-2 text-sm font-medium text-fg">{firstName || user?.email}</p>
           <div className="my-1 h-px bg-line" />
 
           <Link to="/profile" role="menuitem" onClick={close} className={ITEM_CLASS}>

@@ -9,7 +9,7 @@ const NOTES_TABLE = (rows: string[][]): CastwiseBlock => ({ type: "table", head:
 
 export const LAB_STEP_1: CastwiseSection = {
   id: "lab-step-1",
-  group: "Phase 0 and 1: the project and the server",
+  group: "Part 1: the project and the server foundation",
   level: "core",
   short: "Step 1: the project (S + C)",
   heading: "Step 1: the project, the server and the client",
@@ -152,7 +152,7 @@ export const LAB_STEP_1: CastwiseSection = {
 
 export const LAB_STEP_2: CastwiseSection = {
   id: "lab-step-2",
-  group: "Phase 0 and 1: the project and the server",
+  group: "Part 1: the project and the server foundation",
   level: "core",
   short: "Step 2: the database and middleware (S)",
   heading: "Step 2: connect to MongoDB and set up the middleware",
@@ -371,7 +371,7 @@ export const LAB_STEP_2: CastwiseSection = {
 
 export const LAB_STEP_3: CastwiseSection = {
   id: "lab-step-3",
-  group: "Phase 0 and 1: the project and the server",
+  group: "Part 1: the project and the server foundation",
   level: "core",
   short: "Step 3: register and login (S)",
   heading: "Step 3: register and login (S9)",
@@ -603,7 +603,7 @@ export const LAB_STEP_3: CastwiseSection = {
 
 export const LAB_STEP_4: CastwiseSection = {
   id: "lab-step-4",
-  group: "Phase 0 and 1: the project and the server",
+  group: "Part 1: the project and the server foundation",
   level: "core",
   short: "Step 4: tokens and the refresh cookie (S)",
   heading: "Step 4: the access token and the refresh cookie (S10)",
@@ -873,7 +873,7 @@ export const LAB_STEP_4: CastwiseSection = {
 
 export const LAB_STEP_5: CastwiseSection = {
   id: "lab-step-5",
-  group: "Phase 0 and 1: the project and the server",
+  group: "Part 1: the project and the server foundation",
   level: "core",
   short: "Step 5: the auth middleware (S)",
   heading: "Step 5: the auth middleware and the protected route (S1)",
@@ -1108,7 +1108,7 @@ export const LAB_STEP_5: CastwiseSection = {
 
 export const LAB_STEP_6: CastwiseSection = {
   id: "lab-step-6",
-  group: "Phase 0 and 1: the project and the server",
+  group: "Part 1: the project and the server foundation",
   level: "core",
   short: "Step 6: rate limits (S)",
   heading: "Step 6: rate limits on login and register",
@@ -1303,15 +1303,15 @@ export const LAB_STEP_6: CastwiseSection = {
     },
     {
       type: "note",
-      label: "Commit, and phase 1 is complete",
-      text: "When everything works, create the branch `feature/rate-limits` and commit with the title `Add rate limits on login and register`, in the `GIT.md` format. Phase 1 (the server foundation) is now complete: the connection, register and login, tokens, the middleware and the limits.",
+      label: "Commit, and part 1 is complete",
+      text: "When everything works, create the branch `feature/rate-limits` and commit with the title `Add rate limits on login and register`, in the `GIT.md` format. Part 1 (the server foundation) is now complete: the connection, register and login, tokens, the middleware and the limits.",
     },
   ],
 };
 
 export const LAB_STEP_7: CastwiseSection = {
   id: "lab-step-7",
-  group: "Phase 6: the mini CastWise server",
+  group: "Part 2: the server items",
   level: "core",
   short: "Step 7: the data models (S)",
   heading: "Step 7: the data models and their routes (content, playlists, screens)",
@@ -1574,7 +1574,7 @@ export const LAB_STEP_7: CastwiseSection = {
 
 export const LAB_STEP_8: CastwiseSection = {
   id: "lab-step-8",
-  group: "Phase 6: the mini CastWise server",
+  group: "Part 2: the server items",
   level: "core",
   short: "Step 8: assignments (S)",
   heading: "Step 8: assignments, time windows and ownership (S3)",
@@ -1824,7 +1824,7 @@ export const LAB_STEP_8: CastwiseSection = {
 
 export const LAB_STEP_9: CastwiseSection = {
   id: "lab-step-9",
-  group: "Phase 6: the mini CastWise server",
+  group: "Part 2: the server items",
   level: "core",
   short: "Step 9: pairing codes (S)",
   heading: "Step 9: pairing a screen with a short code (S5)",
@@ -2141,7 +2141,7 @@ export const LAB_STEP_9: CastwiseSection = {
 
 export const LAB_STEP_10: CastwiseSection = {
   id: "lab-step-10",
-  group: "Phase 6: the mini CastWise server",
+  group: "Part 2: the server items",
   level: "core",
   short: "Step 10: the manifest (S)",
   heading: "Step 10: the manifest composer, what a screen plays right now (S6)",
@@ -2366,7 +2366,7 @@ export const LAB_STEP_10: CastwiseSection = {
 
 export const LAB_STEP_11: CastwiseSection = {
   id: "lab-step-11",
-  group: "Phase 6: the mini CastWise server",
+  group: "Part 2: the server items",
   level: "core",
   short: "Step 11: the RSS proxy (S)",
   heading: "Step 11: the RSS proxy and the guard against SSRF (S12)",
@@ -2727,7 +2727,7 @@ export const LAB_STEP_11: CastwiseSection = {
 
 export const LAB_STEP_12: CastwiseSection = {
   id: "lab-step-12",
-  group: "Phase 6: the mini CastWise server",
+  group: "Part 2: the server items",
   level: "core",
   short: "Step 12: password reset (S)",
   heading: "Step 12: a plain password reset, with no email (S9 extra)",
@@ -2984,7 +2984,7 @@ export const LAB_STEP_12: CastwiseSection = {
 
 export const LAB_STEP_13: CastwiseSection = {
   id: "lab-step-13",
-  group: "Phase 6: the mini CastWise server",
+  group: "Part 2: the server items",
   level: "core",
   short: "Step 13: MQTT (S)",
   heading: "Step 13: MQTT, the retained manifest and the heartbeat (S7 and S8)",
@@ -3243,7 +3243,7 @@ export const LAB_STEP_13: CastwiseSection = {
 
 export const LAB_STEP_14: CastwiseSection = {
   id: "lab-step-14",
-  group: "Phase 2: the client foundation",
+  group: "Part 3: the client foundation",
   level: "core",
   short: "Step 14: the app shell (C)",
   heading: "Step 14: the app shell with React Router",
@@ -3498,7 +3498,7 @@ export const LAB_STEP_14: CastwiseSection = {
 
 export const LAB_STEP_15: CastwiseSection = {
   id: "lab-step-15",
-  group: "Phase 2: the client foundation",
+  group: "Part 3: the client foundation",
   level: "core",
   short: "Step 15: the fetch wrapper (C)",
   heading: "Step 15: the fetch wrapper (C8)",
@@ -3741,7 +3741,7 @@ export const LAB_STEP_15: CastwiseSection = {
 
 export const LAB_STEP_16: CastwiseSection = {
   id: "lab-step-16",
-  group: "Phase 2: the client foundation",
+  group: "Part 3: the client foundation",
   level: "core",
   short: "Step 16: toast and checklist (C)",
   heading: "Step 16: the toast provider (C4) and the password checklist (C1)",
@@ -3993,7 +3993,7 @@ export const LAB_STEP_16: CastwiseSection = {
 
 export const LAB_STEP_17: CastwiseSection = {
   id: "lab-step-17",
-  group: "Phase 2: the client foundation",
+  group: "Part 3: the client foundation",
   level: "core",
   short: "Step 17: auth context and routes (C)",
   heading: "Step 17: the auth context and the protected route (C7)",
@@ -4227,7 +4227,7 @@ export const LAB_STEP_17: CastwiseSection = {
 
 export const LAB_STEP_18: CastwiseSection = {
   id: "lab-step-18",
-  group: "Phase 2: the client foundation",
+  group: "Part 3: the client foundation",
   level: "core",
   short: "Step 18: sign-up and sign-in (C)",
   heading: "Step 18: the sign-up and sign-in pages",
@@ -4448,8 +4448,3461 @@ export const LAB_STEP_18: CastwiseSection = {
     {
       type: "note",
       label: "Commit",
-      text: "When everything works, create the branch `feature/client-sign-up-and-sign-in` and commit with the title `Add the sign-up and sign-in pages`, in the `GIT.md` format. The client foundation (phase 2) is complete after this commit.",
+      text: "When everything works, create the branch `feature/client-sign-up-and-sign-in` and commit with the title `Add the sign-up and sign-in pages`, in the `GIT.md` format. Part 3 (the client foundation) is complete after this commit.",
     },
+  ],
+};
+
+export const LAB_STEP_19: CastwiseSection = {
+  id: "lab-step-19",
+  group: "Part 4: continuous integration",
+  level: "core",
+  short: "Step 19: CI and protecting master (S + C)",
+  heading: "Step 19: continuous integration with GitHub Actions, and protecting master",
+  blocks: [
+    { type: "p", text: "**Goal:** a robot that checks your work. A **workflow** on GitHub runs on every pull request and on every push to `master`: it installs the packages, runs the server tests, checks the client with the linter and builds it. Then you **protect `master`**, so nothing can be merged unless that robot says green. You also write the first real test of the project, for the auth middleware of step 5." },
+    { type: "p", text: "**You will learn:** what continuous integration (CI) is; Jest on an ES-module server; the shape of a GitHub Actions workflow (events, jobs, steps, `uses`, `run`); `npm ci` against `npm install`; what a dependency cache really caches; how to read a red run; the status badge; and a branch ruleset that requires a pull request and passing checks." },
+    { type: "p", text: "**Before you start:** steps 1 to 18 work, and everything is committed in your local repository `components-lab`. You need a GitHub account. The server is the one of step 5 (`middleware/auth.js` with `protect` and `requireAdmin`), and the client is the one of steps 14 to 18." },
+    { type: "note", label: "What was checked, and what was not", text: "The tests, the linter, the build and `npm ci` were run on a clean copy of a project built like yours (Node 22, Jest 30.5, Vite 8 with `oxlint`). The workflow file was parsed as YAML and every `with:` key was compared with the real `action.yml` of the two actions. **GitHub itself could not be run from here.** The pages of GitHub's settings are written from GitHub's own documentation, read on 5 December 2026: a button may be named a little differently on your screen." },
+    { type: "h4", text: "Instructions at a glance" },
+    { type: "steps", items: [
+        "Check the repository: `master` is the branch name, the work is committed, and no secret is tracked. Create an empty repository on GitHub and push `master`.",
+        "Server: install Jest and add the `test` script (it needs a flag because the server uses ES modules).",
+        "Write `server/tests/auth.test.js`: eight tests for `protect` and `requireAdmin`. Run `npm test`, then break `requireAdmin` on purpose and watch two tests fail.",
+        "Client: run `npm run lint -- --deny-warnings` and `npm run build`; fix every warning.",
+        "Create `.github/workflows/ci.yml` with two jobs, `server` and `client`.",
+        "Make a branch, push it and open a pull request: both checks must turn green. Run it a second time and find the cache in the log.",
+        "Make the run red on purpose in three ways, read each log, and fix it.",
+        "Add the status badge to `README.md`.",
+        "Protect `master` with a ruleset: a pull request is required, both checks are required, no force push, no deletion.",
+        "Write your notes, and commit.",
+      ] },
+    { type: "h4", text: "Part A: the idea, before the code" },
+    { type: "table", head: [
+        "Question",
+        "The answer used here",
+        "Why",
+      ], rows: [
+        [
+          "What is continuous integration?",
+          "Every change is built and tested automatically on a clean machine, before it joins `master`.",
+          "On your laptop things work because of what is already installed. A clean machine finds the missing file, the missing package and the forgotten test.",
+        ],
+        [
+          "When does the workflow run?",
+          "On a pull request that targets `master`, and on every push to `master`.",
+          "The first one stops a bad change before the merge. The second one checks the merged result. A workflow that ran on every push of every branch would run twice for each pull request.",
+        ],
+        [
+          "Which commit does a pull request test?",
+          "The result of merging your branch into `master` (a temporary merge commit), not only your branch.",
+          "GitHub's rule for the `pull_request` event: `actions/checkout` takes the merge branch `refs/pull/NUMBER/merge`. It catches a change that works alone and breaks after the merge.",
+        ],
+        [
+          "Why two jobs?",
+          "`server` and `client` run at the same time, each on its own machine.",
+          "They do not need each other, so the run is as fast as the slower one. A failure also names the side that broke.",
+        ],
+        [
+          "`npm ci` or `npm install`?",
+          "`npm ci`.",
+          "It installs exactly what `package-lock.json` says, deletes `node_modules` first, and fails if `package.json` and the lock file disagree. `npm install` may change the lock file and hide the problem.",
+        ],
+        [
+          "What does `cache: npm` cache?",
+          "npm's download cache (the global package data), keyed by the hash of `package-lock.json`. **It does not cache `node_modules`.**",
+          "The setup-node README says so. A second run then downloads nothing from the registry, but `npm ci` still builds `node_modules`.",
+        ],
+        [
+          "Where do the test secrets come from?",
+          "The test file sets its own fake `JWT_ACCESS_SECRET`.",
+          "CI needs no secret at all. A real secret in a workflow is a leak waiting to happen: anyone with write access to the repository can read the repository's secrets.",
+        ],
+        [
+          "What is `permissions: contents: read`?",
+          "The automatic `GITHUB_TOKEN` of the run may only read the repository.",
+          "The principle of least privilege (GitHub's guide to secure use of Actions). This workflow never writes anything.",
+        ],
+        [
+          "What are `concurrency` and `timeout-minutes` for?",
+          "A new push to the same branch cancels the older run; a job that hangs is stopped after 10 minutes.",
+          "No waste of free minutes. The default timeout of a job is 360 minutes, which is a long time to wait for a stuck job.",
+        ],
+        [
+          "Why `--deny-warnings` on the linter?",
+          "The linter of the Vite template only prints warnings and ends with exit code 0, even for a `debugger` statement. The flag turns a warning into a failure.",
+          "CI decides by the exit code. A check that cannot fail checks nothing.",
+        ],
+      ] },
+    { type: "h4", text: "Part B: the repository on GitHub" },
+    { type: "steps", items: [
+        "In the `components-lab` folder run `git status`. It must say that the working tree is clean. Run `git branch --show-current`: it must print `master`. If it prints `main`, run `git branch -M master`, or write `main` in the workflow later (any name works if the workflow and the ruleset use the same one).",
+        "Run `git ls-files` and look at the list. **`.env` must not be in it** (only `.env.example`), and neither `node_modules` nor `dist`. A secret that was pushed once is a leaked secret, even if you delete it later.",
+        "On github.com click **New repository**. Name it `components-lab`. Leave **all** the options empty (no README, no `.gitignore`, no licence), because you already have your own files. Choose **Public** or **Private** (read the note in Part I before you decide).",
+        "Back in the terminal run the two commands that GitHub shows for an existing repository: `git remote add origin https://github.com/YOUR-NAME/components-lab.git` and `git push -u origin master`. A remote is a name for the address of the copy on GitHub; `-u` remembers that your local `master` follows `origin/master`.",
+        "Reload the repository page on GitHub: your files are there, and `.env` is not.",
+      ] },
+    { type: "h4", text: "Part C: Jest on the server" },
+    { type: "p", text: "**Why a flag.** Your server uses ES modules (`\"type\": \"module\"`, `import ... from`). Jest can run ES modules, but on Node 22 it must be started with `--experimental-vm-modules`. (The Jest error message names Node 24.9 or newer as a version where Jest loads ES modules natively.) You write the flag into the `test` script, once, and then everybody types only `npm test`. `NODE_OPTIONS=... jest` would fail in the Windows command prompt, so the script calls `node` directly." },
+    { type: "steps", items: [
+        "In `server` run `npm install --save-dev jest`. `--save-dev` records it under `devDependencies`: tools for developers, not for the running server.",
+        "In `server/package.json`, under `scripts`, add `\"test\": \"node --experimental-vm-modules node_modules/jest/bin/jest.js\"`. It starts Jest's own program with Node and the flag.",
+        "Check that Jest finds nothing yet: `npm test` ends with `No tests found, exiting with code 1`. That is expected; it fails because a test run with no tests is almost always a mistake.",
+      ] },
+    { type: "p", text: "**What a unit test of a middleware needs.** `protect(req, res, next)` is only a function. You give it a fake request (an object with `headers`), a fake response, and a fake `next`, call it, and look at how they were used. Jest's `jest.fn()` makes a function that remembers its calls. The fake response must let you write `res.status(401).json(...)`, so `status` has to return the response itself." },
+    { type: "code", label: "server/tests/auth.test.js, the start: fill in the blanks", text: "import { ____ } from \"@jest/globals\";\nimport jwt from \"jsonwebtoken\";\nimport { protect, requireAdmin } from \"../middleware/auth.js\";\n\nconst SECRET = \"test-secret-only-for-tests\";\n\nfunction fakeRes() {\n  const res = {};\n  res.status = jest.fn().mockReturnValue(____);\n  res.json = jest.fn().mockReturnValue(res);\n  return res;\n}\n\nbeforeAll(() => {\n  process.env.____ = SECRET;\n});\n\ntest(\"answers 401 No token when there is no Authorization header\", async () => {\n  const req = { headers: {} };\n  const res = fakeRes();\n  const next = jest.fn();\n\n  await protect(req, res, next);\n\n  expect(res.status).toHaveBeenCalledWith(____);\n  expect(res.json).toHaveBeenCalledWith({ message: \"____\" });\n  expect(next).not.toHaveBeenCalled();\n});" },
+    { type: "list", items: [
+        "**`import { jest } from \"@jest/globals\"`** is required in an ES-module test. In a CommonJS file `jest` is a global; here it is not (the error is in Part J).",
+        "**`mockReturnValue(res)`** makes `res.status(401)` give back `res`, so `.json(...)` can follow.",
+        "**`await protect(...)`**: `protect` is `async` since version B of step 5, so the test must wait for it.",
+        "**`toHaveBeenCalledWith(401)`** checks the argument, **`not.toHaveBeenCalled()`** on `next` proves that the chain stopped.",
+      ] },
+    { type: "p", text: "Now write the other seven tests yourself, in the same shape. Put the first five in a `describe(\"protect ...\")` block and the last three in a `describe(\"requireAdmin\")` block." },
+    { type: "table", head: [
+        "Test",
+        "What you give it",
+        "What must happen",
+      ], rows: [
+        [
+          "1. No header",
+          "`headers: {}`",
+          "status 401, body `{ message: \"No token\" }`, `next` not called",
+        ],
+        [
+          "2. Wrong word",
+          "`authorization: \"Token abc\"`",
+          "401 `No token`",
+        ],
+        [
+          "3. Not a token",
+          "`authorization: \"Bearer abc\"`",
+          "401 `Invalid token`",
+        ],
+        [
+          "4. Another secret",
+          "a token made with `jwt.sign({ id: \"1\", role: \"user\" }, \"another-secret\", { expiresIn: \"30m\" })`",
+          "401 `Invalid token`",
+        ],
+        [
+          "5. Expired",
+          "a token made with your `SECRET` and `{ expiresIn: -10 }` (ten seconds in the past)",
+          "401 `Token expired`",
+        ],
+        [
+          "6. `requireAdmin`, no user",
+          "`requireAdmin({}, res, next)`",
+          "403 `Admin only`, `next` not called",
+        ],
+        [
+          "7. `requireAdmin`, a normal user",
+          "`{ user: { id: \"1\", role: \"user\" } }`",
+          "403, `next` not called",
+        ],
+        [
+          "8. `requireAdmin`, an admin",
+          "`{ user: { id: \"1\", role: \"admin\" } }`",
+          "`next` called once, `res.status` not called",
+        ],
+      ] },
+    { type: "note", label: "What these tests do not cover", text: "A valid token makes `protect` read the user from MongoDB (version B). Without a database that test cannot run, so the eight tests cover only the cases that are refused **before** the database is reached, and `requireAdmin`. A test with a real (in-memory) MongoDB comes later. Know this limit: when someone asks \"what is tested?\", the honest answer names it." },
+    { type: "h4", text: "Part D: run the tests, and prove that they can fail" },
+    { type: "steps", items: [
+        "Run `npm test` in `server`. Expected: `Tests: 8 passed, 8 total`. A line `ExperimentalWarning: VM Modules is an experimental feature` is normal; it comes from the flag.",
+        "**Break the code on purpose.** In `middleware/auth.js`, in `requireAdmin`, change `\"admin\"` to `\"user\"`. Run `npm test` again. Expected: `Tests: 2 failed, 6 passed, 8 total` (the tests 7 and 8 fail).",
+        "Put `\"admin\"` back and run again: 8 passed. A test that has never failed has never been proven to work.",
+      ] },
+    { type: "h4", text: "Part E: the client, lint and build" },
+    { type: "steps", items: [
+        "Open `client/package.json` and read the `lint` script. In the Vite template of December 2026 it is `oxlint`; older templates use ESLint.",
+        "In `client` run `npm run lint -- --deny-warnings`. The `--` tells npm to hand everything after it to the linter. Expected: no output after the two header lines, and exit code 0. (With ESLint the same idea is `eslint . --max-warnings 0`, from ESLint's documentation; it was not run here.)",
+        "If it prints warnings from your steps 14 to 18, fix them now (an unused variable, an unused import). Do not silence the linter.",
+        "Run `npm run build`. Expected: a line ending with `built in ...`.",
+      ] },
+    { type: "p", text: "**Why this matters.** Run the lint command **without** `--deny-warnings`, after adding `debugger;` to a file: it prints a warning and still ends with exit code 0, so a workflow would stay green. With the flag, the same file gives exit code 1. You will see this in CI in Part H." },
+    { type: "h4", text: "Part F: the workflow file" },
+    { type: "steps", items: [
+        "In the root of `components-lab` create the folders `.github` and, inside it, `workflows`. GitHub reads only files in `.github/workflows`, and only with the extension `.yml` or `.yaml`.",
+        "Create `ci.yml` there. **You write it** from the outline below, then read the table that explains every key.",
+        "YAML uses **spaces** for the structure, never tabs, and the indentation is the structure. Two spaces for each level.",
+      ] },
+    { type: "code", label: ".github/workflows/ci.yml, the `server` job: fill in the blanks", text: "name: ____\n\non:\n  ____:\n    branches: [master]\n  ____:\n    branches: [master]\n\npermissions:\n  ____: read\n\nconcurrency:\n  group: ${{ github.workflow }}-${{ github.ref }}\n  cancel-in-progress: ____\n\njobs:\n  server:\n    runs-on: ____\n    timeout-minutes: 10\n    defaults:\n      run:\n        working-directory: ____\n    steps:\n      - uses: actions/checkout@v7\n      - uses: actions/setup-node@v7\n        with:\n          node-version: ____\n          cache: ____\n          cache-dependency-path: server/package-lock.json\n      - run: ____\n      - run: ____" },
+    { type: "table", head: [
+        "Key",
+        "What it does",
+      ], rows: [
+        [
+          "`name`",
+          "The name of the workflow in the Actions tab (`CI`).",
+        ],
+        [
+          "`on`",
+          "The events that start it: `push` and `pull_request`, each limited to `branches: [master]`. For a pull request the branch filter is compared with the **target** branch.",
+        ],
+        [
+          "`permissions`",
+          "What the run's `GITHUB_TOKEN` may do. `contents: read` is enough to check out the code.",
+        ],
+        [
+          "`concurrency`",
+          "Runs in the same group wait or are replaced. The group is the workflow name plus the branch. `cancel-in-progress: true` stops the older run when a new push arrives.",
+        ],
+        [
+          "`jobs.server`",
+          "A job: a list of steps on one fresh machine. The name `server` is what you will pick later in the ruleset.",
+        ],
+        [
+          "`runs-on`",
+          "The kind of machine: `ubuntu-latest` is a GitHub-hosted Linux machine.",
+        ],
+        [
+          "`defaults.run.working-directory`",
+          "Every `run` step starts in `server`. It does not apply to `uses` steps, which is why `cache-dependency-path` writes the whole path from the repository root.",
+        ],
+        [
+          "`actions/checkout@v7`",
+          "Downloads your repository onto the machine. Without it the machine is empty.",
+        ],
+        [
+          "`actions/setup-node@v7`",
+          "Installs Node 22 (the newest 22.x) and, with `cache: npm`, restores and saves npm's download cache, with a key made from the hash of `server/package-lock.json`.",
+        ],
+        [
+          "`run: npm ci`",
+          "A shell command. Each `run` is one step; the first one that ends with a non-zero exit code makes the job red and skips the rest.",
+        ],
+      ] },
+    { type: "p", text: "The `client` job has the same shape. The differences:" },
+    { type: "table", head: [
+        "Part",
+        "In the `client` job",
+      ], rows: [
+        [
+          "Working directory",
+          "`client`, and `cache-dependency-path: client/package-lock.json`",
+        ],
+        [
+          "Steps after the install",
+          "`npm run lint -- --deny-warnings`, then `npm run build`. There is no test step (the client has no tests).",
+        ],
+      ] },
+    { type: "note", label: "Pinning versions", text: "`@v7` follows the newest 7.x release of the action. GitHub's guide to secure use of Actions recommends pinning an action to a full-length commit SHA, because a tag can be moved. That is a good next step for a real project; here the tags keep the file readable." },
+    { type: "note", label: "Check it before you push", text: "Read your file once as a stranger: are there tabs, is every `steps` item a `-`, does every job have `runs-on`? A YAML mistake does not start a run at all, and the Actions tab then shows an error with the file name and the line. You can also use an online YAML checker, but never paste a file that holds secrets (this one has none)." },
+    { type: "h4", text: "Part G: push a branch and watch it run" },
+    { type: "steps", items: [
+        "Create the branch: `git switch -c feature/ci-with-github-actions`. Then `git add .`, and look at `git status` before you commit: the test file, the `package.json` and `package-lock.json` of the server, and the workflow must be there.",
+        "Commit (the text is at the end of the page) and run `git push -u origin feature/ci-with-github-actions`.",
+        "On GitHub a yellow banner offers **Compare & pull request**. Click it, check that the base branch is `master`, and click **Create pull request**.",
+        "The box near the bottom of the pull request lists the checks, named after the workflow, the job and the event (for example `CI / server (pull_request)`), first with an orange dot, then with green ticks. Click **Details** on one of them to open the log: each step is a line that you can open.",
+        "**Do not merge yet.** First do Part H.",
+      ] },
+    { type: "p", text: "**The cache.** The first run has no cache: in the log of the step `Run actions/setup-node@v7` you will read `npm cache is not found`, and the cache is saved at the end of the job. Push any small change to the branch to start a second run: now the same step prints `Cache restored from key: node-cache-Linux-x64-npm-` and a long hash. The key contains the hash of `package-lock.json`, so a new package gives a new key." },
+    { type: "h4", text: "Part H: make it red on purpose" },
+    { type: "p", text: "You do not trust a smoke alarm that you have never heard. Do these one at a time on the branch, push, and read the log of the red step. Then undo the change and push again until both checks are green." },
+    { type: "table", head: [
+        "What you do",
+        "Expected result",
+      ], rows: [
+        [
+          "Add the line `debugger;` at the end of `client/src/pages/Home.jsx`",
+          "`client` turns red at the step `npm run lint -- --deny-warnings`. The log shows a warning from the rule `eslint(no-debugger)` (a debugger statement is not allowed) with the file and the line. `server` stays green.",
+        ],
+        [
+          "In `server/tests/auth.test.js` change an expected message, for example `\"No token\"` to `\"Nothing\"` in test 1",
+          "`server` turns red at `npm test`. Jest prints what it expected and what it received. `client` stays green.",
+        ],
+        [
+          "Rename `server/package-lock.json` to `server/package-lock.old`",
+          "`server` turns red early, at the step `Run actions/setup-node@v7`, with a message that starts `Dependencies lock file is not found`. This is a missing file, not a failing test.",
+        ],
+        [
+          "Undo all three and push",
+          "Both checks green again",
+        ],
+      ] },
+    { type: "h4", text: "Part I: protect master" },
+    { type: "p", text: "A green check that nobody has to respect is only advice. A **branch ruleset** makes GitHub enforce it. Read this note first:" },
+    { type: "note", label: "Free accounts and private repositories", text: "GitHub's documentation says that branch protection and rulesets are available in **public** repositories on a free plan, and in public and private repositories on the paid plans (Pro, Team, Enterprise). If your `components-lab` is **private** on a free plan, the settings page will not let you enforce the rules. Then either make the repository public (it holds no secret, if you checked `git ls-files` in Part B) or skip this part and say so in your notes. Do not pay for it." },
+    { type: "steps", items: [
+        "A required check can only be chosen **after it has run once** in the repository (and it must have passed within the last seven days), so do Part G first.",
+        "Open the repository on GitHub. Click **Settings**. In the left sidebar, under \"Code, planning, and automation\", click **Rulesets** (and **Rulesets** again if a sub-menu opens). Click **New ruleset**, then **New branch ruleset**.",
+        "**Ruleset name:** `protect-master`. **Enforcement status:** `Active` (it is `Disabled` by default).",
+        "**Bypass list:** leave it empty, so that the rules apply to you as well. A rule that the owner can skip by habit protects nothing.",
+        "**Target branches:** click **Add a target**, then choose the option that includes the **default branch** (yours is `master`).",
+        "**Branch rules:** tick **Restrict deletions**, **Block force pushes**, **Require a pull request before merging** (leave the required approvals at 0: you are the only person who can review, and you cannot approve your own pull request) and **Require status checks to pass before merging**.",
+        "Under the status checks click **Add checks** and pick `server` and `client`. The name of a check from a workflow is the **job name**, and the event type is not part of it. If the list is empty, the workflow has not run in the last seven days, or it has not run at all.",
+        "Leave **Require branches to be up to date before merging** off for now. (When it is on, every pull request must be updated with the newest `master` and tested again, which suits a team, not one person.)",
+        "Click **Create**.",
+      ] },
+    { type: "table", head: [
+        "What you do",
+        "Expected result",
+      ], rows: [
+        [
+          "Open the pull request of Part G while a check is red",
+          "The merge button is disabled, and the box says that the required checks have not passed",
+        ],
+        [
+          "When both checks are green",
+          "The merge button is active. Merge the pull request (**Create a merge commit** is fine)",
+        ],
+        [
+          "After the merge, on your laptop: `git switch master` and `git pull`",
+          "Your local `master` now has the workflow and the tests",
+        ],
+        [
+          "Make a small change on `master`, commit it, and run `git push origin master`",
+          "The push is **rejected** with a message that names a repository rule. A change must go through a pull request",
+        ],
+        [
+          "`git push --force origin master`",
+          "Rejected as well (force pushes are blocked)",
+        ],
+        [
+          "Undo your test commit: `git reset --hard origin/master`",
+          "Local `master` equals the one on GitHub again. Use this command only here: it throws away local commits that are not on GitHub",
+        ],
+      ] },
+    { type: "note", label: "A job that is skipped passes", text: "GitHub's documentation says that a job that is **skipped** reports `Success` and does not block a pull request, even when it is a required check. A required check that never reports at all (for example, because the workflow did not start) leaves the pull request waiting with the status `Expected`. So a workflow that is required must always start: do not give it path filters without thinking." },
+    { type: "h4", text: "Part J: the status badge" },
+    { type: "steps", items: [
+        "Open `README.md` and add one line near the top: `![CI](https://github.com/YOUR-NAME/components-lab/actions/workflows/ci.yml/badge.svg)`. The address is `OWNER/REPOSITORY/actions/workflows/FILE-NAME/badge.svg`.",
+        "Commit and push it on a new branch, open a pull request, and wait for the checks (the ruleset now needs this).",
+        "After the merge, the README on GitHub shows the badge: `passing` in green, or `failing` in red. For a private repository the badge is not available to an external site, as GitHub's documentation warns.",
+      ] },
+    { type: "h4", text: "Done when" },
+    { type: "list", items: [
+        "`npm test` in `server` prints `Tests: 8 passed, 8 total`, and breaking `requireAdmin` on purpose makes two tests fail.",
+        "`npm run lint -- --deny-warnings` and `npm run build` pass in `client`.",
+        "A pull request shows two green checks, `server` and `client`, and the second run restores the cache.",
+        "You have seen each of the three red cases and read its log.",
+        "`master` cannot be changed except through a pull request with both checks green (or you wrote down why your plan cannot enforce it).",
+        "The badge shows in the README.",
+      ] },
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    { type: "table", head: [
+        "What you see",
+        "Cause",
+        "Fix",
+      ], rows: [
+        [
+          "`Must use import to load ES Module: ...auth.test.js` and `The file contains ESM syntax (import/export) that could not be executed as CommonJS` when you run `npx jest`",
+          "Jest was started without the ES-module flag",
+          "Run `npm test`, and check the `test` script: `node --experimental-vm-modules node_modules/jest/bin/jest.js`.",
+        ],
+        [
+          "`ReferenceError: jest is not defined`",
+          "In an ES-module test `jest` is not a global",
+          "Add `import { jest } from \"@jest/globals\";` as the first line.",
+        ],
+        [
+          "`thrown: \"Exceeded timeout of 5000 ms for a test.\"`",
+          "The test gave `protect` a **valid** token, so it waited for MongoDB, and there is none in the test",
+          "Test only what is refused before the database, or use an in-memory database later. Do not raise the timeout to hide it.",
+        ],
+        [
+          "`No tests found, exiting with code 1`",
+          "Jest found no file named `*.test.js` (or `*.spec.js`), or you ran it in the wrong folder",
+          "Name the file `auth.test.js` and run `npm test` in `server`.",
+        ],
+        [
+          "A test passes on your laptop but fails in CI: it expected `Token expired` and got `Invalid token`",
+          "`JWT_ACCESS_SECRET` is undefined on the runner (your laptop got it from `.env`, which is not in Git). `jwt.verify` then throws `secret or public key must be provided`, and `protect` answers `Invalid token`",
+          "Set the fake secret inside the test (`beforeAll`), as in Part C.",
+        ],
+        [
+          "`npm ci` fails with code `EUSAGE`: the npm ci command can only install with an existing package-lock.json or npm-shrinkwrap.json",
+          "`package-lock.json` is not committed (often because it is in `.gitignore`), or the step ran in a folder that has none",
+          "Run `npm install` once, commit `package-lock.json`, and push. If the file is committed, check the working directory (next row).",
+        ],
+        [
+          "`npm ci` fails with code `EUSAGE`: npm ci can only install packages when your package.json and package-lock.json or npm-shrinkwrap.json are in sync, followed by a line such as `Missing: left-pad@1.3.0 from lock file`",
+          "You edited `package.json` (or installed with another npm) and did not commit the updated lock file",
+          "Run `npm install` locally, commit both files.",
+        ],
+        [
+          "`npm test` fails with code `ENOENT` and `Could not read package.json`, or `npm ci` finds no lock file although you committed it",
+          "A `run` step started in the repository root instead of in `server` or `client`",
+          "Add `defaults.run.working-directory` to the job, and check its spelling and the folder name.",
+        ],
+        [
+          "`Dependencies lock file is not found in ...` in the step `actions/setup-node`",
+          "`cache-dependency-path` points to a file that does not exist (a typo, or the lock file is not committed)",
+          "Write the path from the repository root: `server/package-lock.json`.",
+        ],
+        [
+          "The Actions tab shows an error about the workflow file, and no run starts",
+          "A YAML mistake: a tab, a wrong indent, a missing `-` or a missing `:`",
+          "Open the line that the message names. A YAML parser says `Tabs are not allowed as indentation` for a tab; use two spaces.",
+        ],
+        [
+          "The workflow never starts on your pull request",
+          "The `branches` filter does not match the **target** branch (`main` against `master`), or the file is not in `.github/workflows`",
+          "Compare `branches: [master]` with the base branch of the pull request.",
+        ],
+        [
+          "Lint prints a warning, but the check is green",
+          "The linter ends with exit code 0 for warnings",
+          "Use `npm run lint -- --deny-warnings` (Part E).",
+        ],
+        [
+          "The ruleset shows no checks to choose",
+          "The workflow has not run in the last seven days, or never on this repository",
+          "Open a pull request, let the workflow run once, and reload the ruleset page.",
+        ],
+        [
+          "A pull request waits for `server` with the status `Expected`",
+          "The required check never reported (the workflow did not start, for example because of a path filter or a wrong branch name)",
+          "Make the workflow start on every pull request to `master`, and push a commit.",
+        ],
+        [
+          "The ruleset page says that the rules cannot be enforced",
+          "A private repository on a free plan",
+          "Make the repository public, or leave this part out and say so in your notes.",
+        ],
+      ] },
+    { type: "list", items: [
+        "**Search tip:** `github actions setup-node cache-dependency-path monorepo`, `jest ESM experimental-vm-modules`, `npm ci vs npm install`, `github rulesets required status checks`, and the **first line** of the red step in the log. Official documentation first (`docs.github.com`, `jestjs.io`); check the date of a Stack Overflow answer, because the GitHub screens change often.",
+      ] },
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    { type: "reveal", summary: "What is continuous integration, in two sentences?", blocks: [
+        { type: "p", text: "Every change is built and tested automatically on a clean machine, before it is merged. A failure tells you at once which change broke the build, while the change is still small." },
+      ] },
+    { type: "reveal", summary: "`npm ci` against `npm install`: when do you use which?", blocks: [
+        { type: "p", text: "`npm install` on your laptop, when you add or update a package: it can change `package-lock.json`. `npm ci` in CI and in builds: it deletes `node_modules`, installs exactly what the lock file says, and fails when `package.json` and the lock file disagree, so the result is repeatable." },
+      ] },
+    { type: "reveal", summary: "`cache: npm` is on. What is cached, and what is still done in every run?", blocks: [
+        { type: "p", text: "npm's global download cache is saved and restored, with a key made from the hash of the lock file. `node_modules` is not cached, so `npm ci` still runs every time, but it takes the packages from the cache instead of the internet." },
+      ] },
+    { type: "reveal", summary: "Why does the test file set its own `JWT_ACCESS_SECRET`, and why must a real secret never be used in a test?", blocks: [
+        { type: "p", text: "The test must pass on any machine, including a clean runner that has no `.env`. A real secret in a workflow or a test file can be read by everyone who can read the repository or its logs, so tests use a fake value that protects nothing." },
+      ] },
+    { type: "reveal", summary: "The linter prints a warning and the check is green. What is wrong, and how do you fix it?", blocks: [
+        { type: "p", text: "A command decides the result of a step only by its exit code, and this linter ends with 0 for warnings. Add `--deny-warnings` (or `--max-warnings 0` for ESLint) so that a warning ends with a non-zero code." },
+      ] },
+    { type: "reveal", summary: "Why is a required check chosen by the job name, and what happens if the workflow never starts?", blocks: [
+        { type: "p", text: "The ruleset matches the name of the check that the job reports. If the workflow does not start (a wrong branch filter, a path filter), no check is reported, the pull request waits with `Expected`, and nobody can merge. A job that is skipped, by contrast, counts as passed." },
+      ] },
+    { type: "h4", text: "Your notes for Step 19" },
+    NOTES_TABLE([
+        ["1. What", "One sentence each: CI, a workflow, a job, a step, `npm ci`, a cache key, a status check, a ruleset."],
+        ["2. Why", "Why two jobs; why `pull_request` and `push`; why `--deny-warnings`; why the test sets its own secret; why `master` is protected even when you are the only developer."],
+        ["3. Code from memory", "Close this page and write `ci.yml` (both jobs) and one test of `protect` from a blank file. Compare."],
+        ["4. A mistake", "The red run you caused or met, the line of the log that showed the cause, and the fix."],
+        ["5. Example", "The checks of one pull request in order, with the time of the first run and of the second run, and what the cache line said."],
+      ]),
+    { type: "say", text: "I added continuous integration with GitHub Actions. Every pull request and every push to the main branch runs two jobs on a clean machine: the server tests with Jest and the client lint and build. Installs use `npm ci` with npm's download cache, the workflow has read-only permissions, and the linter fails on warnings. The main branch is protected by a ruleset that requires a pull request and both checks, so nothing is merged unless it is green." },
+    { type: "note", label: "Commit", text: "When everything works, the branch is `feature/ci-with-github-actions` and the commit title is `Add continuous integration with GitHub Actions`, in the `GIT.md` format (one bullet for the Jest setup and the first tests, one for the workflow). The README badge goes in its own small branch (Part J). Part 4 (continuous integration) is complete after the ruleset." },
+  ],
+};
+
+export const LAB_STEP_20: CastwiseSection = {
+  id: "lab-step-20",
+  group: "Part 5: the first deployment",
+  level: "core",
+  short: "Step 20: the Docker image (S)",
+  heading: "Step 20: the Docker image of the server (S14, part 1)",
+  blocks: [
+    { type: "p", text: "**Goal:** pack the server into a **Docker image**: one file that holds Node 22, your code and its production packages, and starts the same way on your laptop, on a GitHub runner and on Render. You write a `Dockerfile` and a `.dockerignore`, build the image, run it as a container, and check that it answers `GET /api/health`. This is part 1 of S14; part 2 (building and publishing the image from GitHub Actions) comes in the delivery steps." },
+    { type: "p", text: "**You will learn:** the difference between an image and a container; the instructions `FROM`, `WORKDIR`, `COPY`, `RUN`, `ENV`, `EXPOSE`, `USER` and `CMD`; why the order of the lines decides how fast a rebuild is; what `.dockerignore` protects; how settings and secrets reach a container (at run time, never inside the image); why `localhost` means something else inside a container; and why a server should not run as root." },
+    { type: "p", text: "**Before you start:** steps 1 to 19 work, and the server starts with `npm run dev` and reads its settings from `server/.env`. Your `.env` has `PORT`, `MONGODB_URI`, the two token secrets, `CLIENT_URL` and, from step 13, `MQTT_URL` and `MQTT_PREFIX`. Stop `npm run dev` before you run the container: both would want port 4000." },
+    { type: "note", label: "What was checked, and what was not", text: "**Docker is not installed on the machine where this page was written, so no `docker build` or `docker run` was executed.** What was run: the steps of the Dockerfile done by hand in a clean folder (copy `package*.json`, `npm ci --omit=dev`, copy the code without `node_modules`, `.env` and `tests`, start with `NODE_ENV=production` and the settings as real environment variables). Production install left out Jest; the server started and answered `/api/health`; and Edge accepted and returned a `Secure` cookie on `http://localhost` and on `http://127.0.0.1`. Every Docker instruction and option was read in Docker's documentation (the Dockerfile reference, the `docker run` and `docker stop` references, the build context page, the Windows install page) and in the Node image's best-practice guide, on 5 December 2026. **The messages in the error table are the ones those documents show or the ones Docker is well known to print; the wording can differ by version.**" },
+    { type: "h4", text: "Instructions at a glance" },
+    { type: "steps", items: [
+        "Install Docker Desktop, start it, and check `docker --version` and `docker run --rm hello-world`.",
+        "Create `server/.dockerignore` (four lines).",
+        "Create `server/Dockerfile` from the skeleton.",
+        "Build the image: `docker build -t components-lab-server ./server`.",
+        "Run it as a container with your `.env`, and test `/api/health` and a sign-in through the client.",
+        "Look inside the container: the user, the files, the packages.",
+        "Change one file, rebuild, and see which steps are reused (the layer cache).",
+        "Stop the container and measure how long it takes, with and without `--init`.",
+        "Optional: let GitHub Actions build the image on every pull request.",
+        "Write your notes, and commit.",
+      ] },
+    { type: "h4", text: "Part A: the idea, before the code" },
+    { type: "table", head: [
+        "Question",
+        "The answer used here",
+        "Why",
+      ], rows: [
+        [
+          "Image or container?",
+          "An **image** is a stored, read-only package (a file system plus the command to start). A **container** is one running copy of an image.",
+          "Like a class and an object, or a recipe and a meal. You build an image once and can start many containers from it.",
+        ],
+        [
+          "What does a Dockerfile do?",
+          "It is the recipe: a list of instructions that `docker build` runs to make the image. Each instruction makes a **layer**.",
+          "Layers are stored and reused. If a layer and everything above it is unchanged, Docker does not run it again.",
+        ],
+        [
+          "Why put the server in an image?",
+          "The same Node 22 and the same packages run on your laptop, in CI and on Render.",
+          "\"It works on my machine\" stops being an argument. Part 2 of S14 builds the image once and promotes the same image to production.",
+        ],
+        [
+          "What is **not** inside?",
+          "MongoDB (it stays on Atlas), the MQTT broker, and the client (a static site later). Also no `.env`, and no secret.",
+          "One image, one job: the Express server. A secret that is baked into an image can be read by anyone who gets the image.",
+        ],
+        [
+          "How do settings reach the container?",
+          "At run time: `--env-file server/.env` (or `-e NAME=value`).",
+          "The same image then runs with different settings in development, staging and production.",
+        ],
+        [
+          "Why `node:22-alpine`?",
+          "A small Linux image with Node 22 (Docker Hub lists about 61 MB to download on 5 December 2026). Alpine uses a different C library from most Linux systems, so a package with native code can need extras.",
+          "Your packages are pure JavaScript (`bcryptjs` was chosen in step 3 for this reason), so Alpine is safe here.",
+        ],
+        [
+          "Why copy `package*.json` first?",
+          "`npm ci` is slow and only needs the two package files. If they did not change, Docker reuses that layer and skips the install.",
+          "A change in `index.js` should rebuild in seconds, not download every package again.",
+        ],
+        [
+          "`NODE_ENV=production`: what changes?",
+          "npm leaves out the development packages (here: Jest), and **your code** changes: the refresh cookie gets `secure: true` (step 4), and the `DEV_FEED_HOST` exception is ignored (step 11).",
+          "That is what runs on Render, so you test it now. In Edge a `Secure` cookie is stored and sent on `http://localhost` and `http://127.0.0.1`, so sign-in still works locally. Only Edge was tried.",
+        ],
+        [
+          "Why not run as root?",
+          "The Node image has a user called `node`; the last lines of the Dockerfile switch to it with `USER node`.",
+          "If someone breaks into the server, they own a user that can do little, not the whole container. This is the \"least privilege\" idea again.",
+        ],
+        [
+          "`EXPOSE` or `-p`?",
+          "`EXPOSE 4000` is only a note for readers. `-p 4000:4000` really publishes the port.",
+          "The Dockerfile reference says that `EXPOSE` does not publish the port; the port of the container is reachable from your laptop only when you publish it.",
+        ],
+      ] },
+    { type: "h4", text: "Part B: install Docker Desktop" },
+    { type: "steps", items: [
+        "Download Docker Desktop for Windows from Docker's installation page (search `docker desktop install windows`; use the page on `docs.docker.com`). The page says that **Windows Home** runs Linux containers only, which is what you need, and that the default backend is **WSL 2**, so the installer may ask you to turn that Windows feature on and to restart.",
+        "The page also says that commercial use in a larger company (more than 250 employees or more than 10 million US dollars of yearly revenue) needs a paid plan. Learning on your own laptop is not that case. Read the terms on the download page yourself before you accept them.",
+        "Start Docker Desktop and wait until it says that the engine is running. It keeps a Linux virtual machine in memory, so it uses RAM: close it when you do not need it.",
+        "Open a **new** terminal (a terminal that was open during the installation does not know the new command) and run `docker --version`. Then `docker run --rm hello-world`: it downloads a tiny image, prints a greeting and removes the container (`--rm`).",
+      ] },
+    { type: "note", label: "If your laptop cannot run Docker", text: "Do the instructions in Parts C and D (the files are the same), skip Parts E to H, and do the optional Part I: GitHub builds the image for you. You then prove that the Dockerfile builds, but you do not see the container run." },
+    { type: "h4", text: "Part C: the .dockerignore file" },
+    { type: "p", text: "When you run `docker build ./server`, the folder `server` is the **build context**: Docker sends it to the builder, and `COPY` can only use files from it. A file named `.dockerignore` in the root of the context lists what to leave out (Docker's page on the build context shows the same format: one pattern for each line). Create `server/.dockerignore` with four lines:" },
+    { type: "table", head: [
+        "Line",
+        "Why",
+      ], rows: [
+        [
+          "`node_modules`",
+          "Your folder holds the packages that were installed on **Windows**. The image installs its own on Linux with `npm ci`. Without this line, `COPY . .` would copy your folder over the clean one, and the build context would be hundreds of megabytes.",
+        ],
+        [
+          "`.env`",
+          "Your real secrets. A file that is copied into an image stays in it, even if a later line deletes it. This is the most important line.",
+        ],
+        [
+          "`tests`",
+          "The production image does not run tests, and Jest is not installed in it.",
+        ],
+        [
+          "`*.log`",
+          "Log files from your machine have no place in an image.",
+        ],
+      ] },
+    { type: "note", label: "`.env.example` is harmless", text: "It holds only names and sample values, so it does not need to be ignored. Check with `git ls-files` that `.env` is not tracked, as in step 19; the ignore file for Docker and the ignore file for Git are two separate files with two separate jobs." },
+    { type: "h4", text: "Part D: the Dockerfile" },
+    { type: "steps", items: [
+        "Create `server/Dockerfile` (no extension, a capital D).",
+        "**You write it** from the skeleton, then read the table that explains each line.",
+        "Every instruction word is written in capitals by convention. Lines that begin with `#` are comments.",
+      ] },
+    { type: "code", label: "server/Dockerfile: fill in the blanks", text: "FROM ____\n\nWORKDIR /app\n\nCOPY package*.json ./\nRUN ____ ci --omit=dev\n\nCOPY . .\n\nENV NODE_ENV=____\nEXPOSE ____\nUSER ____\n\nCMD [\"____\", \"index.js\"]" },
+    { type: "table", head: [
+        "Line",
+        "What it does",
+        "Why this way",
+      ], rows: [
+        [
+          "`FROM node:22-alpine`",
+          "The base: an image that already has Linux and Node 22. Every image starts `FROM` another.",
+          "A tag is a label that can move. `22-alpine` follows the newest Node 22 patch release, and a build next month may use a newer one.",
+        ],
+        [
+          "`WORKDIR /app`",
+          "Sets the folder for the lines that follow, and creates it if needed. The commands `COPY`, `RUN` and `CMD` all start there.",
+          "No `cd` in a Dockerfile: `WORKDIR` is the way.",
+        ],
+        [
+          "`COPY package*.json ./`",
+          "Copies `package.json` and `package-lock.json` (the `*` matches both) into `/app`.",
+          "First, and alone, so that the install layer below stays valid until the packages change.",
+        ],
+        [
+          "`RUN npm ci --omit=dev`",
+          "Runs a command while the image is built, and keeps the result as a layer. `npm ci` installs exactly what the lock file says; `--omit=dev` skips `devDependencies`.",
+          "A smaller image and fewer packages to be attacked. Running `npm ci` with `NODE_ENV=production` set does the same: that was run in a clean folder.",
+        ],
+        [
+          "`COPY . .`",
+          "Copies the rest of the build context (minus `.dockerignore`) into `/app`.",
+          "After the install, because your code changes far more often than your packages.",
+        ],
+        [
+          "`ENV NODE_ENV=production`",
+          "Sets an environment variable in the image, for the build steps after it and for the running container.",
+          "Express and many packages switch to their production behaviour with this value. You can still override it with `-e` at run time.",
+        ],
+        [
+          "`EXPOSE 4000`",
+          "Documents the port the server listens on.",
+          "Does not publish it (Part A). It must match `PORT` in your `.env`.",
+        ],
+        [
+          "`USER node`",
+          "Every instruction after this line, and the running server, use the user `node` instead of root.",
+          "The Node images already contain this user. Put it **after** the install, because installing needs more rights.",
+        ],
+        [
+          "`CMD [\"node\", \"index.js\"]`",
+          "The command that starts the container. It does **not** run at build time.",
+          "The exec form (a list in brackets) starts `node` itself, with no shell around it, so signals such as the stop signal reach Node directly. Note: no `--env-file` here, because the settings come from the outside.",
+        ],
+      ] },
+    { type: "p", text: "**One layer for each line.** Read the file from the top: the lines that change rarely come first, and the lines that change often come last. That order is the whole trick of a fast rebuild." },
+    { type: "h4", text: "Part E: build and run" },
+    { type: "steps", items: [
+        "From the root of `components-lab`, run `docker build -t components-lab-server ./server`. `-t` gives the image a name (a tag). `./server` is the build context, and Docker looks for `Dockerfile` in it. The first build downloads the base image and takes a few minutes. It must end without the word `ERROR`.",
+        "Run `docker images`. The list shows `components-lab-server` and its size.",
+        "Stop `npm run dev` if it still runs. Then run `docker run --rm -p 4000:4000 --env-file server/.env --name lab-server components-lab-server`. `--rm` removes the container when it stops; `-p 4000:4000` means port 4000 of your laptop goes to port 4000 of the container (`laptop:container`); `--env-file` reads your `.env`; `--name` gives the container a name that you can use in other commands.",
+        "The terminal shows the output of the server: `MongoDB connected` and `Server running on port 4000`. Because step 13 started a broker connection, you may also see **MQTT connection errors**. They are expected (see below), and the server keeps running.",
+        "Open a second terminal. In Git Bash run `curl -i http://localhost:4000/api/health`. Expected: `200` and `{\"status\":\"ok\"}`.",
+        "In another terminal run the client (`npm run dev` in `client`) and sign in. The Vite proxy still points to port 4000, which is now the container. You are using the packed server.",
+      ] },
+    { type: "list", items: [
+        "**The format of the env file.** `NAME=value` on each line; a line that begins with `#` is a comment; a `#` anywhere else belongs to the value. Keep the rule you already know: no quotes and no spaces around `=`.",
+        "**Why MQTT fails in the container.** Inside a container, `localhost` is the container itself, not your laptop. `MQTT_URL=mqtt://localhost:1883` finds no broker there. `host.docker.internal` is the name that Docker Desktop gives to your laptop. But your Mosquitto (step 13) accepts only local connections by default, so it would refuse that connection too. For this step you do not need MQTT: the server starts and works without it.",
+        "**Why `MongoDB connected` works.** Atlas is on the internet. The traffic of a container on Docker Desktop leaves through your laptop's connection, so Atlas sees the same address that you added to Network Access in step 2. If your address changed, you get the same \"IP that isn't whitelisted\" error as in step 2.",
+        "**Leave the container with `Ctrl + C`** only after you read Part H, or from another terminal with `docker stop lab-server`.",
+      ] },
+    { type: "table", head: [
+        "What you do",
+        "Expected result",
+      ], rows: [
+        [
+          "`docker build -t components-lab-server ./server`",
+          "Ends with no `ERROR`. `docker images` lists the image",
+        ],
+        [
+          "`docker ps` while the container runs",
+          "One line: the name `lab-server`, the image and the ports `0.0.0.0:4000->4000/tcp`",
+        ],
+        [
+          "`curl -i http://localhost:4000/api/health`",
+          "200 `{\"status\":\"ok\"}`",
+        ],
+        [
+          "`docker logs lab-server`",
+          "The same lines as in the first terminal",
+        ],
+        [
+          "Sign up and sign in through the client",
+          "Works as before. The refresh cookie is now `Secure` (look in DevTools, Application, Cookies): the sign-in survives a reload",
+        ],
+        [
+          "Run it without `--env-file`",
+          "The server stops at start with `The uri parameter to openUri() must be a string, got \"undefined\"` (step 2): the image holds no settings",
+        ],
+        [
+          "Run it with `-e PORT=5000 -p 5000:5000` (and the env file)",
+          "Look at the first line of the log (`Server running on port ...`) and write down which value won, the `-e` or the one in the file",
+        ],
+      ] },
+    { type: "h4", text: "Part F: look inside" },
+    { type: "p", text: "Open a shell in a fresh container from the same image (a command after the image name replaces `CMD`). In **PowerShell** or Windows Terminal, not Git Bash, because Git Bash can fail with a message about the input device not being a TTY: `docker run --rm -it components-lab-server sh`." },
+    { type: "table", head: [
+        "Type inside",
+        "Expected",
+      ], rows: [
+        [
+          "`whoami`",
+          "`node` (not `root`)",
+        ],
+        [
+          "`node -v`",
+          "A `v22` version",
+        ],
+        [
+          "`ls -a`",
+          "`index.js`, `package.json`, `package-lock.json`, `node_modules` and your folders. **No `.env`**, and no `tests` folder",
+        ],
+        [
+          "`ls node_modules`",
+          "Express, Mongoose and the others. `ls node_modules | grep jest` prints nothing",
+        ],
+        [
+          "`echo $NODE_ENV`",
+          "`production`",
+        ],
+        [
+          "`exit`",
+          "Back to your own terminal; `--rm` removes the container",
+        ],
+      ] },
+    { type: "p", text: "If `.env` is there, your `.dockerignore` is wrong (a typo, or the file is in the wrong folder: it must sit in `server`, next to the `Dockerfile`). Fix it, rebuild, and think about who could have received that image." },
+    { type: "h4", text: "Part G: the layer cache" },
+    { type: "steps", items: [
+        "Run the same build again with no change: `docker build -t components-lab-server ./server`. It finishes in seconds, and the steps are marked as cached (`CACHED`).",
+        "Add a comment line to `index.js` and build again. Only the lines from `COPY . .` down are done again. The `npm ci` step is `CACHED`.",
+        "Add a package: in `server` run `npm install --save-dev prettier`, then build again. The `package*.json` changed, so the install step runs. (A development package is skipped by `--omit=dev`, but the layer still has to be rebuilt, because its input changed.)",
+        "Remove it again (`npm uninstall prettier`) so that your `package.json` is as before.",
+      ] },
+    { type: "note", label: "Why the order matters", text: "A changed layer invalidates every layer **after** it. With `COPY . .` before `npm ci`, every edit of your code would reinstall every package." },
+    { type: "h4", text: "Part H: stop it cleanly" },
+    { type: "p", text: "Docker's reference says that `docker stop` sends the main process the signal `SIGTERM`, and after a grace period `SIGKILL`. The Node image's best-practice guide says that Node.js was not designed to run as process number 1, which is what it is in a container, so it may not react to signals such as `Ctrl + C`; `docker run --init` adds a small init process (tini) that forwards the signals. Measure it yourself:" },
+    { type: "steps", items: [
+        "Start the container as in Part E. In PowerShell, in another terminal, run `Measure-Command { docker stop lab-server }` and write down the seconds.",
+        "Start it again, now with `--init` added: `docker run --rm --init -p 4000:4000 --env-file server/.env --name lab-server components-lab-server`. Stop it the same way and write down the seconds.",
+        "Compare the two numbers in your notes. If both are short, say so: the behaviour can depend on the Docker version, and your own measurement is the evidence you can quote.",
+      ] },
+    { type: "p", text: "You can also make the server itself react to the stop signal (`process.on(\"SIGTERM\", ...)` closes the server and the database connection). That is a good habit for a real service. It is not part of this step." },
+    { type: "h4", text: "Part I (optional): let GitHub build the image" },
+    { type: "p", text: "If you cannot run Docker, or you want the build checked on every pull request, add a third job to `.github/workflows/ci.yml`, beside `server` and `client`. It uses only commands you already know: check out the code, then `docker build -t components-lab-server ./server`. It builds the image on GitHub's machine, and it fails if the Dockerfile has a mistake. **This job was not run here**: GitHub's hosted Ubuntu machines are documented to have Docker installed, but treat the first run as your own test." },
+    { type: "code", label: ".github/workflows/ci.yml: the new job (fill in the blanks)", text: "  docker:\n    runs-on: ubuntu-latest\n    timeout-minutes: 10\n    steps:\n      - uses: actions/checkout@v7\n      - run: ____ build -t components-lab-server ./____" },
+    { type: "p", text: "If you add this job, you can add `docker` to the required checks of your ruleset (step 19) after it has run once." },
+    { type: "h4", text: "Done when" },
+    { type: "list", items: [
+        "`docker build -t components-lab-server ./server` finishes without an error.",
+        "`docker run` with your `.env` starts the server, and `curl -i http://localhost:4000/api/health` answers 200.",
+        "You can sign in through the client while the container is the server.",
+        "Inside the container `whoami` prints `node`, and there is no `.env` and no Jest.",
+        "A change in `index.js` reuses the install layer, and you can say why.",
+        "You measured `docker stop` with and without `--init`, and wrote the two numbers down.",
+      ] },
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    { type: "table", head: [
+        "What you see",
+        "Cause",
+        "Fix",
+      ], rows: [
+        [
+          "`docker: command not found`, or `'docker' is not recognized as an internal or external command`",
+          "Docker Desktop is not installed, or the terminal was opened before the installation",
+          "Install it, then open a **new** terminal.",
+        ],
+        [
+          "An error that says it cannot connect to the Docker daemon or engine (on Windows it mentions a named pipe)",
+          "Docker Desktop is installed but not running",
+          "Start Docker Desktop and wait until the engine is running.",
+        ],
+        [
+          "The build fails at a `COPY` with `failed to compute cache key` or `failed to calculate checksum ...: \"/package.json\": not found`",
+          "The build context is wrong: you ran `docker build .` in the root, where there is no `package.json`, or the file is ignored",
+          "Use `./server` as the context, and check `.dockerignore`.",
+        ],
+        [
+          "`failed to read dockerfile` or `open Dockerfile: no such file`",
+          "The file is named `Dockerfile.txt` or `dockerfile`, or it is not in the context folder",
+          "Rename it to `Dockerfile` (no extension) and keep it in `server`.",
+        ],
+        [
+          "`Bind for 0.0.0.0:4000 failed: port is already allocated`, or a message that the port is not available",
+          "Your `npm run dev` or another container still uses port 4000",
+          "Stop it (`docker ps`, `docker stop NAME`), or publish another laptop port: `-p 4001:4000`.",
+        ],
+        [
+          "`The uri parameter to openUri() must be a string, got \"undefined\"` when the container starts",
+          "No `--env-file`, or the path is wrong, so `MONGODB_URI` is missing",
+          "Run the command from the repository root with `--env-file server/.env`.",
+        ],
+        [
+          "`MongooseServerSelectionError ... IP that isn't whitelisted`",
+          "Your current internet address is not in Atlas Network Access (the same cause as in step 2)",
+          "Add your current address in Atlas, Network Access. If the message is about authentication, check the string with `npm run dev`.",
+        ],
+        [
+          "`curl: (52) Empty reply from server` or `Connection refused` although the container runs",
+          "The server listens on another port than the one you published: `PORT` in the env file is not 4000",
+          "Publish `-p HOST:PORT` with the same `PORT` as in `.env`.",
+        ],
+        [
+          "MQTT errors such as `ECONNREFUSED` for `localhost:1883` in the log",
+          "`localhost` is the container itself, and your broker accepts only local connections",
+          "Expected in this step. Remove `MQTT_URL` from the file you pass, or accept the log lines; the server works.",
+        ],
+        [
+          "The container stops at once with no message",
+          "The server exited (a crash at start). The container lives only as long as its main process",
+          "Run without `--rm` and read `docker logs NAME`, or run with `-it` and watch the output.",
+        ],
+        [
+          "The build is slow every time, and a small change reinstalls the packages",
+          "`COPY . .` comes before `RUN npm ci`, or `.dockerignore` does not exclude `node_modules`",
+          "Put the package files first (Part D) and check the ignore file.",
+        ],
+      ] },
+    { type: "list", items: [
+        "**Search tip:** `docker build context dockerignore`, `Dockerfile best practices node`, `docker run env-file`, `docker stop SIGTERM node PID 1` and the first line of the error. Official documentation first (`docs.docker.com`, the `docker-node` best-practice guide on GitHub). Docker's screens and messages change between versions: check the date of an answer.",
+      ] },
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    { type: "reveal", summary: "What is the difference between an image and a container?", blocks: [
+        { type: "p", text: "An image is the stored, read-only package that `docker build` makes from a Dockerfile. A container is a running copy of an image. One image can run as many containers, each with its own settings." },
+      ] },
+    { type: "reveal", summary: "Why does the Dockerfile copy `package*.json` and run `npm ci` before `COPY . .`?", blocks: [
+        { type: "p", text: "Docker reuses a layer when its instruction and everything above it are unchanged. Your code changes often and your packages rarely. With the package files first, the slow install is reused until the packages change, and a code edit only redoes the last layers." },
+      ] },
+    { type: "reveal", summary: "Why is `.env` in `.dockerignore`, and where do the secrets come from instead?", blocks: [
+        { type: "p", text: "A file copied into an image stays in it for everyone who gets the image. The secrets are given when the container starts, with `--env-file` or `-e`, so the same image can run with different values in each place." },
+      ] },
+    { type: "reveal", summary: "`EXPOSE 4000` is in the Dockerfile, but the browser cannot reach the server. Why?", blocks: [
+        { type: "p", text: "`EXPOSE` only documents the port. The container is reachable from your laptop when you publish the port with `-p`, for example `-p 4000:4000`, and the server must listen on the container side of that pair." },
+      ] },
+    { type: "reveal", summary: "The server in the container cannot reach MQTT on `localhost:1883`, although it works on your laptop. Why?", blocks: [
+        { type: "p", text: "Inside a container, `localhost` is the container itself, where no broker runs. A service on your laptop is reached through the name `host.docker.internal` on Docker Desktop, and the service must accept connections that are not from the same machine." },
+      ] },
+    { type: "reveal", summary: "Why `USER node`, and why after the install?", blocks: [
+        { type: "p", text: "A server that runs as root gives an attacker who breaks into it the most power inside the container. The `node` user is an ordinary user. Installing packages needs the rights of root, so the switch comes after that step." },
+      ] },
+    { type: "h4", text: "Your notes for Step 20" },
+    NOTES_TABLE([
+        ["1. What", "One sentence each: an image, a container, a layer, a build context, `.dockerignore`, `EXPOSE`, `-p`, `--env-file`."],
+        ["2. Why", "Why the lines come in this order; why `.env` is ignored; why `NODE_ENV=production`; why `USER node`; what is not inside the image."],
+        ["3. Code from memory", "Close this page and write the Dockerfile and the `.dockerignore` from a blank file. Compare."],
+        ["4. A mistake", "The error you met, the first line of its message, and the fix."],
+        ["5. Example", "The two numbers of `docker stop` (without and with `--init`), the size of the image, and the output of `docker ps`."],
+      ]),
+    { type: "say", text: "I packed the server into a Docker image. The Dockerfile starts from a small Node 22 image, installs only the production packages from the lock file in a cached layer, copies the code, runs as a normal user and starts `node index.js`. A `.dockerignore` keeps `node_modules` and `.env` out, so no secret is baked into the image; the settings are passed when the container starts. MongoDB stays on Atlas, so the image holds only the Express server." },
+    { type: "note", label: "Commit", text: "When everything works, create the branch `feature/server-docker-image` and commit with the title `Add a Dockerfile and a dockerignore for the server`, in the `GIT.md` format. Check with `git status` that only `Dockerfile` and `.dockerignore` (and, if you did Part I, `ci.yml`) are new. The ruleset of step 19 now requires a pull request, so push the branch and merge it there." },
+  ],
+};
+
+export const LAB_STEP_21: CastwiseSection = {
+  id: "lab-step-21",
+  group: "Part 5: the first deployment",
+  level: "core",
+  short: "Step 21: Render staging (S + C)",
+  heading: "Step 21: the first deployment on Render (staging)",
+  blocks: [
+    { type: "p", text: "**Goal:** your first deployment, on **Render**'s free plan, as a **staging** environment (a copy of the real thing that only you use, to test before production). The server runs as a **Web Service** that Render builds from your `Dockerfile`, and the client runs as a **Static Site**. The static site passes every `/api` request to the server with a **rewrite rule**, so the browser sees one address, and your cookies keep working. At the end you sign up, sign in, reload and sign out on a real `https://` address." },
+    { type: "p", text: "**You will learn:** how a hosted service is configured (settings, environment variables, a health check), why a deployed server needs its own database user and its own secrets, what a rewrite rule does and why the order of two rules matters, what `trust proxy` really changes (you will measure it), the limits of a free plan, and how to read a failed deploy." },
+    { type: "p", text: "**Before you start:** steps 1 to 20 work. **Steps 19 and 20 are merged into `master` on GitHub** (the workflow, the tests, the `Dockerfile` and the `.dockerignore`), because Render deploys from a branch of your repository. You need a GitHub account and the repository `components-lab`. Render has a free plan; read its sign-up page yourself for what it asks of you." },
+    { type: "note", label: "What was checked, and what was not", text: "**Render itself could not be used from here**, so every screen name below comes from Render's documentation (read on 5 December 2026) and may differ a little on your screen. What was read there: the rewrite rules, the free plan limits, the Docker runtime, the port rule, health checks, auto-deploys, the outbound IP ranges, environment variables and the default Node version. What was run: the `trust proxy` experiments (`req.ip` for 0, 1, 2 and 3 proxies, and the rate limiter that groups visitors by that address), the secret generator, and the client build. Two things Render's page does not describe, the passing of `POST` requests and of `Set-Cookie` through a rewrite, are **tested by you in Part F**; your own CastWise notes say this exact rewrite fixed its \"Stay signed in\" problem." },
+    { type: "h4", text: "Instructions at a glance" },
+    { type: "steps", items: [
+        "Change the server a little: read `trust proxy` from a setting, and add a temporary route that shows the address the server sees. Merge it into `master` through a pull request.",
+        "In Atlas, create a separate staging database user and database.",
+        "On Render, create the Web Service (Docker) with its settings and environment variables, and test `/api/health`.",
+        "Let the Web Service reach Atlas: add Render's outbound addresses to Network Access.",
+        "Create the Static Site with the build settings, and add the two rewrite rules in the right order.",
+        "Test the whole thing in the browser: sign up, reload, sign in, sign out, a refresh on a deep link.",
+        "Measure `TRUST_PROXY_HOPS`, set it, and remove the temporary route.",
+        "Set auto-deploy to \"After CI Checks Pass\", and watch a free service go to sleep and wake up.",
+        "Write your notes, and commit.",
+      ] },
+    { type: "h4", text: "Part A: the idea, before the code" },
+    { type: "table", head: [
+        "Question",
+        "The answer used here",
+        "Why",
+      ], rows: [
+        [
+          "What is staging?",
+          "A full copy of the system with its own database, secrets and addresses, used only for testing.",
+          "You never test on production. A mistake on staging costs nothing. Production comes in step 26, built the same way.",
+        ],
+        [
+          "Two services, why?",
+          "A **Web Service** runs your Express code (it must keep running). A **Static Site** serves the files of `client/dist` from a CDN (nothing runs).",
+          "The client is only files after `npm run build`. Static hosting is free and always on.",
+        ],
+        [
+          "Why a rewrite for `/api` and not the server's own address in the client?",
+          "The browser asks the static site for `/api/...`, and Render passes it to the server. The page and the API have **one** address.",
+          "Your refresh cookie is `SameSite=Strict` (step 4). If the page is on one `onrender.com` address and the API on another, the cookie counts as cross-site and is not sent. One address also means no CORS.",
+        ],
+        [
+          "How does Render build the server?",
+          "In this step: from your `Dockerfile`, in the repository (the Docker runtime). In steps 24 to 26: from an image that GitHub Actions builds once and Render pulls.",
+          "Render's documentation says that a service from a prebuilt image is **not** auto-deployed, so the delivery steps will trigger it with a deploy hook.",
+        ],
+        [
+          "How do settings reach the server?",
+          "As **environment variables** in the Render dashboard. Never in the Dockerfile, never in Git.",
+          "You wrote the code to read `process.env` for this (step 2). Render's documentation also warns that for a Docker service the variables are available as build arguments, so never use a secret in an `ARG` line.",
+        ],
+        [
+          "Which port?",
+          "Render sets `PORT` for you (10000 by default), and your server already listens on `process.env.PORT`. Do **not** set `PORT` yourself.",
+          "Render's page says that a web service must bind to `0.0.0.0` on the port in `PORT`. If no port is found, the deploy fails.",
+        ],
+        [
+          "Same database as on your laptop?",
+          "No: a new database `components-lab-stg`, a new user that can only use it, new token secrets.",
+          "A leaked staging secret then opens nothing of your development data, and staging tests do not mix with your own.",
+        ],
+        [
+          "Which database addresses are allowed?",
+          "Render's outbound ranges for your region (the dashboard shows them), not the whole internet.",
+          "A free web service has no fixed address of its own. The ranges are shared by all Render services in the region, so they are wider than one address, but far narrower than `0.0.0.0/0`.",
+        ],
+        [
+          "What does `trust proxy` have to do with it?",
+          "On Render, your server sees the address of a proxy, not the visitor. A number tells Express how many proxies to believe.",
+          "Too low: all visitors share one rate-limit counter. Too high: a visitor can write a fake address into `X-Forwarded-For`. Both were run (Part G).",
+        ],
+        [
+          "What does the free plan cost you?",
+          "A web service **sleeps after 15 minutes without traffic**; the next request takes about a minute. It has 750 free hours a month, an ephemeral disk, and cannot send mail on port 25.",
+          "All from Render's free plan page. Your sign-in survives a sleep, because nothing about it lives in the memory of the server (the rate-limit counters do, and they start from zero again).",
+        ],
+      ] },
+    { type: "h4", text: "Part B: change the server" },
+    { type: "p", text: "Two small changes in `server/index.js`, on a branch `feature/render-staging-setup`. The first is the real change. The second is a **temporary** helper that you remove in Part G, in the same spirit as the test route of step 5." },
+    { type: "steps", items: [
+        "Right after `const app = express()`, read the setting and give it to Express. The setting is a **number**: how many proxies stand between the visitor and your server. Unset, it must mean `0`, as on your laptop.",
+        "Add `TRUST_PROXY_HOPS=` (no value) to `.env.example`. In your own `.env` leave it out, or write `0`.",
+        "Add the temporary route `GET /api/debug/ip` before the not-found handler. It answers the address that Express believes (`req.ip`) and the raw `X-Forwarded-For` header.",
+        "Test it locally with the three commands below, then commit, push the branch, open a pull request, wait for the two checks of step 19, and merge it.",
+      ] },
+    { type: "code", label: "server/index.js: fill in the blanks", text: "const hops = Number(process.env.____ ?? 0);\napp.set(\"____\", hops);\n\n// TEMPORARY: delete in Part G\napp.get(\"/api/debug/ip\", (req, res) => {\n  res.json({ ip: req.____, forwarded: req.headers[\"____\"] ?? null });\n});" },
+    { type: "table", head: [
+        "Command (Git Bash, server on port 4000)",
+        "Expected",
+      ], rows: [
+        [
+          "`curl http://localhost:4000/api/debug/ip`",
+          "`ip` is your own address (`::1` or `127.0.0.1`) and `forwarded` is `null`",
+        ],
+        [
+          "`curl -H \"X-Forwarded-For: 203.0.113.5, 10.1.1.1\" http://localhost:4000/api/debug/ip` with `TRUST_PROXY_HOPS` unset",
+          "`ip` is still your own address: with `0`, Express ignores the header",
+        ],
+        [
+          "The same, after you set `TRUST_PROXY_HOPS=2` in `.env` and restart",
+          "`ip` is `203.0.113.5`: with 2 proxies, the address two steps from the end of the chain is the visitor",
+        ],
+      ] },
+    { type: "note", label: "What the experiment showed", text: "With a header of `203.0.113.5, 10.1.1.1` and a server behind two proxies, Express gave `req.ip` the value of your own socket for 0, `10.1.1.1` for 1, and `203.0.113.5` for 2 and for 3. The rate limiter counts by `req.ip`: with 0, three different visitors shared one counter (the third got a 429 with a limit of 2); with 1 they were counted separately. And when the chain was `9.9.9.9, 203.0.113.5, 10.1.1.1`, where `9.9.9.9` is a fake entry that the visitor wrote himself, 2 gave `203.0.113.5` (right), but **3 and 4 gave `9.9.9.9`** (the fake one). So use the **smallest** number that gives the real address." },
+    { type: "h4", text: "Part C: the staging database" },
+    { type: "steps", items: [
+        "In Atlas, **Database Access**, add a new user as in step 2: name `lab-stg-user`, a new strong password (a generator is fine; write it in your password manager, not in a file of the project), and under privileges **only** `readWrite` on the database `components-lab-stg`. Atlas creates a database when something is first written to it, so the database does not need to exist yet.",
+        "Make the connection string for Render: the same string as in step 2, with `lab-stg-user`, the new password, and `/components-lab-stg` as the database name before the `?`. Keep it in your password manager for Part D. **Never paste it in a chat.**",
+        "Make two new token secrets, different from each other and from your development ones. Run this twice (it works in every shell): `node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\"`. Each run prints 64 hexadecimal characters.",
+      ] },
+    { type: "h4", text: "Part D: the Web Service on Render" },
+    { type: "steps", items: [
+        "Open the Render dashboard, sign in (with your GitHub account is the simplest), and allow Render to read the `components-lab` repository.",
+        "**New**, then **Web Service**, and pick the repository. Name: `components-lab-api-stg`. (Render builds the address from the name; if it is taken, Render adds letters. Use the address that the dashboard shows.)",
+        "**Language:** `Docker`. **Branch:** `master`. **Region:** the one closest to you and to your Atlas cluster (the static site has no region). **Root Directory:** `server` (the folder with the `Dockerfile`; Render's page says that a Docker service cannot read files outside its root directory, which is why the `Dockerfile` and the `.dockerignore` live in `server`). **Instance type:** `Free`.",
+        "Open **Advanced**. Add the environment variables of the table below, one by one with **Add variable** (do not use **Import from .env** with your development file: it holds the wrong database, the wrong secrets and a `localhost` broker). Set **Health Check Path** to `/api/health`.",
+        "Click **Create Web Service**. The first build takes several minutes. Open the **Logs** while it runs.",
+      ] },
+    { type: "table", head: [
+        "Variable",
+        "Value",
+        "Why",
+      ], rows: [
+        [
+          "`MONGODB_URI`",
+          "The staging string of Part C",
+          "The server connects to this database. Mark it as a secret value if the dashboard offers it.",
+        ],
+        [
+          "`JWT_ACCESS_SECRET`",
+          "The first new random value",
+          "Signs the 30-minute access tokens.",
+        ],
+        [
+          "`REFRESH_TOKEN_SECRET`",
+          "The second new random value",
+          "Signs the refresh tokens. The server refuses to start if either secret is missing (step 4).",
+        ],
+        [
+          "`CLIENT_URL`",
+          "`https://components-lab-stg.onrender.com` **with `https://`** (fill it after Part E, then save)",
+          "The address of the static site: CORS and the reset link use it. Forgetting `https://` was a real mistake in CastWise, twice.",
+        ],
+        [
+          "`TRUST_PROXY_HOPS`",
+          "`1` for now",
+          "You measure the right number in Part G.",
+        ],
+        [
+          "`NODE_ENV`",
+          "Not needed",
+          "The `Dockerfile` already sets `production`.",
+        ],
+        [
+          "`PORT`",
+          "**Do not set it**",
+          "Render provides it. The server listens on it.",
+        ],
+        [
+          "`MQTT_URL`, `MQTT_PREFIX`",
+          "Leave out",
+          "A broker on `localhost` does not exist here. The server starts and runs without MQTT (step 13) and logs connection errors. A cloud broker is optional and comes later.",
+        ],
+      ] },
+    { type: "table", head: [
+        "What you do",
+        "Expected result",
+      ], rows: [
+        [
+          "Watch the logs of the first deploy",
+          "The image builds, then you see `MongoDB connected` and `Server running on port 10000` (the port is Render's), and the service shows **Live**",
+        ],
+        [
+          "In Git Bash: `curl -i https://components-lab-api-stg.onrender.com/api/health` (your address)",
+          "`200` and `{\"status\":\"ok\"}`. The first call after a sleep takes up to a minute",
+        ],
+        [
+          "The deploy fails and the log says `Could not start:` with a message about authentication or an address that is not allowed",
+          "The next part: Render's addresses are not yet in Atlas, or the string is wrong. This is expected on the first try",
+        ],
+      ] },
+    { type: "h4", text: "Part E: let Render reach Atlas" },
+    { type: "steps", items: [
+        "In the dashboard open the Web Service, click **Connect** (top right), switch to the **Outbound** tab and copy the list of IP ranges. Render's page says that every service in the same region uses these ranges, so they are shared with other Render users: that is why the database user is limited to one database, and has a strong password.",
+        "In Atlas, **Network Access**, **Add IP Address**, and add each range (they are in CIDR notation, for example `216.24.60.0/24`), with a comment such as `render staging`. Keep your own address entry from step 2.",
+        "Back on Render, **Manual Deploy**, **Deploy latest commit** (or **Restart**). The log must now show `MongoDB connected`.",
+        "Only if a range is refused or the list does not work: as the last way out, allow `0.0.0.0/0` (anywhere) in Atlas and rely on the strong password of the staging user. Write down in your notes that you did, and why.",
+      ] },
+    { type: "h4", text: "Part F: the Static Site" },
+    { type: "steps", items: [
+        "**New**, then **Static Site**, the same repository. Name: `components-lab-stg`. Branch: `master`. **Root Directory:** `client`. **Build Command:** `npm ci && npm run build`. **Publish Directory:** `dist`. (Render installs the packages of a static site by itself; the explicit `npm ci` is the same install as in your CI, from the lock file.)",
+        "Render's default Node.js version for services created after 21 October 2026 is `24.22.1`. To build with the same major version as your laptop and your CI, add the environment variable `NODE_VERSION` with the value `22`.",
+        "Click **Create Static Site** and wait for **Live**. Copy its address and put it into `CLIENT_URL` of the Web Service (with `https://`), then save.",
+        "Open the static site, **Redirects/Rewrites**, and add **two rules, in this order**. Rule 1: Source `/api/*`, Destination `https://components-lab-api-stg.onrender.com/api/*` (your server's address), Action **Rewrite**. Rule 2: Source `/*`, Destination `/index.html`, Action **Rewrite**.",
+      ] },
+    { type: "table", head: [
+        "Rule",
+        "Source",
+        "Destination",
+        "Action",
+        "What it does",
+      ], rows: [
+        [
+          "1",
+          "`/api/*`",
+          "`https://<your-api-address>/api/*`",
+          "Rewrite",
+          "Passes every API request to the server. The `*` in the destination is filled with what the `*` in the source matched, so `/api/auth/me` stays `/api/auth/me` (your routes begin with `/api`).",
+        ],
+        [
+          "2",
+          "`/*`",
+          "`/index.html`",
+          "Rewrite",
+          "Every other address that is not a real file gets the page of the app, so React Router can draw `/sign-in` after a refresh.",
+        ],
+      ] },
+    { type: "list", items: [
+        "**Order matters.** Render's page says it applies the **first** matching rule from the top. With the rules the other way round, `/*` would catch `/api/...` too and the API would answer with your HTML page.",
+        "**Files win over rules.** Render does not apply a rule to a path where a file exists, so `/assets/index-....js` is served as a file.",
+        "**Keep exactly these two rules.** In your CastWise notes, losing the second one made every page except `/` show \"Not Found\".",
+        "**The server's own address** appears only in rule 1. The client never needs it: it calls `/api/...` as on your laptop, where the Vite proxy plays the same role.",
+      ] },
+    { type: "table", head: [
+        "What you do",
+        "Expected result",
+      ], rows: [
+        [
+          "Open `https://components-lab-stg.onrender.com`",
+          "The Home page, with `Server status: ok` (that request went through rule 1, to your server)",
+        ],
+        [
+          "Open `https://components-lab-stg.onrender.com/api/health` in the browser",
+          "The JSON `{\"status\":\"ok\"}`, not a page of the app",
+        ],
+        [
+          "Click to `/sign-in`, then press F5",
+          "The sign-in page again, not a 404 (rule 2)",
+        ],
+        [
+          "Sign up with a new email and a good password",
+          "The toast `Account created`, and you are signed in",
+        ],
+        [
+          "Reload the page",
+          "Still signed in. DevTools, Application, Cookies, the static site's address: `refreshToken` with `HttpOnly`, `Secure`, `SameSite=Strict` and path `/api/auth`",
+        ],
+        [
+          "Sign out, then sign in with a wrong password, then with the right one",
+          "`Invalid email or password`, then you are in. This proves that `POST` bodies and `Set-Cookie` pass through the rewrite",
+        ],
+        [
+          "In Atlas, Browse Collections",
+          "The new database `components-lab-stg` with a `users` collection that holds your staging user, and nothing in `components-lab`",
+        ],
+        [
+          "Open the web service's address directly (`https://components-lab-api-stg.onrender.com/api/health`)",
+          "Also answers. Anyone can call the API directly; the rewrite is a convenience for the browser, not a lock",
+        ],
+      ] },
+    { type: "h4", text: "Part G: measure the proxies, then clean up" },
+    { type: "steps", items: [
+        "Find your real public address: in Git Bash `curl https://api.ipify.org` (it asks a public service for the address that it sees, and prints it).",
+        "Call the temporary route through the **static site**, the way the browser does: `curl https://components-lab-stg.onrender.com/api/debug/ip`. Compare `ip` with your real address, and read `forwarded`.",
+        "If `ip` is not your real address, raise `TRUST_PROXY_HOPS` by one in the Web Service settings, save (Render restarts the service), and call again. Stop at the **smallest** number that gives your real address. Write down the number and the `forwarded` text in your notes.",
+        "Remove the temporary route (the three lines of Part B), commit on a branch `feature/remove-debug-route`, and merge it through a pull request.",
+        "Check: `https://components-lab-stg.onrender.com/api/debug/ip` now answers `Not found` (the JSON of your not-found handler).",
+      ] },
+    { type: "note", label: "Why not just set a big number", text: "The experiment of Part B: with a number that is too big, Express believes entries that the visitor wrote himself, and `req.ip` can be any address the visitor likes. The rate limits of step 6 count by that address, so a visitor could skip them. A number that is too small is the opposite mistake: every visitor looks the same." },
+    { type: "h4", text: "Part H: auto-deploys and the free plan" },
+    { type: "steps", items: [
+        "In the settings of **each** service, find **Auto-Deploy**. Render's page lists three choices: on every commit, **After CI Checks Pass**, and off. Choose **After CI Checks Pass**: with the workflow of step 19, Render deploys a commit only after the `server` and `client` checks are green.",
+        "Merge one small harmless change through a pull request (for example a line in `README.md`) and watch: the checks run, then the deploy starts.",
+        "**Sleep test.** Do not touch the Web Service for more than 15 minutes (Render's number), then open the static site in a new tab and sign in. Note how long the first answer takes, and what the page shows while it waits. Then repeat within a minute and note the difference.",
+        "Open **Events** and **Logs** of the Web Service and find the line of the sleep and the start.",
+      ] },
+    { type: "note", label: "What staging is not", text: "It is not a place for real data and not a promise of uptime: the free plan can restart a service at any time, and the disk is ephemeral (a file you write is gone after a redeploy or a sleep). This is why the Lab keeps everything in Atlas. For the same reason, S4 (image upload) will use a cloud store, not the disk." },
+    { type: "h4", text: "Done when" },
+    { type: "list", items: [
+        "`https://<your-api>/api/health` answers 200 and the Web Service shows **Live** with the staging database.",
+        "The static site opens on its `https://` address, shows `Server status: ok`, and a refresh on `/sign-in` works.",
+        "You can sign up, reload and stay signed in, sign out, and sign in again, all on the static site's address.",
+        "`TRUST_PROXY_HOPS` is the measured number, and the debug route is gone.",
+        "Auto-deploy waits for the CI checks, and you have seen the service sleep and wake up.",
+        "Nothing secret is in Git: the staging string and the new secrets exist only in the Render dashboard and your password manager.",
+      ] },
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    { type: "table", head: [
+        "What you see",
+        "Cause",
+        "Fix",
+      ], rows: [
+        [
+          "The deploy fails, and the log ends with `Could not start:` and `MongooseServerSelectionError ... IP that isn't whitelisted` (the message of step 2)",
+          "Atlas does not accept Render's addresses yet",
+          "Part E: add the outbound ranges, then deploy again. Remember that your server starts listening only **after** the database connects (step 2), so Render also reports no open port.",
+        ],
+        [
+          "`bad auth : authentication failed`",
+          "The user or password in `MONGODB_URI` is wrong, or the password has a special character that must be percent-encoded in the string",
+          "Check the user `lab-stg-user`, re-create its password, and encode special characters (`@` is `%40`).",
+        ],
+        [
+          "`The uri parameter to openUri() must be a string, got \"undefined\"`",
+          "`MONGODB_URI` is missing or misspelt in the dashboard",
+          "Check the name; save; deploy.",
+        ],
+        [
+          "`Error: JWT secrets are missing` in the log",
+          "A secret variable is missing or has another name",
+          "The names are `JWT_ACCESS_SECRET` and `REFRESH_TOKEN_SECRET`.",
+        ],
+        [
+          "The build of the Web Service fails at a `COPY` step (`\"/package.json\": not found`)",
+          "**Root Directory** is empty, so Render used the repository root as the build context",
+          "Set Root Directory to `server`.",
+        ],
+        [
+          "The deploy fails and Render says that no port was detected",
+          "The server stopped before it listened (see the first row), or it listens on a fixed port instead of `process.env.PORT`",
+          "Read the first lines of the log for the real reason. Never hard-code a port.",
+        ],
+        [
+          "The build of the Static Site fails with `[UNRESOLVED_IMPORT] Could not resolve './pages/home.jsx' in src/App.jsx` (the same message appears for any import that does not match a file)",
+          "The file is `Home.jsx` and the import says `home.jsx`. Windows ignores the case of a file name; Render's Linux does not",
+          "Make the name in the import identical to the file name. The CI of step 19 (also Linux) would have caught this on the pull request.",
+        ],
+        [
+          "The static site opens, but `Server status` is stuck on `loading` or shows the HTML of your page when you open `/api/health`",
+          "Rule 1 is missing, wrong, or placed **below** `/*`",
+          "Rule 1 first: `/api/*` to `https://<api>/api/*`.",
+        ],
+        [
+          "`/api/...` answers 404 `Not found` from the server",
+          "The destination lost the `/api` part (for example `https://<api>/*`)",
+          "Write `/api/*` in the destination too: your routes start with `/api`.",
+        ],
+        [
+          "Refresh on `/sign-in` gives `Not Found`",
+          "Rule 2 is missing",
+          "Add `/*` to `/index.html`, action Rewrite.",
+        ],
+        [
+          "Sign-in works, but a reload signs you out",
+          "The refresh cookie was not stored or not sent: the page is on `http://`, or you call the API's own address from the browser (cross-site), or the rewrite did not pass `Set-Cookie`",
+          "Use the `https://` address of the static site, keep the client calling `/api/...`, and look at the response headers of `POST /api/auth/login` in the Network tab.",
+        ],
+        [
+          "The first request after a pause fails or waits a minute",
+          "The free web service was asleep (Render's page: about one minute to wake)",
+          "Expected. Wait and try again; a paid plan avoids it.",
+        ],
+        [
+          "Everyone is blocked together, or the log shows rate limiter errors about `X-Forwarded-For`",
+          "`TRUST_PROXY_HOPS` is too low (all visitors share one address)",
+          "Measure it (Part G) and set the smallest number that gives your real address.",
+        ],
+        [
+          "The reset link in the log starts with `http://localhost` or lacks `https://`",
+          "`CLIENT_URL` is missing or written without `https://`",
+          "Set it to the exact address of the static site.",
+        ],
+        [
+          "MQTT errors repeat in the log",
+          "No broker is configured (expected here)",
+          "Ignore them for now, or add a cloud broker later.",
+        ],
+      ] },
+    { type: "list", items: [
+        "**Search tip:** `render docker web service root directory`, `render static site rewrite api`, `render health check path`, `express trust proxy number`, and the first line of the red log. Render's own pages first (`render.com/docs`); their screens change, so check the date.",
+      ] },
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    { type: "reveal", summary: "Why does the static site pass `/api/*` to the server instead of the client calling the server's own address?", blocks: [
+        { type: "p", text: "The refresh cookie is `SameSite=Strict`, so the browser sends it only to the address of the page. With the rewrite, the page and the API share one address, the cookie is first-party, and there is no CORS. With two `onrender.com` addresses the cookie would count as cross-site and sign-in would not survive a reload." },
+      ] },
+    { type: "reveal", summary: "Two rewrite rules: what happens if you put `/*` first?", blocks: [
+        { type: "p", text: "Render applies the first rule that matches, from the top. `/*` matches every path, including `/api/...`, so every API call would get `index.html` and the app would never reach the server." },
+      ] },
+    { type: "reveal", summary: "Why does the staging database user only have `readWrite` on `components-lab-stg`?", blocks: [
+        { type: "p", text: "If its password leaks (it sits in a dashboard that other tools and people may see), the damage is limited to the staging data. A user with rights on the development database, or on every database, would turn a staging leak into a leak of everything." },
+      ] },
+    { type: "reveal", summary: "What does `TRUST_PROXY_HOPS=1` mean, and what goes wrong if it is 5 when there are 2 proxies?", blocks: [
+        { type: "p", text: "Express trusts the one proxy that connects to the server and takes the address that this proxy saw as the visitor. With 5 and only 2 real proxies, Express believes entries that the visitor wrote himself, so `req.ip` can be faked and the rate limits can be skipped. Use the smallest number that gives your real address." },
+      ] },
+    { type: "reveal", summary: "The server listens only after MongoDB connects. How does that show up on Render when Atlas refuses the connection?", blocks: [
+        { type: "p", text: "The process exits with an error before it listens. Render finds no open port and the deploy fails. The real reason is in the first lines of the log (`Could not start:` and the Mongoose message), not in Render's port message." },
+      ] },
+    { type: "reveal", summary: "Which parts of the free plan matter for this project?", blocks: [
+        { type: "p", text: "The service sleeps after 15 minutes without traffic and needs about a minute to wake, the disk is ephemeral, there are 750 free instance hours a month, and mail on port 25 is blocked. So data lives in Atlas, the first request can be slow, and mail needs an HTTPS email service." },
+      ] },
+    { type: "h4", text: "Your notes for Step 21" },
+    NOTES_TABLE([
+        ["1. What", "One sentence each: staging, a Web Service, a Static Site, a rewrite rule, a health check, an environment variable, `trust proxy`, an outbound range."],
+        ["2. Why", "Why one address for the page and the API; why a separate database user and new secrets; why the smallest `trust proxy` number; why rule 1 comes before rule 2."],
+        ["3. Code from memory", "Close this page and write the `trust proxy` lines and the table of environment variables from a blank page. Compare."],
+        ["4. A mistake", "The failed deploy or wrong rule you met, the first line of the log, and the fix."],
+        ["5. Example", "Your measured `TRUST_PROXY_HOPS`, the `forwarded` text, and how long the first request took after the sleep."],
+      ]),
+    { type: "say", text: "I deployed the Lab to Render as a staging environment. The server is a Docker web service with its own staging database user, new secrets and Render's outbound ranges allowed in Atlas. The client is a static site that rewrites `/api` to the server, so the page and the API share one address and the SameSite cookie works. I measured how many proxies stand in front of the server and set `trust proxy` to the smallest number that gives the real address, and auto-deploys wait for the CI checks." },
+    { type: "note", label: "Commit", text: "Part B is the code change: branch `feature/render-staging-setup`, commit title `Read the trust proxy setting from the environment`, in the `GIT.md` format. Part G is a second small branch, `feature/remove-debug-route`, with the title `Remove the temporary debug route`. Merge both through pull requests: the ruleset of step 19 requires it, and Render deploys what reaches `master`." },
+  ],
+};
+
+export const LAB_STEP_22: CastwiseSection = {
+  id: "lab-step-22",
+  group: "Part 6: image upload",
+  level: "core",
+  short: "Step 22: image upload (S)",
+  heading: "Step 22: image upload with Multer and Cloudinary (S4)",
+  blocks: [
+    { type: "p", text: "**Goal:** a user can upload a picture, and it becomes a piece of content like the text messages of step 7. The server reads the upload with **Multer**, checks it twice (the declared type and the real first bytes), sends it to **Cloudinary** (a free image host), and saves only the address and a few facts in MongoDB. A playlist can then hold pictures, the manifest carries their addresses, and deleting the content removes the picture too. This is the S4 item of your list." },
+    { type: "p", text: "**You will learn:** how a file travels in a request (`multipart/form-data`), why the server keeps the file in memory and does not write it to the disk, what Multer's limits and filter do, why `Content-Type` cannot be trusted and how a file's first bytes tell the truth, how to upload a buffer to Cloudinary, how to keep two systems in step when one of them fails, and how to test code that calls the internet." },
+    { type: "p", text: "**Before you start:** steps 1 to 21 work, and the content routes of step 7 are there. You test locally with `curl` or Postman, and at the end on staging. Pictures need a place to live that survives a redeploy: Render's free disk is wiped on every redeploy, restart and sleep (Render's free plan page), so a picture must **not** be saved on the server's disk." },
+    { type: "note", label: "What was checked, and what was not", text: "**No real Cloudinary account was used here.** What was run: the whole feature (model, signature check, Multer limits, routes, delete, manifest shape) against an in-memory MongoDB, with the two Cloudinary functions replaced by stand-ins; 6 Jest tests of the signature function; and the **real Cloudinary package** without an account, to capture its messages: with no setting, with a setting that is badly formed, and with made-up values (one request that Cloudinary answered with `Unknown API key`). Versions: Multer 2.5.0, Cloudinary 2.11.0, Express 5.3.0, Mongoose 9.13.2. The facts about the free plan come from Cloudinary's pricing page and the package's own files, read on 5 December 2026. **The first real upload is yours, in Part J.**" },
+    { type: "h4", text: "Instructions at a glance" },
+    { type: "steps", items: [
+        "Create a free Cloudinary account and put its `CLOUDINARY_URL` into `server/.env` (never into Git).",
+        "In `server` run `npm install multer cloudinary`.",
+        "Extend the `Content` model with the image fields.",
+        "Write `utils/imageType.js` (the signature check) and its Jest test.",
+        "Write `utils/cloud.js` (upload and delete).",
+        "Write `middleware/upload.js` (Multer, with limits and a filter).",
+        "Add `POST /api/content/image`, change the delete route, and teach the error handler about Multer.",
+        "Let the manifest carry the address of a picture, and let the fake TV print it.",
+        "Test with 15 requests, then run the new Jest test.",
+        "Deploy: add the settings on Render staging and upload one picture there.",
+        "Write your notes, and commit.",
+      ] },
+    { type: "h4", text: "Part A: the idea, before the code" },
+    { type: "table", head: [
+        "Question",
+        "The answer used here",
+        "Why",
+      ], rows: [
+        [
+          "How does a file reach the server?",
+          "As `multipart/form-data`: the body is cut into parts, one for each field, and a part may be a file. In `curl` it is `-F \"image=@picture.png\"`; in Postman, Body, form-data, a key of type File.",
+          "JSON cannot hold raw bytes. The browser's `FormData` produces the same format.",
+        ],
+        [
+          "Who reads the parts?",
+          "**Multer**, a package for Express. It puts the file on `req.file` and the other text fields on `req.body`.",
+          "`express.json()` does not understand this format, so `req.body` alone would be empty.",
+        ],
+        [
+          "Where does the file wait?",
+          "In memory, as a `Buffer` (`multer.memoryStorage()`). Nothing is written to the disk.",
+          "On Render's free plan the disk is lost at every redeploy, restart and sleep. The file goes straight to Cloudinary anyway.",
+        ],
+        [
+          "Why a size limit?",
+          "2 MB and one file for each request (`limits`).",
+          "A file in memory takes memory. Without a limit, one big upload can use up the RAM of a free service.",
+        ],
+        [
+          "Why two checks of the type?",
+          "Gate 1: the type that the client declares (`image/png`), a cheap filter. Gate 2: the **first bytes** of the file.",
+          "The declared type is only text that the client wrote. A text file can say `image/png`. The first bytes (the signature) cannot lie so easily.",
+        ],
+        [
+          "Which formats?",
+          "JPEG, PNG, GIF and WebP. **Not** SVG.",
+          "An SVG is text that can hold scripts, and a browser may run them when someone opens the file's address. The four formats are plain pixel data.",
+        ],
+        [
+          "Where is the picture stored?",
+          "On **Cloudinary**: its free plan is free forever, with no card, and has 25 credits a month; one credit is 1 GB of storage, or 1 GB of image delivery, or 1,000 transformations (Cloudinary's pricing page).",
+          "Persistent storage and a fast delivery network, at no cost, as in CastWise.",
+        ],
+        [
+          "What goes into MongoDB?",
+          "`url` (the `https` address), `publicId` (Cloudinary's name for the file) and `bytes`. Not the file.",
+          "The address shows the picture; the `publicId` is needed to delete it.",
+        ],
+        [
+          "What if one of the two systems fails?",
+          "The database fails after the upload: delete the uploaded picture again. Cloudinary fails when deleting: delete the record anyway and write a log line.",
+          "Two systems cannot change together in one step. Choose which failure is the lesser harm: a record that points to nothing is worse than a stray file.",
+        ],
+        [
+          "How do you test it without the internet?",
+          "All calls to Cloudinary go through one object, `cloud`. A test replaces its two functions.",
+          "The tests of step 19 run on GitHub's machine, where there is no account. The same trick works for any outside service.",
+        ],
+        [
+          "Where are the keys?",
+          "In the variable `CLOUDINARY_URL`: `.env` on your laptop, the dashboard on Render. Never in Git, never in a chat.",
+          "It contains the API secret, which is a password for your whole Cloudinary account.",
+        ],
+      ] },
+    { type: "note", label: "Honest limits of this step", text: "Nothing looks at what the picture **shows** (an unwanted image is accepted), and a user may upload as many pictures as they like. CastWise limited the number and checked pictures in the browser. These are good \"what would you improve\" answers for an interview: a limit for each user, a check of the content, and a rate limit on the upload route." },
+    { type: "h4", text: "Part B: a Cloudinary account" },
+    { type: "steps", items: [
+        "Sign up for the free plan on cloudinary.com. Its pricing page says that the free plan is free forever and needs no credit card.",
+        "In the console open **Settings**, then **API Keys**. The package's own README names this place. Copy the **API environment variable**: a line in the form `CLOUDINARY_URL=cloudinary://<api_key>:<api_secret>@<cloud_name>`.",
+        "In `server/.env` add that line, and a second line `CLOUDINARY_FOLDER=components-lab-dev`. The folder keeps the pictures of development, staging and production apart in one account. In `server/.env.example` add the same two names with placeholders: `CLOUDINARY_URL=cloudinary://API_KEY:API_SECRET@CLOUD_NAME` and `CLOUDINARY_FOLDER=components-lab-dev`.",
+        "Check with `git status` that `.env` is not tracked. The `.dockerignore` of step 20 already keeps it out of the image.",
+      ] },
+    { type: "note", label: "The API secret is a password", text: "Anyone who has the whole line can upload to your account and delete from it. If it ever leaks (a chat, a screenshot, a commit), create a new key in the console and delete the old one." },
+    { type: "h4", text: "Part C: the packages" },
+    { type: "p", text: "In `server` run `npm install multer cloudinary`. Multer reads the upload (use version 2 or newer, which is what `npm` installs today). The `cloudinary` package is Cloudinary's own SDK: it reads `CLOUDINARY_URL` by itself when it is loaded, so you never write the key in code." },
+    { type: "h4", text: "Part D: the Content model learns about images" },
+    { type: "p", text: "In `models/Content.js` the type is no longer only `text`. Change the schema in four places. **You write it** from the outline." },
+    { type: "steps", items: [
+        "`type`: `enum: [\"text\", \"image\"]`, still with the default `\"text\"`.",
+        "`text`: it stays at most 200 characters and trimmed, but it is **required only for a text item**. For an image it is an optional caption.",
+        "Add `url` and `publicId` (strings), each **required only for an image**.",
+        "Add `bytes` (a number, not required).",
+      ] },
+    { type: "code", label: "server/models/Content.js, the changed fields: fill in the blanks", text: "type: { type: String, enum: [\"text\", \"____\"], default: \"text\" },\ntext: {\n  type: String, trim: true, maxlength: 200,\n  required: function () { return this.type === \"____\"; },\n},\nurl: { type: String, required: function () { return this.type === \"image\"; } },\npublicId: { type: String, required: function () { return this.____ === \"image\"; } },\nbytes: { type: Number }," },
+    { type: "list", items: [
+        "**A normal `function`, not an arrow function.** Inside `required`, `this` is the document being saved. An arrow function has no `this` of its own, so the check would silently use the wrong value.",
+        "**Step 7's route does not change.** `POST /api/content` copies only `text`, so a user cannot create an image item by sending `type`, `url` or `publicId`. In the run, a body with those extra fields saved a plain text item with the type `text` and no address.",
+        "**The model refuses an incomplete image.** Saving `{ type: \"image\" }` with no address gives a `ValidationError` for `url` and `publicId`; a text item with no text gives one for `text`.",
+      ] },
+    { type: "h4", text: "Part E: the first bytes of a file" },
+    { type: "p", text: "Create `server/utils/imageType.js` with one function, `detectImage(buffer)`. It answers `\"jpeg\"`, `\"png\"`, `\"gif\"`, `\"webp\"` or `null`. It does not read any other part of the file. Every file format starts with a few fixed bytes, its **signature**:" },
+    { type: "table", head: [
+        "Format",
+        "The start of the file",
+        "In the code",
+      ], rows: [
+        [
+          "JPEG",
+          "the bytes `FF D8 FF`",
+          "the first three bytes, `0xff, 0xd8, 0xff`",
+        ],
+        [
+          "PNG",
+          "the eight bytes `89 50 4E 47 0D 0A 1A 0A` (`89` and the letters `PNG`, then a line-break check)",
+          "the first eight bytes",
+        ],
+        [
+          "GIF",
+          "the text `GIF87a` or `GIF89a`",
+          "the first six characters, read as text",
+        ],
+        [
+          "WebP",
+          "the text `RIFF`, four bytes of size, then the text `WEBP`",
+          "characters 0 to 3 and characters 8 to 11. A WAVE sound file also starts with `RIFF`, so the second word must be checked too",
+        ],
+      ] },
+    { type: "code", label: "server/utils/imageType.js: fill in the blanks", text: "function startsWith(buffer, bytes) {\n  return bytes.every((byte, index) => buffer[____] === byte);\n}\n\nexport function detectImage(buffer) {\n  if (!Buffer.____(buffer) || buffer.length < 12) return null;\n  if (startsWith(buffer, [0xff, 0xd8, ____])) return \"jpeg\";\n  if (startsWith(buffer, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return \"png\";\n  const start = buffer.toString(\"latin1\", 0, 6);\n  if (start === \"GIF87a\" || start === \"____\") return \"gif\";\n  if (buffer.toString(\"latin1\", 0, 4) === \"RIFF\" && buffer.toString(\"latin1\", 8, 12) === \"____\") return \"webp\";\n  return null;\n}" },
+    { type: "list", items: [
+        "**Why `latin1`:** it turns each byte into exactly one character, so a binary file never breaks the text conversion.",
+        "**Why `buffer.length < 12`:** the shortest check reads 12 bytes. A smaller buffer cannot be one of the four formats.",
+        "**What it does not prove:** that the whole file is a valid picture. A file can start with the right bytes and be broken after them. Cloudinary rejects such a file when it tries to read it.",
+      ] },
+    { type: "h4", text: "The unit test of the signature check" },
+    { type: "p", text: "This function is pure (bytes in, a word out), so it is the easiest thing to test, and the CI of step 19 will run it. Create `server/tests/imageType.test.js` with six tests. **You write them** in the style of step 19; a small helper that adds padding to a few bytes saves repetition." },
+    { type: "table", head: [
+        "Test",
+        "Input",
+        "Expected",
+      ], rows: [
+        [
+          "1. JPEG",
+          "`FF D8 FF E0` followed by zeros (at least 12 bytes in all)",
+          "`\"jpeg\"`",
+        ],
+        [
+          "2. PNG",
+          "the eight signature bytes followed by zeros",
+          "`\"png\"`",
+        ],
+        [
+          "3. both GIFs",
+          "the text `GIF87a` and the text `GIF89a`, each followed by 8 zero bytes",
+          "`\"gif\"` for both",
+        ],
+        [
+          "4. WebP",
+          "`RIFF`, four zero bytes, `WEBP`",
+          "`\"webp\"`",
+        ],
+        [
+          "5. a WAVE file",
+          "`RIFF`, four zero bytes, `WAVE`",
+          "`null`: the second word matters",
+        ],
+        [
+          "6. things that are not images",
+          "plain text; an SVG (`<svg xmlns=...>`); only four bytes of a PNG signature; a **string** instead of a buffer",
+          "`null` for each",
+        ],
+      ] },
+    { type: "p", text: "Run `npm test` in `server`: you should see the 6 new tests pass next to the ones of step 19. As in step 19, break the code on purpose (change one byte of the PNG signature in the function) and see tests fail, then put it back." },
+    { type: "h4", text: "Part F: talking to Cloudinary" },
+    { type: "p", text: "Create `server/utils/cloud.js`. It exports **one object**, `cloud`, with two functions, so that a test can replace them (Part A). The package's `upload_stream` gives you a writable stream: you hand it the options and a callback, then write the buffer into it and end it." },
+    { type: "steps", items: [
+        "`import { v2 as cloudinary } from \"cloudinary\"`. Nothing else to configure: the package reads `CLOUDINARY_URL`.",
+        "`uploadImage(buffer)` returns a `Promise`. Inside, call `cloudinary.uploader.upload_stream(options, callback)`. The options are `folder` (from `CLOUDINARY_FOLDER`, with the fallback `\"components-lab\"`) and `resource_type: \"image\"`.",
+        "In the callback: on an `error`, `reject(error)`. Otherwise `resolve({ url: result.secure_url, publicId: result.public_id, bytes: result.bytes })`. `secure_url` is the `https` address.",
+        "Keep the stream in a variable and call `stream.end(buffer)`: it sends the whole buffer and closes the stream.",
+        "`deleteImage(publicId)` is `async`: `await cloudinary.uploader.destroy(publicId, { resource_type: \"image\" })`.",
+      ] },
+    { type: "code", label: "server/utils/cloud.js: fill in the blanks", text: "import { v2 as cloudinary } from \"cloudinary\";\n\nexport const cloud = {\n  uploadImage(buffer) {\n    return new Promise((resolve, reject) => {\n      const stream = cloudinary.uploader.____(\n        { folder: process.env.____ ?? \"components-lab\", resource_type: \"image\" },\n        (error, result) => {\n          if (error) return reject(error);\n          resolve({ url: result.____, publicId: result.public_id, bytes: result.bytes });\n        }\n      );\n      stream.____(buffer);\n    });\n  },\n\n  async deleteImage(publicId) {\n    await cloudinary.uploader.____(publicId, { resource_type: \"image\" });\n  },\n};" },
+    { type: "list", items: [
+        "**A missing setting does not stop the server.** With no `CLOUDINARY_URL`, the first upload fails with the message `Must supply api_key`. A setting that does not start with `cloudinary://` stops the server **at start**, with `Invalid CLOUDINARY_URL protocol. URL should begin with 'cloudinary://'`. With a well-formed line and a wrong key, the answer is `Unknown API key ...` with the status 401. These three messages are the real ones of the package.",
+        "**The `cloud` object is the seam.** Your routes call `cloud.uploadImage(...)`, never the package directly.",
+      ] },
+    { type: "h4", text: "Part G: Multer" },
+    { type: "p", text: "Create `server/middleware/upload.js`. It exports `uploadImage`, a middleware that reads one image from the form field `image`." },
+    { type: "steps", items: [
+        "`multer({ storage: multer.memoryStorage(), limits: { fileSize: ____, files: 1 }, fileFilter })`. `fileSize` is in bytes: 2 MB is `2 * 1024 * 1024`.",
+        "`fileFilter(req, file, cb)`: if `file.mimetype` is not in the list `image/jpeg`, `image/png`, `image/gif`, `image/webp`, call `cb(httpError(415, \"Only JPEG, PNG, GIF and WebP images are allowed\"))`; otherwise `cb(null, true)`. The status 415 means \"unsupported media type\".",
+        "Finish with `.single(\"image\")`: one file, from the field named `image`.",
+        "**Wrap it.** A form that cannot be read at all (for example a `Content-Type` header typed by hand without its boundary) makes Multer pass a plain error with no status, and your handler would answer 500. Export a small function `uploadImage(req, res, next)` that calls Multer's middleware with its own callback: if there is an error that has no `status` and is not a `MulterError`, call `next(httpError(400, \"The upload is not a valid form: \" + error.message))`; otherwise `next(error)`.",
+      ] },
+    { type: "code", label: "server/middleware/upload.js: fill in the blanks", text: "import multer from \"multer\";\nimport { httpError } from \"../utils/owned.js\";\n\nconst ALLOWED = [\"image/jpeg\", \"image/png\", \"image/gif\", \"image/webp\"];\n\nconst readOneImage = multer({\n  storage: multer.____(),\n  limits: { fileSize: 2 * 1024 * 1024, files: ____ },\n  fileFilter(req, file, cb) {\n    if (!ALLOWED.includes(file.____)) return cb(httpError(415, \"Only JPEG, PNG, GIF and WebP images are allowed\"));\n    cb(null, true);\n  },\n}).single(\"____\");\n\nexport function uploadImage(req, res, next) {\n  readOneImage(req, res, (error) => {\n    // write the check described in point 4 of the list above here\n    next(error);\n  });\n}" },
+    { type: "h4", text: "Part H: the routes and the error handler" },
+    { type: "steps", items: [
+        "In `routes/content.js` import `uploadImage`, `detectImage` and `cloud`. The router already starts with `router.use(protect)`, so **the login check runs before Multer**: an anonymous visitor cannot make your server hold 2 MB in memory.",
+        "Add `router.post(\"/image\", uploadImage, async (req, res) => { ... })`. In order: (1) no `req.file` gives 400 `Image is required (form field \"image\")`; (2) `detectImage(req.file.buffer)` is `null` gives 415 `The file is not a supported image`; (3) read the optional caption from `req.body?.text`, trimmed, and if it is longer than 200 characters answer 400 **before** any upload; (4) `const uploaded = await cloud.uploadImage(req.file.buffer)`; (5) create the `Content` with `userId: req.user.id`, `type: \"image\"`, the caption as `text`, and `url`, `publicId`, `bytes` from `uploaded`; (6) answer 201 `{ content }`.",
+        "Put step (5) in a `try`. In the `catch`, **delete the uploaded picture again** (`await cloud.deleteImage(uploaded.publicId).catch(() => {})`) and then `throw error`. Without this, a failed save leaves a picture on Cloudinary that no record points to.",
+        "Change `DELETE /:id`: after `deleteOne`, if `content.type === \"image\"`, call `cloud.deleteImage(content.publicId)` with a `.catch` that only logs (`console.error(\"Could not delete the image\", content.publicId, error.message)`). The record goes **first**: a stray file in Cloudinary is invisible and cheap, but a record that points to a deleted file is a broken picture that everybody sees. The route still answers 204.",
+        "In the central error handler of `index.js`, next to the `ValidationError` case, add one for Multer: if `error.name === \"MulterError\"`, answer 413 `The image is too large (2 MB at most)` when `error.code === \"LIMIT_FILE_SIZE\"`, and 400 with `error.message` for the other codes.",
+      ] },
+    { type: "code", label: "server/routes/content.js, the middle of the image route: the shape to write", text: "  const uploaded = await cloud.____(req.file.buffer);\n  let content;\n  try {\n    content = await Content.create({\n      userId: req.user.id, type: \"image\", text: caption,\n      url: uploaded.url, publicId: uploaded.____, bytes: uploaded.bytes,\n    });\n  } catch (error) {\n    await cloud.deleteImage(uploaded.publicId).catch(() => {});\n    throw ____;\n  }\n  res.status(____).json({ content });" },
+    { type: "list", items: [
+        "**Multer's own messages** (from the run): `Unexpected file field` (code `LIMIT_UNEXPECTED_FILE`) for a file in a field with another name, and `Too many files` (code `LIMIT_FILE_COUNT`) for two files in the field `image`. A file over the limit is `LIMIT_FILE_SIZE`, which your handler turns into 413.",
+        "**`req.body` is read with `?.`** because a request with no form leaves it empty.",
+        "**Order of the checks:** cheap ones first (login, size, declared type, signature, caption length), the slow and costly one (the upload) last.",
+      ] },
+    { type: "h4", text: "Part I: the manifest and the fake TV" },
+    { type: "steps", items: [
+        "In `utils/manifest.js` (step 10) the item is built with `.map((item) => ({ id: item._id, type: item.type, text: item.text }))`. Add `url: item.url`. A text item has no `url`, so JSON leaves it out. The screen still receives only what it needs, not the whole document (`publicId` and `bytes` stay on the server).",
+        "The `version` of the manifest is made from the ids, so adding a picture to a playlist changes it, as it should.",
+        "In `tools/fake-tv.js` (step 13) the line that logs the items prints the texts. Print `item.url ?? item.text`, so that a picture shows its address and a text item still shows its text.",
+      ] },
+    { type: "h4", text: "Part J: test it" },
+    { type: "p", text: "Make three small files in a folder: `fake.png` (`echo \"hello world, plain text\" > fake.png`), `big.png` (`head -c 3145728 /dev/zero > big.png`, 3 MB of zeros) and any real small picture, `photo.png`. In Git Bash, use your own token and replace the address if you test staging. `curl -F \"image=@photo.png\"` makes a form with a file; `;type=image/png` after the file name sets the declared type by hand." },
+    { type: "table", head: [
+        "Request",
+        "Expected answer",
+      ], rows: [
+        [
+          "`curl -i -X POST http://localhost:4000/api/content/image` with no token",
+          "401 `No token`",
+        ],
+        [
+          "With the token, and `-H \"Content-Type: application/json\" -d '{\"text\":\"hi\"}'`",
+          "400 `Image is required (form field \"image\")`",
+        ],
+        [
+          "`-F \"image=@fake.png;type=text/plain\"`",
+          "415 `Only JPEG, PNG, GIF and WebP images are allowed` (gate 1)",
+        ],
+        [
+          "`-F \"image=@fake.png;type=image/png\"`",
+          "415 `The file is not a supported image` (gate 2: the text file claimed to be a PNG)",
+        ],
+        [
+          "`-F \"image=@big.png;type=image/png\"`",
+          "413 `The image is too large (2 MB at most)`",
+        ],
+        [
+          "`-F \"photo=@photo.png\"` (wrong field name)",
+          "400 `Unexpected file field`",
+        ],
+        [
+          "Two `-F \"image=@photo.png\"` parts in one request",
+          "400 `Too many files`",
+        ],
+        [
+          "`-F \"image=@photo.png\" -F \"text=$(printf 'x%.0s' {1..201})\"` (a caption of 201 letters)",
+          "400 `The caption can have 200 characters at most`, and **nothing** appears in your Cloudinary library",
+        ],
+        [
+          "`-F \"image=@photo.png\" -F \"text=Welcome\"`",
+          "201 `{ content }` with `type: \"image\"`, `text: \"Welcome\"` and a `url` that begins with `https://res.cloudinary.com/`. Open the address in the browser: your picture. In the Cloudinary console, Media Library, it is in the folder of `CLOUDINARY_FOLDER`",
+        ],
+        [
+          "`GET /api/content`",
+          "The image item is in the list with its `url` and `bytes`; the older text items are unchanged",
+        ],
+        [
+          "Put the image into a playlist and ask the manifest of step 10",
+          "The item is `{ id, type: \"image\", text, url }`",
+        ],
+        [
+          "Run the fake TV (step 13) and publish",
+          "The log shows the address of the picture",
+        ],
+        [
+          "`DELETE /api/content/<id>` as the owner",
+          "204. The playlist no longer lists it, and the picture is gone from the Media Library",
+        ],
+        [
+          "`DELETE` the same item as another user",
+          "403 `Not allowed`, and the picture is still there",
+        ],
+        [
+          "Stop the server, remove `CLOUDINARY_URL` from `.env`, start, and upload `photo.png`",
+          "500 `Server error`, and the log of the server holds `Must supply api_key`. Put the line back",
+        ],
+      ] },
+    { type: "p", text: "Then run `npm test`: the six new tests pass in the same run as the tests of step 19." },
+    { type: "h4", text: "Part K: staging" },
+    { type: "steps", items: [
+        "In the Render dashboard, Web Service, **Environment**: add `CLOUDINARY_URL` (the same account line, or a second key made for staging) and `CLOUDINARY_FOLDER` with the value `components-lab-stg`. Save: Render deploys again.",
+        "Merge your branch through a pull request first (the ruleset of step 19 asks for it), because Render builds from `master`.",
+        "Sign in on the staging site, take the access token from the response of `POST /api/auth/login` in the Network tab, and run the good upload against the staging address: `curl -i -H \"Authorization: Bearer <token>\" -F \"image=@photo.png\" https://components-lab-stg.onrender.com/api/content/image`. If the request does not reach the server, the rewrite of step 21 is the suspect: try the web service's own address, and compare. The first call after a sleep takes about a minute.",
+        "Check that the picture is in the folder `components-lab-stg` of the media library, delete the item, and check that it is gone.",
+      ] },
+    { type: "h4", text: "Done when" },
+    { type: "list", items: [
+        "A real picture uploads, appears in Cloudinary and in `GET /api/content`, and its address opens in the browser.",
+        "Every row of the table of Part J gives the answer shown.",
+        "A text file that pretends to be a PNG is refused, and so is a file over 2 MB.",
+        "Deleting the content removes the picture from Cloudinary; an upload that fails to save leaves no stray picture.",
+        "Nothing secret is in Git, and the six tests of `detectImage` run in `npm test` and in the CI.",
+        "The same upload works on staging.",
+      ] },
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    { type: "table", head: [
+        "What you see",
+        "Cause",
+        "Fix",
+      ], rows: [
+        [
+          "The upload answers 500, and the log says `Must supply api_key`",
+          "`CLOUDINARY_URL` is missing or not read (a typo in the name, or no restart after you edited `.env`)",
+          "Check the name and the line in `.env`; restart. On Render, check the dashboard.",
+        ],
+        [
+          "The server stops at start with `Invalid CLOUDINARY_URL protocol. URL should begin with 'cloudinary://'`",
+          "The line holds something else (for example the address of the console, or quotes)",
+          "Paste the API environment variable again: `cloudinary://<key>:<secret>@<cloud name>`.",
+        ],
+        [
+          "`Unknown API key ...` with the status 401",
+          "The key in the line is wrong or was deleted",
+          "Copy the line again from Settings, API Keys.",
+        ],
+        [
+          "`Image is required (form field \"image\")` although you chose a file",
+          "The key is not named `image`, or the body is JSON, or Postman has the type of the field set to Text",
+          "In Postman: Body, **form-data**, key `image`, change the type from Text to **File**.",
+        ],
+        [
+          "`The upload is not a valid form: Multipart: Boundary not found`",
+          "You wrote the `Content-Type` header by hand. The real one carries a random `boundary=` part that only the tool can add",
+          "Delete your own `Content-Type` header; let Postman or `curl` set it.",
+        ],
+        [
+          "`The upload is not a valid form: Unexpected end of form`",
+          "The connection or the body was cut off in the middle",
+          "Send the request again; check the file is not being changed while it uploads.",
+        ],
+        [
+          "`Unexpected file field`",
+          "The field has another name, for example `file` or `photo`",
+          "The field is called `image` (`.single(\"image\")`).",
+        ],
+        [
+          "`Too many files`",
+          "More than one file in a request (`files: 1`)",
+          "One request, one picture.",
+        ],
+        [
+          "413 `The image is too large (2 MB at most)`",
+          "The file is over the limit",
+          "Choose a smaller file, or change `fileSize` in one place (and think about memory first).",
+        ],
+        [
+          "`The file is not a supported image` for a real picture",
+          "The format is not one of the four (HEIC, AVIF, BMP, SVG), or the file is damaged",
+          "Convert it to PNG or JPEG.",
+        ],
+        [
+          "`ValidationError` for `url` and `publicId` when you create content by hand",
+          "An image item without its address (the model protects itself)",
+          "Always create images through the upload route.",
+        ],
+        [
+          "Everything works locally, but the upload on staging fails with `Must supply api_key`",
+          "The variable was added locally only",
+          "Add `CLOUDINARY_URL` to the Render dashboard (Part K).",
+        ],
+        [
+          "A deleted item's picture is still in the library",
+          "The delete on Cloudinary failed and was only logged (the record goes first, on purpose)",
+          "Read the log line `Could not delete the image <publicId>`; delete the file by hand in the console.",
+        ],
+        [
+          "`Cannot find package 'multer'` or `'cloudinary'`",
+          "Not installed in `server`, or the Docker image was built before you added them",
+          "Run `npm install multer cloudinary` in `server` (and rebuild the image; the `package.json` changed).",
+        ],
+      ] },
+    { type: "list", items: [
+        "**Search tip:** `multer memoryStorage fileSize limit`, `multer MulterError LIMIT_FILE_SIZE`, `cloudinary upload_stream buffer node`, `file signature magic bytes png jpeg`, `multipart/form-data curl -F`. Official documentation first (the Multer README on GitHub, Cloudinary's Node.js documentation); check the date of a Stack Overflow answer, because Multer 1 and 2 differ.",
+      ] },
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    { type: "reveal", summary: "Why does the server keep the upload in memory instead of saving it to the disk?", blocks: [
+        { type: "p", text: "The picture must end up on Cloudinary anyway, and on Render's free plan the disk is erased at every redeploy, restart and sleep, so a file saved there would vanish. In memory the file is passed on at once. The price is RAM, which is why the size limit and the single file matter." },
+      ] },
+    { type: "reveal", summary: "A client sends a text file with `Content-Type: image/png`. How does your code refuse it, and why is the first check not enough?", blocks: [
+        { type: "p", text: "The declared type is only a text that the client wrote, so the first gate lets the file pass. The second gate reads the first bytes and compares them with the real signatures. A text file has none of them, so `detectImage` returns `null` and the route answers 415." },
+      ] },
+    { type: "reveal", summary: "Why is the login check in front of Multer, and what would go wrong the other way round?", blocks: [
+        { type: "p", text: "Multer reads the whole file into memory before your handler runs. If it came first, any anonymous visitor could make the server hold up to 2 MB per request and only then be told 401. With `protect` first, an anonymous request is refused before any file is read." },
+      ] },
+    { type: "reveal", summary: "The upload to Cloudinary worked, but saving the record failed. What does the route do, and why?", blocks: [
+        { type: "p", text: "It deletes the uploaded picture again and rethrows the error. Two systems cannot change in one step, so without this clean-up a picture stays in Cloudinary with no record that points to it, and you would pay storage for something nobody can see." },
+      ] },
+    { type: "reveal", summary: "When the item is deleted, why is the record deleted before the picture, and what if Cloudinary is down?", blocks: [
+        { type: "p", text: "A record that points to a missing picture is visible to every user as a broken image, while a stray file in Cloudinary is invisible. So the record goes first. If the delete on Cloudinary fails, the route still answers 204 and writes a log line with the `publicId`, so the file can be removed by hand." },
+      ] },
+    { type: "reveal", summary: "Why does every call to Cloudinary go through the object `cloud`?", blocks: [
+        { type: "p", text: "One place to replace in a test. The tests (and the CI on GitHub) have no Cloudinary account and no internet needed: they swap `cloud.uploadImage` and `cloud.deleteImage` for fakes and check what the route does with their answers." },
+      ] },
+    { type: "h4", text: "Your notes for Step 22" },
+    NOTES_TABLE([
+        ["1. What", "One sentence each: `multipart/form-data`, Multer, a buffer, memory storage, a file signature, Cloudinary, a `publicId`."],
+        ["2. Why", "Why memory and not the disk; why two gates for the type; why no SVG; why the login check is first; why the record is deleted before the picture."],
+        ["3. Code from memory", "Close this page and write `detectImage` and the image route from a blank file. Compare."],
+        ["4. A mistake", "The error you met, the first line of its message, and the fix."],
+        ["5. Example", "The `url` of your first picture, its `bytes`, and the folder it lives in; what Cloudinary showed after you deleted the item."],
+      ]),
+    { type: "say", text: "I added image upload. The server reads the multipart form with Multer in memory, with a 2 MB and one-file limit, and checks the type twice: the declared type and the real first bytes of the file. It streams the buffer to Cloudinary, stores only the address and the public id, and deletes the picture again if the database save fails or when the content is deleted. The Cloudinary calls sit behind one object, so tests replace them and the CI needs no account." },
+    { type: "note", label: "Commit", text: "When everything works, create the branch `feature/image-upload` and commit with the title `Add image upload with Multer and Cloudinary`, in the `GIT.md` format: one bullet each for the model, the signature check and its tests, the Cloudinary helper, the upload middleware and routes, the manifest and the fake TV. Check with `git status` that `.env` is not in the commit. Merge through a pull request: the two checks of step 19 now also run your six new tests." },
+  ],
+};
+
+export const LAB_STEP_23: CastwiseSection = {
+  id: "lab-step-23",
+  group: "Part 7: the password reset pages",
+  level: "core",
+  short: "Step 23: password reset pages (C)",
+  heading: "Step 23: the forgot and reset password pages",
+  blocks: [
+    { type: "p", text: "**Goal:** the two pages that finish the plain password reset of step 12. On **`/forgot-password`** the user types an email and asks for a link. On **`/reset-password?token=...`** (the page that the link opens) the user chooses a new password. A **Forgot password?** link on the sign-in page leads to the first one. After this step a user who forgot the password can get back in without you touching the database." },
+    { type: "p", text: "**You will learn:** reading a value from the address of the page (`useSearchParams`), a page that opens from a link and has two failure states (a bad link and a link the server refuses), why a page must show the **same** answer for every email, redirecting after success with `replace`, and reusing the checklist, the password field and the fetch wrapper that you already wrote." },
+    { type: "p", text: "**Before you start:** steps 12 and 14 to 18 work. The server (step 12) answers `POST /api/auth/forgot-password` with `{ message }` and prints `Reset link: ...` in its log, and `POST /api/auth/reset-password` with `{ token, password }`. The client has `api`, `useToast`, `PasswordField`, `PasswordChecklist` and `isPasswordValid`." },
+    { type: "note", label: "What was checked", text: "The two pages were built in a scratch client (Vite 8, React 19, react-router 8.5.3) next to a **stub** of the two server routes, and driven in headless Edge: 13 cases, including a used link, a weak password, the sixth request in an hour and a stopped server. `npm run lint -- --deny-warnings` and `npm run build` passed. The stub follows the answers that step 12 lists. The real flow with **your** server and the link in **its** log is your test in Part E." },
+    { type: "h4", text: "Instructions at a glance" },
+    { type: "steps", items: [
+        "Write `src/pages/ForgotPassword.jsx`: one email field, the server's answer shown in the page.",
+        "Write `src/pages/ResetPassword.jsx`: read the token from the address, the new password with the checklist, a redirect after success.",
+        "Add the two routes to `App.jsx`, and the **Forgot password?** link to the sign-in page.",
+        "Test the 16 cases of the table, with your real server and its log.",
+        "Test the whole flow on staging.",
+        "Write your notes, and commit.",
+      ] },
+    { type: "h4", text: "Part A: the idea, before the code" },
+    { type: "table", head: [
+        "Question",
+        "The answer used here",
+        "Why",
+      ], rows: [
+        [
+          "Which addresses?",
+          "`/forgot-password` and `/reset-password`. Both are public: a person who forgot the password cannot be signed in.",
+          "They go **inside** the layout route, next to `sign-in` and `sign-up`, and not inside `ProtectedRoute`.",
+        ],
+        [
+          "What does the page show after the request?",
+          "The text that the server answers, for every email: `If that email is registered, a reset link was created`. The form disappears.",
+          "The server gives one answer so that nobody can learn which emails have an account (step 12). The page must not break this: no \"we sent a link to ana@mail.com\", and no different text for an unknown email.",
+        ],
+        [
+          "A toast or a message in the page?",
+          "A message in the page (`role=\"status\"`).",
+          "It is the main content now, and the user needs to read it and look at the log. A toast fades after 4 seconds.",
+        ],
+        [
+          "Why does the reset page check the token before it asks the server?",
+          "The link must hold 64 hexadecimal characters. Anything else shows `This reset link is not valid.` and sends **no** request.",
+          "A cut or mistyped link is common (a long line in a terminal wraps). The page says so at once. The server still checks everything, because the page can be skipped.",
+        ],
+        [
+          "Why the checklist and a disabled button?",
+          "The same rules as sign-up (8 characters, a number, an uppercase letter).",
+          "The user sees what is missing before the server says no. The server's check stays the real one.",
+        ],
+        [
+          "What after a good reset?",
+          "A toast `Password changed. Sign in with the new password`, then `navigate(\"/sign-in\", { replace: true })`.",
+          "`replace` takes the used link out of the history, so the Back button does not return to a dead page. The toast survives the change of page (the provider is above the routes).",
+        ],
+        [
+          "What if the server refuses the token?",
+          "The server's text under the form (`This reset link is not valid or has expired`) and a link `Ask for a new link`.",
+          "A used, expired or replaced link looks the same, on purpose. The next step for the user is always the same.",
+        ],
+        [
+          "What about a signed-in user?",
+          "Both pages stay open.",
+          "A signed-in person may click a reset link on purpose. Sending them away would hide the page they asked for.",
+        ],
+        [
+          "Is the token in the address safe?",
+          "It is one-time and expires in one hour (step 12). The page loads nothing from other websites.",
+          "A token in an address ends up in the browser history. That is why it must die after one use. Never put it in a log, a screenshot or a chat.",
+        ],
+      ] },
+    { type: "h4", text: "Part B: the forgot password page" },
+    { type: "p", text: "Create `src/pages/ForgotPassword.jsx`. **You write it** from this plan. It has the shape of the sign-in page, with one field." },
+    { type: "steps", items: [
+        "State: `email`, `message` (the server's answer, empty at first), `error` and `submitting`.",
+        "`handleSubmit`: `preventDefault`, return if `submitting`, set `submitting`, clear `error`, then in a `try`: `const data = await api.post(\"/auth/forgot-password\", { email: email.trim() })` and `setMessage(data.message)`. In `catch`: `setError(e.message)`.",
+        "Set `submitting` back to `false` **after** the `try` and `catch` (unlike the sign-up page, this page stays after a success, so the flag must always return).",
+        "If there is a `message`, draw only: the title, the message in `<p role=\"status\">`, one line that says this project sends no email and the link is in the server log, and `<Link to=\"/sign-in\">Back to sign in</Link>`.",
+        "Otherwise draw the title, one line of help, the form (an email input with `autoComplete=\"email\"` and `required`, and a submit button that is `disabled` while `submitting`: `Sending...` or `Create reset link`), the error in `<p role=\"alert\">`, and the link back to sign in.",
+      ] },
+    { type: "code", label: "The heart of ForgotPassword.jsx: fill in the blanks", text: "const [message, setMessage] = useState(\"\");\n\nasync function handleSubmit(event) {\n  event.____();\n  if (submitting) return;\n  setSubmitting(true);\n  setError(\"\");\n  try {\n    const data = await api.____(\"/auth/forgot-password\", { email: email.trim() });\n    setMessage(data.____);\n  } catch (e) {\n    setError(e.message);\n  }\n  setSubmitting(____);\n}\n\nif (message) {\n  // the title, the message with role=\"status\", the note about the log, the link back\n}" },
+    { type: "h4", text: "Part C: the reset password page" },
+    { type: "p", text: "Create `src/pages/ResetPassword.jsx`. The new idea is reading the token from the address: `useSearchParams()` from `react-router` returns the query string as an object, and `searchParams.get(\"token\")` gives the value (or `null`)." },
+    { type: "steps", items: [
+        "Hooks first: `const [searchParams] = useSearchParams()`, `useNavigate()`, `useToast()`, and the state `password`, `error`, `submitting`. **Every hook comes before any `return`.**",
+        "`const token = searchParams.get(\"token\") ?? \"\"`. A constant outside the component: `const TOKEN_SHAPE = /^[a-f0-9]{64}$/`.",
+        "If `!TOKEN_SHAPE.test(token)`, return the title, `<p role=\"alert\">This reset link is not valid.</p>` and `<Link to=\"/forgot-password\">Ask for a new link</Link>`.",
+        "`handleSubmit`: return if `submitting` or `!isPasswordValid(password)`. Then `await api.post(\"/auth/reset-password\", { token, password })`, `showToast(\"Password changed. Sign in with the new password\")` and `navigate(\"/sign-in\", { replace: true })`. In `catch`: `setError(e.message)` and `setSubmitting(false)`. On success the flag stays `true`: the page is leaving.",
+        "Draw: the title, a form with `PasswordField` (label `New password`, `autoComplete=\"new-password\"`), `PasswordChecklist`, and a submit button that is disabled while `submitting` or when the password is not valid (`Saving...` or `Change password`).",
+        "Under the form: the error, and, **when the error says the link is not valid or has expired**, a `Link` to `/forgot-password` with the text `Ask for a new link`.",
+      ] },
+    { type: "code", label: "The start of ResetPassword.jsx: fill in the blanks", text: "const TOKEN_SHAPE = /^[a-f0-9]{____}$/;\n\nexport default function ResetPassword() {\n  const [searchParams] = ____();\n  const token = searchParams.get(\"____\") ?? \"\";\n  const navigate = useNavigate();\n  const { showToast } = useToast();\n  const [password, setPassword] = useState(\"\");\n  const [error, setError] = useState(\"\");\n  const [submitting, setSubmitting] = useState(false);\n\n  if (!TOKEN_SHAPE.test(token)) {\n    // title, the alert \"This reset link is not valid.\", the link to /forgot-password\n  }\n  // handleSubmit and the form follow here\n}" },
+    { type: "list", items: [
+        "**The order matters again.** If a `useState` stood below the early `return`, React would count a different number of hooks when the token is valid and when it is not, and stop with `Rendered more hooks than during the previous render.` (you met this in step 18).",
+        "**The body has exactly two fields**, `token` and `password`. They are the names that the server of step 12 reads.",
+        "**The error text is the server's own.** `api.js` turns a 400 into an `ApiError` with the server's message, so the page only shows `e.message`.",
+        "**The test for the link** checks that the **words** of the server's message appear (`error.includes(\"not valid or has expired\")`). That is a small shortcut. The honest alternative is to give the server a code for this error; for one message it is not worth it.",
+      ] },
+    { type: "h4", text: "Part D: the routes and the link" },
+    { type: "steps", items: [
+        "In `App.jsx` import both pages and add `<Route path=\"forgot-password\" element={<ForgotPassword />} />` and the same for `reset-password`, inside the layout route and **outside** `ProtectedRoute`, next to `sign-up`.",
+        "In `SignIn.jsx`, under the form and the error, add a line with `<Link to=\"/forgot-password\">Forgot password?</Link>`. This is the link that step 18 left out on purpose.",
+        "Run `npm run build` and `npm run lint -- --deny-warnings` (step 19 uses the same two commands in the CI).",
+      ] },
+    { type: "h4", text: "Part E: test it" },
+    { type: "p", text: "Start the server and the client. Register a user (`ana@mail.com`, password `OldPass1`) and sign out. Keep the server terminal where you can read it: the link appears there. Keep the Network tab open (filter `Fetch/XHR`). Remember the limit of step 12: 5 requests for a link in one hour (restart the server to reset the count)." },
+    { type: "table", head: [
+        "What you do",
+        "Expected result",
+      ], rows: [
+        [
+          "Open `/sign-in` and click **Forgot password?**",
+          "You are on `/forgot-password`, with a title and one email field",
+        ],
+        [
+          "Type `nobody@mail.com` and press **Create reset link**",
+          "The form is replaced by `If that email is registered, a reset link was created` and a link `Back to sign in`. The server log shows **no** link",
+        ],
+        [
+          "Open `/forgot-password` again and type ` Ana@Mail.com ` (spaces and capitals)",
+          "**The very same text.** The server log shows a line `Reset link: http://localhost:5173/reset-password?token=` and 64 characters",
+        ],
+        [
+          "Open `/reset-password` with no token",
+          "`This reset link is not valid.` and `Ask for a new link`. The Network tab shows **no** request",
+        ],
+        [
+          "Open `/reset-password?token=abc`",
+          "The same message, and still no request",
+        ],
+        [
+          "Copy the link from the log into the address bar",
+          "The page with one field `New password`, a **Show password** box and the checklist with three ✗. The button is disabled",
+        ],
+        [
+          "Type `short1`",
+          "Only the number rule shows ✓, and the button is still disabled",
+        ],
+        [
+          "Type `NewPass1` and press **Change password**",
+          "The toast `Password changed. Sign in with the new password`, and you are on `/sign-in`. In the Network tab the body of the request was `{ token, password }`",
+        ],
+        [
+          "Press the browser's Back button",
+          "You do **not** return to the reset page with the used link: that entry was replaced, so Back goes to the page you were on before you opened the link",
+        ],
+        [
+          "Sign in with `OldPass1`",
+          "`Invalid email or password`",
+        ],
+        [
+          "Sign in with `NewPass1`",
+          "The toast `Signed in`, and you are on `/`",
+        ],
+        [
+          "Sign out, open the **same link** again, type `Another1x` and press the button",
+          "`This reset link is not valid or has expired` under the form, a link `Ask for a new link`, and the button works again",
+        ],
+        [
+          "Click `Ask for a new link`",
+          "You are on `/forgot-password`",
+        ],
+        [
+          "Ask for two links in a row, then use the **first** one",
+          "The same error as above: the second request replaced the first token (step 12)",
+        ],
+        [
+          "Press the button for the sixth time within an hour",
+          "`Too many attempts. Try again later` under the form, and the form is still there and works",
+        ],
+        [
+          "Stop the server and press the button",
+          "`The server is not answering` (or the cannot-be-reached text of your wrapper), and the button works again",
+        ],
+      ] },
+    { type: "h4", text: "Part F: on staging" },
+    { type: "steps", items: [
+        "Merge the branch through a pull request (the ruleset of step 19). Wait for Render to deploy the static site (auto-deploy waits for the CI checks).",
+        "Open the staging site, sign up with a test email, sign out, and open **Forgot password?**. Ask for a link.",
+        "Open the Web Service in the Render dashboard, **Logs**, and find the line `Reset link: ...`. It must start with the address of the **static site** (`https://components-lab-stg.onrender.com/reset-password?token=`). If it starts with `http://localhost`, `CLIENT_URL` is wrong (step 21).",
+        "Open that link in a new tab. A refresh on this page must **not** answer 404 (the rewrite `/*` to `/index.html` of step 21). Change the password, sign in with the new one.",
+        "The link is in the log: anybody who can read the log can reset the password. This is fine for a lab and wrong for a product, which sends the link by email (step 12 says so).",
+      ] },
+    { type: "h4", text: "Done when" },
+    { type: "list", items: [
+        "A user can ask for a link, open it, choose a new password and sign in with it, on your laptop and on staging.",
+        "The page after the request is the same for a known and an unknown email.",
+        "A cut link and a used link each show a clear message, and the used one offers `Ask for a new link`.",
+        "The old password stops working, and the Back button does not return to the reset page.",
+        "`npm run lint -- --deny-warnings` and `npm run build` pass.",
+      ] },
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    { type: "table", head: [
+        "What you see",
+        "Cause",
+        "Fix",
+      ], rows: [
+        [
+          "`Rendered more hooks than during the previous render.` on `/reset-password`",
+          "A hook is called after the early `return` for a bad token",
+          "Put all the hooks above the `if (!TOKEN_SHAPE.test(token))`.",
+        ],
+        [
+          "`This reset link is not valid.` although the link is right",
+          "The token is cut or has extra characters: a line of the terminal wrapped, or you copied a space. The page needs exactly 64 characters from `a` to `f` and `0` to `9`",
+          "Copy the whole line from `token=` to the end, or widen the terminal.",
+        ],
+        [
+          "`Rolldown failed to resolve import \"react-router-dom\" from \".../ResetPassword.jsx\"` in the build (the dev server shows a similar text), or `useSearchParams is not defined`",
+          "The import names a package that you did not install (`react-router-dom`; in this project everything comes from `react-router`), or there is no import",
+          "`import { useSearchParams, useNavigate, Link } from \"react-router\"`.",
+        ],
+        [
+          "The link opens `Page not found`",
+          "The route is missing or misspelt (`reset_password`), or the route is outside the layout route",
+          "The path is `reset-password`, inside the layout route, next to `sign-up`.",
+        ],
+        [
+          "On staging the link answers `Not Found` from the host",
+          "The rewrite `/*` to `/index.html` is missing or has the wrong rule order (step 21)",
+          "Check the two rules on the static site.",
+        ],
+        [
+          "The link in the log starts with `http://localhost:5173` on staging",
+          "`CLIENT_URL` is not set on the Web Service",
+          "Set it to the exact `https://` address of the static site (step 21).",
+        ],
+        [
+          "The reset says `This reset link is not valid or has expired` for a fresh link",
+          "A newer request replaced it (you pressed the button twice), or the hour has passed, or the link was used",
+          "Use the **newest** link in the log, or ask for a new one.",
+        ],
+        [
+          "`Password must ...` from the server although the button was enabled",
+          "The rules of the client and of the server differ",
+          "Make `passwordRules.js` match `utils/password.js` of step 12.",
+        ],
+        [
+          "The old password still works after the page said `Password changed`",
+          "The request body did not have the names `token` and `password`, or the page answered from a stub",
+          "Look at the request body in the Network tab.",
+        ],
+        [
+          "Nothing happens after the toast: you stay on the reset page",
+          "`navigate` is missing or called with the wrong path",
+          "`navigate(\"/sign-in\", { replace: true })`.",
+        ],
+        [
+          "`Too many attempts. Try again later` at once",
+          "The limiter of step 12 (5 requests for a link in an hour) counted your tests",
+          "Restart the server: the counters live in memory (step 6).",
+        ],
+      ] },
+    { type: "list", items: [
+        "**Search tip:** `react router useSearchParams get`, `react navigate replace history`, `password reset flow best practices` (look for the OWASP cheat sheet on forgot password), and the first line of the error. Official documentation first; check the date of a Stack Overflow answer.",
+      ] },
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    { type: "reveal", summary: "Why does the page after \"forgot password\" show the same text for an email that exists and one that does not?", blocks: [
+        { type: "p", text: "If the answers differed, anyone could type emails and learn which ones have an account. The server answers the same (step 12), and the page must not add anything that gives it away, such as \"a link was sent to this address\" only for known emails." },
+      ] },
+    { type: "reveal", summary: "Why does the reset page check the shape of the token itself, and why is that not enough?", blocks: [
+        { type: "p", text: "A cut or mistyped link is a common mistake, and the page can say so at once without a request. But the client code can be skipped by anyone who calls the API directly, so only the server's check (the hash, the expiry, the single use) protects the account." },
+      ] },
+    { type: "reveal", summary: "What does `navigate(\"/sign-in\", { replace: true })` do that `navigate(\"/sign-in\")` does not?", blocks: [
+        { type: "p", text: "It replaces the reset page in the browser history instead of adding a new entry. The Back button then skips the used link and does not show a form that can no longer work." },
+      ] },
+    { type: "reveal", summary: "A hook sits below an early `return` in `ResetPassword`. What goes wrong, and when?", blocks: [
+        { type: "p", text: "React expects the same hooks in the same order on every render. When the token is valid the component runs all its hooks, and when it is not the early `return` skips the ones below it. React notices the difference and stops with `Rendered more hooks than during the previous render.`" },
+      ] },
+    { type: "reveal", summary: "Why is a reset link in the address bar sensitive, and what limits the damage?", blocks: [
+        { type: "p", text: "Whoever has the link can set a new password, and an address is kept in the history and may be copied into a chat. The server limits this: the token is random, stored only as a hash, valid for one hour and usable once, and a reset also removes the lock and the old session." },
+      ] },
+    { type: "reveal", summary: "Why should a reset link normally be sent by email and not written in a log?", blocks: [
+        { type: "p", text: "A log can be read by everyone who has access to the server's logs, and the link gives full control of the account. An email goes to the owner of the address, which is the proof of identity that a reset needs. The Lab prints the link only because it has no email." },
+      ] },
+    { type: "h4", text: "Your notes for Step 23" },
+    NOTES_TABLE([
+        ["1. What", "One sentence each: `useSearchParams`, a reset token, a `replace` navigation, the same answer for every email, a one-time link."],
+        ["2. Why", "Why the page checks the token shape; why the message stays in the page; why `replace`; why all hooks come first."],
+        ["3. Code from memory", "Close this page and write `ResetPassword.jsx` from a blank file. Compare."],
+        ["4. A mistake", "The error you met, its first line, and the fix."],
+        ["5. Example", "The requests of one full reset in the Network tab, in order, and what the page showed after each."],
+      ]),
+    { type: "say", text: "I built the password reset pages. The forgot page sends the email and shows the server's one answer for every address, so it never reveals which emails exist. The reset page reads the one-time token from the address, checks its shape, shows the password checklist, sends the token and the new password, and redirects to sign-in with replace. A used or expired link shows the server's message and a link to ask again. The server stays the real check." },
+    { type: "note", label: "Commit", text: "When everything works, create the branch `feature/client-password-reset` and commit with the title `Add the forgot and reset password pages`, in the `GIT.md` format. Merge it through a pull request: the CI of step 19 runs the lint and the build. Check that no token or secret is in the commit." },
+  ],
+};
+
+export const LAB_STEP_24: CastwiseSection = {
+  id: "lab-step-24",
+  group: "Part 8: continuous delivery and production",
+  level: "core",
+  short: "Step 24: build once, deploy staging (S)",
+  heading: "Step 24: build the image once and deploy it to staging (S14, part 2)",
+  blocks: [
+    { type: "p", text: "**Goal:** from now on the server is **built once**, in GitHub Actions, as a Docker image, and pushed to GitHub's container registry. The same workflow tells Render to run that exact image on staging, and then **waits until staging really answers with the new commit**. Nobody builds anything on Render any more. This is part 2 of S14 and the first half of continuous delivery (CD). Production (steps 25 and 26) will run the **very same image** without a rebuild." },
+    { type: "p", text: "**You will learn:** the container registry and image tags, why a tag that moves and a tag that never moves are used together, `GITHUB_TOKEN` and its `packages` permission, the four Docker actions (`setup-buildx`, `login`, `metadata`, `build-push`), the layer cache of GitHub Actions, deploy hooks and the `imgURL` parameter of Render, secrets against variables, and a smoke test that cannot be fooled by the old version." },
+    { type: "p", text: "**Before you start:** steps 19 to 21 work: the CI workflow, the `Dockerfile` in `server`, and the staging services on Render (a Web Service that Render builds from your `Dockerfile`, and a Static Site). The repository is on GitHub, `master` is protected, and everything goes through pull requests." },
+    { type: "note", label: "What was checked, and what was not", text: "**GitHub and Render were not used from here.** What was run: both workflow files were parsed as YAML, every `with:` key was compared with the real `action.yml` of the action at the version used (`actions/checkout@v7`, `setup-buildx-action@v4`, `login-action@v4`, `metadata-action@v6`, `build-push-action@v7`), and the shell of every `run:` block passed `bash -n`. The scripts themselves were run against stand-ins: the deploy hook call (the request line was captured: `?key=...&imgURL=ghcr.io%2f...`), the wait loop (it waits for the **new** commit and fails when only the old one answers), and the lower-casing of your user name. The rules of the registry, the Docker actions and Render's image deploys were read in their documentation on 5 December 2026. **No `docker build` was run (Docker is not installed here).** The first real run is yours, and the page tells you what to look for." },
+    { type: "h4", text: "Instructions at a glance" },
+    { type: "steps", items: [
+        "Make the health answer say which commit runs: `commit` in `GET /api/health`, and two lines in the `Dockerfile` that bring the commit into the image.",
+        "Add the `image` job to `ci.yml`: it builds the image after the `server` and `client` jobs, and pushes it on `master` only. At first **without** the deploy steps. Merge it.",
+        "Look at the package on GitHub: the tags `staging` and `sha-<40 characters>`, and its link to the repository.",
+        "Create a token so that Render may pull the image, and add it to Render as a credential.",
+        "Create a **new** Render Web Service from the existing image, copy the settings, delete the old one that Render built from the `Dockerfile`, and fix the addresses.",
+        "Add one GitHub secret (the deploy hook) and one variable (the address of the staging site).",
+        "Add the two last steps to the job: deploy, and wait for the commit. Merge a small change and watch it go green.",
+        "Prove \"built once\", and deploy an older image on purpose.",
+        "Write your notes, and commit.",
+      ] },
+    { type: "h4", text: "Part A: the idea, before the code" },
+    { type: "table", head: [
+        "Question",
+        "The answer used here",
+        "Why",
+      ], rows: [
+        [
+          "Why build once?",
+          "What you test is what you ship. The image that passed on staging is the one that goes to production, byte for byte.",
+          "A second build can differ: a package that moved, a base image that got a patch. Then production runs something nobody tested.",
+        ],
+        [
+          "What is a registry?",
+          "A server that stores images. GitHub's is `ghcr.io`. An image is named `ghcr.io/<owner>/<name>:<tag>`.",
+          "Render and GitHub Actions both talk to it. It is the hand-over point between building and running.",
+        ],
+        [
+          "Why two tags?",
+          "`staging` is a tag that **moves** (it always points to the newest image of `master`). `sha-<full commit>` **never moves** (one commit, one image).",
+          "People read `staging`. Machines deploy `sha-...`: Render's page warns that a public image with a tag that moves can be served from its cache, and a sha tag cannot go stale.",
+        ],
+        [
+          "Why must the name be lower case?",
+          "Registry names are lower case, and your GitHub name has capitals.",
+          "The `metadata` action lower-cases the name for you. The shell steps do it with `${GITHUB_REPOSITORY_OWNER,,}`.",
+        ],
+        [
+          "Who may push?",
+          "The job itself, with the automatic `GITHUB_TOKEN`, once the job asks for `packages: write`.",
+          "No password to store. GitHub's page says that a package published from a workflow with this token is linked to the repository automatically.",
+        ],
+        [
+          "Why `needs: [server, client]`?",
+          "The image is built only after the tests, the lint and the build passed.",
+          "A red commit never becomes an image.",
+        ],
+        [
+          "Why also build on pull requests?",
+          "The same job runs, but with `push: false`.",
+          "A broken `Dockerfile` is found before the merge. The login and the deploy steps are skipped for pull requests.",
+        ],
+        [
+          "How does Render get the new image?",
+          "A **deploy hook**: a secret URL. A request to it starts a deploy, and `imgURL=...` says which tag.",
+          "Render's page says that a service from a prebuilt image is **not** deployed automatically when a tag moves.",
+        ],
+        [
+          "How do you know staging runs the new version?",
+          "`/api/health` answers `{ status, commit }`, and the workflow waits until `commit` is the commit it just built.",
+          "Render keeps the old container until the new one is ready, so a plain `200` only proves that **something** runs.",
+        ],
+        [
+          "Secret or variable?",
+          "The hook URL is a **secret** (anyone with it can deploy). The address of the site is a **variable** (not secret, and visible in logs).",
+          "A secret is hidden in logs and cannot be read back. A variable can.",
+        ],
+        [
+          "What does it cost?",
+          "Nothing, as far as GitHub's billing pages say (5 December 2026): standard runners are free in public repositories; packages are free when public; a private package counts against 500 MB of storage and 1 GB of transfer on the free plan, and the page adds that container image storage and bandwidth is currently free, with a month's notice before that changes.",
+          "Look at Settings, Billing after the first weeks, and delete old image versions you no longer need.",
+        ],
+      ] },
+    { type: "h4", text: "Part B: the commit in the health answer and in the image" },
+    { type: "steps", items: [
+        "In `server/index.js` change the health route so that it answers `{ status: \"ok\", commit: process.env.GIT_COMMIT ?? null }`. The client reads only `status`, so the Home page of step 14 is not affected.",
+        "In `server/Dockerfile`, **after** `COPY . .` and before `USER node`, add `ARG GIT_COMMIT=unknown` and `ENV GIT_COMMIT=$GIT_COMMIT`. `ARG` receives a value at build time (`--build-arg`), and `ENV` keeps it in the running container.",
+        "Test locally if you have Docker: `docker build --build-arg GIT_COMMIT=test123 -t components-lab-server ./server`, run it as in step 20, and `curl http://localhost:4000/api/health`. Expected: `\"commit\":\"test123\"`. Without the argument: `\"commit\":\"unknown\"`. Without Docker, run the server with `GIT_COMMIT=test123 npm run dev` and look at the same answer.",
+      ] },
+    { type: "code", label: "The two changes: fill in the blanks", text: "// server/index.js\napp.get(\"/api/health\", (req, res) => {\n  res.json({ status: \"ok\", commit: process.env.____ ?? null });\n});\n\n# server/Dockerfile (after COPY . .)\n____ GIT_COMMIT=unknown\n____ GIT_COMMIT=$GIT_COMMIT" },
+    { type: "note", label: "Why the lines sit after COPY", text: "A layer is rebuilt when its inputs change. The commit changes on **every** build. Put the two lines low in the file, so that only the cheap layers below them are rebuilt, and the `npm ci` layer stays in the cache (step 20, Part G). Render's page says never to pass a secret through a build argument; a commit id is not a secret." },
+    { type: "h4", text: "Part C: the image job (build and push)" },
+    { type: "p", text: "Add a third job to `.github/workflows/ci.yml`, next to `server` and `client`. In this first version it only builds and pushes. **You write it** from the skeleton. If you added a `docker` job in step 20 (Part I), replace it with this one." },
+    { type: "code", label: "The image job: fill in the blanks", text: "  image:\n    needs: [____, client]\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    permissions:\n      contents: read\n      packages: ____\n    steps:\n      - uses: actions/checkout@v7\n      - uses: docker/setup-buildx-action@v4\n      - uses: docker/login-action@v4\n        if: github.event_name == '____'\n        with:\n          registry: ____\n          username: ${{ github.actor }}\n          password: ${{ secrets.____ }}\n      - id: meta\n        uses: docker/metadata-action@v6\n        with:\n          images: ghcr.io/${{ github.repository_owner }}/components-lab-api\n          flavor: latest=false\n          tags: |\n            type=raw,value=____,enable={{is_default_branch}}\n            type=sha,format=long\n      - uses: docker/build-push-action@v7\n        with:\n          context: ./____\n          push: ${{ github.event_name == 'push' }}\n          tags: ${{ steps.meta.outputs.tags }}\n          labels: ${{ steps.meta.outputs.labels }}\n          build-args: ____=${{ github.sha }}\n          cache-from: type=gha\n          cache-to: type=gha,mode=max" },
+    { type: "table", head: [
+        "Key",
+        "What it does",
+      ], rows: [
+        [
+          "`needs`",
+          "The job starts only after the listed jobs succeed. On a failure it is skipped.",
+        ],
+        [
+          "`permissions` (in the job)",
+          "Raises the token for **this job only**. The workflow-level `contents: read` of step 19 stays for the other jobs.",
+        ],
+        [
+          "`setup-buildx-action`",
+          "Prepares Docker's modern builder (BuildKit), which `build-push-action` uses and which supports the cache.",
+        ],
+        [
+          "`login-action` with `if`",
+          "Logs in to `ghcr.io` with the automatic token. Only for a push: a pull request does not push, so it does not log in.",
+        ],
+        [
+          "`metadata-action`",
+          "Makes the image name (lower case), the list of tags and the labels. `type=raw,value=staging,enable={{is_default_branch}}` gives the tag `staging` only on the default branch. `type=sha,format=long` gives `sha-` and the whole 40-character commit. `flavor: latest=false` stops it from adding a `latest` tag.",
+        ],
+        [
+          "`build-push-action`",
+          "`context: ./server` is the folder with the `Dockerfile` (as in step 20). `push` is true only for a push event. `labels` carries `org.opencontainers.image.source`, which links the package to your repository. `build-args` gives the commit to the `ARG` of Part B.",
+        ],
+        [
+          "`cache-from` and `cache-to` with `type=gha`",
+          "Keeps the build layers in GitHub's own cache between runs, so that an unchanged `npm ci` layer is not run again.",
+        ],
+      ] },
+    { type: "steps", items: [
+        "In the same `ci.yml`, change the line `cancel-in-progress: true` (at the top, from step 19) to `cancel-in-progress: ${{ github.event_name == 'pull_request' }}`. A new push to a pull request may cancel the older run of that pull request, but a run on `master` that is pushing and deploying must never be cancelled half way.",
+    "Create the branch `feature/build-once-image`, commit the changes (health route, `Dockerfile`, `ci.yml`), push, and open a pull request.",
+        "On the pull request the `image` job must run **after** `server` and `client`, build the image, and **not** push (look for the line of the login step: skipped).",
+        "Merge it. On `master` the job pushes. Open the run: the step `build-push-action` ends with the line that pushes the tags.",
+      ] },
+    { type: "h4", text: "Part D: look at the package" },
+    { type: "steps", items: [
+        "On GitHub open your profile, then **Packages**, and the package `components-lab-api`. It is linked to the repository `components-lab` (the label `org.opencontainers.image.source` did that).",
+        "Its **versions** list shows **one** image with two tags: `staging` and `sha-` plus 40 characters. Two names, one image: that is what \"the sha tag never moves, the staging tag does\" looks like.",
+        "Open **Package settings**. GitHub's page says that a linked package inherits the **access permissions** of the repository, but **not its visibility**. Look at the visibility. **Private** means that Render needs a credential (Part E). Making an image public is possible, but your code is inside it: keep it private unless you decide otherwise.",
+      ] },
+    { type: "h4", text: "Part E: Render pulls the image" },
+    { type: "steps", items: [
+        "**A token for Render.** On GitHub: Settings, Developer settings, Personal access tokens, a **classic** token with only the scope `read:packages`. Render's page says this is the permission it needs to pull private images, and links the page for creating it. Copy it once. It is a password: keep it in your password manager and never in the repository. Choose an expiry that you will remember, and note the date.",
+        "**A credential on Render.** Workspace Settings, **Container Registry Credentials**, **Add credential**: a name (`ghcr`), the registry **GitHub Container Registry**, your GitHub user name and the token.",
+        "**A new service.** New, **Web Service**, the tab for an **existing image**. The image address is `ghcr.io/<your name in lower case>/components-lab-api:staging` (write your user name with small letters). Choose the credential. Render checks that it can read the image, and only then lets you continue; if it cannot, the problem is the token, the name or the missing first push (Part C).",
+        "**Copy the settings of the old service:** the same region, the free instance type, the health check path `/api/health`, and **the same environment variables** (step 21, and `CLOUDINARY_URL` and `CLOUDINARY_FOLDER` from step 22). Do not set `PORT`.",
+        "Create the service. The first start pulls the image. Test `https://<new address>/api/health`: the answer now has `commit` with the sha of your last merge.",
+        "**Delete the old Web Service** that Render built from the `Dockerfile` (the free plan has only 750 hours a month for the whole workspace). Give the new one the name `components-lab-api-stg` if the name is free again; otherwise keep the name that Render gave.",
+        "If the **address** of the API changed, update rule 1 of the static site (`/api/*` to `https://<new address>/api/*`) and check `CLIENT_URL`. Test sign-in on the site again.",
+        "Render's page says that this kind of service is **not** redeployed when a tag moves: that is what the deploy hook is for (Part F).",
+      ] },
+    { type: "h4", text: "Part F: the secret and the variable on GitHub" },
+    { type: "steps", items: [
+        "On Render, open the new Web Service, Settings, find the **Deploy Hook** URL. It contains a `key`. Anyone who has it can start a deploy of your service.",
+        "On GitHub: your repository, Settings, **Secrets and variables**, **Actions**. On the tab **Secrets** create `RENDER_STAGING_DEPLOY_HOOK` with the whole URL. After you save, GitHub never shows it again.",
+        "On the tab **Variables** create `STAGING_SITE_URL` with the address of the staging **static site**, without a slash at the end (`https://components-lab-stg.onrender.com`). The workflow asks the site and not the API, so the rewrite of step 21 is tested too.",
+      ] },
+    { type: "h4", text: "Part G: deploy and wait" },
+    { type: "p", text: "Add two steps at the end of the `image` job. Both run only for a push. **You write them** from the skeleton." },
+    { type: "code", label: "The last two steps: fill in the blanks", text: "      - name: Deploy the new image to staging\n        if: github.event_name == 'push'\n        env:\n          RENDER_HOOK: ${{ secrets.RENDER_STAGING_DEPLOY_HOOK }}\n        run: |\n          set -euo pipefail\n          IMAGE=\"ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/components-lab-api:sha-${GITHUB_SHA}\"\n          echo \"Deploying $IMAGE\"\n          curl --fail-with-body --silent --show-error --get --data-urlencode \"____=${IMAGE}\" \"$RENDER_HOOK\"\n      - name: Wait until staging runs this commit\n        if: github.event_name == 'push'\n        env:\n          URL: ${{ vars.STAGING_SITE_URL }}\n          EXPECTED: ${{ github.sha }}\n        run: |\n          set -uo pipefail\n          for i in $(seq 1 30); do\n            body=$(curl --silent --max-time 20 \"$URL/api/health\" || true)\n            echo \"attempt $i: ${body:-no answer}\"\n            if echo \"$body\" | grep -q \"\\\"commit\\\":\\\"$EXPECTED\\\"\"; then\n              echo \"Staging runs $EXPECTED\"\n              exit 0\n            fi\n            sleep ____\n          done\n          echo \"Staging did not run $EXPECTED within 5 minutes\"\n          exit 1" },
+    { type: "list", items: [
+        "**`${GITHUB_REPOSITORY_OWNER,,}`** is a Bash feature: the two commas make the text lower case. Your name has capitals, and a registry name must not. (It was run with `HarshVardhanK35`: the result was `harshvardhank35`.)",
+        "**`--get --data-urlencode`** puts `imgURL=...` at the end of the hook's address as a query parameter and **encodes** it (`:` and `/` become `%3a` and `%2f`), as Render's page requires. The request that was captured on the stand-in server: `/deploy/srv-abc?key=SECRETKEY&imgURL=ghcr.io%2fharshvardhank35%2fcomponents-lab-api%3asha-0123...`.",
+        "**`--fail-with-body`** makes `curl` fail on an HTTP error and still print what Render said. Without it, a `404` would pass as success.",
+        "**All of the address except the tag must match** the image of your Render service. Render rejects the request otherwise (it answers 400).",
+        "**The wait loop checks the commit,** not only the status. Run against a stand-in that answered `oldsha` twice and then `newsha`, it waited and succeeded; run against one that only ever answered `oldsha`, it failed after the last try.",
+        "**`set -uo pipefail`** (without `-e`) in the wait step is deliberate: a failed `curl` while the service starts must not end the loop.",
+      ] },
+    { type: "steps", items: [
+        "Create the branch `feature/deploy-staging-from-image`, add the two steps, push, open a pull request: on the pull request they are **skipped** (no push event).",
+        "Merge. In the run of `master`: `image` builds (a cache hit on the `npm ci` layer), pushes, prints `Deploying ghcr.io/...:sha-...`, the hook answers with `{\"deploy\":{\"id\":\"dep-...\"}}`, and the wait step prints a few `attempt` lines, then `Staging runs <the sha>`.",
+        "On Render, **Events** of the Web Service show the deploy that the hook started. Free services can take a few minutes: the loop waits up to 5.",
+      ] },
+    { type: "h4", text: "Part H: prove it" },
+    { type: "table", head: [
+        "What you do",
+        "Expected result",
+      ], rows: [
+        [
+          "Open the package on GitHub after the merge",
+          "A new version with the tags `staging` and `sha-<the merged commit>`; the older version keeps only its own `sha-` tag",
+        ],
+        [
+          "Open `https://<staging site>/api/health` in the browser",
+          "`{\"status\":\"ok\",\"commit\":\"<the merged commit>\"}`: the same 40 characters as in the run",
+        ],
+        [
+          "Compare the commit of the run (Actions, the run's title) with the one in the answer",
+          "Equal. Staging runs exactly what CI built",
+        ],
+        [
+          "Check that Render built nothing: open the Deploys of the Web Service",
+          "The deploy pulls the image; Render builds nothing for this service",
+        ],
+        [
+          "**Roll back on purpose.** In a terminal, with the hook in a variable of your shell (never typed into a file): `curl -G --data-urlencode \"imgURL=ghcr.io/<you>/components-lab-api:sha-<an older commit>\" \"$HOOK\"`",
+          "Render answers with a deploy id. After a minute, `/api/health` shows the **older** commit",
+        ],
+        [
+          "Merge a small change (a line in `README.md`)",
+          "The workflow deploys the new commit again, and the health answer shows it",
+        ],
+        [
+          "Break it on purpose: put a wrong `key` into the secret, push a change",
+          "The deploy step fails with `curl: (22) The requested URL returned error: 404`, and the wait step is skipped. Put the right value back",
+        ],
+      ] },
+    { type: "note", label: "The honest limits", text: "The `staging` tag moves, so someone who pulls it twice may get two images. That is why deploys use the `sha-` tag. The image is also not scanned for known weaknesses, and the job has no manual approval. These are good answers to \"what would you add?\" in an interview." },
+    { type: "h4", text: "Done when" },
+    { type: "list", items: [
+        "A merge to `master` builds the image **once**, pushes it with the tags `staging` and `sha-<commit>`, and starts a deploy on Render.",
+        "`/api/health` on staging shows the commit that was merged, and the workflow waits for that and fails if it never appears.",
+        "A pull request builds the image but does not push or deploy.",
+        "No password is in the repository: the pull token is only in Render, the hook is a secret, and the push uses the automatic token.",
+        "You rolled staging back to an older commit with one request.",
+      ] },
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    { type: "table", head: [
+        "What you see",
+        "Cause",
+        "Fix",
+      ], rows: [
+        [
+          "The push step fails with a message that begins with `denied:` (for example `denied: permission_denied: write_package`)",
+          "The job has no `packages: write`, or a package of that name already exists and is not linked to this repository (GitHub's page says the token then has no right to push)",
+          "Give the job `packages: write`. If you pushed a package of the same name by hand, open its settings and connect or delete it.",
+        ],
+        [
+          "`invalid reference format: repository name ... must be lowercase`",
+          "An image name written by hand with capitals (your user name has them)",
+          "Write it in lower case, or let `metadata-action` make it.",
+        ],
+        [
+          "`failed to read dockerfile` or `\"/package.json\": not found` in the build",
+          "`context` is wrong (it must be `./server`)",
+          "Point `context` to the folder that holds the `Dockerfile`.",
+        ],
+        [
+          "`/api/health` shows `\"commit\":\"unknown\"` or `null` after a deploy",
+          "The `build-args` line is missing, or the `ARG` or `ENV` lines are missing or above `FROM`",
+          "Check Part B and the `build-args` line. The wait step then times out, as it should.",
+        ],
+        [
+          "Render cannot connect the image while you create the service",
+          "The token has no `read:packages`, is expired, or the user name is wrong, or the image does not exist yet (the first push did not happen)",
+          "Create a new token, update the credential, and check the image name in lower case.",
+        ],
+        [
+          "The deploy step ends with `curl: (22) The requested URL returned error: 401`",
+          "The `key` is missing from the hook URL in the secret",
+          "Copy the whole URL from Render's settings.",
+        ],
+        [
+          "... `404`",
+          "The `key` is old (the hook was regenerated), or no service has that id",
+          "Copy the hook again and update the secret.",
+        ],
+        [
+          "... `400`",
+          "`imgURL` does not match the service's image address (another owner, another name), or has a wrong form",
+          "All of the address except the tag must be equal to the one in the service.",
+        ],
+        [
+          "... `409`",
+          "The service is suspended (for example the free hours of the month are used up)",
+          "Look at the service and the workspace on Render.",
+        ],
+        [
+          "`curl` ends with exit code 3 at once",
+          "The secret is empty (not created, or the name differs)",
+          "Create `RENDER_STAGING_DEPLOY_HOOK` with that exact name.",
+        ],
+        [
+          "The wait step times out and the log only shows `no answer`",
+          "`STAGING_SITE_URL` is wrong or has a path, or the static site's rewrite is broken",
+          "A bare address, no slash at the end; test `/api/health` in the browser.",
+        ],
+        [
+          "The wait step times out, but the health answer shows the **old** commit",
+          "The deploy did not start or failed (Render keeps the old container)",
+          "Open Events and Logs of the Web Service; read the first error line.",
+        ],
+        [
+          "A pull request is blocked because the `image` check is `Expected`",
+          "You made `image` a required check, but the workflow did not start",
+          "Check the `on` filters of `ci.yml`; push a commit.",
+        ],
+      ] },
+    { type: "list", items: [
+        "**Search tip:** `docker metadata-action tags type=sha`, `build-push-action cache-from type=gha`, `ghcr.io push GITHUB_TOKEN packages write`, `render deploy hook imgURL`, and the **first** line of the red step. Official documentation first; the actions' own README files on GitHub are the best source for their inputs.",
+      ] },
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    { type: "reveal", summary: "What does \"build once, deploy many times\" mean, and what is the risk if you build again for production?", blocks: [
+        { type: "p", text: "The image is built a single time, in CI, after the tests pass, and every environment runs that same image. If production built its own image, it could contain a newer package or base image than the one that was tested, so production would run something nobody tested." },
+      ] },
+    { type: "reveal", summary: "Why is the image deployed by its `sha-...` tag and not by `staging`?", blocks: [
+        { type: "p", text: "`staging` is a tag that moves to every new image, and a registry or a host may keep an older copy of it. The sha tag names exactly one image for ever, so the deploy is exact and repeatable, and a rollback is the same request with an older sha." },
+      ] },
+    { type: "reveal", summary: "Why does the workflow wait for the commit in `/api/health` and not only for a `200`?", blocks: [
+        { type: "p", text: "While Render starts the new container, it keeps the old one running, so the old version answers 200. Only an answer that contains the new commit proves that the new image is live." },
+      ] },
+    { type: "reveal", summary: "What does `packages: write` allow, and why is it set on the job and not on the whole workflow?", blocks: [
+        { type: "p", text: "It lets the automatic token push to the container registry. Setting it on the one job that pushes keeps every other job read-only, which is the principle of least privilege: a mistake in the test jobs cannot publish a package." },
+      ] },
+    { type: "reveal", summary: "Why is the deploy hook a secret and the site address only a variable?", blocks: [
+        { type: "p", text: "Anyone who has the hook URL can start deploys of your service, so it must be hidden in logs and never readable again. The site address is public information and is useful to read in logs, so a variable is enough." },
+      ] },
+    { type: "reveal", summary: "A pull request runs the `image` job. What is different from a push to `master`, and why?", blocks: [
+        { type: "p", text: "The login, the push, the deploy and the wait steps are skipped, because they are guarded by the push event. The image is only built, to prove that the `Dockerfile` works, and nothing is published or deployed before the code is reviewed and merged." },
+      ] },
+    { type: "h4", text: "Your notes for Step 24" },
+    NOTES_TABLE([
+        ["1. What", "One sentence each: a registry, an image tag, `GITHUB_TOKEN`, a deploy hook, `imgURL`, a build argument, a smoke test."],
+        ["2. Why", "Why build once; why a sha tag; why the job has its own `permissions`; why the wait step checks the commit; why `needs`."],
+        ["3. Code from memory", "Close this page and write the `image` job of `ci.yml` from a blank file. Compare."],
+        ["4. A mistake", "The red step you met, its first line, and the fix."],
+        ["5. Example", "The commit sha of one run, the two tags of its package version, and the time between the push and the line `Staging runs ...`."],
+      ]),
+    { type: "say", text: "I made the pipeline build the server image once. After the tests and the lint pass, GitHub Actions builds the Docker image with the layer cache, pushes it to the GitHub container registry with a moving staging tag and an immutable tag with the commit, and calls Render's deploy hook with that exact tag. Then it polls the health endpoint until it reports the new commit, so staging is proven to run what was built. Production will get the same image, promoted without a rebuild." },
+    { type: "note", label: "Commit", text: "Three small branches are fine, one for each step of the instructions: `feature/build-once-image` with the title `Build and push the server image in CI` (health route, `Dockerfile`, the `image` job), and `feature/deploy-staging-from-image` with the title `Deploy the staging image through a deploy hook and wait for it` (the two last steps), both in the `GIT.md` format. Check with `git status` that no token or hook URL is in a file. Merge each through a pull request." },
+  ],
+};
+
+export const LAB_STEP_25: CastwiseSection = {
+  id: "lab-step-25",
+  group: "Part 8: continuous delivery and production",
+  level: "core",
+  short: "Step 25: promote on a tag (S)",
+  heading: "Step 25: promote the image to production on a version tag",
+  blocks: [
+    { type: "p", text: "**Goal:** production gets its own workflow, `release.yml`. When you push a **version tag** such as `v1.0.0`, the workflow checks that the tagged commit is on `master` and that CI already built its image, then gives that **same image** two more names, `prod` and `1.0.0`, **without building anything**. The same workflow can also be started by hand with a commit id, which is your **rollback**. In this step you write the promotion and test it on the registry. Step 26 creates the production services on Render and adds the last steps (the deploys)." },
+    { type: "p", text: "**You will learn:** semantic version tags and what a Git tag is, a workflow that starts on a tag, why a promotion is a **copy in the registry** and not a build, guards that stop a wrong release before it starts, and a manual run that doubles as a rollback." },
+    { type: "p", text: "**Before you start:** step 24 works: a merge to `master` builds the image and pushes the tags `staging` and `sha-<40 characters>` to `ghcr.io/<you>/components-lab-api`, and the `image` job has been green at least once. You run the Git commands in this step yourself." },
+    { type: "note", label: "What was checked, and what was not", text: "As in step 24, **GitHub and Docker were not used from here**. The workflow file was parsed and compared with the real `action.yml` of every action it uses, and the shell of each `run:` block passed `bash -n`. The pieces of shell were run: the check \"the commit is on master\" with real Git (a commit on `master` passed, a commit only on a side branch failed with the message), the arguments of the promotion for a tag run (`prod` and the version) and for a manual run (`prod` only), the version taken out of the tag name, and the tag pattern. The syntax of `docker buildx imagetools create` and `inspect`, the filter patterns of tags, and the values of `GITHUB_SHA` for a pushed tag were read in the documentation on 5 December 2026." },
+    { type: "h4", text: "Instructions at a glance" },
+    { type: "steps", items: [
+        "Write `.github/workflows/release.yml`: the triggers, the guard \"the commit is on master\", the login, and the promotion. No deploy steps yet.",
+        "Merge it through a pull request and wait for the `image` job of that merge to finish.",
+        "Create the tag `v0.1.0` on that commit, push **only that tag**, and watch the run.",
+        "Look at the package: one image, now with four tags.",
+        "Try the three wrong cases (a commit that is not on `master`, a tag that does not match the pattern, an image that CI did not build) and read each message.",
+        "Run the workflow by hand with an older commit (the rollback path).",
+        "Optional: protect the tags `v*` with a tag ruleset.",
+        "Write your notes, and commit.",
+      ] },
+    { type: "h4", text: "Part A: the idea, before the code" },
+    { type: "table", head: [
+        "Question",
+        "The answer used here",
+        "Why",
+      ], rows: [
+        [
+          "What is a Git tag?",
+          "A fixed name for one commit, made by you: `git tag -a v0.1.0 -m \"First release\"`. Unlike a branch, it does not move.",
+          "A release must point to exactly one commit for ever. You can say \"production runs v1.2.0\" and everybody knows which code that is.",
+        ],
+        [
+          "How are versions numbered?",
+          "`vMAJOR.MINOR.PATCH`: `v1.0.0`. A patch is a fix, a minor adds something that keeps working, a major may break things.",
+          "A common convention (semantic versioning). The workflow reacts only to this form, so a stray tag does not start a release.",
+        ],
+        [
+          "Does a tag start the workflow?",
+          "Yes, a **push** of a tag does, if the pattern fits: `v[0-9]+.[0-9]+.[0-9]+`. In the `GITHUB_SHA` of that run is the commit the tag points to.",
+          "GitHub's filter patterns: `+` means one or more of the character before it. `v1.0` and `v1.0.0-rc1` do **not** match.",
+        ],
+        [
+          "What does \"promote\" do?",
+          "It gives the image that already exists a new name in the registry: `docker buildx imagetools create --tag ...:prod ...:sha-<commit>`. With one source this is a copy of the manifest. No build, no layers uploaded.",
+          "The bytes that ran on staging are the bytes that run on production. This is the point of step 24.",
+        ],
+        [
+          "Which tags does production get?",
+          "`prod` (moves to each release) and `1.0.0` (the version; it never moves).",
+          "Render deploys by the `sha-` tag, so `prod` and the version are names for people and for the registry's page.",
+        ],
+        [
+          "Guard 1: is the commit on `master`?",
+          "`git merge-base --is-ancestor <commit> origin/master`. If not, stop.",
+          "Without it, a tag on a side branch could put code that was never reviewed into production.",
+        ],
+        [
+          "Guard 2: did CI build this commit?",
+          "`docker buildx imagetools inspect <image>:sha-<commit>` must succeed.",
+          "If you tag too early, before the `image` job finished, there is nothing to promote. A clear error beats a half release.",
+        ],
+        [
+          "Why `fetch-depth: 0`?",
+          "The checkout fetches the whole history and every branch. A normal checkout fetches one commit.",
+          "The guard needs `origin/master` to compare with.",
+        ],
+        [
+          "What is the manual run for?",
+          "`workflow_dispatch` with an input `sha`: promote any commit that CI has built. It gives `prod` only (there is no tag).",
+          "A **rollback**: if release 1.1.0 is bad, run it with the commit of 1.0.0 and production runs the old image again, with no rebuild.",
+        ],
+        [
+          "Why one release at a time?",
+          "`concurrency: group: release` with `cancel-in-progress: false`.",
+          "Two releases must not overwrite `prod` at the same moment, and a running release must not be cancelled half way.",
+        ],
+      ] },
+    { type: "h4", text: "Part B: the workflow" },
+    { type: "p", text: "Create `.github/workflows/release.yml`. **You write it** from the skeleton. The file will grow in step 26; for now it ends after the promotion." },
+    { type: "code", label: ".github/workflows/release.yml: fill in the blanks", text: "name: Release\n\non:\n  push:\n    tags: [\"v[0-9]+.[0-9]+.[0-9]+\"]\n  workflow_dispatch:\n    inputs:\n      sha:\n        description: \"Full 40-character commit SHA that CI has already built\"\n        required: true\n\npermissions:\n  contents: read\n\nconcurrency:\n  group: release\n  cancel-in-progress: false\n\njobs:\n  release:\n    runs-on: ubuntu-latest\n    timeout-minutes: 30\n    permissions:\n      contents: read\n      packages: ____\n    env:\n      SHA: ${{ inputs.sha || github.sha }}\n    steps:\n      - uses: actions/checkout@v7\n        with:\n          fetch-depth: ____\n      - name: The commit must be on master\n        run: |\n          set -euo pipefail\n          if ! git merge-base --is-ancestor \"$SHA\" origin/____; then\n            echo \"The commit $SHA is not on master. Merge it through a pull request first.\"\n            exit 1\n          fi\n          echo \"$SHA is on master\"\n      - uses: docker/login-action@v4\n        with:\n          registry: ghcr.io\n          username: ${{ github.actor }}\n          password: ${{ secrets.GITHUB_TOKEN }}\n      - name: Promote the staging image to production (no rebuild)\n        run: |\n          set -euo pipefail\n          IMAGE=\"ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/components-lab-api\"\n          docker buildx imagetools ____ \"$IMAGE:sha-$SHA\" > /dev/null || { echo \"CI has not built $SHA\"; exit 1; }\n          TAGS=(--tag \"$IMAGE:prod\")\n          if [ \"$GITHUB_REF_TYPE\" = \"tag\" ]; then TAGS+=(--tag \"$IMAGE:${GITHUB_REF_NAME#v}\"); fi\n          docker buildx imagetools ____ \"${TAGS[@]}\" \"$IMAGE:sha-$SHA\"" },
+    { type: "list", items: [
+        "**`SHA` in `env`:** a tag run has no `inputs`, so `inputs.sha` is empty and `github.sha` (the tagged commit) is used. A manual run gives the commit through the input. Every later step reads the same variable.",
+        "**`${GITHUB_REF_NAME#v}`** removes a leading `v` from `v1.0.0`. It gave `1.2.0` for `v1.2.0` when run.",
+        "**`GITHUB_REF_TYPE`** is `tag` for a tag push and `branch` for a manual run on a branch, so a manual run does not invent a version tag. For a tag run the arguments were `--tag ...:prod --tag ...:0.1.0`; for a manual run only `--tag ...:prod`.",
+        "**The `|| { ...; exit 1; }`** turns the failure of `inspect` into your own sentence in the log. With `set -e`, the step would stop anyway; the message tells the reader why.",
+        "**Why the login is needed** even though you only copy a name: the copy happens in the registry, and the registry needs to know who asks and that this token may write the package.",
+      ] },
+    { type: "h4", text: "Part C: merge it, then make a tag" },
+    { type: "steps", items: [
+        "Create the branch `feature/release-workflow`, commit `release.yml`, push, open a pull request. The workflow does not run on a pull request (it starts only on a tag or by hand), so there is nothing to wait for except the checks of step 19. Merge it.",
+        "Wait until the `image` job of the **merge commit** is green (Actions tab). The tag must point to a commit whose image exists.",
+        "On your laptop: `git switch master`, `git pull`, and check with `git log --oneline -3` that the first line is the merge commit.",
+        "Make the tag: `git tag -a v0.1.0 -m \"Test of the release workflow\"`. `-a` makes an annotated tag (with a message and a date), the normal kind for a release.",
+        "Push **only this tag**: `git push origin v0.1.0`. A plain `git push` does not send tags. Avoid `git push --tags` with many tags: GitHub's page says that no events are created when more than three tags are pushed at once.",
+        "Open Actions: the workflow **Release** runs. Its steps: the guard prints `<sha> is on master`, the promotion prints nothing and succeeds.",
+      ] },
+    { type: "note", label: "Use a version below 1.0 for the first test", text: "`v0.1.0` is a test: nothing runs it yet. Your real first release is `v1.0.0` in step 26, after production exists. A tag should never be moved or reused, so test with a number that you do not mind having used." },
+    { type: "h4", text: "Part D: look at the result" },
+    { type: "table", head: [
+        "What you do",
+        "Expected result",
+      ], rows: [
+        [
+          "Open the package `components-lab-api` on GitHub, Versions",
+          "**One** image (one version entry) with the tags `staging`, `prod`, `0.1.0` and `sha-<the commit>`. Four names, one image: no second build",
+        ],
+        [
+          "Open the run of the **image** job of that commit, and the run of the **Release** workflow",
+          "The Release run has no `build-push-action` step and finished in well under a minute",
+        ],
+        [
+          "Optional, if you have Docker and are logged in to `ghcr.io`: `docker buildx imagetools inspect ghcr.io/<you>/components-lab-api:prod` and the same for `:sha-<commit>`",
+          "The line `Digest: sha256:...` should be **identical** in both: a digest is the fingerprint of an image. Docker's page says that copying an image index is a carbon copy. If your build made a single image and Docker wrapped it in an index when copying, the two digests differ, but the layers listed under them are still the same",
+        ],
+        [
+          "Open `https://<staging site>/api/health`",
+          "Still the commit of staging. Nothing was deployed: a promotion only names the image",
+        ],
+      ] },
+    { type: "h4", text: "Part E: make it fail on purpose" },
+    { type: "p", text: "Do these one at a time. Each shows a guard working. Delete a test tag with `git push origin :refs/tags/<tag>` (it removes it on GitHub) and `git tag -d <tag>` (it removes it on your laptop)." },
+    { type: "table", head: [
+        "What you do",
+        "Expected result",
+      ], rows: [
+        [
+          "Tag a commit that is **only on a side branch**: `git switch -c try-guard`, `git commit --allow-empty -m \"Try the guard\"`, `git tag v0.0.1`, `git push origin v0.0.1`",
+          "The run fails at the first guard with `The commit <sha> is not on master. Merge it through a pull request first.` The login and the promotion are skipped",
+        ],
+        [
+          "Tag a commit that is on `master` but whose `image` job is still running or failed",
+          "The promotion fails with `CI has not built <sha>`",
+        ],
+        [
+          "Push a tag named `v0.2` or `v0.2.0-rc1`",
+          "**No run starts**: the name does not match the pattern",
+        ],
+        [
+          "Push the tag `v0.1.0` again after deleting it and tagging a **different** commit",
+          "It works, and `0.1.0` now points to another image. Do not do this in real life: a version tag must never move. A tag ruleset (Part F) forbids it",
+        ],
+        [
+          "Open Actions, **Release**, **Run workflow**, choose `master`, and give the full sha of an **older** commit whose image exists",
+          "The run passes, and the tag `prod` now points to that older image (look at the package). This is the rollback path",
+        ],
+        [
+          "Run it by hand with a sha of 39 characters, or with a commit that CI never built",
+          "`CI has not built <sha>` (or a different `inspect` error); nothing changes",
+        ],
+      ] },
+    { type: "note", label: "The first red run is a good sign", text: "A guard that has never failed has never been proven to work. Keep one screenshot or line of the failed guard in your notes." },
+    { type: "h4", text: "Part F (optional): protect the version tags" },
+    { type: "p", text: "GitHub's pages on rulesets say that a ruleset can target **tags** as well as branches, and that its rules include **Restrict updates** and **Restrict deletions**. In the repository, Settings, **Rulesets**, **New ruleset**, **New tag ruleset**: name it `protect-version-tags`, enforcement **Active**, target the pattern `v*`, tick **Restrict updates** and **Restrict deletions**, and create it. As for the branch ruleset of step 19, rulesets are available in public repositories on a free plan; a private repository needs a paid plan. After that, an attempt to delete `v0.1.0` or to push it to another commit is refused. (You can still create new tags.)" },
+    { type: "h4", text: "Done when" },
+    { type: "list", items: [
+        "Pushing `v0.1.0` gives the package the tags `prod` and `0.1.0` on the same image as `staging` and `sha-<commit>`, and the run has no build step.",
+        "A tag on a commit that is not on `master` is refused with a clear message.",
+        "A tag that does not match `vX.Y.Z` starts nothing.",
+        "A manual run with an older commit moves `prod` back to it.",
+        "You can explain, without looking, why promotion is a copy and not a build.",
+      ] },
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    { type: "table", head: [
+        "What you see",
+        "Cause",
+        "Fix",
+      ], rows: [
+        [
+          "No run starts after you push the tag",
+          "The name does not fit the pattern (`v1.0`, `1.0.0`, `v1.0.0-rc1`), or the tag exists only on your laptop, or more than three tags were pushed at once, or the tagged commit does not contain `release.yml` yet",
+          "Push one tag, `git push origin v0.1.0`; use `vX.Y.Z`; tag a commit **after** the workflow was merged.",
+        ],
+        [
+          "The guard fails with `fatal: Not a valid object name origin/master` (exit code 128)",
+          "`fetch-depth: 0` is missing, so the checkout has no `origin/master`",
+          "Add `fetch-depth: 0` to the checkout step.",
+        ],
+        [
+          "`The commit ... is not on master`",
+          "The tag points to a commit of a branch that was never merged, or a squash merge made a new commit and you tagged the old one",
+          "Tag the commit that `master` shows after the merge (`git log` on `master`).",
+        ],
+        [
+          "`CI has not built ...`",
+          "The `image` job of that commit was red, still running, or the commit predates step 24",
+          "Open the run of the `image` job; wait for green, or tag a newer commit.",
+        ],
+        [
+          "A message that begins with `denied:` at the promotion",
+          "The job has no `packages: write`, or the package belongs to another repository",
+          "Check the `permissions` of the job and the package's linked repository.",
+        ],
+        [
+          "`invalid reference format` in the promotion",
+          "The image name has capital letters (a hand-written name)",
+          "Use `${GITHUB_REPOSITORY_OWNER,,}` as in the skeleton.",
+        ],
+        [
+          "The manual run asks for `sha` and then fails the guard",
+          "The value is a short sha or has a typo",
+          "Paste the full 40 characters (`git rev-parse <commit>`).",
+        ],
+        [
+          "Two releases overlap or one waits a long time",
+          "The `release` concurrency group queues them (on purpose)",
+          "Wait for the first to end.",
+        ],
+        [
+          "You tagged the wrong commit",
+          "A mistake, as always",
+          "Delete the tag on GitHub and on your laptop, tag the right commit with a **new** number if the old one was released.",
+        ],
+      ] },
+    { type: "list", items: [
+        "**Search tip:** `git tag annotated push single tag`, `github actions on push tags filter pattern`, `docker buildx imagetools create tag copy`, `semantic versioning`, and the first line of the red step. Official documentation first.",
+      ] },
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    { type: "reveal", summary: "Why is promoting an image different from building it again?", blocks: [
+        { type: "p", text: "A promotion only adds names (tags) to an image that already exists in the registry, so the bytes are identical and no layers are uploaded. A rebuild creates a new image that can differ in packages or base layers, so it would not be the image that was tested." },
+      ] },
+    { type: "reveal", summary: "Why does the workflow check that the tagged commit is on `master`?", blocks: [
+        { type: "p", text: "A tag can be put on any commit, including one on a branch that nobody reviewed. The guard makes sure that only code that went through a pull request and the CI of `master` can be released." },
+      ] },
+    { type: "reveal", summary: "What is `GITHUB_SHA` in a run that was started by pushing a tag?", blocks: [
+        { type: "p", text: "The commit that the tag points to (the tip commit pushed to the ref, GitHub's table says). That is why the release workflow can find the image `sha-<that commit>` that CI built when the commit was merged." },
+      ] },
+    { type: "reveal", summary: "How do you roll back production, and why does it not need a rebuild?", blocks: [
+        { type: "p", text: "Start the workflow by hand with the full sha of an older commit whose image exists. It moves the tag `prod` (and, in step 26, deploys that image). The old image is still in the registry, so nothing has to be built again." },
+      ] },
+    { type: "reveal", summary: "Why must a version tag such as `1.0.0` never move?", blocks: [
+        { type: "p", text: "People and tools use the version to mean one exact release. If `1.0.0` later pointed to different code, a report of a bug in 1.0.0, a rollback to 1.0.0 and an audit would all refer to something else. The moving name is `prod`; the version is a fixed name." },
+      ] },
+    { type: "reveal", summary: "`git push` did not start the release workflow. What did you forget?", blocks: [
+        { type: "p", text: "A normal push does not send tags. Push the tag by name, `git push origin v0.1.0`, and check that the name matches the pattern." },
+      ] },
+    { type: "h4", text: "Your notes for Step 25" },
+    NOTES_TABLE([
+        ["1. What", "One sentence each: a Git tag, semantic versioning, a promotion, a digest, a guard, `workflow_dispatch`, a rollback."],
+        ["2. Why", "Why promote and not rebuild; why two guards; why `fetch-depth: 0`; why the version tag never moves."],
+        ["3. Code from memory", "Close this page and write `release.yml` from a blank file. Compare."],
+        ["4. A mistake", "The failed run you caused or met, its message, and the fix."],
+        ["5. Example", "The four tags of one package version, and the line of the guard that said the commit is on `master`."],
+      ]),
+    { type: "say", text: "I added a release workflow. Pushing a version tag such as v1.0.0 checks that the tagged commit is on master and that CI already built its image, then copies that image in the registry to the tags prod and 1.0.0 without rebuilding. A manual run with a commit id does the same for any older commit, which is my rollback. Production therefore runs byte for byte what was tested on staging." },
+    { type: "note", label: "Commit", text: "The code change is one file: branch `feature/release-workflow`, commit title `Add a release workflow that promotes the staging image`, in the `GIT.md` format. The tag `v0.1.0` is not a commit; it stays in Git and on GitHub. Merge the pull request first, wait for the image job, and only then make the tag." },
+  ],
+};
+
+export const LAB_STEP_26: CastwiseSection = {
+  id: "lab-step-26",
+  group: "Part 8: continuous delivery and production",
+  level: "core",
+  short: "Step 26: production on Render (S + C)",
+  heading: "Step 26: production on Render, the first release and a rollback",
+  blocks: [
+    { type: "p", text: "**Goal:** production. A second, separate copy of the system on Render: its own database, its own secrets, its own Cloudinary folder, a Web Service that runs the **promoted image** and a Static Site built from the **tagged commit**. Then you finish `release.yml` (it deploys both and waits until production answers with the released commit), push `v1.0.0`, and test the live site. The last exercise is a rollback." },
+    { type: "p", text: "**You will learn:** why production shares nothing with staging, how a release deploys an image and a Git commit together, how to prove from the outside that production runs the commit you released, how a rollback works when the old image is still in the registry, and which limits of the free plan matter." },
+    { type: "p", text: "**Before you start:** step 25 works (a tag run promoted an image to `prod`, so `ghcr.io/<you>/components-lab-api:prod` exists), step 24 works (staging deploys from the image), and the credential for GitHub's registry is in Render (step 24, Part E)." },
+    { type: "note", label: "What was checked, and what was not", text: "As in steps 24 and 25, **Render and GitHub were not used from here**. What was run: the final `release.yml` (all of it, with the three steps of this page) was parsed and compared with the real `action.yml` files, the shell of each step passed `bash -n`, and the scripts were run against stand-ins (the deploy hook with `imgURL` and with `ref`, the wait loop that must see the released commit, the guard with real Git, the arguments of the promotion). Render's rules for deploy hooks (`imgURL`, `ref`, and the answers 400, 401, 404, 405 and 409), image services, free instance hours and outbound addresses were read in its documentation on 5 December 2026. The real release is yours." },
+    { type: "h4", text: "Instructions at a glance" },
+    { type: "steps", items: [
+        "Create the production database user and the production secrets in Atlas and in your password manager.",
+        "Create the production **Web Service** from the image `:prod`, with its own environment variables, on Render.",
+        "Allow its outbound addresses in Atlas.",
+        "Create the production **Static Site** from `master`, with auto-deploy **off**, and its two rewrite rules to the production API.",
+        "Store two deploy hooks as GitHub secrets and the production address as a GitHub variable.",
+        "Add the last three steps to `release.yml`: deploy the server, deploy the site, wait for the commit.",
+        "Push `v1.0.0`, watch it, and test the live site.",
+        "Release a second version, then roll back to the first, then forward again.",
+        "Go through the production checklist, write your notes, and commit.",
+      ] },
+    { type: "h4", text: "Part A: the idea, before the code" },
+    { type: "table", head: [
+        "Question",
+        "The answer used here",
+        "Why",
+      ], rows: [
+        [
+          "What does production share with staging?",
+          "**Only the image** and the code. Nothing else: not the database, not the secrets, not the Cloudinary folder, not the services.",
+          "A mistake or a leak on staging must not touch real data. Staging is where you break things.",
+        ],
+        [
+          "How does the server get the new version?",
+          "The workflow calls the deploy hook of the Web Service with `imgURL=...:sha-<released commit>`.",
+          "The service pulls that exact image (step 24).",
+        ],
+        [
+          "How does the site get the new version?",
+          "The workflow calls the deploy hook of the Static Site with `ref=<released commit>`. Render builds exactly that commit.",
+          "Render's page says so: the `ref` parameter deploys a specific commit, and then **automatic deploys should be switched off**, or the next push would deploy something else.",
+        ],
+        [
+          "Why not let production follow `master`?",
+          "A merge is not a release. A release is a decision: you push a tag.",
+          "You can merge ten changes into `master` and release when you want, on a day you choose.",
+        ],
+        [
+          "How do you know production runs the release?",
+          "The workflow asks `/api/health` of the production **site** and waits for `commit` to equal the released sha. Asking the site also proves the rewrite points to the **production** API.",
+          "A wrong rewrite (still pointing to staging) would answer with staging's commit and fail the check.",
+        ],
+        [
+          "Which addresses does Atlas allow?",
+          "The outbound ranges of the production service (Render shows them under **Connect**, **Outbound**). They are shared by all services of a region, so if both are in one region they are the same ranges as staging.",
+          "Render's page: the ranges depend on the region and are shared by every service there.",
+        ],
+        [
+          "What does the free plan do to two environments?",
+          "Each free Web Service sleeps after 15 minutes without traffic. Hours of a sleeping service are not counted. The workspace has 750 free instance hours a month.",
+          "Two services that are asleep most of the day stay well within that. Do not add a \"keep awake\" ping to both.",
+        ],
+        [
+          "What if something goes wrong?",
+          "Roll back: run `release.yml` by hand with the sha of the last good commit.",
+          "The old image is still in the registry and the old commit is still in Git: nothing has to be rebuilt.",
+        ],
+        [
+          "Who can use production?",
+          "Anyone who knows the address can sign up (the Lab has no invitation) and upload pictures into **your** free Cloudinary quota.",
+          "An honest limit. Do not publish the link widely. A real product closes registration or limits it (FORGE used a setup secret).",
+        ],
+      ] },
+    { type: "h4", text: "Part B: the production database and secrets" },
+    { type: "steps", items: [
+        "In Atlas, **Database Access**: a new user `lab-prod-user` with a new password (from a generator, kept in your password manager) and the privilege `readWrite` on **only** the database `components-lab-prod`.",
+        "Make the connection string as in step 21, with `/components-lab-prod` as the database name. Keep it in the password manager. **Never paste it in a chat.**",
+        "Make two **new** token secrets: run `node -e \"console.log(require('crypto').randomBytes(32).toString('hex'))\"` twice. They must differ from each other and from the ones of staging and development.",
+        "Decide the Cloudinary values: the same account is fine, but `CLOUDINARY_FOLDER=components-lab-prod`, so that the pictures of the three environments never mix.",
+      ] },
+    { type: "h4", text: "Part C: the production Web Service" },
+    { type: "steps", items: [
+        "Render: **New**, **Web Service**, **existing image**, `ghcr.io/<your name in lower case>/components-lab-api:prod`, the same credential as staging. Name: `components-lab-api`. Region: the same as staging. Instance type: **Free**.",
+        "Add the environment variables: `MONGODB_URI` (the production string), `JWT_ACCESS_SECRET` and `REFRESH_TOKEN_SECRET` (the new ones), `CLIENT_URL` (the address of the production site, with `https://`; fill it after Part E), `TRUST_PROXY_HOPS` (the number you measured in step 21, because the path is the same), `CLOUDINARY_URL` and `CLOUDINARY_FOLDER=components-lab-prod`. Leave out `PORT`, `MQTT_URL` and `MQTT_PREFIX` as on staging.",
+        "Set the **Health Check Path** to `/api/health` and create the service. Test `https://<address>/api/health`: it answers `{ \"status\": \"ok\", \"commit\": ... }`. The commit is the one of the image that `:prod` points to (the one you promoted with `v0.1.0`).",
+        "The first start may fail on the database. That is expected until Part D.",
+      ] },
+    { type: "h4", text: "Part D: let Atlas accept it" },
+    { type: "steps", items: [
+        "Open the new Web Service, **Connect**, the **Outbound** tab, and copy the ranges. If the staging service is in the same region, they are the same as the ones you added in step 21.",
+        "In Atlas, **Network Access**: add any range that is not in the list yet, with the comment `render production`.",
+        "On Render, **Manual Deploy**, **Deploy latest reference**. The log must show `MongoDB connected`.",
+      ] },
+    { type: "h4", text: "Part E: the production Static Site" },
+    { type: "steps", items: [
+        "Render: **New**, **Static Site**, the same repository. Name: `components-lab`. Branch: `master`. Root Directory: `client`. Build Command: `npm ci && npm run build`. Publish Directory: `dist`. Environment variable `NODE_VERSION` with the value `22` (as in step 21).",
+        "In the settings set **Auto-Deploy** to **Off**. The site must change only when a release says so.",
+        "Create it. The first build uses the newest commit of `master`; later builds come only from the hook.",
+        "Redirects and rewrites, **two rules in this order**: `/api/*` to `https://<your production API address>/api/*` (Rewrite), then `/*` to `/index.html` (Rewrite). Be careful to use the **production** API address and not the staging one.",
+        "Put the address of this site (with `https://`) into `CLIENT_URL` of the production Web Service and save.",
+        "Quick test in the browser: `https://<production site>/api/health` answers JSON with a commit, and the site's Home page shows `Server status: ok`.",
+      ] },
+    { type: "h4", text: "Part F: the hooks and the address on GitHub" },
+    { type: "steps", items: [
+        "On the production **Web Service** copy the Deploy Hook URL (Settings). On GitHub, repository Settings, **Secrets and variables**, **Actions**, **Secrets**: `RENDER_PROD_API_DEPLOY_HOOK`.",
+        "On the production **Static Site** copy its Deploy Hook URL and save it as the secret `RENDER_PROD_SITE_DEPLOY_HOOK`.",
+        "On the tab **Variables**: `PROD_SITE_URL` with the address of the production site, with no slash at the end.",
+      ] },
+    { type: "h4", text: "Part G: the end of the release workflow" },
+    { type: "p", text: "Open `release.yml` of step 25 and add three steps after the promotion. The first two are the deploy hooks, with the two parameters that Render's page describes: `imgURL` for an image service and `ref` for a service built from Git. The last one is the wait. **You write them** from the skeleton." },
+    { type: "code", label: "The last three steps of release.yml: fill in the blanks", text: "      - name: Deploy the production server\n        env:\n          RENDER_HOOK: ${{ secrets.RENDER_PROD_API_DEPLOY_HOOK }}\n        run: |\n          set -euo pipefail\n          IMAGE=\"ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/components-lab-api:sha-${SHA}\"\n          curl --fail-with-body --silent --show-error --get --data-urlencode \"____=${IMAGE}\" \"$RENDER_HOOK\"\n      - name: Deploy the production site (exactly this commit)\n        env:\n          RENDER_HOOK: ${{ secrets.RENDER_PROD_SITE_DEPLOY_HOOK }}\n        run: |\n          set -euo pipefail\n          curl --fail-with-body --silent --show-error --get --data-urlencode \"____=${SHA}\" \"$RENDER_HOOK\"\n      - name: Wait until production runs this commit\n        env:\n          URL: ${{ vars.PROD_SITE_URL }}\n          EXPECTED: ${{ inputs.sha || github.sha }}\n        run: |\n          set -uo pipefail\n          for i in $(seq 1 30); do\n            body=$(curl --silent --max-time 20 \"$URL/api/health\" || true)\n            echo \"attempt $i: ${body:-no answer}\"\n            if echo \"$body\" | grep -q \"\\\"commit\\\":\\\"$EXPECTED\\\"\"; then\n              echo \"Production runs $EXPECTED\"\n              exit 0\n            fi\n            sleep ____\n          done\n          echo \"Production did not run $EXPECTED within 5 minutes\"\n          exit 1" },
+    { type: "list", items: [
+        "**Two kinds of hooks, two parameters.** Render answers `400` if you send `ref` to an image service, or an `imgURL` that does not match the service (its page says both). The server hook gets `imgURL`, the site hook gets `ref`.",
+        "**The static site uses the commit, not `master`.** If you release an older commit (a rollback), Render builds that older client.",
+        "**The wait loop is the same as in step 24,** with production's address and the released commit. It runs against the **site**: if the rewrite still points to staging, the commit it shows is the staging one and the check fails. That is the reason to ask the site and not the API.",
+        "**No secret is printed:** `--silent` hides the progress, and the hook URLs are secrets, which GitHub hides in logs.",
+      ] },
+    { type: "steps", items: [
+        "Branch `feature/release-deploys`, add the three steps, push, open a pull request, merge.",
+        "Check the file once as a stranger: the three steps are inside the `steps:` list of the job, with the same indentation as the earlier steps.",
+      ] },
+    { type: "h4", text: "Part H: the first release" },
+    { type: "steps", items: [
+        "`git switch master`, `git pull`. Check with `git log --oneline -3` that the top commit is the merge of the previous part, and open its `image` run: it must be green.",
+        "`git tag -a v1.0.0 -m \"First production release\"` and `git push origin v1.0.0`.",
+        "Open Actions, **Release**. The steps: the guard, the login, the promotion (the tags `prod` and `1.0.0`), the server hook (a JSON answer with a deploy id), the site hook (the same), and the wait with a few `attempt` lines, ending with `Production runs <the sha>`.",
+        "On Render, the **Events** of both production services show a deploy that a hook started. The Web Service pulled the image; the Static Site built the commit.",
+      ] },
+    { type: "table", head: [
+        "Test on the production site",
+        "Expected result",
+      ], rows: [
+        [
+          "Open `https://<production site>/api/health`",
+          "`{\"status\":\"ok\",\"commit\":\"<the sha of v1.0.0>\"}`",
+        ],
+        [
+          "Open the site, sign up with a new email and a good password",
+          "The toast `Account created`, and you are signed in. In Atlas the new database `components-lab-prod` has your user; `components-lab` and `components-lab-stg` are untouched",
+        ],
+        [
+          "Reload the page",
+          "Still signed in (the cookie is `Secure`, `HttpOnly`, `SameSite=Strict`, path `/api/auth`)",
+        ],
+        [
+          "Sign out, sign in again, refresh on `/sign-in`",
+          "It works, with no 404",
+        ],
+        [
+          "Use **Forgot password?**, read the link in the production Web Service's log, set a new password",
+          "The link starts with the production address; the password changes; the old one is refused",
+        ],
+        [
+          "Upload a picture with `curl` as in step 22, against the production address",
+          "201, and the picture is in the folder `components-lab-prod` of Cloudinary",
+        ],
+        [
+          "Open `/api/debug/ip`",
+          "`Not found` (you removed the temporary route in step 21)",
+        ],
+        [
+          "Open the package on GitHub",
+          "One image with `staging`, `prod`, `1.0.0`, and the `sha-` tags, as in step 25",
+        ],
+      ] },
+    { type: "h4", text: "Part I: a second release, a rollback, and forward again" },
+    { type: "steps", items: [
+        "Make a visible change through a pull request, for example change the title in `Layout.jsx` (`Components Lab` to `Components Lab v1.0.1`). Merge, wait for the `image` job, and watch staging update by itself.",
+        "Release it: `git pull`, `git tag -a v1.0.1 -m \"Visible title\"`, `git push origin v1.0.1`. Production now shows the new title and the commit of `v1.0.1`.",
+        "**Roll back.** Find the full sha of the `v1.0.0` commit (`git rev-list -n 1 v1.0.0`). Open Actions, **Release**, **Run workflow**, branch `master`, and paste that sha. The run promotes `prod` to the old image, deploys the old image **and** builds the old client, and waits for the old commit. Production shows the old title again.",
+        "**Roll forward:** run the workflow again by hand with the sha of `v1.0.1` (or push `v1.0.2` after a fix). Note how long each step took in your notes.",
+      ] },
+    { type: "note", label: "A manual run has no version tag", text: "A rollback moves `prod` and deploys; it does not create or move a version tag. The tag `1.0.1` still points to the image of 1.0.1, which is right: the version names a release, and `prod` names what runs now." },
+    { type: "h4", text: "Part J: the production checklist" },
+    { type: "list", items: [
+        "**Separate everything:** a production database user with rights only on `components-lab-prod`, new token secrets, a Cloudinary folder of its own.",
+        "**Secrets:** none in Git, none in the image, none in a log. The pull token for the registry has a date in your notes, and the deploy hooks are GitHub secrets.",
+        "**`NODE_ENV=production`** (set in the `Dockerfile`): the refresh cookie is `Secure`, and the `DEV_FEED_HOST` exception is ignored.",
+        "**`TRUST_PROXY_HOPS`** is the measured number, and the debug route is gone.",
+        "**`CLIENT_URL`** is the exact production address with `https://`.",
+        "**`master` is protected,** releases come only from tags on `master`, and the version tags are protected if you did step 25, Part F.",
+        "**Registration is open** to anyone who finds the address: the honest limit. Do not share the link, or add a switch later.",
+        "**Backups:** Atlas free clusters may not keep automatic backups (FORGE's plan said to verify it). If the data matters, export it with `mongodump` from your laptop. Production data of a lab does not matter, so write down that you decided this.",
+      ] },
+    { type: "h4", text: "Done when" },
+    { type: "list", items: [
+        "Pushing `v1.0.0` deploys both production services and the workflow ends with `Production runs <the sha>`.",
+        "You can sign up, reload, sign in and out, reset a password and upload a picture on the production address, and the data is in `components-lab-prod` only.",
+        "A rollback by a manual run brings back the old title, and a second manual run brings the new one back.",
+        "Staging and production run the same image bytes for the same commit, and neither shares a database or a secret with the other.",
+      ] },
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    { type: "table", head: [
+        "What you see",
+        "Cause",
+        "Fix",
+      ], rows: [
+        [
+          "The server hook step fails with `400`",
+          "`imgURL` does not match the service's image (a wrong owner or name), or the hook belongs to the Static Site",
+          "Check that each hook is in the right secret, and that the image address is `ghcr.io/<lower case>/components-lab-api`.",
+        ],
+        [
+          "The site hook step fails with `400`",
+          "`ref` was sent to the Web Service's hook (the two secrets are swapped)",
+          "Swap them back.",
+        ],
+        [
+          "The site hook step fails with `404`",
+          "The commit is not in the repository Render has linked, or the hook key is old",
+          "Check the sha; copy the hook again.",
+        ],
+        [
+          "`401` or `curl` exit code 3",
+          "A secret is missing or empty",
+          "Create `RENDER_PROD_API_DEPLOY_HOOK` and `RENDER_PROD_SITE_DEPLOY_HOOK` with these exact names.",
+        ],
+        [
+          "The wait step shows a commit, but an **old** or a **staging** one",
+          "The production site's rule 1 points to the staging API, or the production Web Service still runs the old image",
+          "Open the rewrite rules of the production site; look at Events of the Web Service.",
+        ],
+        [
+          "The wait step shows `no answer` for 5 minutes",
+          "`PROD_SITE_URL` is wrong, or the services take longer than 5 minutes on the free plan",
+          "Open the address in a browser; read the Render logs; raise the number of tries if it is only slow.",
+        ],
+        [
+          "The Web Service restarts again and again, with `Could not start:`",
+          "Atlas refuses it or the string is wrong",
+          "Part D, and the message of step 21's error table.",
+        ],
+        [
+          "Sign-up works but a reload signs you out",
+          "`CLIENT_URL` or the cookie path is wrong, or the site calls another address",
+          "The site must call `/api/...` on its own address, with the rule 1 of Part E.",
+        ],
+        [
+          "Production shows the old client after a release",
+          "The site's auto-deploy is on and built another commit, or the site hook step did not run",
+          "Auto-Deploy **Off**; read the release run.",
+        ],
+        [
+          "The deploy hook answers `409`",
+          "The service is suspended (free hours used up)",
+          "Look at the workspace; wait for the next month or remove an unneeded service.",
+        ],
+        [
+          "A rollback run says `The commit ... is not on master`",
+          "You pasted a commit of a branch, or a short sha",
+          "Use `git rev-list -n 1 v1.0.0`.",
+        ],
+      ] },
+    { type: "list", items: [
+        "**Search tip:** `render deploy hook ref imgURL`, `render static site auto-deploy off`, `github actions workflow_dispatch input`, `rollback docker image tag`, and the first line of the red step. Official documentation first.",
+      ] },
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    { type: "reveal", summary: "Why does production use a different database user, secrets and Cloudinary folder from staging?", blocks: [
+        { type: "p", text: "So that nothing on staging can reach production data, and a leaked staging secret opens nothing real. It also keeps the pictures and the test users of staging out of production." },
+      ] },
+    { type: "reveal", summary: "The Web Service is deployed with `imgURL` and the Static Site with `ref`. Why?", blocks: [
+        { type: "p", text: "The Web Service is image-backed, so Render needs to know which image tag to pull. The Static Site is built from Git, so Render needs to know which commit to build. Each parameter is rejected by the other kind of service." },
+      ] },
+    { type: "reveal", summary: "Why does the wait step ask the production site and not the API?", blocks: [
+        { type: "p", text: "The site goes through the rewrite to the API. An answer from the site proves that the page, the rewrite and the production API all work together, and a rewrite that still points to staging would show the wrong commit and fail the check." },
+      ] },
+    { type: "reveal", summary: "How does a rollback work here, and what makes it fast and safe?", blocks: [
+        { type: "p", text: "A manual run of the release workflow with an older commit moves the tag `prod`, deploys that old image and builds that old client commit, then waits for that commit. It is fast because nothing is built (the image already exists) and safe because the old image is exactly what ran before." },
+      ] },
+    { type: "reveal", summary: "Why is the auto-deploy of the production Static Site switched off?", blocks: [
+        { type: "p", text: "If it stayed on, every merge to `master` would change production, and it could even deploy a different commit than the one a release just named. A release must be the only thing that changes production." },
+      ] },
+    { type: "reveal", summary: "What is the honest weakness of this production site, and what would you add first?", blocks: [
+        { type: "p", text: "Anyone who finds the address can sign up and upload pictures into your free quota. The first addition would be a way to close or limit registration, then a limit on uploads for each user." },
+      ] },
+    { type: "h4", text: "Your notes for Step 26" },
+    NOTES_TABLE([
+        ["1. What", "One sentence each: staging, production, a release, a rollback, a deploy hook, `imgURL`, `ref`, an outbound range."],
+        ["2. Why", "Why nothing is shared; why two kinds of hooks; why the wait asks the site; why auto-deploy is off on the production site."],
+        ["3. Code from memory", "Close this page and write the three last steps of `release.yml` from a blank file. Compare."],
+        ["4. A mistake", "The failed release or the wrong rule you met, the first line of the log, and the fix."],
+        ["5. Example", "The sha of `v1.0.0` and of `v1.0.1`, the title before and after the rollback, and the time of each wait step."],
+      ]),
+    { type: "say", text: "I run a production environment on Render that shares nothing with staging except the image. A version tag starts a release workflow that promotes the tested image in the registry without a rebuild, deploys it to the production web service with the immutable commit tag, deploys the static site at exactly that commit, and then waits until the health endpoint reports the released commit. A manual run with an older commit is the rollback, and I tested it." },
+    { type: "note", label: "Commit", text: "Branch `feature/release-deploys`, commit title `Deploy production from the release workflow`, in the `GIT.md` format, and the pull request. The tags `v1.0.0` and `v1.0.1` are not commits. After this step the delivery part of the Lab (Part 8) is complete." },
+  ],
+};
+
+export const LAB_STEP_27: CastwiseSection = {
+  id: "lab-step-27",
+  group: "Part 9: the components page",
+  level: "core",
+  short: "Step 27: the Lab page and C2 (C)",
+  heading: "Step 27: the Lab page and C2, a multi-select with select-all",
+  blocks: [
+    { type: "p", text: "**Goal:** the last client part of the Lab. A page **`/lab`** (behind sign-in) lists the components you built, one page for each, and you write the first one: **C2, a multi-select with select-all**. It shows your content items as tiles, each with a checkbox, a **Select all** checkbox that shows three states (nothing, some, all), a counter, and a **Delete selected** button. Then you learn how to add more components to the same page, and you add as many of the classic components as you want." },
+    { type: "p", text: "**You will learn:** a hook that keeps a set of ids (and why it must make a **new** set each time), a checkbox with three states and the right `aria-checked`, deriving a value during rendering instead of copying it into state, one request for several deletions with `Promise.allSettled`, a request inside `useEffect` that passes the linter of your CI, and a list of components that grows by one line." },
+    { type: "p", text: "**Before you start:** steps 14 to 18 and 22 work. You have `api` (with `get`, `post` and `delete`), `useToast`, a protected route, and the server routes `GET /api/content`, `POST /api/content` and `DELETE /api/content/:id`. Some of your content can be pictures (step 22); both kinds appear as tiles." },
+    { type: "note", label: "What was checked", text: "The page was built in a scratch client with a stub of the content routes and driven in headless Edge: 12 cases (the redirect from `/lab` when signed out, the list, the empty state, adding items, the three states of the select-all box, the keyboard, deleting two items, an item that disappears on the server, a delete that fails, and a stopped server). `npm run lint -- --deny-warnings` and `npm run build` pass. **The first version failed the lint** that your CI runs (two warnings about a request in `useEffect`); the final version and the page's warning table come from that." },
+    { type: "h4", text: "Instructions at a glance" },
+    { type: "steps", items: [
+        "Write `src/lib/useToggleSet.js`: the set of selected ids, with `toggle` and `toggleAll`.",
+        "Write `src/components/SelectCheckbox.jsx`: a button that is a checkbox with three states.",
+        "Write `src/pages/lab/components.js` (the list), `LabIndex.jsx` (the page `/lab`) and `MultiSelect.jsx` (C2).",
+        "Add the nested routes in `App.jsx`, inside the protected route, and a **Lab** link in `Layout.jsx`.",
+        "Run `npm run lint -- --deny-warnings` and `npm run build`, then test the 14 cases of the table.",
+        "Add the classic components you want, one pull request each.",
+        "Write your notes, and commit.",
+      ] },
+    { type: "h4", text: "Part A: the idea, before the code" },
+    { type: "table", head: [
+        "Question",
+        "The answer used here",
+        "Why",
+      ], rows: [
+        [
+          "What is the page `/lab`?",
+          "A list of links to one page for each component: `/lab/multi-select`, and later `/lab/accordion` and so on.",
+          "One place to show everything you built, and one URL to give to a reader of your repository.",
+        ],
+        [
+          "How does the list grow?",
+          "`LAB_COMPONENTS` is an array of `{ path, title }`. The index page draws it with `map`. A new component is one line in the array, one route and one page.",
+          "No page needs to change when you add a component. This is the same \"data, not code\" idea as the roadmap of FORGE.",
+        ],
+        [
+          "What does C2 do?",
+          "Tiles with checkboxes. **Select all** picks every tile, or clears them when all are already picked. The select-all box shows a dash when only some are picked.",
+          "The three-state checkbox is a classic interview task.",
+        ],
+        [
+          "Why a new `Set` each time?",
+          "React decides whether to draw again by comparing the old and the new value **by identity**. A `Set` changed in place is the same object, so nothing is drawn.",
+          "The most common mistake of this exercise: the data changes, the screen does not.",
+        ],
+        [
+          "How does the dash work?",
+          "A button with `role=\"checkbox\"` and `aria-checked` set to `true`, `false` or `\"mixed\"`. The text shows `[✓]`, `[ ]` or `[–]`.",
+          "A native `<input type=\"checkbox\">` can only show the dash through a DOM property that needs a `ref`. A button with the right role works for the keyboard (Space and Enter click a button) and for screen readers, with no `ref`.",
+        ],
+        [
+          "What if an item disappears?",
+          "The page counts only the ids that are **still in the list**: `ids.filter((id) => selected.has(id))`, computed while drawing.",
+          "You could clean the set in an effect, but an effect that sets state is what React tells you to avoid (and your linter warns about). A value that can be computed from the state and the list does not need to be stored.",
+        ],
+        [
+          "How are several items deleted?",
+          "One request for each id, all at once, with `Promise.allSettled`. It waits for all and reports each result.",
+          "`Promise.all` would reject at the first failure and hide the others. You want to say \"1 of 3 could not be deleted\".",
+        ],
+        [
+          "How does the list reload?",
+          "A number in state, `reloadKey`. The effect that fetches the list depends on it, so changing the number runs the effect again.",
+          "The request stays inside the effect (the pattern of your Home page). A function that is declared in the component and called from the effect gets two lint warnings (Part G).",
+        ],
+      ] },
+    { type: "h4", text: "Part B: the hook and the checkbox" },
+    { type: "p", text: "Create `src/lib/useToggleSet.js`. It keeps a `Set` of ids in state and returns the set with two functions. **You write it** from the skeleton." },
+    { type: "code", label: "src/lib/useToggleSet.js: fill in the blanks", text: "import { useState } from \"react\";\n\nexport function useToggleSet() {\n  const [selected, setSelected] = useState(new ____());\n\n  function toggle(id) {\n    setSelected((current) => {\n      const next = new Set(____);\n      if (next.has(id)) next.delete(id);\n      else next.add(id);\n      return ____;\n    });\n  }\n\n  // all selected: clear. Otherwise: select them all.\n  function toggleAll(ids) {\n    setSelected((current) => (ids.length > 0 && ids.every((id) => current.____(id)) ? new Set() : new Set(ids)));\n  }\n\n  return { selected, toggle, toggleAll };\n}" },
+    { type: "list", items: [
+        "**`new Set(current)`** copies the set. Then you change the copy and return it: a new object, so React draws again.",
+        "**The function form `setSelected((current) => ...)`** always gets the newest value, even when two changes happen in the same moment (you met this in the toast provider, step 16).",
+        "**`toggleAll` with an empty list** does nothing useful, so the rule needs `ids.length > 0`: `[].every(...)` is `true`, and an empty list would otherwise count as \"all selected\".",
+      ] },
+    { type: "p", text: "Create `src/components/SelectCheckbox.jsx`. It receives `state` (`\"none\"`, `\"some\"` or `\"all\"`), `onChange` and `label`." },
+    { type: "code", label: "src/components/SelectCheckbox.jsx: fill in the blanks", text: "export default function SelectCheckbox({ state, onChange, label }) {\n  const checked = state === \"all\" ? true : state === \"some\" ? \"____\" : false;\n  const symbol = state === \"all\" ? \"✓\" : state === \"some\" ? \"–\" : \" \";\n  return (\n    <button type=\"button\" role=\"____\" aria-checked={checked} aria-label={label} onClick={onChange}>\n      [{symbol}]\n    </button>\n  );\n}" },
+    { type: "list", items: [
+        "**`type=\"button\"`** stops the button from submitting a form around it.",
+        "**`aria-label`** is the name that a screen reader says (`Select all`, `Select alpha`); the symbol alone says nothing.",
+        "**`aria-checked` must be a real `true`, `false` or `\"mixed\"`.** If you write `aria-checked={state === \"all\"}`, the dash can never be announced.",
+      ] },
+    { type: "h4", text: "Part C: the list and the page `/lab`" },
+    { type: "steps", items: [
+        "Create `src/pages/lab/components.js` with `export const LAB_COMPONENTS = [{ path: \"multi-select\", title: \"C2: multi-select with select-all\" }]`.",
+        "Create `src/pages/lab/LabIndex.jsx`: a title `Lab`, one line of help, and a `<ul>` that maps `LAB_COMPONENTS` to `<li key={component.path}><Link to={component.path}>{component.title}</Link></li>`. A relative `to` (no leading slash) inside the route `/lab` leads to `/lab/multi-select`.",
+      ] },
+    { type: "h4", text: "Part D: the page of C2" },
+    { type: "p", text: "Create `src/pages/lab/MultiSelect.jsx`. It is the longest page of the Lab client, so follow the plan:" },
+    { type: "steps", items: [
+        "State: `items` (`null` until loaded), `error`, `reloadKey` (a number, 0), `text` (the new text), `busy`. From the hook: `selected`, `toggle`, `toggleAll`. And `showToast`.",
+        "**The effect that loads the list.** Inside `useEffect`, with `[reloadKey]` as the dependencies: `let cancelled = false`, then `api.get(\"/content\").then(...)` that, if not `cancelled`, calls `setItems(data.items)` and `setError(\"\")`, and a `.catch` that sets the error. The cleanup function sets `cancelled = true`. It stops an old answer from replacing a newer one.",
+        "**`handleAdd`:** `preventDefault`, return if `busy`, set `busy`, then `await api.post(\"/content\", { text })`, clear `text`, and `setReloadKey((key) => key + 1)`. In `catch`: an error toast. Set `busy` back at the end.",
+        "**`deleteSelected(picked)`:** return if `busy` or nothing is picked. `const results = await Promise.allSettled(picked.map((id) => api.delete(\"/content/\" + id)))`. Count the results whose `status` is `\"rejected\"`. Change `reloadKey`. If none failed, `showToast(picked.length + \" deleted\")`, otherwise an **error** toast `N of M could not be deleted`.",
+        "**Draw:** if `items === null` and there is no error, `Loading...`; if there is only an error, the error in `<p role=\"alert\">`.",
+        "**Compute while drawing:** `ids`, then `picked = ids.filter((id) => selected.has(id))`, then `state`: `\"none\"` when `picked` is empty, `\"all\"` when it is as long as `ids`, otherwise `\"some\"`.",
+        "**The page:** a link back to `/lab`, the title, the form to add a text (one input, `maxLength` 200, `required`, and an **Add** button), the error if any, and then either `No content yet.` or: the select-all checkbox (`onChange={() => toggleAll(ids)}`), the counter `{picked.length} of {ids.length} selected` in `<span aria-live=\"polite\">`, the buttons **Delete selected** (disabled when `busy` or nothing is picked) and **Reload** (it changes `reloadKey`), and the list: for each item a `SelectCheckbox` (`state` is `\"all\"` if `selected.has(item._id)`, otherwise `\"none\"`, and a `label` that names the item) followed by the text, or, for a picture, an `<img src={item.url} alt={item.text || \"picture\"} width=\"48\" height=\"48\" />`.",
+      ] },
+    { type: "code", label: "The three important pieces of MultiSelect.jsx: fill in the blanks", text: "useEffect(() => {\n  let cancelled = false;\n  api\n    .get(\"/content\")\n    .then((data) => {\n      if (cancelled) return;\n      setItems(data.____);\n      setError(\"\");\n    })\n    .catch((e) => {\n      if (!cancelled) setError(e.message);\n    });\n  return () => {\n    cancelled = ____;\n  };\n}, [reloadKey]);\n\nconst results = await Promise.____(picked.map((id) => api.delete(\"/content/\" + id)));\nconst failed = results.filter((result) => result.status === \"____\").length;\n\nconst ids = items.map((item) => item._id);\nconst picked = ids.filter((id) => selected.____(id));\nconst state = picked.length === 0 ? \"none\" : picked.length === ids.length ? \"all\" : \"some\";" },
+    { type: "list", items: [
+        "**`key={item._id}`** on each `<li>` (React needs a stable key; the index would be wrong when items are deleted).",
+        "**A deleted picture** is removed from Cloudinary by the server (step 22). The page only calls `DELETE`.",
+        "**The cache of step 15:** `api.get` keeps an answer for 5 seconds. `api.delete` and `api.post` clear the cache, so the reload after them is fresh. A **Reload** click within 5 seconds of another read can show the same list: that is expected, and it is the reason the test below waits.",
+      ] },
+    { type: "h4", text: "Part E: the routes and the link" },
+    { type: "steps", items: [
+        "In `App.jsx` import `LabIndex` and `MultiSelect`. Inside the `ProtectedRoute` group, next to `account`, add a route with the path `lab` that has **no element** and two children: `<Route index element={<LabIndex />} />` and `<Route path=\"multi-select\" element={<MultiSelect />} />`. A route without an element draws its children in its place.",
+        "In `Layout.jsx`, in the signed-in part of the `nav`, add `<NavLink to=\"/lab\">Lab</NavLink>` after `Account`. The link stays active on `/lab/multi-select` too, because it has no `end`.",
+      ] },
+    { type: "h4", text: "Part F: test it" },
+    { type: "p", text: "Start the server and the client. If you want to see pictures among the tiles, upload one with `curl` as in step 22. Keep the Network tab open." },
+    { type: "table", head: [
+        "What you do",
+        "Expected result",
+      ], rows: [
+        [
+          "Signed out, open `/lab`",
+          "You are sent to `/sign-in` with `Please sign in to see /lab.`; after signing in you land on `/lab`",
+        ],
+        [
+          "Look at the header and the page",
+          "The header shows `Home`, `Account`, `Lab`, `Sign out`. The page lists `C2: multi-select with select-all`",
+        ],
+        [
+          "Click the link",
+          "You are on `/lab/multi-select`. With no content: `No content yet.` and no select-all box",
+        ],
+        [
+          "Add `alpha`, `bravo` and `charlie` with the form",
+          "They appear, newest first. The counter shows `0 of 3 selected`, and select-all shows `[ ]` with `aria-checked=\"false\"` (look in the Elements tab)",
+        ],
+        [
+          "Click the box of `alpha`",
+          "`1 of 3 selected`, and select-all shows `[–]` with `aria-checked=\"mixed\"`",
+        ],
+        [
+          "Click select-all while it shows the dash",
+          "All three are picked: `3 of 3 selected`, `[✓]`, `aria-checked=\"true\"`",
+        ],
+        [
+          "Click select-all again",
+          "None: `0 of 3 selected`, `[ ]`",
+        ],
+        [
+          "Press Tab until select-all has the focus, then press **Space**",
+          "It toggles like a click. Space again toggles back. (Enter works too)",
+        ],
+        [
+          "Pick `alpha` and `bravo`, press **Delete selected**",
+          "The toast `Done: 2 deleted`; the list shows only `charlie`; `0 of 1 selected`; select-all shows `[ ]`",
+        ],
+        [
+          "Pick `charlie`. In Postman delete `charlie` yourself. Wait 5 seconds and press **Reload**",
+          "The list is empty (`No content yet.`). If you press Reload at once, the cached list may still show it",
+        ],
+        [
+          "Optional: temporarily make your `DELETE /api/content/:id` route answer 500 for the text `fail-me`. Add `fail-me` and `ok-one`, pick both, press **Delete selected**",
+          "The error toast `1 of 2 could not be deleted`; the item that failed is still in the list **and still picked**",
+        ],
+        [
+          "Stop the server, wait 5 seconds, press **Reload**",
+          "`The server is not answering` under the form, and the list that you already have stays on the screen",
+        ],
+        [
+          "Open `/lab/multi-select` after a reload of the browser",
+          "Still works (the session is restored by step 17)",
+        ],
+        [
+          "Run `npm run lint -- --deny-warnings` and `npm run build`",
+          "Both pass",
+        ],
+      ] },
+    { type: "h4", text: "Part G: the lint of your CI caught something" },
+    { type: "p", text: "The first version of this page had `async function load()` in the component and `useEffect(() => { load(); }, [])`. With `--deny-warnings` (the command of your CI in step 19) the linter answered with **two warnings**, and the CI would have been red:" },
+    { type: "list", items: [
+        "`react(set-state-in-effect): Calling setState synchronously within an effect can trigger cascading renders ...` on the line that calls `load()`.",
+        "`react-hooks(exhaustive-deps): React Hook useEffect has a missing dependency: 'load' ...`.",
+      ] },
+    { type: "p", text: "The fix is the shape you see in Part D: put the request **inside** the effect (the same as the Home page of step 14), and to run it again change a number that is in the dependency list (`reloadKey`). Keep this in your notes: it is the \"why is my effect wrong?\" question of every React interview. A second first version also copied the selection into a cleaning effect: that is the reason for deriving `picked` while drawing." },
+    { type: "h4", text: "Part H: the classic components" },
+    { type: "p", text: "The `/lab` page is ready for the classic machine coding components. Each one is **one pull request**: a page in `src/pages/lab/`, one line in `LAB_COMPONENTS`, one route. The task of each, a plan, and a model answer that was run against checks are in the app: **Skills**, **Machine coding**, **Classic tasks with a time box**. Build yours first from the task alone, in the time box, and only then open the model answer to compare." },
+    { type: "table", head: [
+        "Level",
+        "Components (build as many as you want)",
+      ], rows: [
+        [
+          "Basic",
+          "todo list, accordion, tabs, star rating, counter with undo and redo",
+        ],
+        [
+          "Intermediate",
+          "modal with focus handling, autocomplete with debounce, pagination, infinite scroll, carousel, OTP input, countdown",
+        ],
+        [
+          "Hard",
+          "nested comments, file explorer, kanban",
+        ],
+      ] },
+    { type: "steps", items: [
+        "Pick one. Read only its **task** tab. Set the timer of the page if you want.",
+        "Write it as a page in `src/pages/lab/` with its own state. Plain React and plain HTML; CSS only for placement.",
+        "Add `{ path, title }` to `LAB_COMPONENTS` and a route inside the `lab` route.",
+        "Run the lint and the build. Test on a desktop width and on a phone width (the browser's device mode).",
+        "Open the model answer and compare: what did you miss (a key press, an empty state, an edge case)? Write it in your notes.",
+        "Write a short \"how it works\" note for the page, in your own words, as a comment at the top of the file. Commit and merge.",
+      ] },
+    { type: "note", label: "What counts as done", text: "The Lab is complete when the steps of this course work and `/lab` has C2. The classic components are your extra practice for machine coding rounds: three or four of them, built in the time box, are worth more than fifteen copied ones." },
+    { type: "h4", text: "Done when" },
+    { type: "list", items: [
+        "`/lab` opens only after sign-in, lists C2, and the link in the header works.",
+        "C2 shows the three states of select-all, works with the mouse and the keyboard, deletes several items with one click, and says how many failed.",
+        "An item that was deleted somewhere else does not stay in the count.",
+        "`npm run lint -- --deny-warnings` and `npm run build` pass, and so does the CI on the pull request.",
+        "You can explain, without looking, why the `Set` is copied and why `picked` is computed while drawing.",
+      ] },
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    { type: "table", head: [
+        "What you see",
+        "Cause",
+        "Fix",
+      ], rows: [
+        [
+          "The CI (or `npm run lint -- --deny-warnings`) fails with `react(set-state-in-effect)` or `react-hooks(exhaustive-deps) ... missing dependency`",
+          "A function that sets state is declared in the component and called from `useEffect`",
+          "Put the request inside the effect and reload with a number in the dependency list (Part G).",
+        ],
+        [
+          "You click a tile and the counter does not change",
+          "The `Set` was changed in place (`selected.add(id)`), so React saw the same object",
+          "Copy it first: `new Set(current)`, change the copy, return it.",
+        ],
+        [
+          "`TypeError: onChange is not a function`",
+          "The prop names of `SelectCheckbox` and of its use differ (`onChange` against `onToggle`)",
+          "Use the same name in both files.",
+        ],
+        [
+          "`Warning: Each child in a list should have a unique \"key\" prop.`",
+          "The `<li>` has no `key`, or the key is not unique",
+          "`key={item._id}`.",
+        ],
+        [
+          "`Cannot read properties of null (reading 'map')`",
+          "The page draws the list before `items` is loaded (`items` starts as `null`)",
+          "Return `Loading...` while `items === null`, before you call `items.map`.",
+        ],
+        [
+          "The dash never shows; select-all is either `[ ]` or `[✓]`",
+          "`aria-checked` or `state` has only two values",
+          "Three states: `none`, `some`, `all`; and `aria-checked` gets `\"mixed\"` for `some`.",
+        ],
+        [
+          "After a delete the counter says `2 of 2 selected` for items that are gone",
+          "The count was taken from the set and not from the ids that are still in the list",
+          "`const picked = ids.filter((id) => selected.has(id))`.",
+        ],
+        [
+          "Reload shows the old list",
+          "The 5-second cache of `api.get` (step 15)",
+          "Wait 5 seconds, or change something first (a post or a delete clears the cache).",
+        ],
+        [
+          "A delete that failed still counts as deleted",
+          "You used `Promise.all` or you did not read the `status` of each result",
+          "`Promise.allSettled`, and count `\"rejected\"`.",
+        ],
+        [
+          "`/lab/multi-select` is `Not Found` after a refresh on staging or production",
+          "The rewrite `/*` to `/index.html` is missing (step 21)",
+          "Check the two rules on the static site.",
+        ],
+        [
+          "The tile shows a broken picture",
+          "`url` is empty, or the item is a text item shown as a picture",
+          "Check `item.type` and that `url` starts with `https://`.",
+        ],
+      ] },
+    { type: "list", items: [
+        "**Search tip:** `react useState set object new reference`, `aria-checked mixed checkbox`, `Promise.allSettled`, `react useEffect fetch cleanup cancelled`, `react set state in effect`, and the first line of the warning. Official documentation first (react.dev, MDN).",
+      ] },
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    { type: "reveal", summary: "A tile is clicked and the data changes but nothing is drawn. What is the most likely cause?", blocks: [
+        { type: "p", text: "The `Set` in state was changed in place. React compares the old and the new state by identity, and a mutated `Set` is still the same object, so it does not draw again. Copy the `Set`, change the copy and set the copy." },
+      ] },
+    { type: "reveal", summary: "Why does the select-all box need three states, and what does `aria-checked=\"mixed\"` tell a screen reader?", blocks: [
+        { type: "p", text: "Because \"some picked\" is a different situation from \"none\" and \"all\", and the box is the one place that shows it. `mixed` says that the box is partly checked, so the reader announces it like the dash that a sighted user sees." },
+      ] },
+    { type: "reveal", summary: "Why is `picked` computed while drawing and not kept in state or fixed in an effect?", blocks: [
+        { type: "p", text: "It can always be computed from two values you already have, the selected ids and the current list. A stored copy can get out of date, and an effect that sets state costs an extra render and is what the lint rule warns about. Derived values never go out of date." },
+      ] },
+    { type: "reveal", summary: "When do you use `Promise.allSettled` and not `Promise.all`?", blocks: [
+        { type: "p", text: "When every operation should be tried and you need the result of each one, for example deleting several items and reporting how many failed. `Promise.all` rejects as soon as one promise rejects and tells you nothing about the others." },
+      ] },
+    { type: "reveal", summary: "Why does the effect that loads the list have a `cancelled` flag?", blocks: [
+        { type: "p", text: "If the component leaves, or the effect runs again, an older request may finish after a newer one and replace the newer data. The cleanup function sets the flag, so the old answer is ignored." },
+      ] },
+    { type: "reveal", summary: "What would you change to make the list scale to 10,000 items?", blocks: [
+        { type: "p", text: "Paginate or load more from the server (the server limits the list), and show only the visible rows (virtualization). Selection by ids stays the same, but \"select all\" must say whether it means the page or every item." },
+      ] },
+    { type: "h4", text: "Your notes for Step 27" },
+    NOTES_TABLE([
+        ["1. What", "One sentence each: a `Set` in state, `aria-checked=\"mixed\"`, a derived value, `Promise.allSettled`, `reloadKey`, a nested route without an element."],
+        ["2. Why", "Why a new `Set` each time; why `picked` is derived; why the request is inside the effect; why a button with a role and not a native checkbox."],
+        ["3. Code from memory", "Close this page and write `useToggleSet` and `SelectCheckbox` from a blank file. Compare."],
+        ["4. A mistake", "The lint warning or the bug you met, its first line, and the fix."],
+        ["5. Example", "A table of your classic components: name, minutes you needed, what you missed compared with the model answer."],
+      ]),
+    { type: "say", text: "I built a Lab page with a list of components and the first one, a multi-select with select-all. A hook keeps a set of ids and always makes a new set so React redraws; the select-all box has three states and uses aria-checked mixed; the count is derived from the ids that are still in the list; several deletes run together with allSettled and report how many failed. The fetch sits inside the effect and reloads with a key, which also keeps the CI lint green." },
+    { type: "note", label: "Commit", text: "Branch `feature/lab-page-multi-select`, commit title `Add the Lab page and the multi-select component`, in the `GIT.md` format. Each classic component is its own branch and pull request, for example `feature/lab-accordion` with the title `Add the accordion component to the Lab`." },
+  ],
+};
+
+export const LAB_STEP_28: CastwiseSection = {
+  id: "lab-step-28",
+  group: "Part 10: the finish",
+  level: "core",
+  short: "Step 28: README and the finish (S + C)",
+  heading: "Step 28: the README, the clean repository and the honest story",
+  blocks: [
+    { type: "p", text: "**Goal:** the project is built; now it must be **shown** well and **told** honestly. In this last step you clean the repository, write a README that a stranger can use in two minutes, decide about the optional extras (a custom domain, an uptime ping), and prepare how you explain each part of the Lab in an interview. Nothing new is built. The work is to make what exists easy to trust." },
+    { type: "p", text: "**You will learn:** what a README must contain, how to prove that no secret is in the repository or in its history, what the free plan allows for a custom domain and for a keep-awake ping, and how to turn the parts you built into short, true sentences." },
+    { type: "p", text: "**Before you start:** the steps 1 to 27 work, production runs `v1.0.0` or newer, and `master` is protected. Everything below is done through pull requests." },
+    { type: "note", label: "What was checked, and what was not", text: "The commands for the repository check (`git ls-files`, `git log --all -- .env`, and a search of the history with `-S`) were run in two scratch repositories, one with a secret that was committed once and removed, and one clean. The numbers about the free hours and the custom domains come from Render's pages, and the badge form from GitHub's page, all read on 5 December 2026. The README text itself is yours: nobody can check it for you except by reading what you wrote against what the project really does." },
+    { type: "h4", text: "Instructions at a glance" },
+    { type: "steps", items: [
+        "Check the repository: no secret now, none in the history, `.env.example` complete, a sensible `.gitignore`.",
+        "Write `README.md`: eight sections (below), with the badge, the live address, an architecture picture in text, and the honest limits.",
+        "Polish the repository page on GitHub: description, topics, and the pinned repository.",
+        "Decide on the extras: a custom domain, and an uptime ping (with the hours arithmetic).",
+        "Make the map of your parts: what you built, in which step, and one sentence to say.",
+        "Practise: explain each part aloud for one minute, then in the app answer the questions of the CastWise interview part.",
+        "Write your notes, and commit.",
+      ] },
+    { type: "h4", text: "Part A: is the repository clean?" },
+    { type: "p", text: "A secret that was **ever** committed is a leaked secret, even if a later commit removed it, because the history keeps it. Check the present files and the whole history." },
+    { type: "table", head: [
+        "Command (Git Bash, in `components-lab`)",
+        "Expected result",
+      ], rows: [
+        [
+          "`git ls-files`",
+          "A list of files in which **no** `.env` appears (only `.env.example` files), no `node_modules`, no `dist`",
+        ],
+        [
+          "`git ls-files | grep -E \"(^|/)\\.env$\"`",
+          "No output at all",
+        ],
+        [
+          "`git log --all --oneline -- server/.env client/.env .env`",
+          "No output. If a commit is listed, a `.env` file was committed at some time (the listing includes the commit that deleted it)",
+        ],
+        [
+          "`git log --all -p -S\"mongodb+srv://\" --oneline`",
+          "Only lines of **examples** (such as `mongodb+srv://USER:PASSWORD@cluster...` in `.env.example`). A real address with a real password is a leak",
+        ],
+        [
+          "`git log --all -p -S\"cloudinary://\" --oneline`",
+          "Only the placeholder `cloudinary://API_KEY:API_SECRET@CLOUD_NAME`",
+        ],
+        [
+          "Open the repository on GitHub, Settings, **Code security** (or **Security**)",
+          "If it is a public repository, GitHub's secret scanning may be on and will have mailed you about a real secret. A mail you ignored is an open problem",
+        ],
+      ] },
+    { type: "list", items: [
+        "**What to do if a real secret is in the history:** do not just delete the line. **Change the secret** (new database password, new Cloudinary key, new token secrets, a new deploy hook), and only then think about cleaning the history. A published secret must be treated as known.",
+        "**A scanner can raise a false alarm:** it once mailed about a connection string in the text of the FORGE repository, and it was only an example that used the word `PASSWORD`. Look at what it found before you act: an example is fine, a real secret is not.",
+        "**`.env.example` is complete** when it lists every name your server reads: `PORT`, `MONGODB_URI`, `JWT_ACCESS_SECRET`, `REFRESH_TOKEN_SECRET`, `CLIENT_URL`, `TRUST_PROXY_HOPS`, `MQTT_URL`, `MQTT_PREFIX`, `CLOUDINARY_URL`, `CLOUDINARY_FOLDER` (and `DEV_FEED_HOST` if you kept it). Search the code for `process.env.` and compare.",
+      ] },
+    { type: "h4", text: "Part B: the README" },
+    { type: "p", text: "A reader (a recruiter, an interviewer, you in six months) decides in two minutes whether the project is real. Write `README.md` with these sections. Keep each short. Use your own words." },
+    { type: "table", head: [
+        "Section",
+        "What to put in it",
+        "Example of the kind of sentence",
+      ], rows: [
+        [
+          "1. Title and badge",
+          "The name, one line, and the CI badge of step 19: `![CI](https://github.com/<you>/components-lab/actions/workflows/ci.yml/badge.svg)`.",
+          "\"Components Lab: a small full-stack app with sign-in, content, screens and a delivery pipeline.\"",
+        ],
+        [
+          "2. Live",
+          "The address of the production site, and a warning that the free host sleeps.",
+          "\"Live: <address>. The first request after a pause can take about a minute.\"",
+        ],
+        [
+          "3. What it does",
+          "Five or six bullets, true and checkable: sign-up and sign-in with refresh rotation, content (text and images), playlists, screens and pairing, a manifest, MQTT messages, a feed proxy, a plain password reset.",
+          "\"A screen asks for a pairing code; the owner claims it; the server sends the screen its list of content.\"",
+        ],
+        [
+          "4. Architecture",
+          "A picture in text (below) and three sentences: where each part runs and how the browser reaches the API.",
+          "\"The browser talks to one address. The static site passes /api to the server.\"",
+        ],
+        [
+          "5. Run it locally",
+          "The exact commands: install, copy `.env.example` to `.env`, what to fill in, `npm run dev` in both folders, `npm test`.",
+          "\"Copy server/.env.example to server/.env and fill in MONGODB_URI.\"",
+        ],
+        [
+          "6. How it ships",
+          "The pipeline in four lines: pull request, CI (tests, lint, build, image), merge builds and deploys staging, a version tag promotes the same image to production.",
+          "\"The image is built once and promoted, not rebuilt.\"",
+        ],
+        [
+          "7. Decisions and limits",
+          "Five honest points: what you chose and what you left out (registration is open, no email, positions for skipped slots, in-memory rate limits, free-plan sleep).",
+          "\"Rate-limit counters live in memory, so they reset on a restart and do not work across several servers.\"",
+        ],
+        [
+          "8. How it was built",
+          "One true sentence about how you worked, and what is yours.",
+          "Write only what is true.",
+        ],
+      ] },
+    { type: "code", label: "The architecture picture for section 4 (adjust it to what you really built)", text: "Browser\n  |  https://<site>/  and  /api/...\n  v\nRender Static Site  --  files of client/dist\n  |  rewrite /api/*\n  v\nRender Web Service  --  the Docker image from ghcr.io (Express)\n  |            |             |\n  v            v             v\nMongoDB Atlas  Cloudinary    MQTT broker (optional)\n(users, content)  (pictures)  (screens)" },
+    { type: "note", label: "The sentence in section 8 must be true", text: "How you built the project is a fact. Your own rule is that the resume and every text state only what you can explain. Say what you did yourself, and, if you used documentation, a plan or help of any kind, say that too, in one plain sentence. An honest line cannot be caught out by the next question." },
+    { type: "h4", text: "Part C: the page of the repository" },
+    { type: "steps", items: [
+        "On GitHub, the repository page, the small gear next to **About**: write a one-line description, add the address of the production site, and add topics (for example `react`, `express`, `mongodb`, `docker`, `github-actions`, `render`, `jwt`).",
+        "On your profile, **Customize your pins**, and pin `components-lab`.",
+        "Open the repository in a private browser window, as a stranger would: does the README show the badge as `passing`? A badge needs a public repository (GitHub's page says that badges of private repositories are not available to outside sites). Do the links work? Is anything private visible?",
+        "Decide on a licence. Without one, others may look but not reuse your code; that is fine for a portfolio. If you want to allow reuse, add a `LICENSE` file (GitHub offers templates when you create the file).",
+      ] },
+    { type: "h4", text: "Part D: the optional extras" },
+    { type: "table", head: [
+        "Extra",
+        "What the free plan allows",
+        "What to decide",
+      ], rows: [
+        [
+          "A custom domain",
+          "Render's page says a workspace on the Hobby plan includes 2 custom domains, and each one beyond costs $0.25 a month. Services keep their `onrender.com` address as well. TLS certificates are free.",
+          "The **domain name itself** is bought from a seller (it costs money), so with no income: do **not** buy one now. Keep the `onrender.com` address. Add a domain later if you have one.",
+        ],
+        [
+          "An uptime ping (a free service that calls your address every 10 minutes)",
+          "Render's free web service sleeps after 15 minutes without traffic. The workspace has **750** free instance hours a month; a service that is awake all the time uses about **720 to 744** (30 or 31 days of 24 hours).",
+          "That leaves almost nothing for the other services, and Render suspends all free web services when the hours are used up (its page says so). If you ever ping, ping **only the production API**, never staging, and watch the usage. For a portfolio, a slow first load is acceptable: say so in the README.",
+        ],
+      ] },
+    { type: "note", label: "Why the hours matter", text: "Production and staging are two web services. If both were awake all month they would need about 1,440 hours, nearly twice the 750 that you have. Their sleep is not a defect: it is what keeps the free plan enough." },
+    { type: "h4", text: "Part E: the map of what you built" },
+    { type: "p", text: "The Lab final list has sixteen parts that you may call \"built by me\" **after** you rebuilt each one and can explain it without looking. This table is your map. For each row, close this page and say the sentence aloud, then add the detail the interviewer is likely to ask for." },
+    { type: "table", head: [
+        "Part",
+        "Step",
+        "One sentence to say",
+        "A follow-up to be ready for",
+      ], rows: [
+        [
+          "C1 password rules checklist",
+          "16",
+          "A live checklist that shows which rules are met, from one rules file shared by the sign-up and reset pages.",
+          "Why the server checks again.",
+        ],
+        [
+          "C2 multi-select with select-all",
+          "27",
+          "A hook with a set of ids, a three-state select-all with aria-checked mixed, and a count derived from the list.",
+          "Why a new Set each time.",
+        ],
+        [
+          "C4 toast provider",
+          "16",
+          "A provider and a hook; a timer started when the toast is created; errors stay until closed.",
+          "Why the timer is not in an effect.",
+        ],
+        [
+          "C7 auth context and protected route",
+          "17",
+          "The session is restored at start through the refresh cookie; a guarded route redirects with the wanted page in state.",
+          "What a client guard cannot protect.",
+        ],
+        [
+          "C8 fetch wrapper",
+          "15",
+          "Token in memory, one shared silent refresh on a 401, shared GETs and a 5-second cache cleared by changes.",
+          "What happens with two parallel refreshes.",
+        ],
+        [
+          "S1 auth middleware",
+          "5",
+          "protect reads and verifies the token, requireAdmin checks the role; 401 against 403.",
+          "What the token cannot tell you (a deleted user).",
+        ],
+        [
+          "S3 ownership and assignments",
+          "7, 8",
+          "Every route finds the document and compares its owner; an allow-list of fields; overlap checks on the server.",
+          "What mass assignment is.",
+        ],
+        [
+          "S4 image upload",
+          "22",
+          "Multer in memory with limits, a check of the real first bytes, Cloudinary upload, clean-up when a save fails.",
+          "Why the declared type is not trusted.",
+        ],
+        [
+          "S5 pairing codes",
+          "9",
+          "A random short code, a unique index with a retry, a TTL index, an atomic claim, a hashed poll secret.",
+          "Why the status route needs a secret.",
+        ],
+        [
+          "S6 manifest composer",
+          "10",
+          "The active assignment by a half-open window, skipped slots by position, a version stamp.",
+          "The honest limit of positions.",
+        ],
+        [
+          "S7 and S8 MQTT",
+          "13",
+          "A retained manifest, a heartbeat with a token, offline after 20 seconds, the server works without the broker.",
+          "Retained against not retained.",
+        ],
+        [
+          "S9 register, login and reset",
+          "3, 12",
+          "Hashed passwords, the same answer for a wrong email and a wrong password, a lock, a hashed one-time reset token.",
+          "Why the answer is the same for every email.",
+        ],
+        [
+          "S10 tokens",
+          "4",
+          "A 30-minute access token, a 1-day refresh token in an httpOnly cookie, rotation with a stored hash.",
+          "What stolen refresh tokens allow.",
+        ],
+        [
+          "S12 RSS proxy",
+          "11",
+          "Guards in layers against SSRF: text, literal addresses, the lookup at connection time, redirects by hand, size and time limits.",
+          "Why the check at connection time matters.",
+        ],
+        [
+          "Docker and the release workflow",
+          "20, 24 to 26",
+          "One image built once, promoted by a tag, deployed by hooks, proved by the commit in the health answer, with a rollback.",
+          "Build once against rebuild.",
+        ],
+        [
+          "CI and a protected master",
+          "19",
+          "Tests, lint and build on a clean machine; a ruleset that needs a pull request and green checks.",
+          "What `--deny-warnings` is for.",
+        ],
+      ] },
+    { type: "note", label: "What you may claim", text: "\"Built by me\" is for the parts you rebuilt from a blank file and explained back. The rest is \"I followed a plan and understand it\". Put on a resume only the first kind. The interview part of the app (third module of the CastWise section) has typed questions for these parts: answer them, and read the model answers after you have tried." },
+    { type: "h4", text: "Part F: the demo" },
+    { type: "p", text: "Prepare a demo of three minutes that never fails: the order, and what you say. Practise it twice, once on a phone width." },
+    { type: "steps", items: [
+        "Open the production site. Say what it is in one sentence. (If it was asleep, say that it is on a free plan and wait.)",
+        "Sign up, reload (still signed in), and open `/lab` to show C2.",
+        "Show a pull request with its three checks and the image job; show the package with its tags; show `/api/health` with the commit.",
+        "Show a rollback: run the release workflow with an older commit and watch the commit in the health answer change. (Do this before the demo, and describe it; the wait can be long.)",
+        "End with the limits you chose and what you would add (registration control, upload limits, a shared rate-limit store).",
+      ] },
+    { type: "h4", text: "Done when" },
+    { type: "list", items: [
+        "No secret is in the files or in the history, and `.env.example` lists every setting.",
+        "The README has the eight sections, the badge, the live address and an honest section of limits, and every command in it works on a clean clone.",
+        "You decided on the custom domain and the ping, and wrote the decision in the README or in your notes.",
+        "You can say the sentence of every row of the map aloud, and answer its follow-up.",
+        "A three-minute demo works on your laptop and on a phone.",
+      ] },
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    { type: "table", head: [
+        "What you see",
+        "Cause",
+        "Fix",
+      ], rows: [
+        [
+          "`git log --all -- .env` lists a commit",
+          "A `.env` file was committed once",
+          "Change every secret in it, then decide whether to clean the history.",
+        ],
+        [
+          "The badge shows `no status` or does not load",
+          "The workflow file name in the address is wrong, the workflow never ran on `master`, or the repository is private",
+          "The address is `/actions/workflows/ci.yml/badge.svg`; open the Actions tab; use a public repository.",
+        ],
+        [
+          "The README commands fail on a fresh clone",
+          "A step is missing (a package, a variable)",
+          "Clone into a new folder and follow your own README line by line. Fix the README.",
+        ],
+        [
+          "Someone cannot sign in on the live site",
+          "The service was asleep or the address in the README is old",
+          "State the first-load delay; check the address.",
+        ],
+        [
+          "Render stops your services in the middle of the month",
+          "The 750 free hours were used up (for example by pinging two services)",
+          "Stop the ping; the services return next month, or remove the extra service.",
+        ],
+        [
+          "An interviewer asks about a part you cannot explain",
+          "You did not rebuild it, or not recently",
+          "Say so honestly, then explain what you do know; rebuild it afterwards.",
+        ],
+      ] },
+    { type: "list", items: [
+        "**Search tip:** `readme structure portfolio project`, `git log -S pickaxe`, `github secret scanning`, `github actions status badge`, `render custom domain`. Official documentation first.",
+      ] },
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    { type: "reveal", summary: "Why is deleting a leaked secret from the latest commit not enough?", blocks: [
+        { type: "p", text: "The history of Git keeps every earlier commit, and anyone who cloned or scanned the repository may have the secret already. The only safe answer is to treat it as public: change it (a new password or key) and update the places that use it." },
+      ] },
+    { type: "reveal", summary: "Why do the free-plan hours make an uptime ping on two services a bad idea?", blocks: [
+        { type: "p", text: "A service that is awake all month uses about 720 to 744 of the 750 free instance hours of the workspace. Two of them would need nearly twice that, and Render suspends the free web services when the hours are used up, so the ping would cause the outage it was meant to prevent." },
+      ] },
+    { type: "reveal", summary: "What are the three most useful sections of a README for an interviewer?", blocks: [
+        { type: "p", text: "What it does and the live address (to see it), the architecture picture (to understand it fast), and the honest limits and decisions (to judge how you think). The commands to run it matter for anyone who wants to try." },
+      ] },
+    { type: "reveal", summary: "What is the difference between \"built by me\" and \"I followed a plan and understand it\"?", blocks: [
+        { type: "p", text: "The first means that you wrote the part from a blank file and can explain every line without looking. The second means that you studied a worked example. Both are honest if you use the right words, and the first is the only one that belongs on a resume as your own work." },
+      ] },
+    { type: "reveal", summary: "Why prepare a demo that does not depend on a long wait?", blocks: [
+        { type: "p", text: "A free service may be asleep, a build may be slow and a network may fail. A demo that has a fixed order, with the slow parts done before or only described, shows your project and not the weather." },
+      ] },
+    { type: "reveal", summary: "A reader asks: what would you do next? Give three answers that follow from the limits.", blocks: [
+        { type: "p", text: "Close or limit registration and add an upload quota for each user; keep the rate-limit counters in a shared store instead of memory; add tests for the routes that need a database, and scan the image for known weaknesses." },
+      ] },
+    { type: "h4", text: "Your notes for Step 28" },
+    NOTES_TABLE([
+        ["1. What", "One sentence each: a README, a badge, a license, secret scanning, a custom domain, an uptime ping, the free instance hours."],
+        ["2. Why", "Why the history must be clean; why the README has a section of limits; why no ping on two services; why the demo has a fixed order."],
+        ["3. Code from memory", "Close this page and write the outline of your README (the eight headings) and the architecture picture from a blank file."],
+        ["4. A mistake", "A command of your README that failed on a fresh clone, and the fix."],
+        ["5. Example", "Your three-minute demo as five lines, and the time it really took."],
+      ]),
+    { type: "say", text: "I built a full-stack practice project from a blank folder and shipped it. It has sign-up and sign-in with refresh rotation, content with image upload, playlists, screens, a manifest and MQTT, a protected feed proxy, and a pipeline that builds the Docker image once, deploys it to staging, and promotes the same image to production on a version tag, with a rollback. The README states the limits I chose, and I can explain every part that I list as built by me." },
+    { type: "note", label: "Commit", text: "Branch `feature/readme-and-finish`, commit title `Write the README and finish the repository`, in the `GIT.md` format, through a pull request. The Lab is complete when this page is done. The next practice is yours: rebuild the parts again from a blank file until you can explain each without looking." },
   ],
 };
 
@@ -4459,5 +7912,5 @@ export const LAB_PART: CastwisePart = {
   intro:
     "The project that you build yourself, one step at a time, with no assistant. Each page gives the goal, exact commands, an outline with a skeleton that you fill in, a test for \"done\", the errors you are likely to meet, questions to check yourself and a place for your notes. The pages are plain React, Express and HTML, with CSS only for placement. The steps follow the roadmap in the order of the server first, then the client, then continuous integration and delivery.",
   chapters: true,
-  sections: [LAB_STEP_1, LAB_STEP_2, LAB_STEP_3, LAB_STEP_4, LAB_STEP_5, LAB_STEP_6, LAB_STEP_7, LAB_STEP_8, LAB_STEP_9, LAB_STEP_10, LAB_STEP_11, LAB_STEP_12, LAB_STEP_13, LAB_STEP_14, LAB_STEP_15, LAB_STEP_16, LAB_STEP_17, LAB_STEP_18],
+  sections: [LAB_STEP_1, LAB_STEP_2, LAB_STEP_3, LAB_STEP_4, LAB_STEP_5, LAB_STEP_6, LAB_STEP_7, LAB_STEP_8, LAB_STEP_9, LAB_STEP_10, LAB_STEP_11, LAB_STEP_12, LAB_STEP_13, LAB_STEP_14, LAB_STEP_15, LAB_STEP_16, LAB_STEP_17, LAB_STEP_18, LAB_STEP_19, LAB_STEP_20, LAB_STEP_21, LAB_STEP_22, LAB_STEP_23, LAB_STEP_24, LAB_STEP_25, LAB_STEP_26, LAB_STEP_27, LAB_STEP_28],
 };
