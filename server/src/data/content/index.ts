@@ -16,7 +16,11 @@ import { REACT_TESTING_LIBRARY_NOTES } from "../skills/react-testing-library/not
 
 import { GIT_GITHUB_ACTIONS_NOTES } from "../skills/git-github-actions/notes";
 
-const ALL_NOTES: TopicNotes[] = [...JAVASCRIPT_NOTES, ...HTML_CSS_NOTES, ...REACT_NOTES, ...TYPESCRIPT_NOTES, ...TANSTACK_QUERY_NOTES, ...NODE_EXPRESS_NOTES, ...REST_NOTES, ...MONGODB_MONGOOSE_NOTES, ...JWT_AUTH_NOTES, ...JEST_NOTES, ...REACT_TESTING_LIBRARY_NOTES, ...GIT_GITHUB_ACTIONS_NOTES];
+import { DOCKER_NOTES } from "../skills/docker/notes";
+
+import { WEB_SECURITY_NOTES } from "../skills/web-security/notes";
+
+const ALL_NOTES: TopicNotes[] = [...JAVASCRIPT_NOTES, ...HTML_CSS_NOTES, ...REACT_NOTES, ...TYPESCRIPT_NOTES, ...TANSTACK_QUERY_NOTES, ...NODE_EXPRESS_NOTES, ...REST_NOTES, ...MONGODB_MONGOOSE_NOTES, ...JWT_AUTH_NOTES, ...JEST_NOTES, ...REACT_TESTING_LIBRARY_NOTES, ...GIT_GITHUB_ACTIONS_NOTES, ...DOCKER_NOTES, ...WEB_SECURITY_NOTES];
 
 const NOTES_BY_TOPIC = new Map<string, TopicNotes>(ALL_NOTES.map((notes) => [notes.topicId, notes]));
 
