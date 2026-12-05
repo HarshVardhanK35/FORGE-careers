@@ -2,25 +2,25 @@ import { Link } from "react-router-dom";
 import { Check, CircleDashed, Folder } from "lucide-react";
 
 import type { RoadmapProject } from "../../lib/types";
+import SectionHeader from "./SectionHeader";
 
 interface ProjectsSectionProps {
   id: string; // the address of the section on the Skills page (for example #castwise), so a page can send the reader back to it
   projects: RoadmapProject[];
   title: string; // the name of the section, for example CASTWISE
   note?: string; // one line under the title
+  open: boolean; // the section is open
+  onToggle: () => void;
 }
 
 // A group of project parts: how many study flows are done, and whether the part is ready.
-export default function ProjectsSection({ id, projects, title, note }: ProjectsSectionProps) {
+export default function ProjectsSection({ id, projects, title, note, open, onToggle }: ProjectsSectionProps) {
   return (
     <section id={id} className="flex scroll-mt-4 flex-col gap-2">
-      <h2 className="flex items-baseline gap-2 text-xs font-semibold tracking-widest text-muted">
-        {title}
-        <span className="font-normal tracking-normal">{projects.length} parts</span>
-      </h2>
-      {note && <p className="text-xs text-muted">{note}</p>}
+      <SectionHeader title={title} count={`${projects.length} ${projects.length === 1 ? "part" : "parts"}`} open={open} onToggle={onToggle} />
+      {open && note && <p className="text-xs text-muted">{note}</p>}
 
-      <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+      {open && <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
         {projects.map((project) => {
           const percent = project.flowsTotal === 0 ? 0 : Math.round((project.flowsStudied / project.flowsTotal) * 100);
           // a Machine coding or System design part that has items opens its own page; every other part is still "coming soon"
@@ -72,7 +72,7 @@ export default function ProjectsSection({ id, projects, title, note }: ProjectsS
             </div>
           );
         })}
-      </div>
+      </div>}
     </section>
   );
 }

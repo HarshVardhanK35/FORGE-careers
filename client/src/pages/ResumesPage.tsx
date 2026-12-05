@@ -26,8 +26,6 @@ function ResumeList() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <AddAction label="New version" onClick={() => setAdding(true)} showBar={!!data && data.length > 0} />
-
       {isPending && <LoadingText>Loading your resume versions…</LoadingText>}
 
       {isError && (
@@ -60,6 +58,9 @@ function ResumeList() {
           ))}
         </ul>
       )}
+
+      {/* last in the page: a sticky bottom bar only stays at the bottom when it comes after the list */}
+      <AddAction label="New version" onClick={() => setAdding(true)} showBar={!!data && data.length > 0} />
 
       {adding && <NewVersionModal nextNumber={nextNumber} onClose={() => setAdding(false)} />}
     </div>

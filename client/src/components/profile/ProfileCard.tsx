@@ -40,8 +40,8 @@ export default function ProfileCard({ form, errors, shown, onChange }: CardProps
         error={shown("targetRole")}
       />
 
-      {/* two sections side by side, close together */}
-      <div className="flex flex-wrap items-start gap-x-8 gap-y-4">
+      {/* two separate sections side by side, with a clear gap between them (below each other on a narrow screen) */}
+      <div className="flex flex-wrap items-start gap-x-14 gap-y-6">
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 text-sm font-medium">Years of experience</legend>
           <div className="flex gap-3">
