@@ -3241,11 +3241,1223 @@ export const LAB_STEP_13: CastwiseSection = {
   ],
 };
 
+export const LAB_STEP_14: CastwiseSection = {
+  id: "lab-step-14",
+  group: "Phase 2: the client foundation",
+  level: "core",
+  short: "Step 14: the app shell (C)",
+  heading: "Step 14: the app shell with React Router",
+  blocks: [
+    {
+      type: "p",
+      text: "**Goal:** the client becomes an app with **pages**. A header with a menu stays on top, and the part under it changes with the address: `/` is Home, `/sign-in` and `/sign-up` are two empty pages for the next steps, and any other address shows a Page not found page. You use **React Router**. The server steps are finished, so from here on you work in the `client` folder.",
+    },
+    {
+      type: "p",
+      text: "**You will learn:** what a single-page app is, how the address changes without a reload, nested routes with a layout and `Outlet`, `NavLink` and its active state, the `*` route, and why a plain `<a>` tag is not used for links inside the app.",
+    },
+    { type: "p", text: "**Before you start:** Step 1 works (the client runs with `npm run dev` and the Vite proxy points to your server). Keep the server running if you want to see `Server status: ok`; the routing itself does not need it." },
+
+    { type: "h4", text: "Instructions at a glance" },
+    {
+      type: "steps",
+      items: [
+        "In `client` run `npm install react-router`.",
+        "In `src/main.jsx` wrap `<App />` in the router component.",
+        "Create the folders `src/components` and `src/pages`, and four pages: `Home`, `SignIn`, `SignUp` and `NotFound`.",
+        "Create `src/components/Layout.jsx`: a header with three `NavLink` links and a `main` with an `Outlet`.",
+        "In `src/App.jsx` write the routes: one layout route that holds the index route, `sign-in`, `sign-up` and a `*` route.",
+        "Move the status check of step 1 from `App.jsx` into `pages/Home.jsx`, and add a `catch`.",
+        "Replace `src/index.css` with a few rules for the position of things.",
+        "Test the 12 cases in the table, run `npm run build` and `npm run lint`.",
+        "Write your notes, and commit.",
+      ],
+    },
+
+    { type: "h4", text: "Part A: the idea, before the code" },
+    {
+      type: "table",
+      head: ["Word", "What it means", "Why it matters here"],
+      rows: [
+        ["Single-page app (SPA)", "The server sends one HTML page and one JavaScript bundle. After that, JavaScript changes what you see.", "Moving to another page does not ask the server for a new page, so it is fast and the state of the app is kept."],
+        ["Router", "A library that reads the address of the browser and shows the matching component. It changes the address with the browser's History API, with no reload.", "The Back button, bookmarks and a pasted link keep working."],
+        ["`BrowserRouter`", "The component that gives the whole app access to the address. It wraps `App` once, in `main.jsx`.", "Without it, every router component and hook fails (see the errors table)."],
+        ["Route", "A rule that says: this path shows this element. `path=\"sign-in\"` shows `<SignIn />` at `/sign-in`.", "The list of routes is the map of your app."],
+        ["Layout route", "A route with **no path** and an element that holds the parts shared by many pages. Its child routes appear where it has an `<Outlet />`.", "The header is written once and stays on every page."],
+        ["Index route", "The child that shows at the path of its parent (here `/`). It has `index` and no path.", "It is the Home page."],
+        ["`*` route", "Matches any address that no other route matched.", "It is your 404 page. The browser still receives a normal answer for the HTML page, so a client-side 404 is only for the person."],
+        ["`NavLink`", "A link that knows if its address is the current one. It adds the class `active` and `aria-current=\"page\"` by itself.", "You can mark the current menu item. A plain `<a href>` would reload the whole page."],
+      ],
+    },
+    {
+      type: "note",
+      label: "Which package",
+      text: "Install `react-router` and import everything from `\"react-router\"`. Older tutorials use a second package named `react-router-dom` for the browser parts. Today one package holds all of it, and an import from `react-router-dom` fails if that package is not installed.",
+    },
+    {
+      type: "note",
+      label: "A warning you may see when you install",
+      text: "The newest `react-router` may ask for a newer Node than you have, and `npm` prints `npm WARN EBADENGINE Unsupported engine { package: 'react-router@8.5.3', required: { node: '>=22.22.0' } ... }`. It is a warning, not an error, and the project worked on Node 22.17 in our test. The clean fix is to update Node to the latest 22 LTS from nodejs.org.",
+    },
+
+    { type: "h4", text: "Part B: the router around the app" },
+    {
+      type: "p",
+      text: "Open `client/src/main.jsx`. Keep `StrictMode` and wrap `<App />` in `BrowserRouter`. **You write it** from the outline.",
+    },
+    {
+      type: "code",
+      label: "client/src/main.jsx: fill in the blanks",
+      text: 'import { StrictMode } from "react";\nimport { createRoot } from "react-dom/client";\nimport { ____ } from "react-router";\nimport "./index.css";\nimport App from "./App.jsx";\n\ncreateRoot(document.getElementById("root")).render(\n  <StrictMode>\n    <____>\n      <App />\n    </____>\n  </StrictMode>\n);',
+    },
+
+    { type: "h4", text: "Part C: the four pages" },
+    {
+      type: "p",
+      text: "Create `src/pages/SignIn.jsx` and `src/pages/SignUp.jsx`. Each is a component that returns one `h1` (`Sign in`, `Sign up`). They stay empty on purpose: the forms come in later steps. Create `src/pages/NotFound.jsx` and `src/pages/Home.jsx` as described below.",
+    },
+    {
+      type: "table",
+      head: ["File", "What it shows"],
+      rows: [
+        ["`pages/Home.jsx`", "The code of step 1 moved here: a `status` state that starts as `\"loading\"`, a `useEffect` that runs once and calls `fetch(\"/api/health\")`, reads the JSON and saves `data.status`. **Add `.catch(() => setStatus(\"unreachable\"))`** at the end so that a stopped server shows `unreachable` and not `loading` for ever. The page shows an `h1` `Home` and a line `Server status: ` followed by the status."],
+        ["`pages/NotFound.jsx`", "An `h1` `Page not found`, a line `There is no page at ` followed by the current path, and a `Link` back to `/`. Read the path with the `useLocation` hook, which gives an object with `pathname`. Use `Link`, not `<a>`."],
+      ],
+    },
+    {
+      type: "note",
+      label: "Link and NavLink",
+      text: "Use `Link` (or `NavLink`) for every address inside your app. A plain `<a href=\"/sign-in\">` makes the browser load the whole page again from the server and throws away the state of the app. `Link` only changes the address and shows the new component.",
+    },
+
+    { type: "h4", text: "Part D: the layout" },
+    {
+      type: "p",
+      text: "Create `src/components/Layout.jsx`. It returns a fragment with two parts: a `header` and a `main`. The header holds your title (`Components Lab` in a `strong`) and a `nav` with three links: `Home` (to `/`), `Sign in` (to `/sign-in`) and `Sign up` (to `/sign-up`). The `main` holds the place where the page appears. **You write it** from the outline.",
+    },
+    {
+      type: "code",
+      label: "client/src/components/Layout.jsx: fill in the blanks",
+      text: 'import { ____, Outlet } from "react-router";\n\nexport default function Layout() {\n  return (\n    <>\n      <header>\n        <strong>Components Lab</strong>\n        <nav>\n          <NavLink to="/" ____>Home</NavLink>\n          <NavLink to="/sign-in">Sign in</NavLink>\n          <NavLink to="/sign-up">Sign up</NavLink>\n        </nav>\n      </header>\n      <main>\n        <____ />\n      </main>\n    </>\n  );\n}',
+    },
+    {
+      type: "list",
+      items: [
+        "**`end` on the Home link.** Every address starts with `/`, so without `end` the Home link would count as active on every page. `end` means: active only when the address is exactly this one.",
+        "**`Outlet`** is the hole where the matching child route is drawn. Without it the layout shows only the header, and the pages never appear.",
+      ],
+    },
+
+    { type: "h4", text: "Part E: the routes" },
+    {
+      type: "p",
+      text: "Open `src/App.jsx` and replace everything. Import `Routes` and `Route` from `react-router`, and your layout and four pages. The component returns `Routes` with **one `Route` that has an element and no path** (the layout), and four child routes inside it. **You write it** from the outline.",
+    },
+    {
+      type: "code",
+      label: "client/src/App.jsx, the routes: fill in the blanks",
+      text: '<Routes>\n  <Route element={<Layout />}>\n    <Route ____ element={<Home />} />\n    <Route path="sign-in" element={<SignIn />} />\n    <Route path="sign-up" element={<SignUp />} />\n    <Route path="____" element={<NotFound />} />\n  </Route>\n</Routes>',
+    },
+    {
+      type: "list",
+      items: [
+        "**Paths of child routes have no leading slash.** `sign-in` inside the layout means `/sign-in`.",
+        "**The order does not matter** for the `*` route: the router picks the most specific match, so `*` is used only when nothing else fits.",
+        "**If no route matches at all** (for example you forgot the `*` route), the router draws nothing, and the whole page is empty, header included.",
+      ],
+    },
+
+    { type: "h4", text: "Part F: a little CSS for the position" },
+    {
+      type: "p",
+      text: "Replace `src/index.css` (and delete `src/App.css` if it is still there). We use no colours and no fonts, only the position of things:",
+    },
+    {
+      type: "table",
+      head: ["Selector", "Rules", "What it does"],
+      rows: [
+        ["`body`", "`margin: 0`", "Removes the white frame that the browser puts around the page."],
+        ["`header`", "`display: flex`, `justify-content: space-between`, `align-items: center`, `padding: 8px 16px`", "Puts the title on the left and the menu on the right."],
+        ["`nav`", "`display: flex`, `gap: 16px`", "Places the three links in a row with space between them."],
+        ["`main`", "`padding: 16px`", "Gives the page some room."],
+        ["`a.active`", "`text-decoration: underline`", "The one rule about looks: the current page's link is underlined, so you can see which one is active."],
+      ],
+    },
+    {
+      type: "note",
+      label: "Why a refresh at /sign-up works here, and what happens on a real host",
+      text: "The Vite development server sends `index.html` for any address that is not a file, so a refresh at `/sign-up` works. A static host such as Render's Static Site does not do this by itself: it looks for a file called `sign-up` and answers 404. You will add a rewrite rule (`/*` to `/index.html`) in the Render step.",
+    },
+
+    { type: "h4", text: "Part G: test it" },
+    {
+      type: "p",
+      text: "Run `npm run dev` in `client` (and the server in another terminal). Open `http://localhost:5173`. To check that the page is **not** reloaded when you click a link, open the browser console (F12) and type `window.mark = 1` before you click, then type `window.mark` after: it must still print `1`. A reload would erase it.",
+    },
+    {
+      type: "table",
+      head: ["What you do", "Expected result"],
+      rows: [
+        ["Open `/`", "The header with `Components Lab` and three links, then `Home` and `Server status: ok`. The `Home` link is underlined, the others are not"],
+        ["Set `window.mark = 1`, then click `Sign in`", "The address is `/sign-in`, the page shows `Sign in` under the same header, and `window.mark` is still `1` (no reload)"],
+        ["Look at the links in the Elements tab", "The current link has the class `active` and `aria-current=\"page\"`. `Home` has neither now"],
+        ["Press the browser's Back button", "The address is `/` again and Home is shown"],
+        ["Type `http://localhost:5173/sign-up` in the address bar and press Enter", "The Sign up page (a full load of the app, directly on that address)"],
+        ["Open `http://localhost:5173/nope/deeper`", "The header, `Page not found` and `There is no page at /nope/deeper.`"],
+        ["Click `Back to Home`", "The address is `/` and Home is shown"],
+        ["Reload the page while you are on `/sign-in`", "You stay on the Sign in page"],
+        ["Stop the server and reload `/`", "`Server status: unreachable`. The console shows a red `502 (Bad Gateway)` line: that one is expected"],
+        ["Start the server again and reload", "`Server status: ok`"],
+        ["Look at the Network tab on `/` in development", "You may see **two** requests to `/api/health`. `StrictMode` runs an effect twice in development to find mistakes. It does not happen in a build"],
+        ["Run `npm run build` and `npm run lint`", "The build ends with `built in ...` and no error. The lint prints no problem"],
+      ],
+    },
+
+    { type: "h4", text: "Done when" },
+    {
+      type: "list",
+      items: [
+        "Every row of the table gives the result shown.",
+        "Clicking a menu link changes the address and the page with no reload, and the Back button works.",
+        "An unknown address shows the Page not found page inside the same header.",
+        "`Home` is active only on `/`, and each other link is active only on its own page.",
+      ],
+    },
+
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    {
+      type: "table",
+      head: ["What you see", "Cause", "Fix"],
+      rows: [
+        ["`useRoutes() may be used only in the context of a <Router> component.`", "`BrowserRouter` is missing, or `App` is rendered outside it", "Wrap `<App />` in `BrowserRouter` in `main.jsx`."],
+        ["`Rolldown failed to resolve import \"react-router-dom\" from \".../src/App.jsx\"` (the Vite terminal)", "You import from a package that is not installed", "Install `react-router` and write `from \"react-router\"`."],
+        ["`npm WARN EBADENGINE Unsupported engine ... required: { node: '>=22.22.0' }`", "Your Node is older than the one the package asks for", "It is a warning. Update Node to the latest 22 LTS when you can."],
+        ["The page is empty, even the header", "No route matched the address, or `Routes` has no matching `Route`", "Add the `*` route, and check the `path` values (no leading slash inside a layout)."],
+        ["The header shows but the page under it is empty", "The layout has no `<Outlet />`", "Add `<Outlet />` inside `main`."],
+        ["`Home` is underlined on every page", "The `Home` link has no `end`", "Write `<NavLink to=\"/\" end>`."],
+        ["The Not found page shows at `/`", "The index route is missing, or it has `path=\"home\"`", "Use `<Route index element={<Home />} />`."],
+        ["Every click on a link reloads the page (`window.mark` is gone)", "You used `<a href>` instead of `Link` or `NavLink`", "Use `Link` or `NavLink` for addresses inside the app."],
+        ["`Server status: loading` stays for ever when the server is stopped", "The `fetch` has no `.catch`", "Add `.catch(() => setStatus(\"unreachable\"))`."],
+        ["After the build is hosted, a refresh at `/sign-in` answers 404", "The static host looks for a file with that name", "Add a rewrite from `/*` to `/index.html` on the host (the Render step)."],
+      ],
+    },
+    {
+      type: "list",
+      items: [
+        "**Search tip:** for routing search `react router layout route outlet`, `react router navlink end prop` and `react router splat route not found`. The React Router documentation has a short page for each.",
+      ],
+    },
+
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    {
+      type: "reveal",
+      summary: "What is a single-page app, and how does the address change without a reload?",
+      blocks: [{ type: "p", text: "The server sends one HTML page and a JavaScript bundle once. The router then changes the address with the browser's History API and draws the component for that address, so no new page is requested. The Back button works because every change is an entry in the browser's history." }],
+    },
+    {
+      type: "reveal",
+      summary: "Why `Link` or `NavLink` and not a plain `<a>`?",
+      blocks: [{ type: "p", text: "A plain `<a href>` asks the browser to load a new page from the server, which restarts the app and loses its state. `Link` and `NavLink` only change the address and let the router draw the new component. `NavLink` also knows which link is current." }],
+    },
+    {
+      type: "reveal",
+      summary: "What is a layout route, and what does `Outlet` do?",
+      blocks: [{ type: "p", text: "A layout route has an element but no path. It holds what several pages share, such as the header. The matching child route is drawn where the layout puts `Outlet`. The header is written once and the pages change under it." }],
+    },
+    {
+      type: "reveal",
+      summary: "Why does the Home link need `end`?",
+      blocks: [{ type: "p", text: "A link is active when the current address starts with its path, and every address starts with `/`. `end` makes it active only when the address is exactly `/`. Without it, Home would look active on every page." }],
+    },
+    {
+      type: "reveal",
+      summary: "What does the `*` route give you, and what does it not give you?",
+      blocks: [{ type: "p", text: "It shows your own Page not found page for any address that no route matched, inside the same layout. It does not make the server answer 404: the server still sends the HTML page with a normal answer, so a search engine or a tool sees a successful page. Real 404 answers need a server that knows the routes." }],
+    },
+
+    { type: "h4", text: "Your notes for Step 14" },
+    NOTES_TABLE([
+      ["1. What", "One sentence each: a single-page app, a router, a layout route, `Outlet`, an index route, `NavLink`."],
+      ["2. Why", "Why `BrowserRouter` wraps the app; why `end` on Home; why `Link` and not `<a>`; why the `*` route is last in meaning but not in order."],
+      ["3. Code from memory", "Close this page and write `App.jsx` and `Layout.jsx` from a blank file. Compare."],
+      ["4. A mistake", "The error you met and how you found its fix."],
+      ["5. Example", "Three addresses and what each shows: `/`, `/sign-in` and an unknown one."],
+    ]),
+    {
+      type: "say",
+      text: "The client is a single-page app. A router wraps the app and reads the address, a layout route holds the header and an outlet draws the page that matches, and `NavLink` marks the current link. A star route shows a not found page for unknown addresses. Links inside the app use `Link`, so the page is never reloaded, and a static host needs a rewrite to the index file so that a refresh on a deep address works.",
+    },
+    {
+      type: "note",
+      label: "Commit",
+      text: "When everything works, create the branch `feature/client-app-shell` and commit with the title `Add the client app shell with React Router`, in the `GIT.md` format. Check that `node_modules` and `dist` are not in the commit.",
+    },
+  ],
+};
+
+export const LAB_STEP_15: CastwiseSection = {
+  id: "lab-step-15",
+  group: "Phase 2: the client foundation",
+  level: "core",
+  short: "Step 15: the fetch wrapper (C)",
+  heading: "Step 15: the fetch wrapper (C8)",
+  blocks: [
+    {
+      type: "p",
+      text: "**Goal:** one module, `client/src/lib/api.js`, through which **every** call to the server goes. It keeps the access token in memory and adds it to each request. When the server answers 401 it asks for a new token **by itself**, once, and repeats the request. It shares identical GET requests that run at the same time, keeps GET answers for 5 seconds, and turns every failure into one kind of error. This is the C8 item of your list.",
+    },
+    {
+      type: "p",
+      text: "**You will learn:** the details of `fetch` (headers, a JSON body, `res.ok`, an empty body), why a token lives in memory and not in `localStorage`, how to share one running promise between many callers, why a refresh must run only once at a time, and a small cache that stays correct.",
+    },
+    { type: "p", text: "**Before you start:** Step 14 works (the client shell), and the server has the auth routes of steps 3 to 5 (`login`, `refresh`, `logout`, `me`) and the content routes of step 7. You test in the browser console, because the sign-in page comes in a later step." },
+
+    { type: "h4", text: "Instructions at a glance" },
+    {
+      type: "steps",
+      items: [
+        "Create `client/src/lib/api.js` with its module state: the token, the running refresh, a map of running GETs and a map for the cache.",
+        "Write `ApiError`, `setAccessToken`, `setOnUnauthorized` and the small helper `readJson`.",
+        "Write `refresh()`: one shared refresh at a time.",
+        "Write `send(method, path, body, canRetry)`: the header, the call, the one silent retry and the error.",
+        "Write `get` (cache and sharing) and `change` (POST, PATCH, DELETE), and export `api`.",
+        "In `pages/Home.jsx` replace the `fetch` call by `api.get(\"/health\")`.",
+        "Test the 15 cases in the table, in the browser console and in the Network tab.",
+        "Write your notes, and commit.",
+      ],
+    },
+
+    { type: "h4", text: "Part A: the idea, before the code" },
+    {
+      type: "table",
+      head: ["Question", "The answer used here", "Why"],
+      rows: [
+        ["Where is the access token kept?", "In a variable of the module, in memory.", "A script that runs in the page (XSS) can read `localStorage`. A variable inside a module is much harder to reach. The price: a reload loses it, and the silent refresh gets it back."],
+        ["How does the client get a token after a reload?", "The first call answers 401. The wrapper calls `/auth/refresh`, the browser sends the `httpOnly` cookie by itself, and the call is repeated.", "The cookie lasts one day and cannot be read by scripts. The same code restores the session and renews an expired token."],
+        ["Which 401 answers start a refresh?", "Every 401 except the answers of `login`, `register`, `refresh` and `logout`.", "A wrong password is a real answer. A 401 from `refresh` itself means the session is over, and trying to refresh it again would loop for ever."],
+        ["How many times is a call repeated?", "Once.", "If the repeated call fails with 401 again, the problem is not the token."],
+        ["Why must parallel calls share one refresh?", "With a rotating refresh token (step 4, version B) the first refresh uses up the cookie, so a second refresh at the same moment gets 401 and the user is signed out.", "You will see this with your own eyes in the test table (row 8)."],
+        ["What is a shared GET?", "If the same GET is already running, the second caller waits for **the same promise** and no second request is sent.", "A page that asks for the same list in three components makes one request."],
+        ["What does the 5-second cache do?", "A GET answer is kept for 5 seconds and returned as a **copy**. Any POST, PATCH or DELETE that succeeds clears it. A new token (sign-in or sign-out) clears it too.", "Moving between pages feels fast, the list is never stale after you change something, and one user never sees the answers of another."],
+        ["What does a failure look like to the caller?", "An `ApiError` with `status` and `message`. The message is the server's own `message` when there is one.", "Pages show `error.message` and decide by `error.status`, and do not parse answers themselves."],
+      ],
+    },
+    {
+      type: "note",
+      label: "No CORS here",
+      text: "The Vite proxy (step 1) makes the browser think that the page and the API are the same address. That is why the code calls `/api/...` and not `http://localhost:4000/...`, and why the cookie is sent without extra settings.",
+    },
+
+    { type: "h4", text: "Part B: the first part of the file" },
+    {
+      type: "p",
+      text: "Create `client/src/lib/api.js`. **You write it** from the outline.",
+    },
+    {
+      type: "steps",
+      items: [
+        "Constants and state at the top: `CACHE_MS = 5000`; `NO_REFRESH`, the list `[\"/auth/login\", \"/auth/register\", \"/auth/refresh\", \"/auth/logout\"]`; `let accessToken = null`; `let onUnauthorized = () => {}`; `let refreshing = null`; `const running = new Map()` (GET path to its running promise); `const cache = new Map()` (GET path to `{ at, data }`).",
+        "`export class ApiError extends Error`: its constructor takes `status` and `message`, calls `super(message)` and stores `this.name = \"ApiError\"` and `this.status`.",
+        "`export function setAccessToken(token)`: save it and **clear the cache**. Answers belong to one user, so a new token means new answers.",
+        "`export function setOnUnauthorized(callback)`: save it. The sign-in context of a later step will use it to forget the user when the session ends.",
+        "`readJson(res)`: read `await res.text()`, and return `JSON.parse(text)` when it is not empty, otherwise `null`. A 204 answer and some error answers have no body, and `res.json()` throws on an empty body (see the errors table).",
+      ],
+    },
+
+    { type: "h4", text: "Part C: the shared refresh" },
+    {
+      type: "p",
+      text: "`refresh()` sends `POST /api/auth/refresh` (no body; the cookie goes along by itself). The idea: **keep the running promise in a variable**. The first caller starts it, and every caller that comes while it runs gets the same promise. When it ends, the variable is emptied.",
+    },
+    {
+      type: "code",
+      label: "The shared refresh: fill in the blanks",
+      text: 'function refresh() {\n  if (!____) {\n    refreshing = fetch("/api/auth/refresh", { method: "____" })\n      .then(async (res) => {\n        if (!res.ok) throw new ApiError(res.status, "Session ended");\n        const data = await readJson(res);\n        accessToken = data.____;\n      })\n      .finally(() => {\n        refreshing = ____;\n      });\n  }\n  return ____;\n}',
+    },
+    {
+      type: "list",
+      items: [
+        "**`.finally`** runs when the promise ends, whether it worked or failed, so the next refresh can start.",
+        "**A failed refresh rejects the promise,** and every caller that waits gets the same error.",
+        "**The cookie path.** The refresh cookie was set with `path: /api/auth`, so the browser sends it only to addresses under that path. `/api/auth/refresh` is under it.",
+      ],
+    },
+
+    { type: "h4", text: "Part D: send" },
+    {
+      type: "p",
+      text: "`send(method, path, body, canRetry)` makes one request, and repeats it once after a refresh. It is the heart of the wrapper. **You write it** from this list:",
+    },
+    {
+      type: "steps",
+      items: [
+        "Make `headers = {}`. If `body !== undefined`, add `\"Content-Type\": \"application/json\"`. If `accessToken` exists, add `Authorization: \"Bearer \" + accessToken`.",
+        "Call `fetch(\"/api\" + path, { method, headers, body })` inside `try`. The body is `undefined` when there is none, and `JSON.stringify(body)` otherwise. In `catch` (the browser could not connect at all) throw `new ApiError(0, \"The server cannot be reached\")`.",
+        "**The silent retry:** if `res.status === 401` and `canRetry` and `!NO_REFRESH.includes(path)`: call `await refresh()` inside `try`. If it throws, set `accessToken = null`, clear the cache, call `onUnauthorized()` and throw the same error. If it works, `return send(method, path, body, false)`. The `false` is what stops a second round.",
+        "Read the answer with `readJson(res)`. If `!res.ok`, throw `new ApiError(res.status, data?.message ?? ...)`. When the server sent no message, use `\"The server is not answering\"` for status 502 or more (the proxy answers 502 when the server is down) and `\"Request failed\"` otherwise.",
+        "Otherwise return `data`.",
+      ],
+    },
+    {
+      type: "note",
+      label: "A mistake that tests find",
+      text: "It is tempting to skip the refresh for every path that starts with `/auth/`. That also skips `/auth/me`, and `/auth/me` is the call that **restores the session** after a reload: it answers 401 `No token`, the wrapper refreshes, and the call succeeds. Skip only the four routes in the list.",
+    },
+
+    { type: "h4", text: "Part E: get, change and the export" },
+    {
+      type: "code",
+      label: "get: fill in the blanks",
+      text: 'async function get(path) {\n  const cached = cache.get(path);\n  if (cached && Date.now() - cached.at < ____) return structuredClone(cached.data);\n  if (!running.____(path)) {\n    const promise = send("GET", path, undefined, true)\n      .then((data) => {\n        cache.set(path, { at: Date.now(), data });\n        return data;\n      })\n      .finally(() => running.____(path));\n    running.set(path, promise);\n  }\n  return structuredClone(await running.get(path));\n}',
+    },
+    {
+      type: "list",
+      items: [
+        "**`structuredClone`** gives each caller its own copy. Without it, a page that changes the list it received (a `push` or a `sort`) would change the cached answer for everyone else.",
+        "**The order matters:** first the cache, then a running request, and only then a new request.",
+        "**A failed GET is not cached,** because `.then` is skipped, and `.finally` still removes it from `running`.",
+      ],
+    },
+    {
+      type: "p",
+      text: "`change(method, path, body)` calls `send(method, path, body, true)`, then **clears the cache** and returns the data. Finally export `api`: an object with `get`, and `post`, `patch` and `delete` that call `change` (give `post` an empty object `{}` when no body is passed, so that the header and the JSON are always right).",
+    },
+    {
+      type: "p",
+      text: "Last, open `pages/Home.jsx` and replace the `fetch(\"/api/health\")` and its `.then(res => res.json())` by `api.get(\"/health\")` (import `api` from `../lib/api.js`). The page must still show `Server status: ok`.",
+    },
+
+    { type: "h4", text: "Part F: test it" },
+    {
+      type: "p",
+      text: "Start the server and the client. Register a user with Postman if you have none. Open the page, press F12 and open the **Console** and the **Network** tab (filter `Fetch/XHR`). For rows 7 and 8 set `expiresIn` of the access token to `\"10s\"` in `server/utils/tokens.js` and restart the server (put `\"30m\"` back at the end). Type the commands in the Console.",
+    },
+    {
+      type: "table",
+      head: ["What you do", "Expected result"],
+      rows: [
+        ["`const m = await import(\"/src/lib/api.js\")`", "The module is loaded (this works only on the development server). The Home page shows `Server status: ok`"],
+        ["`const d = await m.api.post(\"/auth/login\", { email: \"...\", password: \"...\" }); m.setAccessToken(d.accessToken)`", "No error. `d` holds `accessToken` and `user`"],
+        ["`await m.api.get(\"/auth/me\")`", "`{ user: { id, role } }`. In the Network tab the request has the header `Authorization: Bearer ...`"],
+        ["`await m.api.get(\"/content\")` twice at once: `await Promise.all([m.api.get(\"/content\"), m.api.get(\"/content\")])`", "One request in the Network tab (the second caller shared it). Run the single `get` again within 5 seconds: no new request. Run it after 6 seconds: a new request"],
+        ["`await m.api.post(\"/content\", { text: \"hello\" })` and then `await m.api.get(\"/content\")`", "The POST works (201), and the GET makes a **new** request that includes `hello` (the cache was cleared)"],
+        ["`const a = await m.api.get(\"/content\"); a.items.push(\"x\"); (await m.api.get(\"/content\")).items.length`", "The length is **not** increased by 1: your change did not reach the cache"],
+        ["Temporarily set `expiresIn` to `\"10s\"`, restart the server, sign in again and call `m.setAccessToken(...)`, wait 11 seconds, then `await m.api.get(\"/auth/me\")`", "It works. The Network tab shows three requests: `me` (401), `refresh` (200), `me` (200). The silent refresh works"],
+        ["Wait 11 seconds again. Then `await Promise.all([m.api.get(\"/auth/me\"), m.api.get(\"/content\"), m.api.get(\"/playlists\")])`", "All three work, and there is **exactly one** `refresh` request. Now see the problem it solves: after another 11 seconds run `await Promise.all([fetch(\"/api/auth/refresh\", { method: \"POST\" }), fetch(\"/api/auth/refresh\", { method: \"POST\" })])` and look at the two status codes: one 200 and one 401 (version B of step 4)"],
+        ["Reload the page. Import the module again and run `await m.api.get(\"/auth/me\")`", "It works without any sign-in: the answer was 401 `No token`, the refresh used the cookie, and the call was repeated"],
+        ["`try { await m.api.delete(\"/content/abc\") } catch (e) { console.log(e.name, e.status, e.message) }`", "`ApiError 400 Invalid id` (the message comes from the server)"],
+        ["`await m.api.delete(\"/content/<id of one of yours>\")`", "It prints `null` (the server answered 204 with no body), and the next list does not hold that item"],
+        ["`await m.api.post(\"/auth/logout\"); m.setAccessToken(null)`, then `try { await m.api.get(\"/auth/me\") } catch (e) { console.log(e.status, e.message) }`", "`401 Session ended`. The Network tab shows one `me` and one `refresh`, and no loop"],
+        ["`m.setOnUnauthorized(() => console.log(\"signed out\"))` and repeat the last call", "`signed out` is printed once"],
+        ["Stop the server, wait 6 seconds, then `try { await m.api.get(\"/health\") } catch (e) { console.log(e.status, e.message) }`", "`502 The server is not answering`"],
+        ["Start the server again, and reload the Home page", "`Server status: ok` again. `npm run build` and `npm run lint` pass"],
+      ],
+    },
+
+    { type: "h4", text: "Done when" },
+    {
+      type: "list",
+      items: [
+        "Every row of the table gives the result shown.",
+        "An expired token is renewed without the page noticing, and parallel calls cause one refresh.",
+        "A reload keeps you signed in while the cookie is valid, and a dead session stops with `Session ended` and no loop.",
+        "No page needs to call `fetch` itself: `api.get`, `api.post`, `api.patch` and `api.delete` are enough.",
+      ],
+    },
+
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    {
+      type: "table",
+      head: ["What you see", "Cause", "Fix"],
+      rows: [
+        ["`Uncaught (in promise) ApiError: No token` after a reload", "The refresh was skipped for `/auth/me`, because the check skips every path under `/auth/`", "Skip only `NO_REFRESH` (login, register, refresh, logout)."],
+        ["Endless `refresh` requests in the Network tab", "The wrapper tries to refresh after the refresh itself answered 401", "Keep `/auth/refresh` in `NO_REFRESH`, and repeat a call only once (`canRetry`)."],
+        ["You are signed out at random when several things load", "Each call starts its own refresh, and the second use of a rotated cookie gets 401", "Keep one running refresh promise in a variable and return it to every caller."],
+        ["`SyntaxError: Unexpected end of JSON input`", "You called `res.json()` on an empty body (a 204, or an error with no body)", "Read `res.text()` and parse it only when it is not empty (`readJson`)."],
+        ["`SyntaxError: Unexpected token '<', \"<!doctype \"... is not valid JSON`", "The address does not start with `/api`, so the Vite server answered with `index.html`", "Call `\"/api\" + path`, and check the proxy in `vite.config.js`."],
+        ["`TypeError: Cannot read properties of null (reading 'accessToken')`", "The refresh answer had no body, so `data` is `null`", "Check `res.ok` first and the answer of the server in the Network tab."],
+        ["`TypeError: Failed to fetch`", "The browser could not connect at all (the development server is down)", "Start `npm run dev`. The wrapper turns it into `ApiError` with status 0."],
+        ["A list shows old data after you changed it", "The cache was not cleared after a change", "Call `cache.clear()` after every successful POST, PATCH or DELETE."],
+        ["Changing a list in a page also changes it elsewhere", "The cache returns the same object to everyone", "Return `structuredClone(data)`."],
+        ["After you sign out, the next user sees the old answers", "The cache survived the change of the token", "Clear the cache in `setAccessToken`."],
+        ["The cookie is not sent to the refresh route", "The address is not under the cookie path `/api/auth`", "Call exactly `/api/auth/refresh`."],
+      ],
+    },
+    {
+      type: "list",
+      items: [
+        "**Search tip:** `fetch api response ok empty body`, `javascript share one promise between callers`, `structuredClone mdn` (MDN is fine for your own search) and `refresh token rotation race condition`.",
+      ],
+    },
+
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    {
+      type: "reveal",
+      summary: "Why is the access token kept in memory and not in `localStorage`?",
+      blocks: [{ type: "p", text: "Any script that runs in your page can read `localStorage`, so one XSS hole would steal the token. A module variable is not part of the storage that scripts read by default. The price is that a reload loses it, and the `httpOnly` refresh cookie gives a new one." }],
+    },
+    {
+      type: "reveal",
+      summary: "Why must parallel calls share one refresh?",
+      blocks: [{ type: "p", text: "With rotation, a refresh token works once. If three calls each start a refresh, the first one uses the cookie and the others send an old one, get 401 and end the session. One shared promise makes one request, and every caller continues with the new token." }],
+    },
+    {
+      type: "reveal",
+      summary: "Why does a 401 from `/auth/login` or `/auth/refresh` not start a refresh?",
+      blocks: [{ type: "p", text: "A 401 from login is a real answer (a wrong password). A 401 from refresh means the session is over. Refreshing again would not help and would loop. The list `NO_REFRESH` and the single retry stop both problems." }],
+    },
+    {
+      type: "reveal",
+      summary: "Why return a copy of a cached answer, and why clear the cache after a change and after a new token?",
+      blocks: [{ type: "p", text: "A copy keeps one page from changing what another page receives. The cache is cleared after a change so that the next list is not stale, and after a new token because answers belong to one user." }],
+    },
+    {
+      type: "reveal",
+      summary: "What is the difference between sharing a GET and caching a GET?",
+      blocks: [{ type: "p", text: "Sharing is about calls that overlap in time: while a request runs, callers wait for the same promise. Caching is about calls that come later: for 5 seconds the finished answer is reused. Both save requests, and neither is used for POST, PATCH or DELETE." }],
+    },
+
+    { type: "h4", text: "Your notes for Step 15" },
+    NOTES_TABLE([
+      ["1. What", "One sentence each: the wrapper, `ApiError`, a shared promise, a silent refresh, a cache with a time limit, `structuredClone`."],
+      ["2. Why", "Why the token is in memory; why the refresh is shared; why only some paths skip the refresh; why the cache is cleared; why the retry happens once."],
+      ["3. Code from memory", "Close this page and write `refresh` and `send` from a blank file. Compare."],
+      ["4. A mistake", "The error you met and how you found its fix."],
+      ["5. Example", "The three requests of an expired token in the Network tab: `me` 401, `refresh` 200, `me` 200."],
+    ]),
+    {
+      type: "say",
+      text: "Every call goes through one wrapper. The access token lives in memory, so a script cannot read it from storage, and an httpOnly cookie restores it. On a 401 the wrapper runs one shared refresh, so parallel calls cannot break a rotating refresh token, and repeats the request once. Identical GETs share one promise, answers are cached for five seconds as copies, and any change or new token clears the cache. Errors become one ApiError with a status and the server message.",
+    },
+    {
+      type: "note",
+      label: "Commit",
+      text: "When everything works, create the branch `feature/client-fetch-wrapper` and commit with the title `Add the fetch wrapper with a silent refresh, shared GETs and a short cache`, in the `GIT.md` format. Check that `expiresIn` is back to `\"30m\"` and that `node_modules` and `.env` are not in the commit.",
+    },
+  ],
+};
+
+export const LAB_STEP_16: CastwiseSection = {
+  id: "lab-step-16",
+  group: "Phase 2: the client foundation",
+  level: "core",
+  short: "Step 16: toast and checklist (C)",
+  heading: "Step 16: the toast provider (C4) and the password checklist (C1)",
+  blocks: [
+    {
+      type: "p",
+      text: "**Goal:** two small pieces that every later page will use. **The toast provider (C4)** shows short messages at the bottom right from any page (`showToast(\"Saved\")`). A success message disappears after 4 seconds, and an error stays until the user closes it. **The password checklist (C1)** shows the three password rules and marks each one as met or not met while the user types. These are the C4 and C1 items of your list.",
+    },
+    {
+      type: "p",
+      text: "**You will learn:** React **Context** (create it, provide it, read it with your own hook), why a timer does not belong in an effect here, the functional form of `setState`, a first look at accessibility (`aria-live`, `role=\"alert\"`, a message that does not depend on colour), and a plain function that holds rules so that components only show them.",
+    },
+    { type: "p", text: "**Before you start:** Steps 14 and 15 work (the shell with routes, and `api.js`). Everything is in the `client` folder." },
+
+    { type: "h4", text: "Instructions at a glance" },
+    {
+      type: "steps",
+      items: [
+        "Create `src/context/toastContext.js`: the context and the `useToast` hook.",
+        "Create `src/components/Toast.jsx`: one message with a Close button.",
+        "Create `src/components/ToastProvider.jsx`: the list of toasts, `showToast` and `closeToast`.",
+        "In `src/main.jsx` wrap `<App />` in `ToastProvider`, **inside** `BrowserRouter`.",
+        "Add the position rules for `.toasts` and `.toast` to `src/index.css`.",
+        "Create `src/lib/passwordRules.js`: the rules, `checkPassword` and `isPasswordValid`.",
+        "Create `src/components/PasswordChecklist.jsx`.",
+        "Add a temporary demo: two buttons on `Home`, and a password field with the checklist on `SignUp`.",
+        "Test the 14 cases in the table.",
+        "Write your notes, and commit.",
+      ],
+    },
+
+    { type: "h4", text: "Part A: the idea, before the code" },
+    {
+      type: "table",
+      head: ["Question", "The answer used here", "Why"],
+      rows: [
+        ["What is React Context?", "A way to give a value to every component below a point, without passing it as a prop through each level.", "Many pages need `showToast`. Passing it through every component would be long and easy to break."],
+        ["Where does the provider sit?", "At the root, **inside** `BrowserRouter` and around `App`.", "A toast must survive a change of page. A provider inside one page would be removed with it."],
+        ["How long does a toast stay?", "Success: 4 seconds. Error: until the user closes it.", "The same rule as FORGE: a success needs no action, an error must be read."],
+        ["Where does the timer start?", "Inside `showToast`, when the toast is created.", "A timer in an effect restarts when the list changes, so older toasts would live longer (you will see this in the errors table)."],
+        ["How does a screen reader know about a toast?", "The list has `aria-live=\"polite\"` (new items are read out when the reader is free) and an error has `role=\"alert\"` (read at once).", "A message that only appears visually is missed by people who cannot see it."],
+        ["How does a toast show its kind?", "With a word: `Done:` or `Error:` before the message.", "Meaning must not depend only on colour or position."],
+        ["Where do the password rules live?", "In `lib/passwordRules.js` as a list of rules, each with a label and a test function.", "The component only shows the result of the rules. The sign-up page and the reset page will use the same file."],
+        ["Which rules?", "At least 8 characters, one number, one uppercase letter.", "The same as the server (steps 3 and 12). The server is the real guard, because a client can be bypassed. The checklist only helps the user."],
+      ],
+    },
+
+    { type: "h4", text: "Part B: the context and the hook" },
+    {
+      type: "p",
+      text: "Create `client/src/context/toastContext.js`. It exports the context object and a hook. The hook throws a clear error when it is used outside the provider, so a mistake shows at once and not as a strange `null` error later. **You write it** from the outline.",
+    },
+    {
+      type: "code",
+      label: "client/src/context/toastContext.js: fill in the blanks",
+      text: 'import { ____, useContext } from "react";\n\nexport const ToastContext = ____(null);\n\nexport function useToast() {\n  const value = ____(ToastContext);\n  if (!value) throw new Error("useToast must be used inside ToastProvider");\n  return value;\n}',
+    },
+
+    { type: "h4", text: "Part C: one toast" },
+    {
+      type: "p",
+      text: "Create `src/components/Toast.jsx`. It receives two props, `toast` (an object with `id`, `message` and `type`) and `onClose`, and returns one `li`:",
+    },
+    {
+      type: "list",
+      items: [
+        "The class is `\"toast \"` followed by the type, so you can style `success` and `error` later.",
+        "An error has `role=\"alert\"`. A success has no role (give `role` the value `undefined`).",
+        "A `strong` with `Error: ` or `Done: `, then the message.",
+        "A `button` with `type=\"button\"`, `aria-label=\"Close\"` and the text `×`. Its `onClick` calls `onClose(toast.id)`. `type=\"button\"` stops it from submitting a form if a toast is ever placed inside one.",
+      ],
+    },
+
+    { type: "h4", text: "Part D: the provider" },
+    {
+      type: "p",
+      text: "Create `src/components/ToastProvider.jsx`. It keeps the list of toasts in state, gives `showToast` to the components below, and draws the list. **You write it** from the outline.",
+    },
+    {
+      type: "code",
+      label: "client/src/components/ToastProvider.jsx: fill in the blanks",
+      text: 'import { useState } from "react";\nimport { ToastContext } from "../context/toastContext.js";\nimport Toast from "./Toast.jsx";\n\nlet nextId = ____;\n\nexport default function ToastProvider({ children }) {\n  const [toasts, setToasts] = useState(____);\n\n  function closeToast(id) {\n    setToasts((list) => list.filter((toast) => toast.id !== ____));\n  }\n\n  function showToast(message, type = "success") {\n    const id = nextId++;\n    setToasts((list) => [...list, { id, message, type }]);\n    if (type !== "error") setTimeout(() => closeToast(id), ____);\n  }\n\n  return (\n    <ToastContext.____ value={{ showToast }}>\n      {children}\n      <ul className="toasts" aria-live="polite">\n        {toasts.map((toast) => (\n          <Toast key={toast.id} toast={toast} onClose={closeToast} />\n        ))}\n      </ul>\n    </ToastContext.____>\n  );\n}',
+    },
+    {
+      type: "list",
+      items: [
+        "**`nextId` is outside the component** so it keeps counting. Every toast gets its own id, which is also its `key`.",
+        "**`setToasts((list) => ...)`** gives you the newest list. If you wrote `setToasts([...toasts, x])` and two toasts were added in the same click, the second would use an old `toasts` and one would be lost.",
+        "**The timer calls `closeToast`.** If the user closed the toast earlier, the filter finds nothing and does nothing, so nothing breaks.",
+        "**`value={{ showToast }}` is a new object at each render,** so components that read the context render again when the list changes. With a short list this is fine.",
+        "**The key must be the id, not the index.** With the index, React would reuse the wrong element when an older toast is removed.",
+      ],
+    },
+    {
+      type: "p",
+      text: "Open `src/main.jsx` and put `<ToastProvider>` around `<App />`, **inside** `<BrowserRouter>`. Then add two rules to `src/index.css` (position only, plus one border so that a toast can be seen):",
+    },
+    {
+      type: "table",
+      head: ["Selector", "Rules", "What it does"],
+      rows: [
+        ["`.toasts`", "`position: fixed`, `right: 16px`, `bottom: 16px`, `margin: 0`, `padding: 0`, `list-style: none`, `display: flex`, `flex-direction: column`, `gap: 8px`", "Keeps the list at the bottom right of the window, above everything, and stacks the toasts with space between them."],
+        ["`.toast`", "`display: flex`, `justify-content: space-between`, `align-items: center`, `gap: 12px`, `padding: 8px 12px`, `border: 1px solid`", "Puts the message and the Close button in one row, with a thin line around it."],
+      ],
+    },
+
+    { type: "h4", text: "Part E: the password rules" },
+    {
+      type: "p",
+      text: "Create `src/lib/passwordRules.js`. It has no React in it: only data and plain functions, so you can test it in the console. **You write it** from the outline.",
+    },
+    {
+      type: "code",
+      label: "client/src/lib/passwordRules.js: fill in the blanks",
+      text: 'export const passwordRules = [\n  { id: "length", label: "At least 8 characters", test: (password) => password.length >= ____ },\n  { id: "number", label: "One number", test: (password) => /____/.test(password) },\n  { id: "uppercase", label: "One uppercase letter", test: (password) => /____/.test(password) },\n];\n\nexport function checkPassword(password) {\n  return passwordRules.map((rule) => ({ id: rule.id, label: rule.label, met: rule.____(password) }));\n}\n\nexport function isPasswordValid(password) {\n  return checkPassword(password).____((rule) => rule.met);\n}',
+    },
+    {
+      type: "list",
+      items: [
+        "**`\\d`** in a regular expression means one digit. `[A-Z]` means one capital letter from A to Z.",
+        "**`checkPassword`** answers a list such as `[{ id, label, met }, ...]`, so the component only has to loop over it.",
+        "**`isPasswordValid`** is for the Submit button of the sign-up page: it can stay disabled until all rules are met.",
+      ],
+    },
+
+    { type: "h4", text: "Part F: the checklist component" },
+    {
+      type: "p",
+      text: "Create `src/components/PasswordChecklist.jsx`. It receives the prop `password` and returns a `ul` with `aria-label=\"Password rules\"`. Inside it, one `li` for each result of `checkPassword(password)` (the `key` is `rule.id`). Each line reads, for example, `✓ At least 8 characters (met)` or `✗ One number (not met)`: a symbol **and** words, so it is clear without colour.",
+    },
+
+    { type: "h4", text: "Part G: a temporary demo" },
+    {
+      type: "p",
+      text: "The real forms come in later steps, so for now add two things to test the pieces. They will be replaced.",
+    },
+    {
+      type: "steps",
+      items: [
+        "In `pages/Home.jsx` get `showToast` with `const { showToast } = useToast();` and add two buttons under the status line: `Show a success toast` (`showToast(\"Saved\")`) and `Show an error toast` (`showToast(\"Could not save\", \"error\")`). Both have `type=\"button\"`.",
+        "In `pages/SignUp.jsx` keep a `password` state (`useState(\"\")`), add `<label>Password <input type=\"password\" ... /></label>` as a **controlled** input (`value` and `onChange`), and show `<PasswordChecklist password={password} />` under it.",
+      ],
+    },
+
+    { type: "h4", text: "Part H: test it" },
+    {
+      type: "table",
+      head: ["What you do", "Expected result"],
+      rows: [
+        ["On Home click `Show a success toast`", "`Done: Saved ×` appears at the bottom right, and disappears by itself after about 4 seconds"],
+        ["Click `Show an error toast`", "`Error: Could not save ×` appears and is still there after 10 seconds"],
+        ["Click the `×` of that toast", "It disappears at once"],
+        ["Click the success button, wait 2 seconds, click it again", "The first toast goes 4 seconds after its own click, and the second goes 2 seconds later. They do not vanish together"],
+        ["Click the success button three times quickly", "Three toasts are stacked in order, and all three disappear by themselves"],
+        ["Show an error toast, then click `Sign in` in the menu", "The toast is still shown on the new page"],
+        ["Open the Elements tab and look at the list", "`ul.toasts` has `aria-live=\"polite\"`. An error `li` has `role=\"alert\"`, a success `li` has no role"],
+        ["Open `/sign-up` with an empty field", "Three lines with `✗` and `(not met)`"],
+        ["Type `abc`", "All three still `✗`"],
+        ["Type `Abcdefg1`", "All three `✓` and `(met)`"],
+        ["Replace it with `abcdefgh`", "Only `At least 8 characters` is `✓`"],
+        ["In the Console: `const r = await import(\"/src/lib/passwordRules.js\")`, then `r.isPasswordValid(\"Ab1\")`, `r.isPasswordValid(\"Abcdefg1\")` and `r.checkPassword(\"Ab1\").map((x) => x.met)`", "`false`, `true` and `[false, true, true]`"],
+        ["Temporarily remove `<ToastProvider>` from `main.jsx` and reload", "A blank page and the red console error `useToast must be used inside ToastProvider`. Put it back"],
+        ["Run `npm run build` and `npm run lint`", "Both pass with no error"],
+      ],
+    },
+
+    { type: "h4", text: "Done when" },
+    {
+      type: "list",
+      items: [
+        "Every row of the table gives the result shown.",
+        "A success toast leaves by itself after 4 seconds, each toast on its own time, and an error stays until it is closed.",
+        "Toasts stay when the page changes.",
+        "The checklist changes while you type, and says the same as your server about what a valid password is.",
+      ],
+    },
+
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    {
+      type: "table",
+      head: ["What you see", "Cause", "Fix"],
+      rows: [
+        ["`Error: useToast must be used inside ToastProvider`", "A component that calls `useToast` is not inside the provider", "Wrap `<App />` in `ToastProvider` in `main.jsx`."],
+        ["`TypeError: Cannot destructure property 'showToast' of 'useContext(...)' as it is null.`", "The same mistake, in a hook that has no check", "Add the `if (!value) throw ...` line to `useToast`, and wrap the app."],
+        ["An older toast stays longer each time a new one arrives (4 seconds became 6)", "The timer is in a `useEffect` that depends on `onClose`, which is a new function at each render, so every effect restarts", "Start the timer in `showToast`, once, when the toast is created."],
+        ["Only the last toast is visible", "You wrote `setToasts([...toasts, x])` and the list was old, or you replaced the list", "Use `setToasts((list) => [...list, x])`."],
+        ["`Warning: Each child in a list should have a unique \"key\" prop.`", "The toasts have no `key`, or the key is not unique", "Use `key={toast.id}`."],
+        ["`The requested module '/src/context/toastContext.js' does not provide an export named 'useToast'`", "A name is written differently in the export and in the import", "Check that both say `useToast`, and that you used braces for a named export."],
+        ["The Close button reloads the page", "The toast is inside a form and the button has no `type`", "Write `type=\"button\"`."],
+        ["The checklist does not change while you type", "The input is not controlled, or `password` is not passed to the checklist", "Give the input `value` and `onChange`, and pass `password={password}`."],
+        ["The checklist says met, but the server answers 400 at sign-up", "The rules in `passwordRules.js` differ from the server", "Copy the server rules exactly. The server is right."],
+        ["The toast is under other content", "`position: fixed` is missing on `.toasts`", "Check the rule in `index.css`."],
+      ],
+    },
+    {
+      type: "list",
+      items: [
+        "**Search tip:** `react context createContext useContext`, `react functional update setState previous state`, `aria-live polite vs assertive` and `role alert accessibility`.",
+      ],
+    },
+
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    {
+      type: "reveal",
+      summary: "What problem does Context solve, and what are its three parts here?",
+      blocks: [{ type: "p", text: "It gives a value to many components without passing it through every level as a prop. Here: `createContext` makes the context, the provider component supplies the value (`showToast`), and the `useToast` hook reads it in any component below." }],
+    },
+    {
+      type: "reveal",
+      summary: "Why is the timer started in `showToast` and not in an effect?",
+      blocks: [{ type: "p", text: "An effect that depends on `onClose` runs again each time the provider renders, because `onClose` is a new function. Each run clears the old timer and starts a new one, so older toasts live longer whenever a new toast arrives. Starting the timer once, at creation, gives each toast exactly 4 seconds." }],
+    },
+    {
+      type: "reveal",
+      summary: "Why `setToasts((list) => [...list, x])` and not `setToasts([...toasts, x])`?",
+      blocks: [{ type: "p", text: "State updates are not applied at once. The variable `toasts` is the value from the last render, so two updates in a row would both start from the same old list and one would be lost. The function form always receives the newest list." }],
+    },
+    {
+      type: "reveal",
+      summary: "What do `aria-live` and `role=\"alert\"` do, and why write `Error:` in words?",
+      blocks: [{ type: "p", text: "A screen reader reads new items in an `aria-live` region when it is free, and reads an `alert` at once. Writing `Error:` or `Done:` means the meaning does not depend on colour or on seeing where the box appears." }],
+    },
+    {
+      type: "reveal",
+      summary: "The checklist already checks the rules. Why does the server check them again?",
+      blocks: [{ type: "p", text: "The browser code can be skipped by any other client, such as Postman or a script. The checklist helps honest users to fix the password before sending it. The server check is the real protection, so the two must have the same rules, and the server wins when they differ." }],
+    },
+
+    { type: "h4", text: "Your notes for Step 16" },
+    NOTES_TABLE([
+      ["1. What", "One sentence each: Context, a provider, a custom hook, a controlled input, `aria-live`, a pure function."],
+      ["2. Why", "Why the provider is inside the router; why the timer is not in an effect; why the functional `setToasts`; why the rules are in their own file."],
+      ["3. Code from memory", "Close this page and write `ToastProvider.jsx` and `passwordRules.js` from a blank file. Compare."],
+      ["4. A mistake", "The error you met and how you found its fix."],
+      ["5. Example", "Two toasts two seconds apart and when each disappears; the checklist for `abc` and for `Abcdefg1`."],
+    ]),
+    {
+      type: "say",
+      text: "The toast provider keeps the list in state at the root, inside the router, and exposes showToast through a context and a custom hook that throws outside the provider. Each toast starts its own timer when it is created, success messages close after four seconds and errors stay until closed, and the list is an aria-live region with role alert for errors. The password rules are plain data and functions in one file, shown by a checklist component and repeated on the server, which stays the real guard.",
+    },
+    {
+      type: "note",
+      label: "Commit",
+      text: "When everything works, create the branch `feature/client-toast-and-password-checklist` and commit with the title `Add the toast provider and the password rules checklist`, in the `GIT.md` format. The two demo pieces (the buttons on Home and the field on Sign up) stay in this commit; the sign-up step replaces them.",
+    },
+  ],
+};
+
+export const LAB_STEP_17: CastwiseSection = {
+  id: "lab-step-17",
+  group: "Phase 2: the client foundation",
+  level: "core",
+  short: "Step 17: auth context and routes (C)",
+  heading: "Step 17: the auth context and the protected route (C7)",
+  blocks: [
+    {
+      type: "p",
+      text: "**Goal:** the client knows **who is signed in** and keeps pages private. An **auth context** holds the user, a `loading` flag, and the functions `login` and `logout`. When the page opens it asks the server `GET /api/auth/me` to **restore the session** from the refresh cookie. A **protected route** sends a visitor who is not signed in to `/sign-in`, and brings them back to the page they wanted after the sign-in. This is the C7 item of your list.",
+    },
+    {
+      type: "p",
+      text: "**You will learn:** a second Context with its hook (the same pattern as the toast), restoring a session after a reload, why a `loading` state is needed, a guard route with `Navigate` and `state`, and how the whole app reacts when the session ends.",
+    },
+    { type: "p", text: "**Before you start:** Steps 14 to 16 work, and the server has `login`, `refresh`, `logout` and `me` (steps 3 to 5) and the content routes (step 7). You need a registered user for the tests." },
+
+    { type: "h4", text: "Instructions at a glance" },
+    {
+      type: "steps",
+      items: [
+        "Create `src/context/authContext.js`: the context and the `useAuth` hook.",
+        "Create `src/components/AuthProvider.jsx`: the state, the session restore, `login` and `logout`.",
+        "Create `src/components/ProtectedRoute.jsx`.",
+        "In `src/main.jsx` add `<AuthProvider>` inside `<ToastProvider>`.",
+        "In `src/App.jsx` add a route without a path that uses `ProtectedRoute`, and put `account` inside it.",
+        "Change `components/Layout.jsx`: the menu depends on the user, and a `Sign out` button.",
+        "Create `pages/Account.jsx` and replace `pages/SignIn.jsx` with a small temporary form.",
+        "Test the 13 cases in the table.",
+        "Write your notes, and commit.",
+      ],
+    },
+
+    { type: "h4", text: "Part A: the idea, before the code" },
+    {
+      type: "table",
+      head: ["Question", "The answer used here", "Why"],
+      rows: [
+        ["Where is the proof that someone is signed in?", "On the server: the refresh cookie and the access token. The client keeps only a `user` object in memory.", "The client copy can be wrong or old. It is a convenience for drawing the page."],
+        ["How is the session restored after a reload?", "The provider calls `api.get(\"/auth/me\")` when it starts. The first answer is 401 (no token in memory), `api.js` refreshes with the cookie (step 15), and the call is repeated.", "You get the user back with no new sign-in, and you wrote none of the refresh logic again."],
+        ["What is `loading` for?", "It is `true` until that first call ends.", "Without it the app would not know the answer yet and would send a signed-in user to the sign-in page at every reload."],
+        ["What does a protected route do?", "While loading it shows `Loading...`. With no user it redirects to `/sign-in`, with `replace` and the wanted page in `state`. Otherwise it draws its child routes (`Outlet`).", "One guard serves many pages, and the sign-in page can send the user back."],
+        ["What happens when the session ends?", "`api.js` calls the function you gave to `setOnUnauthorized`. It sets the user to `null`, and the protected route redirects by itself.", "A page does not need its own code for an expired session."],
+        ["Why does `login` call `/auth/me` after the sign-in?", "So that `user` always has the same shape, whichever way the user arrived.", "The login answer and the `me` answer can hold different fields. Running it showed `Role` empty after a sign-in and filled after a reload, until `login` also read `me`."],
+        ["Is a protected route security?", "No. It only hides pages.", "Anyone can change client code. The server routes must still check the token and the owner, as you built in steps 5, 7 and 8."],
+      ],
+    },
+
+    { type: "h4", text: "Part B: the context and the hook" },
+    {
+      type: "p",
+      text: "Create `client/src/context/authContext.js`. It is the same pattern as `toastContext.js`: a context, and a hook that throws a clear error outside the provider. **You write it** from the outline.",
+    },
+    {
+      type: "code",
+      label: "client/src/context/authContext.js: fill in the blanks",
+      text: 'import { createContext, ____ } from "react";\n\nexport const AuthContext = ____(null);\n\nexport function useAuth() {\n  const value = useContext(____);\n  if (!value) throw new Error("useAuth must be used inside AuthProvider");\n  return value;\n}',
+    },
+
+    { type: "h4", text: "Part C: the provider" },
+    {
+      type: "p",
+      text: "Create `src/components/AuthProvider.jsx`. It owns `user` (start `null`) and `loading` (start `true`), and gives `{ user, loading, login, logout }` to the app. **You write it** from the outline.",
+    },
+    {
+      type: "steps",
+      items: [
+        "**The effect, once:** call `setOnUnauthorized(() => setUser(null))`. Then call `api.get(\"/auth/me\")`: `.then((data) => setUser(data.user))`, `.catch(() => setUser(null))`, `.finally(() => setLoading(false))`. A failed restore is normal for a visitor who is not signed in, so it only means \"nobody\".",
+        "**`login(email, password)`:** `api.post(\"/auth/login\", { email, password })`, then `setAccessToken(data.accessToken)`, then `api.get(\"/auth/me\")` and `setUser(me.user)`. Errors are not caught here: the form shows them (a 401 has the server's own message).",
+        "**`logout()`:** in a `try`, `await api.post(\"/auth/logout\")`; in `finally`, `setAccessToken(null)` and `setUser(null)`. The `finally` signs the user out of the page even when the server cannot be reached.",
+        "**Return** `<AuthContext.Provider value={{ user, loading, login, logout }}>` around `children`.",
+      ],
+    },
+    {
+      type: "code",
+      label: "The restore effect: fill in the blanks",
+      text: 'useEffect(() => {\n  setOnUnauthorized(() => setUser(null));\n  api\n    .get("____")\n    .then((data) => setUser(data.____))\n    .catch(() => setUser(null))\n    .____(() => setLoading(false));\n}, []);',
+    },
+    {
+      type: "list",
+      items: [
+        "**StrictMode runs this effect twice in development.** You will still see one `refresh` request, because step 15 made identical GETs share one promise.",
+        "**`setAccessToken` clears the cache,** so a new user never sees the answers of the previous one.",
+        "**Never keep the password** in state after the call. The form owns it and forgets it.",
+      ],
+    },
+    {
+      type: "p",
+      text: "In `src/main.jsx` the order is `BrowserRouter`, `ToastProvider`, `AuthProvider`, `App`.",
+    },
+
+    { type: "h4", text: "Part D: the protected route" },
+    {
+      type: "p",
+      text: "Create `src/components/ProtectedRoute.jsx`. It reads `user` and `loading` from `useAuth()` and the current place from `useLocation()`. **You write it** from the outline.",
+    },
+    {
+      type: "code",
+      label: "client/src/components/ProtectedRoute.jsx: fill in the blanks",
+      text: 'import { ____, Outlet, useLocation } from "react-router";\nimport { useAuth } from "../context/authContext.js";\n\nexport default function ProtectedRoute() {\n  const { user, loading } = useAuth();\n  const location = useLocation();\n\n  if (loading) return <p>Loading...</p>;\n  if (!user) return <Navigate to="/sign-in" ____ state={{ from: ____ }} />;\n  return <Outlet />;\n}',
+    },
+    {
+      type: "list",
+      items: [
+        "**`replace`** puts the sign-in address in place of the protected one in the browser history, so the Back button does not return to a page that redirects again.",
+        "**`state={{ from: location }}`** carries the wanted place to the sign-in page, which reads it with `useLocation()`.",
+        "**Order matters:** check `loading` first. A `user` of `null` while loading does not mean \"signed out\".",
+      ],
+    },
+    {
+      type: "p",
+      text: "In `src/App.jsx`, inside the layout route, add a route with **no path** and `element={<ProtectedRoute />}`, and inside it the route `path=\"account\"` with the `Account` page. Every route placed inside it is protected.",
+    },
+
+    { type: "h4", text: "Part E: the menu and the pages" },
+    {
+      type: "steps",
+      items: [
+        "**Layout:** get `{ user, loading, logout }` from `useAuth()`, `showToast` from `useToast()` and `navigate` from `useNavigate()`. Show the links only when `!loading`: with a user, `Account` and a `Sign out` button; without a user, `Sign in` and `Sign up`. `Home` is always shown.",
+        "**The sign-out handler:** `navigate(\"/\")` **first**, then `await logout()`, then `showToast(\"Signed out\")`. If you logged out first on `/account`, the guard would send you to the sign-in page with a message that is wrong after a deliberate sign-out.",
+        "**`pages/Account.jsx`:** an `h1` `Account`, the line `Role: ` and `user.role`, and a `Load my content` button that calls `api.get(\"/content\")` and shows `You have N content items.` (catch the error in the click handler so that a failure does not leave an unhandled rejection). It is a test of a call that needs a token.",
+        "**`pages/SignIn.jsx` (temporary, step 18 completes it):** read `{ user, loading, login }`, and `from = location.state?.from?.pathname ?? \"/\"`. While `loading`, return `null`. If there is a `user`, `return <Navigate to={from} replace />`. Otherwise show an `h1`, the line `Please sign in to see {from}.` when `location.state?.from` exists, and a form with an email input, a password input (both controlled) and a submit button. On submit: `preventDefault`, `await login(...)` in a `try`, and in `catch` show `error.message` in a `<p role=\"alert\">`.",
+        "Notice that the form does not navigate after a good sign-in: `user` becomes set, the component draws again, and the `Navigate` above sends the user to `from`.",
+      ],
+    },
+
+    { type: "h4", text: "Part F: test it" },
+    {
+      type: "p",
+      text: "Start the server and the client, with the Network tab open and one registered user. For row 6 set the access token `expiresIn` to `\"10s\"` in `tokens.js` and restart the server (put `\"30m\"` back at the end).",
+    },
+    {
+      type: "table",
+      head: ["What you do", "Expected result"],
+      rows: [
+        ["Open `/account` while signed out", "You land on `/sign-in` and read `Please sign in to see /account.`"],
+        ["Look at the Network tab for that first load", "One `me` request that answers 401, one `refresh` request that answers 401, and no more (StrictMode does not double them)"],
+        ["Sign in with a right email and password", "You land on `/account` (the page you wanted). The header now shows `Account` and `Sign out`, and the page shows `Role: user`"],
+        ["Reload the page on `/account`", "You stay on `/account`. For a moment you see `Loading...`, and the address never changes to `/sign-in`"],
+        ["Click `Load my content`", "`You have N content items.` The request has an `Authorization: Bearer ...` header"],
+        ["With the 10 second token wait 15 seconds (past the 5 second cache too), then click `Load my content`", "It works. The Network tab shows `content` 401, `refresh` 200, `content` 200"],
+        ["Click `Sign out`", "The address is `/`, the header shows `Sign in` and `Sign up`, and the toast `Done: Signed out` appears"],
+        ["Open `/account` again, then reload", "You are sent to `/sign-in`, and a reload keeps you signed out (the cookie was cleared)"],
+        ["Sign in with a wrong password", "The server's message (for example `Invalid email or password`) appears under the form and you stay on `/sign-in`"],
+        ["Sign in while you are already signed in (open `/sign-in`)", "You are sent to `/` at once"],
+        ["On `/account` delete the cookie `refreshToken` in the Application panel, wait for the token to expire, then click `Load my content`", "The app sends you to `/sign-in` by itself, with the message `Please sign in to see /account.` No error is left in the console except the red `401` lines of the Network"],
+        ["Temporarily remove `<AuthProvider>` from `main.jsx` and reload", "A blank page and the console error `useAuth must be used inside AuthProvider`. Put it back"],
+        ["Run `npm run build` and `npm run lint`", "Both pass with no error"],
+      ],
+    },
+
+    { type: "h4", text: "Done when" },
+    {
+      type: "list",
+      items: [
+        "Every row of the table gives the result shown.",
+        "A reload on a protected page keeps you there, with no flash of the sign-in page.",
+        "A sign-in sends you to the page you wanted, and a sign-out clears the user and the cached answers.",
+        "When the session ends anywhere in the app, you are sent to the sign-in page by itself.",
+      ],
+    },
+
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    {
+      type: "table",
+      head: ["What you see", "Cause", "Fix"],
+      rows: [
+        ["`Error: useAuth must be used inside AuthProvider`", "A component that calls `useAuth` is outside the provider", "Wrap `<App />` in `AuthProvider` in `main.jsx`."],
+        ["You go to `/sign-in` at every reload of a protected page", "The route does not wait for `loading`, so it sees `user` as `null` before the restore ends", "Return `Loading...` while `loading` is true, before you check `user`."],
+        ["After a sign-in you land on `/` and not on the wanted page", "The redirect did not carry `state={{ from: location }}`, or the sign-in page does not read it", "Add the `state` to `Navigate`, and read `location.state?.from?.pathname`."],
+        ["The Back button keeps returning to the sign-in page", "The redirect used a normal navigation", "Add `replace` to `Navigate`."],
+        ["`TypeError: Cannot read properties of null (reading 'role')`", "A page uses `user.role` where `user` can still be `null`", "Use the page only inside `ProtectedRoute`, which draws it only when there is a user."],
+        ["`Role:` is empty right after a sign-in and filled after a reload", "The login answer has other fields than the `me` answer", "After `login`, call `api.get(\"/auth/me\")` and store its `user`."],
+        ["After a session ends, the page stays and shows nothing new", "`setOnUnauthorized` was never called", "Call `setOnUnauthorized(() => setUser(null))` in the provider effect."],
+        ["After sign-out you still see the old user's list", "The cache was not cleared", "Call `setAccessToken(null)` in `logout`: it clears the cache."],
+        ["The address and the page change again and again", "A sign-in page that is itself inside `ProtectedRoute` redirects to itself", "Keep `sign-in` and `sign-up` outside the protected route."],
+        ["Sign out does nothing when the server is down", "`setUser(null)` is inside the `try`, after the call that failed", "Put `setAccessToken(null)` and `setUser(null)` in `finally`."],
+      ],
+    },
+    {
+      type: "list",
+      items: [
+        "**Search tip:** `react router protected route navigate replace state`, `react context authentication provider`, `react restore session on page load` and `useLocation state redirect after login`.",
+      ],
+    },
+
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    {
+      type: "reveal",
+      summary: "Why does the provider start with `loading` set to true?",
+      blocks: [{ type: "p", text: "Until the first call to `/auth/me` ends, the app does not know if someone is signed in. `user` is `null` in that time, and a route that trusted it would send a signed-in user to the sign-in page at every reload. `loading` says \"wait\"." }],
+    },
+    {
+      type: "reveal",
+      summary: "What do `replace` and `state={{ from: location }}` do in the redirect?",
+      blocks: [{ type: "p", text: "`replace` swaps the protected address for the sign-in address in the history, so Back does not return to a page that redirects again. `state` carries the wanted page, so the sign-in page can send the user there after a good sign-in." }],
+    },
+    {
+      type: "reveal",
+      summary: "A protected route hides a page. Why is it not security?",
+      blocks: [{ type: "p", text: "The code runs in the user's browser, and anyone can change it or call the API directly. The data is protected only by the checks of the server: the token, the role and the owner. The client guard only makes the app pleasant to use." }],
+    },
+    {
+      type: "reveal",
+      summary: "How does the app react by itself when the refresh cookie has expired?",
+      blocks: [{ type: "p", text: "The next call that gets a 401 tries one refresh. The refresh fails, and `api.js` calls the function that the provider registered with `setOnUnauthorized`. That sets `user` to `null`, the protected route sees it and redirects to `/sign-in`. No page needs special code." }],
+    },
+    {
+      type: "reveal",
+      summary: "Why does `login` read `/auth/me` after the sign-in?",
+      blocks: [{ type: "p", text: "The `login` answer and the `me` answer may contain different fields. Using `me` for the stored user gives it one shape on every path: after a sign-in, after a reload and after a refresh. One source of truth means fewer surprises." }],
+    },
+
+    { type: "h4", text: "Your notes for Step 17" },
+    NOTES_TABLE([
+      ["1. What", "One sentence each: an auth context, session restore, a protected route, `Navigate`, `location.state`, a guard against a flash of the sign-in page."],
+      ["2. Why", "Why `loading` exists; why `replace`; why logout is in `finally`; why the client guard is not security."],
+      ["3. Code from memory", "Close this page and write `AuthProvider.jsx` and `ProtectedRoute.jsx` from a blank file. Compare."],
+      ["4. A mistake", "The error you met and how you found its fix."],
+      ["5. Example", "The sequence of addresses when you open `/account` signed out, sign in, and reload."],
+    ]),
+    {
+      type: "say",
+      text: "The auth context keeps the user and a loading flag in memory and restores the session at start by calling me, which refreshes through the httpOnly cookie when needed. A protected route waits for loading, redirects with replace and the wanted page in state, and the sign-in page returns the user there. When the session ends anywhere, the wrapper clears the user and the guard redirects. It is only convenience: the server checks the token and the owner on every request.",
+    },
+    {
+      type: "note",
+      label: "Commit",
+      text: "When everything works, create the branch `feature/client-auth-context` and commit with the title `Add the auth context, session restore and the protected route`, in the `GIT.md` format. The small sign-in form is temporary; the next step completes it. Check that `expiresIn` is back to `\"30m\"`.",
+    },
+  ],
+};
+
+export const LAB_STEP_18: CastwiseSection = {
+  id: "lab-step-18",
+  group: "Phase 2: the client foundation",
+  level: "core",
+  short: "Step 18: sign-up and sign-in (C)",
+  heading: "Step 18: the sign-up and sign-in pages",
+  blocks: [
+    {
+      type: "p",
+      text: "**Goal:** two real forms. **Sign up** creates an account and signs the new user in. **Sign in** signs an existing user in and sends them to the page they wanted. They use everything you built before: the password checklist (C1), the toasts (C4), the fetch wrapper (C8) and the auth context (C7). When this step works, the client foundation is complete: you can sign up, sign in, reload and stay signed in, and sign out.",
+    },
+    {
+      type: "p",
+      text: "**You will learn:** controlled forms, `onSubmit` with `preventDefault`, a `submitting` state that stops a double submit, errors inside the form and results in a toast, the HTML attributes that make a form easy to use (`autoComplete`, `required`, `type=\"email\"`), a show-password checkbox, and how small pieces fit together into a page.",
+    },
+    { type: "p", text: "**Before you start:** Steps 15 to 17 work, and the server answers `POST /api/auth/register` and `POST /api/auth/login` as in step 3 (with the rate limits of step 6)." },
+
+    { type: "h4", text: "Instructions at a glance" },
+    {
+      type: "steps",
+      items: [
+        "Create `src/components/PasswordField.jsx`: a password input with a `Show password` checkbox.",
+        "Rewrite `src/pages/SignUp.jsx`: the form, the checklist, the submit with a `submitting` flag, the error, the toast.",
+        "Rewrite `src/pages/SignIn.jsx`: the same shape, with the redirect to the page the user wanted.",
+        "Test the 15 cases in the table.",
+        "Write your notes, and commit.",
+      ],
+    },
+
+    { type: "h4", text: "Part A: the idea, before the code" },
+    {
+      type: "table",
+      head: ["Question", "The answer used here", "Why"],
+      rows: [
+        ["What does the sign-up page do after a good registration?", "It calls `login` with the same email and password, shows a toast `Account created` and lets the redirect take the user to `/`.", "The server's register route creates the account but gives no token (step 3). One more call saves the user from typing the same data again."],
+        ["Where do errors go?", "Inside the form, under the button, in a `<p role=\"alert\">`. A result that needs no action (`Account created`, `Signed in`) is a toast.", "The same rule as FORGE: an error belongs next to the field that caused it, and a toast is for a result."],
+        ["How is a double submit stopped?", "A `submitting` state: the handler returns at once if it is true, and the button is disabled while it is true.", "A user who clicks twice must not create two accounts, or hit the rate limit of step 6 for no reason."],
+        ["Which checks does the page make?", "The browser checks `required` and the email shape (`type=\"email\"`). The sign-up button stays disabled until all three password rules are met.", "They help the user. The server checks again, because the client can be bypassed."],
+        ["Whose messages are shown?", "The server's, as they are (`Email already registered`, `Invalid email or password`, `Account locked. Try again later`, `Too many attempts. Try again later`).", "`api.js` turns every failure into an `ApiError` with the server's message (step 15), so a page only shows `error.message`."],
+        ["What if the user is already signed in?", "Both pages redirect (`Navigate`), sign-in to the page the user wanted and sign-up to `/`.", "A signed-in user has no reason to see a sign-in form."],
+        ["Why `autoComplete`?", "`email` for the address, `new-password` on sign-up, `current-password` on sign-in.", "Password managers read these hints: they offer a saved password on sign-in and suggest a new strong one on sign-up."],
+      ],
+    },
+
+    { type: "h4", text: "Part B: the password field" },
+    {
+      type: "p",
+      text: "Create `src/components/PasswordField.jsx`. Both pages need a password input with a way to show the text, so it is written once. It receives the props `label`, `value`, `onChange` (it gets the new text, not the event) and `autoComplete`. **You write it** from the outline.",
+    },
+    {
+      type: "steps",
+      items: [
+        "Keep `visible` in state (`useState(false)`).",
+        "Return a `div` with two labels. The first wraps the text and an `<input>` whose `type` is `\"text\"` when `visible` is true and `\"password\"` otherwise, with `value`, `autoComplete` and `required`. Its `onChange` calls `onChange(event.target.value)`.",
+        "The second label wraps a `<input type=\"checkbox\">` (`checked={visible}`, `onChange` saves `event.target.checked`) and the text `Show password`.",
+      ],
+    },
+    {
+      type: "note",
+      label: "A label around an input",
+      text: "When an `<input>` is inside its `<label>`, clicking the label text focuses the input, and a screen reader reads the label as the name of the field. That is why the pages use wrapping labels and need no `id` and `htmlFor`.",
+    },
+
+    { type: "h4", text: "Part C: the sign-up page" },
+    {
+      type: "p",
+      text: "Open `src/pages/SignUp.jsx` and replace the demo of step 16. **You write it** from this plan:",
+    },
+    {
+      type: "steps",
+      items: [
+        "Get `{ user, loading, login }` from `useAuth()` and `showToast` from `useToast()`. Keep `email`, `password`, `error` (text) and `submitting` (true or false) in state. **All hooks come first**, before any `return`.",
+        "`if (loading) return null;` and `if (user) return <Navigate to=\"/\" replace />;`.",
+        "Write `handleSubmit` (below).",
+        "Draw: an `h1` `Sign up`; a `form` with an email `input` inside a label (`type=\"email\"`, `autoComplete=\"email\"`, `required`), the `PasswordField` (label `Password`, `autoComplete=\"new-password\"`), the `PasswordChecklist` of step 16, and a submit `button`.",
+        "The button is `disabled` while `submitting` or when `!isPasswordValid(password)`. Its text is `Creating...` while submitting and `Create account` otherwise.",
+        "Under the form: `{error && <p role=\"alert\">{error}</p>}`, and a line `Already have an account?` with a `Link` to `/sign-in`.",
+      ],
+    },
+    {
+      type: "code",
+      label: "handleSubmit of the sign-up page: fill in the blanks",
+      text: 'async function handleSubmit(event) {\n  event.____();\n  if (submitting || !isPasswordValid(password)) return;\n  setSubmitting(____);\n  setError("");\n  try {\n    await api.post("/auth/register", { email: email.trim(), password });\n    await ____(email.trim(), password);\n    showToast("Account created");\n  } catch (e) {\n    setError(e.____);\n    setSubmitting(false);\n  }\n}',
+    },
+    {
+      type: "list",
+      items: [
+        "**`preventDefault`** stops the browser from sending the form itself and reloading the page.",
+        "**On success `submitting` stays true.** After `login` the user is set, the page draws `Navigate`, and the form is gone. Setting it to false on a page that is leaving does nothing useful.",
+        "**On failure** the button must work again, so `setSubmitting(false)` is in `catch`.",
+        "**`email.trim()`** removes spaces that a paste can add. The server cleans the email too (step 3), and you must not rely on only one side.",
+        "**If `register` works but `login` fails** (for example the server stops between the two calls), the user sees the error, and the account exists: signing in on the other page works.",
+      ],
+    },
+
+    { type: "h4", text: "Part D: the sign-in page" },
+    {
+      type: "p",
+      text: "Open `src/pages/SignIn.jsx` and replace the temporary form of step 17. It has the same shape as sign-up, with these differences:",
+    },
+    {
+      type: "table",
+      head: ["Part", "Sign in"],
+      rows: [
+        ["Fields", "An email and a `PasswordField` with `autoComplete=\"current-password\"`. No checklist (the user is not choosing a password now)."],
+        ["Redirect when already signed in", "`<Navigate to={from} replace />`, where `from` is `location.state?.from?.pathname ?? \"/\"`."],
+        ["The message about the wanted page", "When `location.state?.from` exists, show `Please sign in to see {from}.`"],
+        ["Submit", "`await login(email.trim(), password)`, then `showToast(\"Signed in\")`. There is no `navigate`: when `user` is set the page draws `Navigate` and the user goes to `from`."],
+        ["Button", "Disabled while `submitting`. Text `Signing in...` or `Sign in`."],
+        ["Under the form", "The error in `<p role=\"alert\">`, and the line `No account yet?` with a `Link` to `/sign-up`."],
+      ],
+    },
+    {
+      type: "note",
+      label: "No \"Forgot password\" link yet",
+      text: "The reset routes exist on the server (step 12). The two client pages for them come in a later step, and the link is added then.",
+    },
+
+    { type: "h4", text: "Part E: test it" },
+    {
+      type: "p",
+      text: "Start the server and the client, with the Network tab open (filter `Fetch/XHR`). Use a new email for the sign-up tests. Keep in mind the rate limits of step 6: 5 registrations an hour and 10 logins in 15 minutes per address (restart the server to reset them).",
+    },
+    {
+      type: "table",
+      head: ["What you do", "Expected result"],
+      rows: [
+        ["Open `/sign-up`", "An empty form. The button is disabled, and the three rules show `✗` and `(not met)`"],
+        ["Look at the inputs in the Elements tab", "The email has `autocomplete=\"email\"` and the password has `autocomplete=\"new-password\"`"],
+        ["Type a valid email and the password `short1`", "The button stays disabled. Only the number rule shows `✓`"],
+        ["Type `Password1`", "All three rules show `✓` and the button is enabled"],
+        ["Tick `Show password`", "The password is visible (the input has `type=\"text\"`). Untick: it is hidden again"],
+        ["Click `Create account` (try a quick double click)", "The toast `Done: Account created` appears, you are on `/`, and the header shows `Account` and `Sign out`. The Network tab shows **one** `register` and one `login`"],
+        ["Sign out, open `/sign-up` and register the same email again", "`Email already registered` under the form. You stay on `/sign-up` and the button works again"],
+        ["Click `Sign in` at the bottom", "You are on `/sign-in`"],
+        ["Sign in with a wrong password", "`Invalid email or password` under the form, and you stay on `/sign-in`"],
+        ["Sign in with the right password", "The toast `Done: Signed in`, and you are on `/`. If you came from `/account`, you are on `/account`"],
+        ["While signed in, open `/sign-up` and `/sign-in`", "Both send you away at once (to `/`)"],
+        ["Reload the page", "You are still signed in"],
+        ["Sign in with a wrong password five times in a row, then once with the right one", "The message `Account locked. Try again later` (status 423, step 3)"],
+        ["Make more than 5 registrations in an hour", "`Too many attempts. Try again later` under the form (status 429, step 6)"],
+        ["Stop the server and press `Sign in`", "`The server is not answering` under the form, and the button works again"],
+      ],
+    },
+
+    { type: "h4", text: "Done when" },
+    {
+      type: "list",
+      items: [
+        "Every row of the table gives the result shown.",
+        "You can sign up, sign in, reload, stay signed in, and sign out, and a protected page sends you back after sign-in.",
+        "A double click never creates two accounts, and every server error appears under the form in the server's own words.",
+        "No page calls `fetch` itself.",
+      ],
+    },
+
+    { type: "h4", text: "If it fails: the errors you are likely to see" },
+    {
+      type: "table",
+      head: ["What you see", "Cause", "Fix"],
+      rows: [
+        ["The page reloads and the fields are empty when you press the button", "`preventDefault` is missing, so the browser sends the form itself", "Call `event.preventDefault()` first in `handleSubmit`."],
+        ["`Rendered more hooks than during the previous render.`", "A hook is called after an early `return` (for example `useState` below `if (user) return ...`)", "Put every hook above the `return` lines."],
+        ["The checklist and the button do not react to typing", "An input is not controlled, or `PasswordField` gives the event and not the text to `onChange`", "Pass `value` and `onChange`, and call `onChange(event.target.value)`."],
+        ["Two accounts or two `register` requests after a double click", "No `submitting` check", "Return at once when `submitting` is true, and disable the button."],
+        ["The button stays disabled after an error", "`setSubmitting(false)` is missing in `catch`", "Reset it in `catch`."],
+        ["`Email and password are required` although the fields are filled", "The state names differ from the names in the request body, or the body is sent without `Content-Type`", "Check the body in the Network tab; `api.post` sets the header by itself."],
+        ["After sign-up you are on `/sign-in`", "The page navigates to the sign-in page instead of calling `login`", "Call `login` after `register`: the redirect does the rest."],
+        ["After a good sign-in nothing happens", "The page has no `Navigate` for a user, or `login` does not set the user", "Check `if (user) return <Navigate ... />` and that `login` calls `setUser`."],
+        ["The password manager does not offer a saved password", "No `autoComplete=\"current-password\"` and a field without a clear `type=\"password\"`", "Add the attributes of Part A."],
+        ["The error stays after you start a new attempt", "`setError(\"\")` is missing at the start of `handleSubmit`", "Clear the error before the call."],
+      ],
+    },
+    {
+      type: "list",
+      items: [
+        "**Search tip:** `react controlled form onSubmit preventDefault`, `autocomplete attribute new-password current-password`, `react navigate after login redirect` and `aria role alert form error`.",
+      ],
+    },
+
+    { type: "h4", text: "Check yourself" },
+    { type: "p", text: "Answer each aloud first, then open the answer:" },
+    {
+      type: "reveal",
+      summary: "What is a controlled input, and why does the checklist need one?",
+      blocks: [{ type: "p", text: "A controlled input gets its text from React state (`value`) and tells React about every change (`onChange`). The state is always the current text, so other parts of the page, such as the checklist and the button, can read it while the user types." }],
+    },
+    {
+      type: "reveal",
+      summary: "What does `preventDefault` do in a submit handler?",
+      blocks: [{ type: "p", text: "A form that is submitted makes the browser load a new page with the data. `preventDefault` cancels that, so your code can send the data with `fetch`, keep the page, and show the answer without a reload." }],
+    },
+    {
+      type: "reveal",
+      summary: "Why a `submitting` flag, and why on success is it not set back to false?",
+      blocks: [{ type: "p", text: "It stops a second submit while the first is running, so a double click cannot create two accounts. On success the user is set and the page redirects away, so the form is gone. On failure the user must be able to try again, so the flag is reset in `catch`." }],
+    },
+    {
+      type: "reveal",
+      summary: "Why are errors shown in the form and results in a toast?",
+      blocks: [{ type: "p", text: "An error needs a decision from the user at the place where they are looking: fix the field or try again. A result such as `Signed in` needs no action, so a message that fades is enough, and it can survive a change of page." }],
+    },
+    {
+      type: "reveal",
+      summary: "The page already checks the password rules. Why does the server check them again?",
+      blocks: [{ type: "p", text: "The client code can be skipped by any other client, so only the server check is a real protection. The client checks give faster help to honest users. When the two differ, the server wins, and the page shows the server's message." }],
+    },
+
+    { type: "h4", text: "Your notes for Step 18" },
+    NOTES_TABLE([
+      ["1. What", "One sentence each: a controlled form, `preventDefault`, a `submitting` flag, `autoComplete`, an inline error, a toast."],
+      ["2. Why", "Why `register` is followed by `login`; why errors are inline and results are toasts; why hooks come before the early returns."],
+      ["3. Code from memory", "Close this page and write `handleSubmit` of the sign-up page and the shape of the sign-in page from a blank file. Compare."],
+      ["4. A mistake", "The error you met and how you found its fix."],
+      ["5. Example", "The requests of one sign-up in the Network tab, in order, and what the page shows after each."],
+    ]),
+    {
+      type: "say",
+      text: "The sign-up and sign-in pages are controlled forms. The page prevents the default submit, guards against a double submit with a flag, calls the wrapper, and shows the server's own error message under the form. A good sign-up registers, then signs in, and the redirect for a signed-in user does the navigation. The password checklist and the disabled button help the user, and the server stays the real check.",
+    },
+    {
+      type: "note",
+      label: "Commit",
+      text: "When everything works, create the branch `feature/client-sign-up-and-sign-in` and commit with the title `Add the sign-up and sign-in pages`, in the `GIT.md` format. The client foundation (phase 2) is complete after this commit.",
+    },
+  ],
+};
+
 export const LAB_PART: CastwisePart = {
   id: "castwise-lab",
   title: "Practice project: the Components Lab",
   intro:
     "The project that you build yourself, one step at a time, with no assistant. Each page gives the goal, exact commands, an outline with a skeleton that you fill in, a test for \"done\", the errors you are likely to meet, questions to check yourself and a place for your notes. The pages are plain React, Express and HTML, with CSS only for placement. The steps follow the roadmap in the order of the server first, then the client, then continuous integration and delivery.",
   chapters: true,
-  sections: [LAB_STEP_1, LAB_STEP_2, LAB_STEP_3, LAB_STEP_4, LAB_STEP_5, LAB_STEP_6, LAB_STEP_7, LAB_STEP_8, LAB_STEP_9, LAB_STEP_10, LAB_STEP_11, LAB_STEP_12, LAB_STEP_13],
+  sections: [LAB_STEP_1, LAB_STEP_2, LAB_STEP_3, LAB_STEP_4, LAB_STEP_5, LAB_STEP_6, LAB_STEP_7, LAB_STEP_8, LAB_STEP_9, LAB_STEP_10, LAB_STEP_11, LAB_STEP_12, LAB_STEP_13, LAB_STEP_14, LAB_STEP_15, LAB_STEP_16, LAB_STEP_17, LAB_STEP_18],
 };
