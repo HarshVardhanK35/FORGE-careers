@@ -1,5 +1,5 @@
 import { NavLink, Outlet } from "react-router-dom";
-import { Briefcase, FileText, LayoutDashboard, ListChecks, Target, User } from "lucide-react";
+import { BrainCircuit, Briefcase, FileText, LayoutDashboard, ListChecks, User } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { PageHeaderProvider, usePageHeaderState } from "../../context/PageHeaderContext";
@@ -22,7 +22,7 @@ const MAIN_ITEMS: NavItem[] = [
   { to: "/jobs", label: "Jobs", icon: Briefcase },
   { to: "/resumes", label: "Resumes", icon: FileText },
   { to: "/tracker", label: "Tracker", icon: ListChecks },
-  { to: "/skills", label: "Skills", icon: Target },
+  { to: "/skills", label: "Skills", icon: BrainCircuit },
 ];
 
 function sideClass({ isActive }: { isActive: boolean }) {

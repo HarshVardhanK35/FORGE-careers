@@ -29,3 +29,14 @@ export function formatDateTime(iso: string): string {
     minute: "2-digit",
   });
 }
+
+// "18 Nov, 14:20" (24-hour clock, shorter than formatDateTime; for a list of options)
+export function formatDateTimeShort(iso: string): string {
+  return new Date(iso).toLocaleString("en-IN", {
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  });
+}

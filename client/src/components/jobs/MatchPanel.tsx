@@ -5,7 +5,7 @@ import { Copy } from "lucide-react";
 
 import { useToast } from "../../context/ToastContext";
 import { api, errorMessage } from "../../lib/api";
-import { formatDateTime } from "../../lib/dates";
+import { formatDateTimeShort } from "../../lib/dates";
 import { versionTitle } from "../../lib/resumes";
 import type { JobMatch, MatchPrompt, ResumeSummary } from "../../lib/types";
 import Button from "../ui/Button";
@@ -78,6 +78,11 @@ export default function MatchPanel({ jobId }: { jobId: string }) {
   const resumeTitleOf = (id: string) => {
     const found = resumeList.find((resume) => resume._id === id);
     return found ? versionTitle(found) : "";
+  };
+  // "v2": the short name of the resume version, for the list of older results
+  const resumeShortOf = (id: string) => {
+    const found = resumeList.find((resume) => resume._id === id);
+    return found ? `v${found.versionNumber} · ` : "";
   };
 
   return (
@@ -189,13 +194,13 @@ export default function MatchPanel({ jobId }: { jobId: string }) {
       {shownMatch && (
         <>
           {matchList.length > 1 && (
-            <div className="w-full sm:w-72">
+            <div className="w-full sm:w-80">
               <SelectMenu
                 label="Older results"
                 value={shownMatch._id}
                 options={matchList.map((match) => ({
                   value: match._id,
-                  label: `${formatDateTime(match.createdAt)} · ${Math.round(match.percent)}%`,
+                  label: `${resumeShortOf(match.resumeId)}${formatDateTimeShort(match.createdAt)} · ${Math.round(match.percent)}%`,
                 }))}
                 onChange={setPickedMatchId}
               />

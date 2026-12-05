@@ -8,6 +8,8 @@ import { keepFocusInside } from "../../lib/focusTrap";
 // the warning opens this long before the access token ends
 const WARNING_MS = 5 * 60 * 1000;
 
+const TITLE = "Your session is about to end";
+
 function formatTime(totalSeconds: number): string {
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = String(totalSeconds % 60).padStart(2, "0");
@@ -75,11 +77,18 @@ export default function SessionWarning() {
         aria-labelledby="session-warning-title"
         aria-describedby="session-warning-text"
         onKeyDown={keepFocusInside}
-        className="w-full max-w-sm rounded-xl border border-line bg-panel p-6 text-center"
+        className="w-full max-w-sm rounded-xl border border-line bg-panel p-4 text-center sm:p-6"
       >
-        <h2 id="session-warning-title" className="text-xl font-semibold">
-          Your session is about to end
-        </h2>
+        {/* one line at every width: the size follows the room (100cqw is the width of this wrapper), as in FitTitle: never above 20px, never below 14px. An average letter of this font is about 0.5 of its size wide; 0.54 leaves some room to spare */}
+        <div style={{ containerType: "inline-size" }}>
+          <h2
+            id="session-warning-title"
+            className="whitespace-nowrap font-semibold"
+            style={{ fontSize: `clamp(14px, calc(100cqw / ${TITLE.length * 0.54}), 20px)` }}
+          >
+            {TITLE}
+          </h2>
+        </div>
 
         <p id="session-warning-text" className="mt-3 text-sm text-muted">
           You will be signed out in {formatTime(secondsLeft)}. Stay signed in to keep working.
