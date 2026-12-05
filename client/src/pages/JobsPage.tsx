@@ -6,17 +6,16 @@ import AddJobModal from "../components/jobs/AddJobModal";
 import JobFacts from "../components/jobs/JobFacts";
 import AddAction from "../components/layout/AddAction";
 import AutoOpenFirst from "../components/layout/AutoOpenFirst";
+import CompanySearch from "../components/layout/CompanySearch";
+import BackToTop from "../components/ui/BackToTop";
 import SplitLayout from "../components/layout/SplitLayout";
 import Button from "../components/ui/Button";
 import EmptyState from "../components/ui/EmptyState";
-import Input from "../components/ui/Input";
 import ListRow from "../components/ui/ListRow";
 import { LoadingText } from "../components/ui/Spinner";
 import { formatDate } from "../lib/dates";
 import { jobsQuery } from "../lib/queries";
 import LoadError from "../components/ui/LoadError";
-
-const MAX_SEARCH = 50; // the same cap as the company name of a job
 
 // the left side: the saved jobs, newest first, with a search box (company name only) and a button to add one
 function JobList() {
@@ -33,8 +32,6 @@ function JobList() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <AddAction label="Add job" onClick={addJob} showBar={!!data && data.length > 0} />
-
       {isPending && <LoadingText>Loading your jobs…</LoadingText>}
 
       {isError && (
@@ -51,19 +48,7 @@ function JobList() {
       )}
 
       {data && data.length > 0 && (
-        <div className="sticky -top-4 z-10 -mt-4 bg-canvas pb-4 pt-4 md:top-0 md:mt-0 md:pt-0">
-          {/* sticky: stays at the top while the list scrolls. On a phone the main area scrolls (16 px of padding, so the band reaches up into it); on a desktop this side scrolls */}
-          <Input
-            label="Search by company"
-            type="search"
-            value={search}
-            maxLength={MAX_SEARCH}
-            counter={`${search.length}/${MAX_SEARCH}`}
-            placeholder="Company name"
-            autoComplete="off"
-            onChange={(event) => setSearch(event.target.value)}
-          />
-        </div>
+        <CompanySearch value={search} onChange={setSearch} summary={`${data.length} ${data.length === 1 ? "job" : "jobs"}`} />
       )}
 
       {data && data.length > 0 && shown.length === 0 && (
@@ -84,6 +69,11 @@ function JobList() {
           ))}
         </ul>
       )}
+
+      {/* last in the page: a sticky bottom bar only stays at the bottom when it comes after the list */}
+      <AddAction label="Add job" onClick={addJob} showBar={!!data && data.length > 0} />
+
+      <BackToTop aboveBar inPane />
 
       {adding && <AddJobModal onClose={() => setAdding(false)} />}
     </div>

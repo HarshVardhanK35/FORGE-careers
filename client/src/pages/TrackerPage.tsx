@@ -4,6 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { BellRing, ListChecks } from "lucide-react";
 
 import AutoOpenFirst from "../components/layout/AutoOpenFirst";
+import CompanySearch from "../components/layout/CompanySearch";
+import BackToTop from "../components/ui/BackToTop";
 import SplitLayout from "../components/layout/SplitLayout";
 import StageBadge from "../components/tracker/StageBadge";
 import Button from "../components/ui/Button";
@@ -20,7 +22,7 @@ import LoadError from "../components/ui/LoadError";
 
 const ALL = "all";
 
-// the left side: the applications, newest first, with a filter by stage
+// the left side: the applications, newest first, with a search box (company name only) and a filter by stage
 function ApplicationList() {
   // the Home page links here with ?stage=applied, so the filter can start on a stage
   const [searchParams] = useSearchParams();
@@ -28,6 +30,8 @@ function ApplicationList() {
   const [stage, setStage] = useState<string>(
     fromAddress && STAGE_ORDER.includes(fromAddress as Stage) ? fromAddress : ALL,
   );
+
+  const [search, setSearch] = useState("");
 
   // the numbers for the filter ("Applied (4)"); the same data as the "Applied today" chip
   const stats = useQuery({
@@ -46,9 +50,26 @@ function ApplicationList() {
     })),
   ];
 
+  // only the applications whose company name contains the text (capital letters do not matter)
+  const text = search.trim().toLowerCase();
+  const shown = data ? data.filter((application) => application.jobId.company.toLowerCase().includes(text)) : [];
+
   return (
-    <div className="flex flex-1 flex-col gap-4">
-      <SelectMenu label="Stage" value={stage} options={options} onChange={setStage} />
+    <div className="flex flex-1 flex-col">
+      {/* the search box and the stage filter stay together at the top while the list scrolls; the band's own
+          bottom padding is the gap above the list */}
+      {!!stats.data && stats.data.total > 0 ? (
+        <CompanySearch
+          value={search}
+          onChange={setSearch}
+          summary={options.find((option) => option.value === stage)?.label ?? ""}
+          filter={{ label: "Stage", value: stage, options, onChange: setStage, active: stage !== ALL }}
+        />
+      ) : (
+        <div className="pb-4">
+          <SelectMenu label="Stage" value={stage} options={options} onChange={setStage} />
+        </div>
+      )}
 
       {isPending && <LoadingText>Loading your applications…</LoadingText>}
 
@@ -73,9 +94,13 @@ function ApplicationList() {
         </EmptyState>
       )}
 
-      {data && data.length > 0 && (
+      {data && data.length > 0 && shown.length === 0 && (
+        <p className="text-sm text-muted">No application has a company name with that text.</p>
+      )}
+
+      {shown.length > 0 && (
         <ul className="flex flex-col gap-3">
-          {data.map((application) => (
+          {shown.map((application) => (
             <li key={application._id}>
               <ListRow to={`/tracker/${application._id}`} date={formatDate(application.appliedAt)}>
                 <p className="break-words text-sm font-medium">{application.jobId.title}</p>
@@ -95,6 +120,8 @@ function ApplicationList() {
           ))}
         </ul>
       )}
+
+      <BackToTop inPane />
     </div>
   );
 }

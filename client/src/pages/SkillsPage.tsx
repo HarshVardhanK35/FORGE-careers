@@ -5,6 +5,7 @@ import { CloudOff, GraduationCap, LockOpen } from "lucide-react";
 
 import ProjectsSection from "../components/skills/ProjectsSection";
 import SkillPanel from "../components/skills/SkillPanel";
+import SectionHeader from "../components/skills/SectionHeader";
 import SkillRow from "../components/skills/SkillRow";
 import BackToTop from "../components/ui/BackToTop";
 import ConfirmModal from "../components/ui/ConfirmModal";
@@ -56,7 +57,12 @@ export default function SkillsPage() {
     if (hash && roadmap.isSuccess) document.getElementById(hash.slice(1))?.scrollIntoView({ block: "start" });
   }, [hash, roadmap.isSuccess]);
 
-  // the skill that is open (null = all closed, which is how the page starts)
+  // the section that is open (an accordion: one at a time; null = all closed, which is how the page starts).
+  // Coming back from a part opens its own section (the hash), so the page can scroll to it.
+  const [openSection, setOpenSection] = useState<string | null>(() => hash.slice(1) || null);
+  const toggleSection = (id: string) => setOpenSection(openSection === id ? null : id);
+
+  // the skill that is open (null = all closed)
   const [openId, setOpenId] = useState<string | null>(null);
   const [unlockId, setUnlockId] = useState<string | null>(null);
 
@@ -130,14 +136,18 @@ export default function SkillsPage() {
         const inTier = skills.filter((skill) => skill.tier === tier);
         if (inTier.length === 0) return null;
 
-        return (
-          <section key={tier} className="flex flex-col gap-2">
-            <h2 className="flex items-baseline gap-2 text-xs font-semibold tracking-widest text-muted">
-              {TIER_LABELS[tier]}
-              <span className="font-normal tracking-normal">{inTier.length} skills</span>
-            </h2>
+        const tierOpen = openSection === tier;
 
-            <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+        return (
+          <section key={tier} id={tier} className="flex scroll-mt-4 flex-col gap-2">
+            <SectionHeader
+              title={TIER_LABELS[tier]}
+              count={`${inTier.length} ${inTier.length === 1 ? "skill" : "skills"}`}
+              open={tierOpen}
+              onToggle={() => toggleSection(tier)}
+            />
+
+            {tierOpen && <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
               {inTier.map((skill) => {
                 const previous = skills[skill.order - 2];
                 return (
@@ -164,7 +174,7 @@ export default function SkillsPage() {
                   </div>
                 );
               })}
-            </div>
+            </div>}
           </section>
         );
       })}
@@ -177,6 +187,8 @@ export default function SkillsPage() {
           title={section.title}
           note={section.note}
           projects={projects.filter((project) => project.group === section.group)}
+          open={openSection === section.group}
+          onToggle={() => toggleSection(section.group)}
         />
       ))}
       <BackToTop />
