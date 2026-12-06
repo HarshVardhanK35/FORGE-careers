@@ -1,4 +1,4 @@
-// The REST topic notes (18 topics, in the order of data/roadmap.ts; Node 22 and Express 5 for the examples): 13 deep notes (2 of them extra deep, 3 with a "How to decide" section) and 5 light notes; 22 syntax forms.
+// The REST topic notes (24 topics, in roadmap order): 14 deep notes and 10 light notes; 30 syntax forms.
 // Written with Codex, then checked: every example was run with node four times and printed exactly the text of its note, every syntax form was parsed, every link was opened and every fact was read against the HTTP
 // rules (RFC 9110 and 9111) and the Express 5 documentation. Two links and one point were corrected by hand. A correction is made here, in the data, with no change to the code.
 
@@ -743,6 +743,113 @@ export const REST_NOTES: TopicNotes[] = [
           "kind": "article",
           "language": "English",
           "why": "Lists the status codes an API uses and when to choose each."
+        }
+      ]
+    },
+    {
+      "topicId": "rest-http2-tls",
+      "summary": "HTTP versions change how requests travel. TLS protects the connection, while REST methods and resource design keep the same meaning.",
+      "syntax": [
+        {
+          "title": "An HTTPS address and the HSTS response header",
+          "language": "javascript",
+          "code": "const address = \"https://api.example/items\";\nconst policy = \"Strict-Transport-Security: max-age=86400\";",
+          "parts": [
+            {
+              "part": "https://",
+              "meaning": "This address asks for protected HTTP communication."
+            },
+            {
+              "part": "api.example",
+              "meaning": "This is a fake server name for study."
+            },
+            {
+              "part": "Strict-Transport-Security",
+              "meaning": "This response header tells browsers to require HTTPS for this host."
+            },
+            {
+              "part": "max-age=86400",
+              "meaning": "This example policy lasts for 86400 seconds after receipt over a valid secure connection."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "How requests travel",
+          "points": [
+            "Think of requests as shoppers sharing checkout lanes. Ordinary HTTP/1.1 handles one exchange at a time per connection, so browsers open several connections.",
+            "Pipelining can send requests ahead, but replies stay ordered: head-of-line blocking means one slow reply delays later replies.",
+            "HTTP/2 multiplexes, meaning interleaves requests on one connection, and uses HPACK, a header compression format. Browsers normally use it over TLS.",
+            "HTTP/3 uses QUIC, which carries separate reliable streams over UDP, a packet delivery protocol. TCP orders connection bytes; HTTP/3 avoids its blocking between streams."
+          ]
+        },
+        {
+          "heading": "How the connection stays safe",
+          "points": [
+            "Transport Layer Security (TLS) encrypts messages, checks server identity, and protects integrity, meaning changes are detected. HTTPS is HTTP over TLS; QUIC integrates TLS.",
+            "During a handshake, peers say hello and agree keys; the client checks the certificate, a server identity document. Trusted authorities sign certificates; servers prove ownership.",
+            "HSTS tells browsers to require HTTPS. A reverse proxy, a server forwarding requests, or hosting platform usually ends the TLS connection.",
+            "Methods, status codes, and header meanings stay consistent, so REST design stays the same. The example counts checkout lanes, without simulating speed or encryption."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "head-of-line blocking",
+          "meaning": "Earlier unfinished work holds up later work sharing an ordered path."
+        },
+        {
+          "term": "multiplexing",
+          "meaning": "Several exchanges share one connection by interleaving their data."
+        },
+        {
+          "term": "QUIC",
+          "meaning": "QUIC carries reliable streams over UDP and integrates TLS protection."
+        },
+        {
+          "term": "TLS",
+          "meaning": "TLS protects communication and helps verify the server identity."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Count shared checkout lanes",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Models request grouping only; no pipelining, packet loss, timing, or TLS.\nfunction group(requests, connections) {\n  return Array.from({ length: connections }, (_, lane) => requests.filter((_, i) => i % connections === lane));\n}\nconst requests = [\"a\", \"b\", \"c\"];\nconsole.log(\"HTTP/1.1 example lanes:\", JSON.stringify(group(requests, 3)));\nconsole.log(\"HTTP/2 or HTTP/3 shared lane:\", JSON.stringify(group(requests, 1)));",
+          "walkthrough": [
+            "Step 1: The comment limits this model to grouping requests, so its output makes no speed or security claim.",
+            "Step 2: Define group to place fixed request names into a chosen number of connections.",
+            "Step 3: Build each lane and keep request indexes whose remainder selects that lane.",
+            "Step 4: Create three fake request names so both arrangements receive the same input.",
+            "Step 5: Print three connections as one possible HTTP/1.1 arrangement; three is a teaching choice, not a browser limit.",
+            "Step 6: Print one connection to illustrate sharing in HTTP/2 and HTTP/3.",
+            "Step 7: The output is exactly \"HTTP/1.1 example lanes: [[\\\"a\\\"],[\\\"b\\\"],[\\\"c\\\"]]\\nHTTP/2 or HTTP/3 shared lane: [[\\\"a\\\",\\\"b\\\",\\\"c\\\"]]\"; each \\n separates printed lines."
+          ],
+          "output": "HTTP/1.1 example lanes: [[\"a\"],[\"b\"],[\"c\"]]\nHTTP/2 or HTTP/3 shared lane: [[\"a\",\"b\",\"c\"]]"
+        }
+      ],
+      "keyPoints": [
+        "HTTP/1.1 pipelining still requires ordered responses.",
+        "HTTP/2 shares a connection and compresses headers with HPACK.",
+        "HTTP/3 uses QUIC over UDP and avoids transport blocking between independent streams.",
+        "TLS protects secrecy, identity, and integrity; it does not replace authorization.",
+        "TLS handshakes combine negotiation, key agreement, and certificate checks.",
+        "REST methods keep their meaning across HTTP versions."
+      ],
+      "commonMistakes": [
+        "Claiming HTTP/1.1 cannot pipeline requests ignores its ordered-response support.",
+        "Claiming HTTP/3 removes every possible delay ignores congestion and shared application work.",
+        "Assuming HTTPS proves a request is authorized confuses connection protection with access control."
+      ],
+      "links": [
+        {
+          "title": "HTTP/2: Introduction",
+          "url": "https://httpwg.org/specs/rfc9113.html#introduction",
+          "kind": "article",
+          "language": "English",
+          "why": "The introduction explains shared connections and unchanged HTTP meanings before the detailed rules."
         }
       ]
     },
@@ -1794,6 +1901,545 @@ export const REST_NOTES: TopicNotes[] = [
           "kind": "article",
           "language": "English",
           "why": "Shows version prefixes and explains why incompatible changes need separate versions."
+        }
+      ]
+    },
+    {
+      "topicId": "rest-content-negotiation",
+      "summary": "Content negotiation lets a client ask for a response format it can read. The server chooses an available format using those preferences.",
+      "syntax": [
+        {
+          "title": "Request headers for accepted and sent formats",
+          "language": "javascript",
+          "code": "const accept = 'Accept: application/json;q=0.8, text/plain;q=0.5';\nconst contentType = 'Content-Type: application/json';",
+          "parts": [
+            {
+              "part": "Accept:",
+              "meaning": "Names the response formats the client can accept."
+            },
+            {
+              "part": "q=0.8",
+              "meaning": "Gives this format a relative preference weight."
+            },
+            {
+              "part": "Content-Type:",
+              "meaning": "Names the format of the body being sent."
+            }
+          ]
+        },
+        {
+          "title": "Response headers for a chosen format",
+          "language": "javascript",
+          "code": "const contentType = 'Content-Type: text/plain; charset=utf-8';\nconst vary = 'Vary: Accept';",
+          "parts": [
+            {
+              "part": "text/plain",
+              "meaning": "Names plain text as the response format."
+            },
+            {
+              "part": "charset=utf-8",
+              "meaning": "Names the rules used to turn text into bytes."
+            },
+            {
+              "part": "Vary: Accept",
+              "meaning": "Tells caches that Accept affects which response they can reuse."
+            }
+          ]
+        },
+        {
+          "title": "Alternative URLs for format and version choices",
+          "language": "javascript",
+          "code": "const formatQuery = 'https://api.example/reports?format=json';\nconst versionPath = 'https://api.example/v2/reports';",
+          "parts": [
+            {
+              "part": "format=json",
+              "meaning": "Makes the requested output format visible in a query parameter."
+            },
+            {
+              "part": "/v2/reports",
+              "meaning": "Makes the requested API version visible in the URL path."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Choose a readable format",
+          "points": [
+            "Content negotiation means choosing a response format from client preferences. Think of ordering a drink from a short menu of available choices.",
+            "A media type names a format: application/json has application as its broad type and json as its specific subtype.",
+            "A parameter adds detail after a semicolon, as in application/json; charset=utf-8. Here, charset describes how text becomes bytes; JSON defines no charset parameter.",
+            "Content-Type names the body format being sent; Accept lists formats the client can receive. Sending JSON does not require receiving JSON back."
+          ]
+        },
+        {
+          "heading": "Read preferences in order",
+          "points": [
+            "A quality value is a preference weight, such as q=0.8. It ranges from zero to one; omitted q means one, and zero rejects.",
+            "A wildcard matches several formats: text/* accepts text subtypes, while */* accepts any type. An absent Accept expresses no format preference.",
+            "For each offered format, use its most specific matching entry before comparing weights. An exact rejection still beats an accepting wildcard.",
+            "In the first example, JSON wins the menu choice by weight. The second excludes JSON despite */*, then chooses an available text response."
+          ]
+        },
+        {
+          "heading": "Handle failure and caches",
+          "points": [
+            "Return 406 Not Acceptable when no offered response matches and you honor Accept. HTTP also permits ignoring that preference and sending a default.",
+            "Return 415 Unsupported Media Type when the request body format is unsupported. Do not use it merely because the requested response format is unavailable.",
+            "Send Vary: Accept when Accept changes the response, so caches keep separate copies for different Accept values. Preserve other existing Vary values.",
+            "Accept-Language states preferred human languages for the response. Accept-Encoding states acceptable ways to compress the response, such as gzip, which packs bytes into less space."
+          ]
+        },
+        {
+          "heading": "Use the server helpers",
+          "points": [
+            "In Express, req.accepts() checks your offered formats and returns the best match or false. Handle false before choosing what to send.",
+            "res.format() selects a format function and sets Content-Type. Without a match, it produces 406 unless you supply a default function."
+          ]
+        },
+        {
+          "heading": "How to decide",
+          "points": [
+            "Use Accept for alternate formats of the same resource when clients already send preferences. Use ?format=json when an explicit export choice is easier.",
+            "Use a path such as /reports.json for a distinct downloadable format. Document which choice wins if you support both paths and Accept.",
+            "A vendor media type is an API-specific format name, such as application/vnd.demo.v2+json. It can carry a version but makes simple requests harder.",
+            "For versions, /v2/reports or ?version=2 is often easier to see and test. Interview rule: choose one documented convention that your clients understand."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "content negotiation",
+          "meaning": "The server chooses an available response format using the client’s preferences."
+        },
+        {
+          "term": "media type",
+          "meaning": "A type and subtype name the format of a body."
+        },
+        {
+          "term": "parameter",
+          "meaning": "A name and value after a semicolon add detail to a media type."
+        },
+        {
+          "term": "quality value",
+          "meaning": "A q value gives a format a relative preference weight, with zero meaning unacceptable."
+        },
+        {
+          "term": "wildcard",
+          "meaning": "An asterisk stands for a group of possible format matches."
+        },
+        {
+          "term": "vendor media type",
+          "meaning": "A media type with a vnd. subtype names a format specific to an API or organization."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Choose from two menu items",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Supports valid ranges and q values without media parameters; no malformed input or duplicate ranges.\nfunction choose(header, offered) {\n  const ranges = (header ?? '*/*').split(',').map(entry => {\n    const [range, weight = 'q=1'] = entry.trim().toLowerCase().split(/\\s*;\\s*/);\n    return { range, q: Number(weight.slice(2)), rank: range === '*/*' ? 0 : range.endsWith('/*') ? 1 : 2 };\n  });\n  const ranked = offered.map(type => {\n    const match = ranges.filter(r => r.range === type || r.range === type.split('/')[0] + '/*' || r.range === '*/*').sort((a, b) => b.rank - a.rank)[0];\n    return { type, q: match?.q ?? 0 };\n  });\n  return ranked.filter(r => r.q > 0).sort((a, b) => b.q - a.q)[0]?.type ?? null;\n}\nconsole.log(choose('application/json;q=0.8, text/*;q=0.5', ['text/plain', 'application/json']));",
+          "walkthrough": [
+            "Step 1: Read the supported input limits before using this teaching helper.",
+            "Step 2: Define a chooser that receives an Accept value and available lowercase media types.",
+            "Step 3: Use a wildcard when Accept is absent, then split the entries for parsing.",
+            "Step 4: Normalize case, split off the weight, and use q=1 when omitted.",
+            "Step 5: Store the range, numeric weight, and specificity: exact beats family, which beats any type.",
+            "Step 6: Finish parsing the client preferences.",
+            "Step 7: Score each format that the server actually offers.",
+            "Step 8: Find matching ranges and select the most specific one before considering its weight.",
+            "Step 9: Give an unmatched format zero weight so it cannot be selected.",
+            "Step 10: Finish building the offered format scores.",
+            "Step 11: Remove rejected formats, choose the highest weight, and use offered order for ties; return null without a match.",
+            "Step 12: Finish the chooser so it can be called.",
+            "Step 13: Compare JSON with text using fixed preferences and print the selected media type.",
+            "Step 14: The output is application/json."
+          ],
+          "output": "application/json"
+        },
+        {
+          "title": "Honor rejection and describe the response",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Supports valid ranges and q values without media parameters; no malformed input or duplicate ranges.\nfunction choose(header, offered) {\n  const ranges = (header ?? '*/*').split(',').map(entry => {\n    const [range, weight = 'q=1'] = entry.trim().toLowerCase().split(/\\s*;\\s*/);\n    const rank = range === '*/*' ? 0 : range.endsWith('/*') ? 1 : 2;\n    return { range, q: Number(weight.slice(2)), rank };\n  });\n  const ranked = offered.map(type => {\n    const family = type.split('/')[0] + '/*';\n    const match = ranges.filter(r => [type, family, '*/*'].includes(r.range))\n      .sort((a, b) => b.rank - a.rank)[0];\n    return { type, q: match?.q ?? 0 };\n  });\n  return ranked.filter(r => r.q > 0).sort((a, b) => b.q - a.q)[0]?.type ?? null;\n}\nconst offered = ['application/json', 'text/plain'];\nconst headers = ['application/json;q=0, */*;q=0.8', 'image/png', undefined];\nfor (const accept of headers) {\n  const type = choose(accept, offered);\n  if (type === null) {\n    console.log('406 Not Acceptable');\n    continue;\n  }\n  console.log('200 Content-Type: ' + type);\n  console.log('Vary: Accept');\n}",
+          "walkthrough": [
+            "Step 1: Read the supported input limits; this helper is not a complete header parser.",
+            "Step 2: Define a chooser for valid Accept values and available lowercase media types.",
+            "Step 3: Treat absent Accept as unrestricted and parse each comma-separated entry.",
+            "Step 4: Normalize case and separate the optional quality weight from the range.",
+            "Step 5: Assign specificity so exact ranges override family ranges and unrestricted wildcards.",
+            "Step 6: Save each range with its numeric weight and specificity.",
+            "Step 7: Finish parsing the ranges.",
+            "Step 8: Score every available format independently.",
+            "Step 9: Build its family wildcard, such as text/* for text/plain.",
+            "Step 10: Keep only ranges matching the format, its family, or any format.",
+            "Step 11: Select the most specific match, even if that match has zero weight.",
+            "Step 12: Attach that match’s weight, or zero when nothing matches.",
+            "Step 13: Finish scoring the available formats.",
+            "Step 14: Discard zero weights, choose the highest weight, and use offered order for ties; otherwise return null.",
+            "Step 15: Finish the helper.",
+            "Step 16: List the two formats this endpoint can produce, with JSON first for tied weights.",
+            "Step 17: Prepare an exact JSON rejection, an unavailable image request, and an absent Accept value.",
+            "Step 18: Process the fixed preferences in a predictable order.",
+            "Step 19: Choose a format using the current preference.",
+            "Step 20: Check whether all available formats were unacceptable.",
+            "Step 21: Print the rejection status used by this policy when nothing matches.",
+            "Step 22: Skip successful response handling after rejection.",
+            "Step 23: Finish the rejection branch.",
+            "Step 24: Print the successful status and selected body format.",
+            "Step 25: Print the cache instruction for responses selected using Accept.",
+            "Step 26: Finish the loop after all three cases.",
+            "Step 27: The output is 200 Content-Type: text/plain, then Vary: Accept, then 406 Not Acceptable, then 200 Content-Type: application/json, then Vary: Accept, each on its own line."
+          ],
+          "output": "200 Content-Type: text/plain\nVary: Accept\n406 Not Acceptable\n200 Content-Type: application/json\nVary: Accept"
+        }
+      ],
+      "keyPoints": [
+        "Accept describes response preferences; Content-Type describes the body sent.",
+        "Missing q means one; q=0 rejects a format.",
+        "Apply the most specific matching range before comparing format weights.",
+        "406 concerns response choices; 415 concerns an unsupported request body format.",
+        "Vary: Accept makes caches account for Accept when reusing responses.",
+        "Choose one clear convention for format and version selection."
+      ],
+      "commonMistakes": [
+        "Choosing a wildcard’s higher weight before checking a more specific rejection can send an unacceptable format.",
+        "Treating Content-Type as a request for that response format confuses sent data with response preferences.",
+        "Omitting Vary: Accept can let a cache reuse the wrong format.",
+        "Using this limited teaching parser for arbitrary real headers ignores media parameters and malformed input."
+      ],
+      "links": [
+        {
+          "title": "HTTP Semantics: Accept",
+          "url": "https://httpwg.org/specs/rfc9110.html#field.accept",
+          "kind": "article",
+          "language": "English",
+          "why": "The Accept section gives concrete header examples and explains wildcard precedence."
+        }
+      ]
+    },
+    {
+      "topicId": "rest-conditional-requests",
+      "summary": "Conditional requests say when the server may read or change a resource. They help prevent one editor from silently replacing another editor’s changes.",
+      "syntax": [
+        {
+          "title": "Conditional request headers and a weak response tag",
+          "language": "javascript",
+          "code": "const readCondition = 'If-None-Match: \"v1\"';\nconst writeCondition = 'If-Match: \"v1\"';\nconst weakTag = 'ETag: W/\"v1\"';",
+          "parts": [
+            {
+              "part": "If-None-Match",
+              "meaning": "For GET, a matching current tag means return 304 instead of the representation."
+            },
+            {
+              "part": "If-Match",
+              "meaning": "Apply the write only when a current strong tag matches."
+            },
+            {
+              "part": "\"v1\"",
+              "meaning": "The quotation marks belong to this entity tag."
+            },
+            {
+              "part": "W/",
+              "meaning": "This prefix marks a weak tag, which cannot satisfy If-Match."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Check before changing",
+          "points": [
+            "Think of two people editing copies of one shopping list. Without a check, the later save can erase the earlier change.",
+            "That mistake is a lost update. A conditional request carries a precondition, a rule the server checks before doing the requested work.",
+            "An ETag labels a representation version. If-None-Match on GET returns 304 Not Modified when a tag matches; see the earlier caching topic.",
+            "If-Match on PUT, PATCH, or DELETE requires a matching strong tag. A changed resource normally causes 412 Precondition Failed, leaving it unchanged."
+          ]
+        },
+        {
+          "heading": "Let writers try safely",
+          "points": [
+            "Optimistic locking checks a version number or ETag without holding a lock between reading and writing. The rejected second writer reloads before retrying.",
+            "Check and write together as one indivisible operation; otherwise both editors could pass the check. The example updates its shopping-list version immediately.",
+            "A server requiring a missing precondition can return 428 Precondition Required. Explain which header the client must send next.",
+            "A strong ETag tracks byte changes; a weak ETag, marked W/, permits equivalent content with different bytes. If-Match never accepts weak matches."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "lost update",
+          "meaning": "One writer accidentally replaces changes saved by another writer."
+        },
+        {
+          "term": "precondition",
+          "meaning": "A precondition is a rule checked before carrying out a request."
+        },
+        {
+          "term": "optimistic locking",
+          "meaning": "Optimistic locking checks a saved version without holding a lock while someone edits."
+        },
+        {
+          "term": "strong ETag",
+          "meaning": "A strong ETag changes whenever the representation bytes change."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Reject the second writer",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Existing resource only; one strong tag per condition, no lists, wildcards, or weak tags.\nconst store = { version: 1, text: \"milk\" };\nconst tag = () => `\"v${store.version}\"`;\nfunction request(method, condition, text) {\n  if (method === \"GET\") return condition === tag() ? 304 : 200;\n  if (condition === undefined) return 428;\n  if (condition !== tag()) return 412;\n  store.text = text; store.version += 1; return 204;\n}\nconst saved = tag();\nconsole.log(request(\"GET\", saved));\nconsole.log(request(\"PUT\", saved, \"milk, bread\"));\nconsole.log(request(\"PUT\", saved, \"milk, rice\"));\nconsole.log(request(\"PUT\", undefined, \"eggs\"));",
+          "walkthrough": [
+            "Step 1: The comment limits header support so simple equality is valid for these fixed strong tags.",
+            "Step 2: Keep one fake list and its current version in memory.",
+            "Step 3: Build the quoted ETag from the current version.",
+            "Step 4: Define the helper that handles a fixed GET or PUT request.",
+            "Step 5: For GET, return 304 for the matching If-None-Match value; otherwise return 200.",
+            "Step 6: For this write policy, reject a missing If-Match value with 428.",
+            "Step 7: Reject a stale If-Match value with 412 before changing the store.",
+            "Step 8: Save the text, advance its version immediately, and return 204 without a body.",
+            "Step 9: Keep the original tag to represent the version both editors read.",
+            "Step 10: Print the unchanged GET result.",
+            "Step 11: Print the first writer’s successful save result.",
+            "Step 12: Print the second writer’s rejection because its saved tag is now stale.",
+            "Step 13: Print the rejection for a write with no precondition.",
+            "Step 14: The output is exactly \"304\\n204\\n412\\n428\"; each \\n separates printed lines."
+          ],
+          "output": "304\n204\n412\n428"
+        }
+      ],
+      "keyPoints": [
+        "Matching If-None-Match on GET produces 304 with no response body.",
+        "Stale If-Match normally produces 412 and prevents the write.",
+        "Use 428 when your policy requires a missing precondition.",
+        "Compare and update atomically, meaning as one indivisible operation.",
+        "If-Match needs strong comparison; If-None-Match uses weak comparison.",
+        "After a conflict, reload and reconcile edits before retrying."
+      ],
+      "commonMistakes": [
+        "Checking the version separately from the write leaves a race between writers.",
+        "Removing W/ to satisfy If-Match incorrectly treats a weak tag as strong.",
+        "Blindly retrying a stale save can erase changes the other writer intended."
+      ],
+      "links": [
+        {
+          "title": "HTTP Semantics: Conditional Requests",
+          "url": "https://httpwg.org/specs/rfc9110.html#conditional.requests",
+          "kind": "article",
+          "language": "English",
+          "why": "Read the If-Match and If-None-Match examples alongside their exact rules."
+        }
+      ]
+    },
+    {
+      "topicId": "rest-long-running",
+      "summary": "Long work can become a job resource that the client checks later. This avoids keeping the original request open until the work finishes.",
+      "syntax": [
+        {
+          "title": "Job acceptance response headers",
+          "language": "javascript",
+          "code": "const status = \"202 Accepted\";\nconst location = \"Location: /exports/job-a\";\nconst delay = \"Retry-After: 5\";",
+          "parts": [
+            {
+              "part": "202 Accepted",
+              "meaning": "The server accepted the request, but the work has not necessarily finished or succeeded."
+            },
+            {
+              "part": "Location: /exports/job-a",
+              "meaning": "In this API contract, the client checks this job status resource."
+            },
+            {
+              "part": "Retry-After: 5",
+              "meaning": "This example asks the client to wait five seconds before its next check."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Take a ticket",
+          "points": [
+            "Think of ordering food and receiving a numbered ticket. A long operation creates a job resource, a saved record describing the work.",
+            "POST /exports creates that job and promptly returns 202 Accepted. Accepted means work was accepted, not that it finished or will succeed.",
+            "In this pattern, Location points to the job status resource. An optional Retry-After header suggests how long to wait before checking again.",
+            "Polling means making repeated GET requests to that resource. A hosting platform or forwarding server may impose request time limits, making tickets useful."
+          ]
+        },
+        {
+          "heading": "Check the ticket",
+          "points": [
+            "The job reports pending, running, done, or failed. Pending means waiting to start; running means processing; failed includes a useful error.",
+            "A successful status read can return 200 even while work is unfinished. The example advances its ticket through fixed states using a counter.",
+            "Completion can return 303 See Other with Location pointing to the result. Alternatively, return a result link or the result inside the status response.",
+            "See the later webhook topic for pushed completion notices, and the Server-Sent Events topic for one-way server messages, as alternatives to polling."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "job resource",
+          "meaning": "A job resource records one operation and exposes its progress or outcome."
+        },
+        {
+          "term": "polling",
+          "meaning": "Polling repeatedly asks for the latest state of an operation."
+        },
+        {
+          "term": "Retry-After",
+          "meaning": "Retry-After suggests a delay or date before a follow-up request."
+        },
+        {
+          "term": "303 See Other",
+          "meaning": "This response directs the client to retrieve another resource with GET in this pattern."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Follow a fixed job ticket",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Fixed job states only; no worker, timers, persistence, or network requests.\nconst jobs = [{ id: \"job-a\", states: [\"pending\", \"running\", \"done\"], poll: 0 }];\nfunction poll(job) {\n  const state = job.states[Math.min(job.poll++, job.states.length - 1)];\n  return { status: state === \"done\" ? 303 : 200, state, location: state === \"done\" ? \"/files/export-a\" : null };\n}\nconsole.log(\"202 /exports/job-a\");\nfor (let attempt = 0; attempt < 3; attempt++) {\n  const result = poll(jobs[0]);\n  console.log(`${result.status} ${result.state}${result.location ? \" \" + result.location : \"\"}`);\n}",
+          "walkthrough": [
+            "Step 1: The comment identifies a state model rather than a running background worker.",
+            "Step 2: Keep a fixed job list with one ticket, three states, and a poll counter.",
+            "Step 3: Define a helper to read the next modeled state.",
+            "Step 4: Advance the counter and keep the last state after completion.",
+            "Step 5: Return 200 for unfinished states or 303 with a result location when done.",
+            "Step 6: Print the modeled initial acceptance status and job location.",
+            "Step 7: Perform exactly three local polls so the result stays predictable.",
+            "Step 8: Read the next state of the fixed job.",
+            "Step 9: Print that poll’s status, state, and result location when present.",
+            "Step 10: The output is exactly \"202 /exports/job-a\\n200 pending\\n200 running\\n303 done /files/export-a\"; each \\n separates printed lines."
+          ],
+          "output": "202 /exports/job-a\n200 pending\n200 running\n303 done /files/export-a"
+        }
+      ],
+      "keyPoints": [
+        "202 confirms acceptance, not completion.",
+        "A job identifier names a resource clients can read later.",
+        "Document Location and Retry-After in the job response contract.",
+        "A 200 status read can describe pending or running work.",
+        "Finished work can redirect with 303 or include a result link or result.",
+        "Failed jobs expose errors; clients stop polling terminal states and set an overall waiting limit."
+      ],
+      "commonMistakes": [
+        "Treating 202 as proof of success hides failures that happen later.",
+        "Polling continuously without respecting suggested delays creates unnecessary load.",
+        "Returning failed without an error leaves the caller unable to respond usefully."
+      ],
+      "links": [
+        {
+          "title": "Asynchronous Request-Reply pattern",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply",
+          "kind": "article",
+          "language": "English",
+          "why": "The sequence diagram follows acceptance, status checks, and the final result."
+        }
+      ]
+    },
+    {
+      "topicId": "rest-bulk-partial-soft-delete",
+      "summary": "Batch requests group work, selected fields reduce response size, and soft deletes keep records for possible restoration. Each needs clear rules for callers.",
+      "syntax": [
+        {
+          "title": "A batch route and a selected-fields request",
+          "language": "javascript",
+          "code": "const batch = \"POST /items/batch-delete\";\nconst selected = \"GET /items?fields=id,name\";",
+          "parts": [
+            {
+              "part": "/items/batch-delete",
+              "meaning": "This example route accepts several deletion targets in one request body."
+            },
+            {
+              "part": "fields=id,name",
+              "meaning": "This custom query option asks for only id and name in returned items."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Group work and trim replies",
+          "points": [
+            "Think of handing over one shopping list instead of making separate trips. Bulk operations put several actions into one batch endpoint, a shared URL.",
+            "Set a batch size limit. Choose per-item outcomes, like 207 Multi-Status, or all-or-nothing, where every change succeeds together or none does.",
+            "207 comes from a file-management extension called WebDAV and normally uses XML, a tagged data format. Document any custom JSON results explicitly.",
+            "Idempotent means repeating a request keeps the same intended effect. A fields query parameter can select fewer properties, reducing bytes sent; its format is API-specific."
+          ]
+        },
+        {
+          "heading": "Hide before removing",
+          "points": [
+            "Soft delete stores a deletedAt date instead of removing the row. Like crossing out a list entry, it leaves information available for restoration.",
+            "Every normal query must exclude deleted rows, including joins that combine related records. The example filters crossed-out items before selecting fields.",
+            "Unique indexes, database rules preventing duplicate values, may still include hidden rows. Decide whether deleted names stay reserved and handle conflicts when restoring.",
+            "Restore by clearing deletedAt after checking permissions and conflicts. Real deletion may still be needed for personal data and legal rules; 204 deletes have no body."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "bulk operation",
+          "meaning": "A bulk operation handles several items in one request."
+        },
+        {
+          "term": "idempotent",
+          "meaning": "Repeating a request has the same intended effect as performing it once."
+        },
+        {
+          "term": "soft delete",
+          "meaning": "Soft delete marks a record as deleted while retaining its stored data."
+        },
+        {
+          "term": "unique index",
+          "meaning": "A unique index prevents duplicate values among the records it covers."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Cross out items and return fewer fields",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Custom per-item JSON results; fixed small batch, no database constraints or restoration.\nconst rows = [{ id: \"a\", name: \"Cup\", deletedAt: null }, { id: \"b\", name: \"Pen\", deletedAt: null }];\nfunction removeMany(ids) {\n  if (ids.length > 2) throw new Error(\"Batch too large\");\n  return ids.map(id => {\n    const row = rows.find(item => item.id === id);\n    if (!row) return { id, status: 404 };\n    row.deletedAt ??= \"2026-01-01T00:00:00Z\"; return { id, status: 204 };\n  });\n}\nconsole.log(JSON.stringify(removeMany([\"a\", \"missing\"])));\nconsole.log(JSON.stringify(removeMany([\"a\"])));\nconsole.log(JSON.stringify(rows.filter(row => row.deletedAt === null).map(({ id, name }) => ({ id, name }))));",
+          "walkthrough": [
+            "Step 1: The comment identifies a custom batch format and excludes database and restore behavior.",
+            "Step 2: Create two fake rows with no deletion date.",
+            "Step 3: Define the batch helper to accept a list of item identifiers.",
+            "Step 4: Reject more than two targets; this small limit is a teaching choice.",
+            "Step 5: Build one outcome object for every requested identifier.",
+            "Step 6: Find the requested row in memory.",
+            "Step 7: Return a per-item 404 when that identifier does not exist.",
+            "Step 8: Set a fixed deletion date only if absent, then report a bodyless item deletion as 204.",
+            "Step 9: Print the successful deletion and the missing-item outcome.",
+            "Step 10: Repeat the deletion and print success while preserving its original deletion date.",
+            "Step 11: Exclude deleted rows, select only id and name, and print the reduced response.",
+            "Step 12: The output is exactly \"[{\\\"id\\\":\\\"a\\\",\\\"status\\\":204},{\\\"id\\\":\\\"missing\\\",\\\"status\\\":404}]\\n[{\\\"id\\\":\\\"a\\\",\\\"status\\\":204}]\\n[{\\\"id\\\":\\\"b\\\",\\\"name\\\":\\\"Pen\\\"}]\"; each \\n separates printed lines."
+          ],
+          "output": "[{\"id\":\"a\",\"status\":204},{\"id\":\"missing\",\"status\":404}]\n[{\"id\":\"a\",\"status\":204}]\n[{\"id\":\"b\",\"name\":\"Pen\"}]"
+        }
+      ],
+      "keyPoints": [
+        "Bound batch size and choose independent outcomes or all-or-nothing changes.",
+        "A custom JSON batch report must define its format; 207 alone does not define it.",
+        "An idempotent retry preserves the intended effect even when response statuses differ.",
+        "Selected fields reduce response bytes but must still obey field access permissions.",
+        "Soft deletion needs filtering across all ordinary reads and a clear uniqueness policy.",
+        "Restoration can conflict; permanent removal may still be required."
+      ],
+      "commonMistakes": [
+        "Returning one success flag for independent batch outcomes hides failed items.",
+        "Allowing arbitrary field selection can expose protected properties.",
+        "Filtering only list queries can leak deleted rows through detail reads or joins.",
+        "Assuming soft deletion erases personal data leaves the retained row in storage."
+      ],
+      "links": [
+        {
+          "title": "Soft delete",
+          "url": "https://google.aip.dev/164",
+          "kind": "article",
+          "language": "English",
+          "why": "The short guidance explains retaining, hiding, restoring, and permanently removing resources."
         }
       ]
     },
@@ -2947,6 +3593,121 @@ export const REST_NOTES: TopicNotes[] = [
           "kind": "article",
           "language": "English",
           "why": "Explains the document format and the tools that use it in plain introductory language."
+        }
+      ]
+    },
+    {
+      "topicId": "rest-webhooks",
+      "summary": "A webhook delivers an event to your URL when something happens. Safe receivers verify the message, record it reliably, and handle retries without repeating effects.",
+      "syntax": [
+        {
+          "title": "A webhook POST and its signature header",
+          "language": "javascript",
+          "code": "const request = \"POST /events\";\nconst signatureHeader = \"webhook-signature: v1,<base64-signature>\";",
+          "parts": [
+            {
+              "part": "POST /events",
+              "meaning": "The sender delivers the event body to this receiver route."
+            },
+            {
+              "part": "webhook-signature",
+              "meaning": "This header carries the signature under the illustrated signing convention."
+            },
+            {
+              "part": "v1,",
+              "meaning": "This convention prefixes a shared-secret signature with a version marker."
+            },
+            {
+              "part": "<base64-signature>",
+              "meaning": "Replace this placeholder with the encoded signature computed from the exact signed bytes."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Receive a doorbell message",
+          "points": [
+            "Think of a doorbell announcing a delivery. A webhook is an HTTP POST a service sends to your URL after an event, replacing repeated polling.",
+            "Verify the request, save it durably, then answer 2xx quickly and do expensive work afterwards. Durable means the event survives a process restart.",
+            "The sender retries failed deliveries, so events can arrive twice. Store each event id and make recording it indivisible with scheduling the work.",
+            "Keep processing idempotent too. The example rings the doorbell twice with one event id, then ignores the duplicate using memory instead of durable storage."
+          ]
+        },
+        {
+          "heading": "Check who rang",
+          "points": [
+            "A signature is a check value. HMAC creates it from exact raw body bytes and a shared secret; raw means received before JSON parsing.",
+            "Send the signature in a header. Load the secret from an environment variable, a setting outside code; the demonstration uses only a fake value.",
+            "Compare equal-length byte buffers with crypto.timingSafeEqual, which avoids content-dependent comparison timing. Its surrounding code still needs care; reject changed bodies before processing.",
+            "Sign the event id and timestamp too. Reject timestamps outside an allowed window to limit replay, meaning resending a captured message; duplicates still need tracking."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "webhook",
+          "meaning": "A webhook sends an event by HTTP POST to a receiver URL."
+        },
+        {
+          "term": "HMAC",
+          "meaning": "HMAC uses a shared secret to produce a check value for message authenticity and integrity."
+        },
+        {
+          "term": "raw body",
+          "meaning": "The raw body contains the exact received bytes before JSON parsing."
+        },
+        {
+          "term": "replay",
+          "meaning": "A replay resends a previously valid captured message."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Verify a fixed event and ignore its duplicate",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { createHmac, timingSafeEqual } from \"node:crypto\";\nconst secret = process.env.WEBHOOK_SECRET;\nif (!secret) throw new Error(\"Set WEBHOOK_SECRET to a fake study value before running\");\nconst body = '{\"kind\":\"ready\"}', id = \"event-a\", sent = 1000, now = 1005, seen = new Set();\n// One fixed event and raw digest only; no header decoding, durable queue, or real clock.\nconst sign = raw => createHmac(\"sha256\", secret).update(`${id}.${sent}.${raw}`).digest();\nconst signature = sign(body);\nfunction receive(raw, signed) {\n  if (Math.abs(now - sent) > 300 || signed.length !== signature.length || !timingSafeEqual(sign(raw), signed)) return \"rejected\";\n  if (seen.has(id)) return \"duplicate ignored\";\n  seen.add(id); return \"accepted\";\n}\nconsole.log(receive(body, signature)); console.log(receive(body + \" \", signature));\nconsole.log(receive(body, signature));",
+          "walkthrough": [
+            "Step 1: Import the built-in HMAC and equal-length constant-time comparison helpers.",
+            "Step 2: Read the fake study secret from an environment setting instead of embedding it in the example.",
+            "Step 3: Stop with a clear message if that required setting is missing.",
+            "Step 4: Fix the raw body, event id, sent time, current time, and in-memory record of accepted ids.",
+            "Step 5: The comment limits this helper to signing and duplicate checks, excluding production delivery infrastructure.",
+            "Step 6: Create a SHA-256 HMAC over id, timestamp, and untouched body, returning signature bytes.",
+            "Step 7: Compute the sender’s signature for the unchanged fake event.",
+            "Step 8: Define the receiver helper for this fixed id and timestamp.",
+            "Step 9: Reject an old timestamp, unequal signature length, or failed signature comparison; 300 seconds is this model’s chosen tolerance.",
+            "Step 10: Ignore an already accepted event id only after checking authenticity.",
+            "Step 11: Record the verified id and report acceptance; a real receiver needs durable, indivisible recording and work scheduling.",
+            "Step 12: Print acceptance for the original body, then rejection after adding one space without changing the signature.",
+            "Step 13: Print the result of delivering the original event again.",
+            "Step 14: The output is exactly \"accepted\\nrejected\\nduplicate ignored\"; each \\n separates printed lines."
+          ],
+          "output": "accepted\nrejected\nduplicate ignored"
+        }
+      ],
+      "keyPoints": [
+        "Webhooks deliver events with POST instead of requiring repeated polling.",
+        "Verify, record durably, acknowledge quickly with 2xx, then process the work.",
+        "Senders retry failures; receivers track event ids and keep processing idempotent.",
+        "Verify the exact raw bytes before parsing JSON.",
+        "Use the sender’s signing convention and compare equal-length signatures with crypto.timingSafeEqual.",
+        "Keep secrets outside code and verify signed timestamps to limit replay."
+      ],
+      "commonMistakes": [
+        "Parsing and reserializing JSON before signing can change bytes and break verification.",
+        "Answering success before durable recording can lose an event after a crash.",
+        "Comparing signatures with ordinary string equality can reveal comparison timing.",
+        "Checking only the signature leaves captured messages reusable without freshness and duplicate checks."
+      ],
+      "links": [
+        {
+          "title": "Best Practices for Receiving Webhooks",
+          "url": "https://www.svix.com/resources/webhook-best-practices/receiving/",
+          "kind": "article",
+          "language": "English",
+          "why": "The receiving checklist connects verification, reliable recording, quick replies, and duplicate handling."
         }
       ]
     }

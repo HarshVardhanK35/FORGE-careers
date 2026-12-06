@@ -28,5 +28,6 @@ export async function loadProgress(userId: string | undefined): Promise<Progress
 }
 
 export async function saveProgress(userId: string | undefined, progress: ProgressData): Promise<void> {
-  await RoadmapProgress.findOneAndUpdate({ userId }, { $set: progress }, { upsert: true, setDefaultsOnInsert: true });
+  // Old custom estimates no longer affect the view and are removed on the next progress save.
+  await RoadmapProgress.findOneAndUpdate({ userId }, { $set: progress, $unset: { timeEstimates: 1 } }, { upsert: true, setDefaultsOnInsert: true, strict: false });
 }

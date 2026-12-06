@@ -100,7 +100,7 @@ describe("topic notes", () => {
 
   it("covers every Node and Express topic, with a Node example in each", () => {
     const node = ROADMAP_SKILLS.find((skill) => skill.id === "node-express");
-    expect(node?.topics.length).toBe(22);
+    expect(node?.topics.length).toBe(29);
     for (const topic of node?.topics ?? []) {
       expect(hasNotes(topic.id)).toBe(true);
       for (const example of getNotes(topic.id)?.examples ?? []) {
@@ -112,7 +112,7 @@ describe("topic notes", () => {
 
   it("covers every REST topic, with a Node example in each", () => {
     const rest = ROADMAP_SKILLS.find((skill) => skill.id === "rest");
-    expect(rest?.topics.length).toBe(18);
+    expect(rest?.topics.length).toBe(24);
     for (const topic of rest?.topics ?? []) {
       expect(hasNotes(topic.id)).toBe(true);
       for (const example of getNotes(topic.id)?.examples ?? []) {
@@ -136,7 +136,7 @@ describe("topic notes", () => {
 
   it("covers every JWT authentication topic, with a Node or React example in each", () => {
     const jwt = ROADMAP_SKILLS.find((skill) => skill.id === "jwt-auth");
-    expect(jwt?.topics.length).toBe(22);
+    expect(jwt?.topics.length).toBe(28);
     for (const topic of jwt?.topics ?? []) {
       expect(hasNotes(topic.id)).toBe(true);
       for (const example of getNotes(topic.id)?.examples ?? []) {

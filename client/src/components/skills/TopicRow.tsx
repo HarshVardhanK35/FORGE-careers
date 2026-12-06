@@ -9,11 +9,11 @@ import { useToast } from "../../context/ToastContext";
 import { useIsDesktop } from "../../hooks/useIsDesktop";
 import { errorMessage } from "../../lib/api";
 import type { RoadmapTopic } from "../../lib/types";
+import { estimateDetails, estimateTotal } from "../../lib/estimates";
 
 const RESOURCE_MAX = 300;
 
 interface TopicRowProps {
-  number: number;
   topic: RoadmapTopic;
   locked: boolean; // the skill is locked: no tick and no resource
   onTick: (done: boolean) => void;
@@ -23,7 +23,7 @@ interface TopicRowProps {
 const isLink = (text: string) => /^https?:\/\//.test(text);
 
 // One topic: a tick, its title, and a field for the resource he finds himself (a link or a short note).
-export default function TopicRow({ number, topic, locked, onTick, onSaveResource }: TopicRowProps) {
+export default function TopicRow({ topic, locked, onTick, onSaveResource }: TopicRowProps) {
   const desktop = useIsDesktop();
   const [learning, setLearning] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -86,19 +86,18 @@ export default function TopicRow({ number, topic, locked, onTick, onSaveResource
         </span>
       </button>
 
-      {/* the title sits beside the tick, with the small "Good to know" mark under it on a phone and beside it on a larger screen
-          (only the less important topics have one); on a phone the notes go on their own line below, from the left edge */}
+      {/* The title sits beside the tick; its estimate and optional priority label share one muted row. */}
       <div className={`flex min-h-8 min-w-0 flex-1 flex-col justify-center gap-1 text-sm md:flex-[1_1_200px] md:flex-row md:flex-wrap md:items-center md:justify-start md:gap-x-2 ${locked ? "text-muted" : ""}`}>
-        <span className="flex items-baseline gap-2">
-          <span className="min-w-[18px] text-muted tabular-nums">{number}</span>
-          <span>{topic.title}</span>
+        <span>{topic.title}</span>
+        <span className="flex basis-full flex-wrap items-center gap-1.5 text-xs text-muted">
+          <InfoTip label={`Time estimate for ${topic.title}`} text={estimateDetails(topic.estimate)}>
+            About {estimateTotal(topic.estimate)}{topic.estimate.basis === "provisional" ? " · Provisional" : ""}
+          </InfoTip>
+          {topic.priority === "common" && <>
+            <span aria-hidden="true">·</span>
+            <InfoTip label="About the Good to know tag" text="Asked less often in interviews. Study it after the other topics.">Good to know</InfoTip>
+          </>}
         </span>
-        {topic.priority === "common" && (
-          <span className="flex items-center gap-1">
-            <span className="rounded-full border border-line px-2 py-0.5 text-xs text-muted">Good to know</span>
-            <InfoTip label="About the Good to know tag" text="Asked less often in interviews. Study it after the other topics." />
-          </span>
-        )}
       </div>
 
       {/* the Learn button, at the right of the title (the book alone on a phone) */}

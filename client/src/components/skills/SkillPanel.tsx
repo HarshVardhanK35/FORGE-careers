@@ -5,11 +5,12 @@ import LevelCard from "./LevelCard";
 import TopicRow from "./TopicRow";
 import Button from "../ui/Button";
 import type { RoadmapSkill, RoadmapTopic } from "../../lib/types";
+import { estimateTotal, formatEstimateRange } from "../../lib/estimates";
 
 // the topics of one category, in order (the topic list is already in learning order)
 interface TopicGroup {
   name: string;
-  topics: { topic: RoadmapTopic; number: number }[];
+  topics: RoadmapTopic[];
 }
 
 // 3 becomes 03 so a count has two digits, but 0 stays 0
@@ -17,10 +18,10 @@ const two = (n: number) => (n === 0 ? "0" : String(n).padStart(2, "0"));
 
 function groupByCategory(topics: RoadmapTopic[]): TopicGroup[] {
   const groups: TopicGroup[] = [];
-  topics.forEach((topic, index) => {
+  topics.forEach((topic) => {
     const last = groups[groups.length - 1];
-    if (last && last.name === topic.category) last.topics.push({ topic, number: index + 1 });
-    else groups.push({ name: topic.category, topics: [{ topic, number: index + 1 }] });
+    if (last && last.name === topic.category) last.topics.push(topic);
+    else groups.push({ name: topic.category, topics: [topic] });
   });
   return groups;
 }
@@ -58,6 +59,24 @@ export default function SkillPanel({ skill, previousName, now, onUnlock, onTick,
         </div>
       )}
 
+      <section aria-label="Study time estimate" className="flex flex-col gap-3 rounded-lg border border-line bg-panel p-3">
+        <dl className="grid gap-3 sm:grid-cols-3 sm:divide-x sm:divide-line">
+          <div className="flex items-center justify-between gap-2 sm:flex-col sm:gap-1">
+            <dt className="text-xs text-muted">Learning</dt>
+            <dd className="text-sm font-semibold tabular-nums">{formatEstimateRange(skill.estimate.learningMin, skill.estimate.learningMax)}</dd>
+          </div>
+          <div className="flex items-center justify-between gap-2 sm:flex-col sm:gap-1">
+            <dt className="text-xs text-muted">Practice</dt>
+            <dd className="text-sm font-semibold tabular-nums">{formatEstimateRange(skill.estimate.practiceMin, skill.estimate.practiceMax)}</dd>
+          </div>
+          <div className="flex items-center justify-between gap-2 sm:flex-col sm:gap-1">
+            <dt className="text-xs text-muted">Total estimate</dt>
+            <dd className="text-sm font-semibold tabular-nums">{estimateTotal(skill.estimate)}</dd>
+          </div>
+        </dl>
+        <p className="border-t border-line pt-3 text-center text-xs text-muted">{skill.estimate.basis === "provisional" ? "Provisional budget until the topic list and notes are complete. " : "A first-pass planning range based on the notes and examples. "}Tests, revision and breaks are extra.</p>
+      </section>
+
       <section aria-label="Topics" className="flex flex-col gap-2">
         <div className="flex flex-wrap items-baseline gap-2">
           <h3 className="text-base font-semibold">Topics</h3>
@@ -74,7 +93,7 @@ export default function SkillPanel({ skill, previousName, now, onUnlock, onTick,
         ) : (
           <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
             {groups.map((group) => {
-              const done = group.topics.filter(({ topic }) => topic.done).length;
+              const done = group.topics.filter((topic) => topic.done).length;
               const open = openName === group.name;
               return (
                 <div key={group.name}>
@@ -98,10 +117,9 @@ export default function SkillPanel({ skill, previousName, now, onUnlock, onTick,
 
                   {open && (
                     <ol className="divide-y divide-line border-t border-line">
-                      {group.topics.map(({ topic, number }) => (
+                      {group.topics.map((topic) => (
                         <TopicRow
                           key={topic.id}
-                          number={number}
                           topic={topic}
                           locked={!skill.unlocked}
                           onTick={(isDone) => onTick(topic.id, isDone)}

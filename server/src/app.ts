@@ -17,6 +17,7 @@ import dsaRouter from "./routes/dsa";
 import practiceRouter from "./routes/practice";
 import roadmapRouter from "./routes/roadmap";
 import testsRouter from "./routes/tests";
+import todayRouter from "./routes/today";
 
 import { NODE_ENV } from "./config/env";
 
@@ -68,6 +69,7 @@ api.use("/dsa", dsaRouter);
 api.use("/practice", practiceRouter);
 api.use("/roadmap", roadmapRouter);
 api.use("/tests", testsRouter);
+api.use("/today", todayRouter);
 
 app.use("/api", api);
 

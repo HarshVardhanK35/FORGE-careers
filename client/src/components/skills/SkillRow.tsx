@@ -5,6 +5,7 @@ import LevelMarks from "./LevelMarks";
 import { skillStatus } from "../../lib/roadmap";
 import type { SkillStatus, StatusKind } from "../../lib/roadmap";
 import type { RoadmapSkill } from "../../lib/types";
+import { estimateDetails, estimateTotal } from "../../lib/estimates";
 
 // the colour of the icon, and of the sentence under the name (a blue sentence would shout, so it stays grey)
 const ICON_TONE: Record<SkillStatus["tone"], string> = {
@@ -52,6 +53,7 @@ export default function SkillRow({ skill, expanded, now, onToggle, onUnlock }: S
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-5 gap-y-2">
         <div className="flex min-w-0 flex-[1_1_200px] flex-col gap-0.5">
           <span className="text-sm font-medium">{skill.name}</span>
+          <span className="text-xs text-muted" title={estimateDetails(skill.estimate)}>About {estimateTotal(skill.estimate)}{skill.estimate.basis === "provisional" ? " · Provisional" : ""}</span>
           <span className={`flex flex-wrap items-center gap-2 text-xs ${TEXT_TONE[status.tone]}`}>
             {status.text}
             {status.action && (
