@@ -9,6 +9,7 @@ interface IDailyTask {
   note: string;
   estimateMinutes: number | null;
   done: boolean;
+  expiresAt: Date;
 }
 
 const schema = new Schema<IDailyTask>({
@@ -19,9 +20,11 @@ const schema = new Schema<IDailyTask>({
   note: { type: String, default: "", maxlength: 500 },
   estimateMinutes: { type: Number, default: null, min: 1, max: 1440 },
   done: { type: Boolean, default: false },
+  expiresAt: { type: Date, required: true },
 }, { timestamps: true });
 
 schema.index({ userId: 1, date: 1, createdAt: 1 });
+schema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 // Only manual study tasks are stored. Application completion is calculated from applications.
 export const DailyTask = model<IDailyTask>("DailyTask", schema);

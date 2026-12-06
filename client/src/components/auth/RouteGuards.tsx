@@ -3,6 +3,7 @@ import { Navigate, Outlet } from "react-router-dom";
 import Spinner from "../ui/Spinner";
 
 import { useAuth } from "../../context/AuthContext";
+import { WorkTimeProvider } from "../../context/WorkTimeContext";
 
 function FullScreenLoader() {
   return (
@@ -18,7 +19,7 @@ export function RequireAuth() {
 
   if (status === "loading") return <FullScreenLoader />;
   if (status === "signedOut") return <Navigate to="/login" replace />;
-  return <Outlet />;
+  return <WorkTimeProvider><Outlet /></WorkTimeProvider>;
 }
 
 // the sign-in and sign-up pages: a user who is already signed in goes to Home instead

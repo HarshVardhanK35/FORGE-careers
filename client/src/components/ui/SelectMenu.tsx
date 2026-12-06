@@ -19,17 +19,18 @@ interface SelectMenuProps {
   iconOnly?: boolean;
   // iconOnly: a dot on the icon when a filter is chosen
   active?: boolean;
+  labelClassName?: string;
 }
 
 // A dropdown for choosing one option, in the same style as the account menu.
-export default function SelectMenu({ label, value, options, onChange, iconOnly = false, active = false }: SelectMenuProps) {
+export default function SelectMenu({ label, value, options, onChange, iconOnly = false, active = false, labelClassName = "" }: SelectMenuProps) {
   const labelId = useId();
   const current = options.find((option) => option.value === value);
 
   return (
     <div className="flex flex-col gap-1.5">
       {!iconOnly && (
-        <span id={labelId} className="text-sm font-medium">
+        <span id={labelId} className={`text-sm font-medium ${labelClassName}`}>
           {label}
         </span>
       )}

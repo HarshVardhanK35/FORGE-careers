@@ -8,11 +8,12 @@ interface SectionHeaderProps {
   onToggle: () => void;
   icon: LucideIcon;
   description: string;
+  mobileDescription?: string;
   progress?: { done: number; total: number };
 }
 
 // The heading of a section of the Skills page: a button with a chevron that opens and closes the section.
-export default function SectionHeader({ title, count, open, onToggle, icon: Icon, description, progress }: SectionHeaderProps) {
+export default function SectionHeader({ title, count, open, onToggle, icon: Icon, description, mobileDescription, progress }: SectionHeaderProps) {
   const percent = progress && progress.total > 0 ? Math.round((progress.done / progress.total) * 100) : 0;
   return (
     <h2>
@@ -26,7 +27,9 @@ export default function SectionHeader({ title, count, open, onToggle, icon: Icon
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent/10 text-accent"><Icon size={18} aria-hidden="true" /></span>
         <span className="flex min-w-0 flex-1 flex-col gap-1.5">
           <span className="text-xs font-semibold tracking-wide text-fg">{title}</span>
-          <span className="text-xs font-normal leading-relaxed text-muted">{description}</span>
+          <span className="text-xs font-normal leading-relaxed text-muted">
+            {mobileDescription ? <><span className="md:hidden">{mobileDescription}</span><span className="hidden md:inline">{description}</span></> : description}
+          </span>
           {progress && <span className="mt-1 flex flex-col gap-1.5">
             <span className="text-xs font-normal text-muted">{progress.total > 0 ? `${progress.done} of ${progress.total} topics completed` : "Topics coming soon"}</span>
             <span role="progressbar" aria-label={`${title} topic progress`} aria-valuemin={0} aria-valuemax={progress.total || 1} aria-valuenow={progress.done} className="h-1 overflow-hidden rounded-full bg-line">

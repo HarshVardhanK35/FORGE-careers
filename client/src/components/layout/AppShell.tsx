@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { BrainCircuit, Briefcase, FileText, LayoutDashboard, ListChecks, User } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
@@ -39,6 +39,7 @@ function tabClass({ isActive }: { isActive: boolean }) {
 
 function Shell() {
   const { title, setActionSlot } = usePageHeaderState();
+  const { pathname } = useLocation();
 
   return (
     // h-dvh follows the visible height of a phone (the address bar and the keyboard change it); overflow-hidden keeps
@@ -47,7 +48,7 @@ function Shell() {
       {/* desktop: the side bar */}
       <aside className="hidden w-56 flex-col border-r border-line bg-panel p-4 md:flex">
         <div className="px-3 pb-6 pt-2">
-          <Logo />
+          <Logo sidebar />
         </div>
 
         <nav className="flex flex-1 flex-col gap-1">
@@ -69,6 +70,7 @@ function Shell() {
         {/* the header, on a desktop and on a phone: the page title, then the chip,
             the page's main button and the account menu */}
         <header className="flex items-center gap-3 border-b border-line bg-panel px-4 py-3 md:px-8">
+          <img src="/favicon.png" alt="" width={28} height={28} className="h-7 w-7 shrink-0 rounded-md border border-line bg-white object-contain md:hidden" />
           <FitTitle text={title} className="min-w-0 flex-1 font-semibold" />
           <AppliedTodayChip />
           {/* an empty box: a page fills it with <HeaderAction> */}
@@ -78,7 +80,7 @@ function Shell() {
 
         {/* relative: the hidden (sr-only) texts inside a page are absolutely positioned; without a positioned parent
             they escape this scroll area and make the whole document scroll, which shifts the shell up */}
-        <main className="relative flex-1 overflow-y-auto p-4 md:p-8">
+        <main className={`relative min-h-0 flex-1 overflow-y-auto p-4 md:p-8 ${pathname === "/" ? "lg:p-4 [@media(min-width:1024px)_and_(max-height:700px)]:p-3" : ""}`}>
           <Outlet />
         </main>
 

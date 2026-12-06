@@ -3,6 +3,27 @@
 
 import { api } from "./api";
 import type { ApplicationSummary, JobSummary, ResumeSummary } from "./types";
+import type { TimeDay, WorkTimeConfig } from "./workTime";
+
+export const workTimeKey = ["work-time"] as const;
+export const workTimeDayQuery = (date: string) => ({
+  queryKey: [...workTimeKey, date],
+  queryFn: () => api.get<TimeDay>(`/time/day?date=${date}`),
+  // Presence signals drive updates. Refetch on focus as a recovery path, without a second polling timer.
+  staleTime: Infinity,
+  refetchOnWindowFocus: "always" as const,
+});
+export const workTimeConfigQuery = {
+  queryKey: ["work-time-config"],
+  queryFn: async () => {
+    const config = await api.get<WorkTimeConfig>("/time/config");
+    if (!Number.isFinite(config.heartbeatMs) || config.heartbeatMs < 1000 || !Number.isFinite(config.idleMs) || config.idleMs < 60_000 || !Number.isInteger(config.retentionDays) || config.retentionDays < 1 || !Number.isFinite(config.breakDisplayMinMs)) {
+      throw new Error("Invalid work-time configuration");
+    }
+    return config;
+  },
+  staleTime: 60_000,
+};
 
 export const jobsQuery = {
   queryKey: ["jobs"],

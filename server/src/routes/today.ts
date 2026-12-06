@@ -4,15 +4,16 @@ import { protect, AuthRequest } from "../middleware/protect";
 import { Application } from "../models/Application";
 import { DailyTask } from "../models/DailyTask";
 import { Settings } from "../models/Settings";
-import { createTaskSchema, daySchema, indiaDay, indiaDayRange, updateTaskSchema } from "../services/today/rules";
+import { createTaskSchema, taskDaySchema, indiaDay, indiaDayRange, updateTaskSchema } from "../services/today/rules";
+import { taskExpiry, taskWindow } from "../services/today/retention";
 
 const router = Router();
 router.use(protect);
 
 router.get("/", async (req: AuthRequest, res) => {
-  const parsed = daySchema.safeParse(req.query.date ?? indiaDay());
+  const parsed = taskDaySchema.safeParse(req.query.date ?? indiaDay());
   if (!parsed.success) {
-    res.status(400).json({ message: "Invalid date" });
+    res.status(400).json({ message: "Choose two days ago, yesterday, today or tomorrow." });
     return;
   }
   const date = parsed.data;
@@ -28,10 +29,10 @@ router.get("/", async (req: AuthRequest, res) => {
 router.post("/", async (req: AuthRequest, res) => {
   const parsed = createTaskSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ message: "Check the task title, date and estimate." });
+    res.status(400).json({ message: "Check the task details. New tasks can only be added for today or tomorrow." });
     return;
   }
-  const task = await DailyTask.create({ ...parsed.data, userId: req.userId, done: false });
+  const task = await DailyTask.create({ ...parsed.data, userId: req.userId, done: false, expiresAt: taskExpiry(parsed.data.date) });
   res.status(201).json({ _id: task._id });
 });
 
@@ -48,8 +49,8 @@ router.patch("/:id", async (req: AuthRequest, res) => {
     return;
   }
   const task = await DailyTask.findOneAndUpdate(
-    { _id: id, userId: req.userId, ...(parsed.data.date ? { done: false } : {}) },
-    { $set: parsed.data },
+    { _id: id, userId: req.userId, date: { $gte: taskWindow().earliest, $lte: taskWindow().latest }, ...(parsed.data.date ? { done: false } : {}) },
+    { $set: { ...parsed.data, ...(parsed.data.date ? { expiresAt: taskExpiry(parsed.data.date) } : {}) } },
     { returnDocument: "after", runValidators: true },
   );
   if (!task) {
@@ -65,7 +66,7 @@ router.delete("/:id", async (req: AuthRequest, res) => {
     res.status(400).json({ message: "Invalid task id" });
     return;
   }
-  const task = await DailyTask.findOneAndDelete({ _id: id, userId: req.userId });
+  const task = await DailyTask.findOneAndDelete({ _id: id, userId: req.userId, date: { $gte: taskWindow().earliest, $lte: taskWindow().latest } });
   if (!task) {
     res.status(404).json({ message: "Task not found" });
     return;

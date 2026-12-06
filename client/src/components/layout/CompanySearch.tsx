@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Search, X } from "lucide-react";
+import { Search } from "lucide-react";
+import SearchField from "../ui/SearchField";
 
 import SelectMenu from "../ui/SelectMenu";
 import type { SelectOption } from "../ui/SelectMenu";
@@ -27,29 +28,7 @@ export default function CompanySearch({ value, onChange, summary, filter }: Comp
     <div className="sticky -top-4 z-10 -mt-4 bg-canvas pb-4 pt-4 md:top-0 md:mt-0 md:pt-0">
       <div>
         {open ? (
-          <div className="relative">
-            <Search size={16} aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
-            <input
-              type="text"
-              autoFocus
-              aria-label="Search by company"
-              value={value}
-              maxLength={MAX_SEARCH}
-              placeholder="Search by company"
-              autoComplete="off"
-              onChange={(event) => onChange(event.target.value)}
-              className="h-9 w-full rounded-lg border border-accent bg-canvas pl-9 pr-10 text-sm text-fg placeholder:text-muted focus:outline-none"
-            />
-            <div className="absolute inset-y-0 right-0 flex items-center pr-2">
-              <ClearButton
-                label="Close the search"
-                onClick={() => {
-                  onChange("");
-                  setSearching(false);
-                }}
-              />
-            </div>
-          </div>
+          <SearchField value={value} onChange={onChange} label="Search by company" maxLength={MAX_SEARCH} autoFocus clearLabel="Close the search" onClear={() => setSearching(false)} />
         ) : (
           <div className="flex items-center justify-between gap-3">
             <span className="min-w-0 truncate text-sm text-muted">{summary}</span>
@@ -77,18 +56,5 @@ export default function CompanySearch({ value, onChange, summary, filter }: Comp
         )}
       </div>
     </div>
-  );
-}
-
-function ClearButton({ onClick, label = "Close the search" }: { onClick: () => void; label?: string }) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      onClick={onClick}
-      className="rounded-md p-1 text-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
-    >
-      <X size={16} aria-hidden="true" />
-    </button>
   );
 }

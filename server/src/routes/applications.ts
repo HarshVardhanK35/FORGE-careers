@@ -9,6 +9,7 @@ import { Resume } from "../models/Resume";
 import { goesBack } from "../services/applications/stageRules";
 
 import { protect, AuthRequest } from "../middleware/protect";
+import { todayKeyIst, indiaDayRange } from "../utils/dates";
 
 const router = Router();
 
@@ -48,16 +49,9 @@ const updateRoundSchema = z.object({
 });
 
 const TIMEZONE = "Asia/Kolkata";
-const IST_OFFSET_MS = 5.5 * 60 * 60 * 1000;
-
-function todayKeyIst(): string {
-  return new Date(Date.now() + IST_OFFSET_MS).toISOString().slice(0, 10);
-}
 
 function endOfTodayIst(): Date {
-  const d = new Date(Date.now() + IST_OFFSET_MS);
-  d.setUTCHours(23, 59, 59, 999);
-  return new Date(d.getTime() - IST_OFFSET_MS);
+  return new Date(indiaDayRange(todayKeyIst()).$lt.getTime() - 1);
 }
 
 router.post("/", async (req: AuthRequest, res) => {

@@ -156,6 +156,7 @@ export default function SkillsPage() {
               title={TIER_LABELS[tier]}
               icon={TIER_DETAILS[tier].icon}
               description={TIER_DETAILS[tier].description}
+              mobileDescription={TIER_DETAILS[tier].mobileDescription}
               progress={{ done: inTier.reduce((sum, skill) => sum + skill.topicsDone, 0), total: inTier.reduce((sum, skill) => sum + skill.topicsTotal, 0) }}
               count={`${inTier.length} ${inTier.length === 1 ? "skill" : "skills"}`}
               open={tierOpen}
@@ -202,6 +203,7 @@ export default function SkillsPage() {
           title={section.title}
           icon={section.icon}
           note={section.note}
+          mobileNote={section.mobileNote}
           projects={projects.filter((project) => project.group === section.group)}
           open={openSection === section.group}
           onToggle={() => toggleSection(section.group)}
