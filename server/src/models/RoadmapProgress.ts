@@ -76,6 +76,6 @@ export const RoadmapProgress = model<IRoadmapProgress>("RoadmapProgress", roadma
 /**
  * One document per user holds all his roadmap progress, because it is small and always read together.
  *
- * Only what he DID is stored (ticks, resources, results, skips). What is open, locked or waiting is worked out
+ * Only progress (ticks, resources, results, skips) is stored. What is open, locked or waiting is worked out
  *  by the rules in services/roadmap/rules.ts every time, so the rules can change without changing the data.
  */

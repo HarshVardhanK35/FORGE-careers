@@ -1,5 +1,5 @@
 import { useEffect, useId, useState } from "react";
-import type { MouseEvent } from "react";
+import type { MouseEvent, ReactNode } from "react";
 import { Info } from "lucide-react";
 
 const BUBBLE_WIDTH = 256;
@@ -16,9 +16,8 @@ interface Position {
   bottom: number;
 }
 
-// A small (i) button. Clicking it shows a short bubble with an arrow pointing at the icon,
-// like a tooltip. A click anywhere else, Escape, or scrolling closes it.
-export default function InfoTip({ label, text }: { label: string; text: string }) {
+// An info icon or a dotted-underlined label opens an explanation. Click outside, Escape or scroll to close it.
+export default function InfoTip({ label, text, children }: { label: string; text: string; children?: ReactNode }) {
   const id = useId();
   const [position, setPosition] = useState<Position | null>(null);
 
@@ -27,14 +26,27 @@ export default function InfoTip({ label, text }: { label: string; text: string }
     if (!position) return;
 
     const close = () => setPosition(null);
+    const closeOutside = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Node)) return;
+      if (document.getElementById(`${id}-trigger`)?.contains(target) || document.getElementById(id)?.contains(target)) return;
+      close();
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
     window.addEventListener("scroll", close, true);
     window.addEventListener("resize", close);
+    document.addEventListener("pointerdown", closeOutside, true);
+    document.addEventListener("keydown", closeOnEscape);
 
     return () => {
       window.removeEventListener("scroll", close, true);
       window.removeEventListener("resize", close);
+      document.removeEventListener("pointerdown", closeOutside, true);
+      document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [position]);
+  }, [id, position]);
 
   function toggle(event: MouseEvent<HTMLButtonElement>) {
     if (position) {
@@ -61,10 +73,12 @@ export default function InfoTip({ label, text }: { label: string; text: string }
   return (
     <>
       <button
+        id={`${id}-trigger`}
         type="button"
         aria-label={label}
         aria-expanded={position !== null}
         aria-controls={id}
+        aria-describedby={position ? id : undefined}
         onClick={toggle}
         onKeyDown={(event) => {
           // Escape closes the bubble only, not a box around it
@@ -73,22 +87,12 @@ export default function InfoTip({ label, text }: { label: string; text: string }
             setPosition(null);
           }
         }}
-        className="shrink-0 rounded text-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
+        className={`shrink-0 rounded text-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-accent ${children ? "text-left underline decoration-dotted underline-offset-4" : ""}`}
       >
-        <Info size={14} />
+        {children ?? <Info size={14} aria-hidden="true" />}
       </button>
 
       {position && (
-        <>
-          {/* an invisible layer: a click anywhere else closes the bubble */}
-          <button
-            type="button"
-            aria-hidden="true"
-            tabIndex={-1}
-            onClick={() => setPosition(null)}
-            className="fixed inset-0 z-[60] cursor-default"
-          />
-
           <div
             id={id}
             role="tooltip"
@@ -97,7 +101,7 @@ export default function InfoTip({ label, text }: { label: string; text: string }
               width: position.width,
               ...(position.above ? { bottom: position.bottom } : { top: position.top }),
             }}
-            className="fixed z-[61] rounded-lg bg-line px-3 py-2 text-xs leading-relaxed text-fg shadow-lg"
+            className="pointer-events-none fixed z-[61] rounded-lg bg-line px-3 py-2 text-xs leading-relaxed text-fg shadow-lg"
           >
             {text}
             {/* the arrow: a small square turned into a diamond, half hidden behind the bubble */}
@@ -107,7 +111,6 @@ export default function InfoTip({ label, text }: { label: string; text: string }
               className="absolute h-2.5 w-2.5 rotate-45 bg-line"
             />
           </div>
-        </>
       )}
     </>
   );

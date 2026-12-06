@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Check, CircleDashed, Folder } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 import type { RoadmapProject } from "../../lib/types";
 import SectionHeader from "./SectionHeader";
@@ -8,17 +9,17 @@ interface ProjectsSectionProps {
   id: string; // the address of the section on the Skills page (for example #castwise), so a page can send the reader back to it
   projects: RoadmapProject[];
   title: string; // the name of the section, for example CASTWISE
-  note?: string; // one line under the title
+  note: string; // a short description inside the section header
+  icon: LucideIcon;
   open: boolean; // the section is open
   onToggle: () => void;
 }
 
 // A group of project parts: how many study flows are done, and whether the part is ready.
-export default function ProjectsSection({ id, projects, title, note, open, onToggle }: ProjectsSectionProps) {
+export default function ProjectsSection({ id, projects, title, note, icon, open, onToggle }: ProjectsSectionProps) {
   return (
     <section id={id} className="flex scroll-mt-4 flex-col gap-2">
-      <SectionHeader title={title} count={`${projects.length} ${projects.length === 1 ? "part" : "parts"}`} open={open} onToggle={onToggle} />
-      {open && note && <p className="text-xs text-muted">{note}</p>}
+      <SectionHeader title={title} description={note} icon={icon} count={`${projects.length} ${projects.length === 1 ? "part" : "parts"}`} open={open} onToggle={onToggle} />
 
       {open && <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
         {projects.map((project) => {

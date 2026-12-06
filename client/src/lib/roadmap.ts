@@ -2,6 +2,8 @@
 // and the one-line status of a skill. The server decides what is open; this only reads its answer.
 
 import type { LevelState, RoadmapLevel, RoadmapProject, RoadmapSkill, SkillTier } from "./types";
+import { Binary, Briefcase, Code2, Compass, Layers, MessageSquare, MonitorPlay, Target, TrendingUp, Workflow } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 export const TIER_LABELS: Record<SkillTier, string> = {
   required: "REQUIRED",
@@ -11,15 +13,21 @@ export const TIER_LABELS: Record<SkillTier, string> = {
 
 export const TIERS: SkillTier[] = ["required", "moderate", "skippable"];
 
+export const TIER_DETAILS: Record<SkillTier, { icon: LucideIcon; description: string }> = {
+  required: { icon: Target, description: "Your interview foundations. Start here and build confidence through practice." },
+  moderate: { icon: Layers, description: "Strengthen your testing, debugging, security and delivery skills." },
+  skippable: { icon: Compass, description: "Explore these after your core preparation is comfortable." },
+};
+
 // the sections after the skills, in order (their parts come from the server; the content of each part comes later)
-export const PROJECT_SECTIONS: { group: RoadmapProject["group"]; title: string; note: string }[] = [
-  { group: "castwise", title: "CASTWISE", note: "Your project. You rebuild chosen parts from a blank file, and the rest is reviewed code." },
-  { group: "machine-coding", title: "MACHINE CODING", note: "Notes and practice tasks, with no tests. You code in your own editor." },
-  { group: "system-design", title: "SYSTEM DESIGN", note: "Notes and practice answers, with no tests." },
-  { group: "behavioural", title: "BEHAVIOURAL AND HR", note: "Scripts to say aloud for HR rounds, your story and salary, with typed practice and a speaking routine." },
-  { group: "tips", title: "JOB SEARCH TIPS", note: "Where to apply, safety checks, referrals, cold messages, honest shortcuts, and how to learn and take notes." },
-  { group: "career", title: "CAREER GROWTH", note: "A report on the next five years: how work changes, what raises pay, a plan, the proof file, and roles that can grow with roadmaps." },
-  { group: "dsa", title: "DSA", note: "Last and light: notes and a problem list you solve in your own editor." },
+export const PROJECT_SECTIONS: { group: RoadmapProject["group"]; title: string; note: string; icon: LucideIcon }[] = [
+  { group: "castwise", title: "CASTWISE", icon: MonitorPlay, note: "Understand your project, explain its decisions and rebuild the core parts." },
+  { group: "machine-coding", title: "MACHINE CODING", icon: Code2, note: "Build common components from a blank file under interview conditions." },
+  { group: "system-design", title: "SYSTEM DESIGN", icon: Workflow, note: "Practise requirements, architecture and the trade-offs behind a design." },
+  { group: "behavioural", title: "BEHAVIOURAL AND HR", icon: MessageSquare, note: "Prepare your story, practise speaking and handle salary conversations." },
+  { group: "tips", title: "JOB SEARCH TIPS", icon: Briefcase, note: "Find opportunities, ask for referrals and improve your applications." },
+  { group: "career", title: "CAREER GROWTH", icon: TrendingUp, note: "Explore future roles and plan the skills that support your next steps." },
+  { group: "dsa", title: "DSA", icon: Binary, note: "Practise core patterns and keep track of the problems you solve." },
 ];
 
 // "2 h 40 min" (at least 1 min), from the time left in milliseconds

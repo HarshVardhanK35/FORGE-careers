@@ -1,19 +1,21 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CloudOff, GraduationCap, LockOpen } from "lucide-react";
+import { CalendarClock, CloudOff, GraduationCap, LockOpen } from "lucide-react";
 
+import DailyPlanModal from "../components/skills/DailyPlanModal";
 import ProjectsSection from "../components/skills/ProjectsSection";
 import SkillPanel from "../components/skills/SkillPanel";
 import SectionHeader from "../components/skills/SectionHeader";
 import SkillRow from "../components/skills/SkillRow";
 import BackToTop from "../components/ui/BackToTop";
+import Button from "../components/ui/Button";
 import ConfirmModal from "../components/ui/ConfirmModal";
-import { usePageTitle } from "../context/PageHeaderContext";
+import { HeaderAction, usePageTitle } from "../context/PageHeaderContext";
 import { useToast } from "../context/ToastContext";
 import { useNow } from "../hooks/useNow";
 import { api, errorMessage } from "../lib/api";
-import { PROJECT_SECTIONS, TIER_LABELS, TIERS } from "../lib/roadmap";
+import { PROJECT_SECTIONS, TIER_DETAILS, TIER_LABELS, TIERS } from "../lib/roadmap";
 import type { Roadmap } from "../lib/types";
 import CenteredCard from "../components/ui/CenteredCard";
 
@@ -64,6 +66,7 @@ export default function SkillsPage() {
 
   // the skill that is open (null = all closed)
   const [openId, setOpenId] = useState<string | null>(null);
+  const [planOpen, setPlanOpen] = useState(false); // the Daily plan window
   const [unlockId, setUnlockId] = useState<string | null>(null);
 
   // every change answers with the new roadmap, which replaces the cached one
@@ -131,7 +134,16 @@ export default function SkillsPage() {
   const unlockPrevious = unlockSkillIndex > 0 ? skills[unlockSkillIndex - 1] : null;
 
   return (
-    <div className="mx-auto flex max-w-250 flex-col gap-7">
+    <div className="mx-auto flex max-w-250 flex-col gap-3">
+      <HeaderAction>
+        <Button size="sm" variant="secondary" aria-label="Daily plan" onClick={() => setPlanOpen(true)}>
+          <CalendarClock size={16} aria-hidden="true" />
+          <span className="hidden sm:inline">Daily plan</span>
+        </Button>
+      </HeaderAction>
+
+      {planOpen && <DailyPlanModal onClose={() => setPlanOpen(false)} />}
+
       {TIERS.map((tier) => {
         const inTier = skills.filter((skill) => skill.tier === tier);
         if (inTier.length === 0) return null;
@@ -142,12 +154,15 @@ export default function SkillsPage() {
           <section key={tier} id={tier} className="flex scroll-mt-4 flex-col gap-2">
             <SectionHeader
               title={TIER_LABELS[tier]}
+              icon={TIER_DETAILS[tier].icon}
+              description={TIER_DETAILS[tier].description}
+              progress={{ done: inTier.reduce((sum, skill) => sum + skill.topicsDone, 0), total: inTier.reduce((sum, skill) => sum + skill.topicsTotal, 0) }}
               count={`${inTier.length} ${inTier.length === 1 ? "skill" : "skills"}`}
               open={tierOpen}
               onToggle={() => toggleSection(tier)}
             />
 
-            {tierOpen && <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+            {tierOpen && <div className="mx-2 divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel md:mx-4">
               {inTier.map((skill) => {
                 const previous = skills[skill.order - 2];
                 return (
@@ -185,6 +200,7 @@ export default function SkillsPage() {
           key={section.group}
           id={section.group}
           title={section.title}
+          icon={section.icon}
           note={section.note}
           projects={projects.filter((project) => project.group === section.group)}
           open={openSection === section.group}

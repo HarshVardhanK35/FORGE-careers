@@ -1,4 +1,4 @@
-// The Node and Express topic notes (22 topics, in the order of data/roadmap.ts; Node 22 and Express 5): 15 deep notes (4 of them extra deep, 2 with a "How to decide" section) and 7 light notes; 32 syntax forms.
+// The Node and Express topic notes (29 topics, in roadmap order): 18 deep notes and 11 light notes; 48 syntax forms.
 // Written with Codex, then checked: every example was run with node (the Jest examples with Jest) three times and printed exactly the text of its note, every syntax form was parsed, every link was opened and every fact
 // was read against the Node and Express 5 documentation. Two links and three version statements were corrected by hand. A correction is made here, in the data, with no change to the code.
 
@@ -1216,6 +1216,651 @@ export const NODE_EXPRESS_NOTES: TopicNotes[] = [
           "kind": "article",
           "language": "English",
           "why": "Starts with what workers do and how messages connect them."
+        }
+      ]
+    },
+    {
+      "topicId": "ne-streams-deep",
+      "summary": "Streams move data a piece at a time. Backpressure keeps a fast source from overwhelming a slower destination.",
+      "syntax": [
+        {
+          "title": "Read chunks from an array",
+          "language": "javascript",
+          "code": "import { Readable } from 'node:stream';\nconst source = Readable.from(['a', 'b']);\nfor await (const chunk of source) {\n  console.log(chunk);\n}",
+          "parts": [
+            {
+              "part": "Readable.from",
+              "meaning": "Creates a readable stream from values you can loop over."
+            },
+            {
+              "part": "for await",
+              "meaning": "Waits for each available chunk before running the loop body."
+            }
+          ]
+        },
+        {
+          "title": "Await a complete pipeline",
+          "language": "javascript",
+          "code": "import { Readable, Writable } from 'node:stream';\nimport { pipeline } from 'node:stream/promises';\nconst sink = new Writable({ write(chunk, encoding, done) { done(); } });\nawait pipeline(Readable.from(['a']), sink);",
+          "parts": [
+            {
+              "part": "pipeline",
+              "meaning": "Connects streams, manages backpressure, and reports completion or failure."
+            },
+            {
+              "part": "done()",
+              "meaning": "Tells the writable that it finished handling this chunk."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Move a little at a time",
+          "points": [
+            "Think of carrying groceries in small bags instead of lifting the whole shopping cart. A stream lets work begin before everything arrives.",
+            "Streams move chunks, the pieces from the earlier streams topic, through your program. Processing each piece lets a large file avoid fitting entirely in memory.",
+            "Keeping every chunk in an array still keeps all that data in memory. The collecting examples use tiny fixed inputs so their results stay easy to inspect.",
+            "Connect this topic to the earlier files, path, streams and buffers notes for the basics. Here, focus on how connected streams coordinate their work safely."
+          ]
+        },
+        {
+          "heading": "Choose the stream shape",
+          "points": [
+            "A Readable supplies chunks for other code to consume. Readable.from() turns an array into such a source without needing a file or a connection.",
+            "A Writable receives chunks and does something with them. In the second example, it collects changed text and reports when each piece has been handled.",
+            "A Duplex combines readable and writable sides in one stream. Its outgoing data does not have to be a changed version of its incoming data.",
+            "A Transform is a Duplex whose output comes from changing its input. Our uppercase stage passes changed chunks onward, like repacking each grocery bag before delivery."
+          ]
+        },
+        {
+          "heading": "Read and change chunks",
+          "points": [
+            "Use for await...of to read a Readable with ordinary loop logic. Each loop body can await its work before requesting another piece from the source.",
+            "Readable.from() uses object mode by default, meaning its values count as separate objects for buffering. The first example therefore receives the separate array entries.",
+            "Inside a Transform, the transform function receives a chunk, its encoding, and a completion callback. Call that callback once after handling each input chunk.",
+            "The second example passes null and changed text to that callback. Null means no error; the text becomes output, while callback(error) reports a failure instead."
+          ]
+        },
+        {
+          "heading": "Let the destination set the pace",
+          "points": [
+            "Backpressure is a request for the producer to slow down. Imagine the grocery receiver asking you to pause because their counter has no room left.",
+            "A Writable keeps pending data in its internal buffer. The highWaterMark setting is a buffering threshold, rather than a hard cap on memory usage.",
+            "When write() returns false, that chunk was already accepted but the threshold was reached. Stop sending more chunks and wait for the 'drain' event.",
+            "The 'drain' event says writing can resume after the buffered work clears. Retrying the accepted chunk would duplicate it; continuing immediately can grow memory use."
+          ]
+        },
+        {
+          "heading": "Connect stages safely",
+          "points": [
+            "The pipe() method connects a readable source to a writable destination and handles normal backpressure. It does not manage errors across the entire chain automatically.",
+            "A pipeline is a connected sequence of stream stages with shared completion handling. stream.pipeline() forwards failures and destroys unfinished participating streams when an error occurs.",
+            "The promise form comes from node:stream/promises, so await pipeline(...) waits for completion. Wrap that await in try/catch when you need to report a failed transfer.",
+            "Unlike separate pipe() calls, pipeline coordinates teardown across the chain. Prefer fresh streams for another attempt, because failed streams are unsuitable for simply restarting the same work."
+          ]
+        },
+        {
+          "heading": "Avoid the common writing bug",
+          "points": [
+            "The last example first ignores false from write() for a tiny fixed input. It prints the queued amount so you can see the problem without exhausting memory.",
+            "The corrected loop waits immediately after an accepted write returns false. It uses once() from node:events, a helper that waits for one named event.",
+            "That helper also rejects if the stream emits an error while waiting for drain. General manual writing still needs error handling for the rest of its lifetime.",
+            "Both loops deliver identical text, but the corrected loop respects the receiver's pace. Use pipeline for ordinary transfers; manual writing needs deliberate completion and failure handling."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Readable",
+          "meaning": "A Readable is a stream that supplies chunks."
+        },
+        {
+          "term": "Writable",
+          "meaning": "A Writable is a stream that accepts chunks."
+        },
+        {
+          "term": "Duplex",
+          "meaning": "A Duplex has both readable and writable sides."
+        },
+        {
+          "term": "Transform",
+          "meaning": "A Transform is a Duplex that produces output from its input."
+        },
+        {
+          "term": "backpressure",
+          "meaning": "Backpressure asks a producer to slow down until its destination can accept more work."
+        },
+        {
+          "term": "pipeline",
+          "meaning": "A pipeline connects stream stages and handles their overall completion and failure."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Read two pieces",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { Readable } from 'node:stream';\nconst source = Readable.from(['bag A', 'bag B']);\nfor await (const chunk of source) {\n  console.log(chunk);\n}",
+          "walkthrough": [
+            "Step 1: Import the built-in Readable so no package is needed.",
+            "Step 2: Make a source from two fixed strings so the input is predictable.",
+            "Step 3: Wait for each chunk using an asynchronous loop.",
+            "Step 4: Print the current chunk so each delivered piece is visible.",
+            "Step 5: The output is \"bag A\", then \"bag B\"."
+          ],
+          "output": "bag A\nbag B"
+        },
+        {
+          "title": "Change and collect text",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { Readable, Transform, Writable } from 'node:stream';\nimport { pipeline } from 'node:stream/promises';\nconst collected = [];\n// Supports fixed ASCII chunks; does not model split multibyte text.\nconst uppercase = new Transform({\n  transform(chunk, encoding, done) {\n    done(null, chunk.toString().toUpperCase());\n  }\n});\nconst sink = new Writable({\n  write(chunk, encoding, done) {\n    collected.push(chunk.toString());\n    done();\n  }\n});\nawait pipeline(Readable.from(['bag ', 'ready']), uppercase, sink);\nconsole.log(collected.join(''));",
+          "walkthrough": [
+            "Step 1: Import the source, changing stage, and destination constructors.",
+            "Step 2: Import the promise form so the complete transfer can be awaited.",
+            "Step 3: Store the tiny output pieces for a final visible result.",
+            "Step 4: State that this text helper only handles fixed ASCII pieces.",
+            "Step 5: Create the stage that changes incoming chunks.",
+            "Step 6: Receive each chunk and its completion callback.",
+            "Step 7: Return uppercase text with no error and mark the chunk complete.",
+            "Step 8: Create the destination for the changed text.",
+            "Step 9: Receive each output chunk with its completion callback.",
+            "Step 10: Convert the piece to text and keep it for inspection.",
+            "Step 11: Mark this write complete so the stream can continue.",
+            "Step 12: Await the entire source, transform, and destination chain.",
+            "Step 13: Join the collected pieces and print only after completion.",
+            "Step 14: The output is \"BAG READY\"."
+          ],
+          "output": "BAG READY"
+        },
+        {
+          "title": "Bug: ignoring the pause request",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { Writable } from 'node:stream';\nimport { once } from 'node:events';\nimport { finished } from 'node:stream/promises';\n// Supports tiny successful writes; does not model failures or cancellation.\nfunction makeSink() {\n  return new Writable({ highWaterMark: 1, write(chunk, encoding, done) { setImmediate(done); } });\n}\nconst broken = makeSink();\nbroken.write('a');\nbroken.write('b');\nconsole.log('bug queued:', broken.writableLength);\nbroken.end();\nawait finished(broken);\nconst fixed = makeSink();\nfor (const chunk of ['a', 'b']) {\n  if (!fixed.write(chunk)) {\n    await once(fixed, 'drain');\n  }\n}\nconsole.log('fixed queued:', fixed.writableLength);\nfixed.end();\nawait finished(fixed);",
+          "walkthrough": [
+            "Step 1: Import Writable to build a small in-memory receiver.",
+            "Step 2: Import once to wait for the drain event.",
+            "Step 3: Import finished to wait for each receiver to complete.",
+            "Step 4: Explain that this tiny helper deliberately excludes failure and cancellation handling.",
+            "Step 5: Define a function that creates a fresh destination.",
+            "Step 6: Set a tiny threshold and finish writes on a later event-loop turn to expose buffering.",
+            "Step 7: Create the destination for the broken case.",
+            "Step 8: Write the first byte but ignore its false return value.",
+            "Step 9: Write another byte despite the earlier pause request, which queues extra data.",
+            "Step 10: Print the queued bytes before either delayed write completes.",
+            "Step 11: Tell the broken destination that no more input will arrive.",
+            "Step 12: Wait for its queued writes to finish before starting the corrected case.",
+            "Step 13: Create a fresh destination for the corrected case.",
+            "Step 14: Loop over the same two fixed chunks.",
+            "Step 15: Write once and check whether the accepted chunk reached the threshold.",
+            "Step 16: Wait until drain permits the next write, avoiding an extra queued chunk.",
+            "Step 17: Print the queued bytes after both waits have cleared their writes.",
+            "Step 18: End the corrected destination after its input is complete.",
+            "Step 19: Wait for its completion so no stream work remains.",
+            "Step 20: The output is \"bug queued: 2\", then \"fixed queued: 0\"."
+          ],
+          "output": "bug queued: 2\nfixed queued: 0"
+        }
+      ],
+      "keyPoints": [
+        "Choose Readable, Writable, Duplex, or Transform by how data moves.",
+        "Chunks avoid whole-input storage only when you do not retain every piece.",
+        "A false write() return means pause, not retry that chunk.",
+        "Wait for drain before sending more data after false.",
+        "Prefer the promise pipeline for coordinated backpressure, errors, and cleanup."
+      ],
+      "commonMistakes": [
+        "Ignoring false from write() lets queued data grow.",
+        "Resending a chunk after false duplicates data already accepted.",
+        "Treating highWaterMark as a hard memory limit gives false confidence.",
+        "Assuming pipe() cleans up every stream after an error leaves failures unmanaged."
+      ],
+      "links": [
+        {
+          "title": "Backpressuring in Streams | Node.js Learn",
+          "url": "https://nodejs.org/learn/modules/backpressuring-in-streams",
+          "kind": "article",
+          "language": "English",
+          "why": "Explains why fast producers must wait for slower consumers."
+        }
+      ]
+    },
+    {
+      "topicId": "ne-process-signals",
+      "summary": "A process can stop because work finished, a shutdown request arrived, or an unexpected error escaped. Plan how to report failure and stop safely.",
+      "syntax": [
+        {
+          "title": "General signal listener form",
+          "language": "javascript",
+          "code": "import process from 'node:process';\nfunction onSignal() {\n  console.log('shutdown requested');\n}\nprocess.on('SIGTERM', onSignal);",
+          "parts": [
+            {
+              "part": "process.on",
+              "meaning": "Registers a function to run when a named process event occurs."
+            },
+            {
+              "part": "'SIGTERM'",
+              "meaning": "Names a request to terminate the process."
+            },
+            {
+              "part": "onSignal",
+              "meaning": "Handles the request; real shutdown code must also finish and release resources."
+            }
+          ]
+        },
+        {
+          "title": "General exit status form inside a function",
+          "language": "javascript",
+          "code": "import process from 'node:process';\nfunction markFailure() {\n  process.exitCode = 1;\n}",
+          "parts": [
+            {
+              "part": "process.exitCode",
+              "meaning": "Sets the status used when the process later exits naturally."
+            },
+            {
+              "part": "1",
+              "meaning": "Reports failure to whoever started the program."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Know what is stopping",
+          "points": [
+            "A process is a running program, and process is the built-in object describing this Node run. Think of it as a workshop's control desk.",
+            "An exit code is the status left when a program stops. Code 0 means success; a non-zero code means failure for whoever started it.",
+            "Setting process.exitCode chooses that final status without stopping immediately. Node can finish pending work and leave naturally once nothing keeps it running.",
+            "Calling process.exit() stops immediately, so pending output writes can be lost. The first example chooses statuses in a plain function without changing the real process."
+          ]
+        },
+        {
+          "heading": "Understand escaped failures",
+          "points": [
+            "An unhandled rejection is a rejected promise without a rejection handler within an event-loop turn. Node reports it through the 'unhandledRejection' event.",
+            "Since Node 15, the default rejection mode is throw. Without an 'unhandledRejection' listener, that rejection becomes an uncaught exception instead of merely producing a warning.",
+            "An uncaught exception is an error that escapes normal error handling. Without an overriding handler, Node prints the error and exits with code 1.",
+            "Flags and installed listeners can change this behavior, so never promise that every rejected promise exits. Handle expected failures near the work that can fail."
+          ]
+        },
+        {
+          "heading": "Respond to shutdown requests",
+          "points": [
+            "A signal is an operating-system notification sent to a process. SIGTERM requests termination, while Ctrl+C normally sends SIGINT to request an interruption.",
+            "Installing a signal listener replaces Node's default exit behavior for SIGINT and SIGTERM where supported. The handler must arrange completion rather than simply log.",
+            "Stop accepting new work, finish allowed work, close resources, and let the process leave. Like the workshop desk, stop taking orders before closing.",
+            "The second example models those decisions with fixed input and plain functions. See the later common topic on graceful Express server shutdown for server-specific details."
+          ]
+        },
+        {
+          "heading": "Recover outside the broken process",
+          "points": [
+            "The 'uncaughtException' event allows last-resort logging and synchronous cleanup before stopping. Continuing normal work is unsafe because the program's state may already be damaged.",
+            "Asynchronous cleanup might never finish after an uncaught exception. Keep fatal cleanup small, then end the process; do not treat this as normal recovery.",
+            "A process manager is an outside supervisor that starts and watches a program. It or the hosting platform can restart a crashed process.",
+            "Restarting gives new work a fresh process, but does not repair the original bug. Record enough failure context to find and fix its cause."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "process",
+          "meaning": "A process is one running program with its own execution state."
+        },
+        {
+          "term": "exit code",
+          "meaning": "An exit code tells the program's starter whether it succeeded or failed."
+        },
+        {
+          "term": "unhandled rejection",
+          "meaning": "An unhandled rejection is a rejected promise lacking a rejection handler within an event-loop turn."
+        },
+        {
+          "term": "uncaught exception",
+          "meaning": "An uncaught exception is an error that escaped normal error handling."
+        },
+        {
+          "term": "signal",
+          "meaning": "A signal is an operating-system notification delivered to a process."
+        },
+        {
+          "term": "process manager",
+          "meaning": "A process manager supervises a program and can restart it after a crash."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Choose an exit status safely",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Models status selection only; does not read or change process state.\nfunction chooseExitCode(failed) {\n  return failed ? 1 : 0;\n}\nconsole.log('success:', chooseExitCode(false));\nconsole.log('failure:', chooseExitCode(true));",
+          "walkthrough": [
+            "Step 1: Explain that this helper only models a status decision.",
+            "Step 2: Accept a fixed success-or-failure decision as input.",
+            "Step 3: Return failure status 1 for a failure and success status 0 otherwise.",
+            "Step 4: Print the status chosen for successful work.",
+            "Step 5: Print the status chosen for failed work without exiting the process.",
+            "Step 6: The output is \"success: 0\", then \"failure: 1\"."
+          ],
+          "output": "success: 0\nfailure: 1"
+        },
+        {
+          "title": "Plan shutdown and fatal handling",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Models decisions only; does not register listeners, close resources, or exit.\nfunction handleStop(event, state) {\n  if (event === 'SIGTERM' || event === 'SIGINT') {\n    return { accepting: false, action: 'finish work, close resources', exitCode: 0 };\n  }\n  if (event === 'uncaughtException' || event === 'unhandledRejection') {\n    return { accepting: false, action: 'log failure, stop', exitCode: 1 };\n  }\n  return state;\n}\nconst initial = { accepting: true, action: 'continue', exitCode: 0 };\nfor (const event of ['SIGTERM', 'SIGINT', 'unhandledRejection', 'uncaughtException']) {\n  const plan = handleStop(event, initial);\n  console.log(event + ': ' + JSON.stringify(plan));\n}",
+          "walkthrough": [
+            "Step 1: State that the helper models decisions without changing the real process.",
+            "Step 2: Accept an event name and previous state as plain input values.",
+            "Step 3: Recognize either supported shutdown request in this small model.",
+            "Step 4: Choose to stop accepting work, finish cleanup, and report a planned successful shutdown.",
+            "Step 5: Recognize the two fatal-event names for this chosen application policy.",
+            "Step 6: Choose failure logging and stopping, rather than continuing with uncertain state.",
+            "Step 7: Keep the existing state for an event this helper does not recognize.",
+            "Step 8: Prepare fixed starting values so every event receives the same initial state.",
+            "Step 9: Visit each fixed event in a predictable order without emitting real signals.",
+            "Step 10: Compute the plan using only the fixed event and starting values.",
+            "Step 11: Print the event and its plan so each chosen action is visible.",
+            "Step 12: The output is \"SIGTERM: {\"accepting\":false,\"action\":\"finish work, close resources\",\"exitCode\":0}\", then \"SIGINT: {\"accepting\":false,\"action\":\"finish work, close resources\",\"exitCode\":0}\", then \"unhandledRejection: {\"accepting\":false,\"action\":\"log failure, stop\",\"exitCode\":1}\", then \"uncaughtException: {\"accepting\":false,\"action\":\"log failure, stop\",\"exitCode\":1}\"."
+          ],
+          "output": "SIGTERM: {\"accepting\":false,\"action\":\"finish work, close resources\",\"exitCode\":0}\nSIGINT: {\"accepting\":false,\"action\":\"finish work, close resources\",\"exitCode\":0}\nunhandledRejection: {\"accepting\":false,\"action\":\"log failure, stop\",\"exitCode\":1}\nuncaughtException: {\"accepting\":false,\"action\":\"log failure, stop\",\"exitCode\":1}"
+        }
+      ],
+      "keyPoints": [
+        "Use process.exitCode to choose status without forcing an immediate stop.",
+        "Code 0 means success; non-zero means failure.",
+        "Default unhandled rejections become fatal when no overriding listener or setting changes that behavior.",
+        "Signal listeners must arrange shutdown after replacing default behavior.",
+        "Use uncaughtException for last-resort cleanup and stopping, never normal recovery.",
+        "An outside process manager or hosting platform can restart a crashed process."
+      ],
+      "commonMistakes": [
+        "Calling process.exit() immediately can cut off pending output.",
+        "Logging an uncaught exception and continuing risks using damaged state.",
+        "Installing a signal listener that only logs can leave the process running.",
+        "Assuming every unhandled rejection exits ignores listener and flag settings."
+      ],
+      "links": [
+        {
+          "title": "Process | Node.js documentation",
+          "url": "https://nodejs.org/docs/latest-v22.x/api/process.html",
+          "kind": "article",
+          "language": "English",
+          "why": "Use the event and exit sections to connect shutdown names with their documented behavior."
+        }
+      ]
+    },
+    {
+      "topicId": "ne-background-jobs",
+      "summary": "Background jobs move slow work out of a request. A saved waiting list helps workers finish work after failures.",
+      "syntax": [
+        {
+          "title": "A cron schedule string with five fields",
+          "language": "javascript",
+          "code": "const daily = \"0 9 * * *\";\nconst fields = [\"minute\", \"hour\", \"day of month\", \"month\", \"day of week\"];",
+          "parts": [
+            {
+              "part": "\"0 9 * * *\"",
+              "meaning": "Run daily at nine in the morning, in the scheduler’s configured time zone."
+            },
+            {
+              "part": "0",
+              "meaning": "The first field selects the minute."
+            },
+            {
+              "part": "9",
+              "meaning": "The second field selects the hour."
+            },
+            {
+              "part": "*",
+              "meaning": "A star allows every value for that field."
+            },
+            {
+              "part": "fields",
+              "meaning": "This list names the schedule fields in order."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Work that can wait",
+          "points": [
+            "A background job is work handled separately from a request, like leaving a ticket at a repair counter.",
+            "Sending email, resizing pictures, or making reports inside requests makes callers wait. A crash loses unfinished work kept only in memory.",
+            "A queue is a waiting list: a producer adds jobs, and a worker takes them. Save important jobs before acknowledging the request.",
+            "Retry means try again after failure; use a delay. A dead-letter list holds jobs that still fail after the retry limit."
+          ]
+        },
+        {
+          "heading": "Repeats and schedules",
+          "points": [
+            "At-least-once delivery allows duplicate attempts. Make jobs idempotent, meaning repeats leave the same result, by saving completion against a stable job identifier.",
+            "Cron describes scheduled times using five fields: minute, hour, day of month, month, day of week. A web-server timer runs per server copy.",
+            "Examples of tools include BullMQ with Redis for queues, node-cron for schedules, and the host platform’s scheduler for centrally started work.",
+            "The example’s array holds repair tickets; its worker retries email and parks a report. Memory cannot survive crashes; delays are omitted here."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "queue",
+          "meaning": "A queue holds jobs until a worker takes them."
+        },
+        {
+          "term": "idempotent",
+          "meaning": "An idempotent job leaves the same result when repeated."
+        },
+        {
+          "term": "at-least-once delivery",
+          "meaning": "At-least-once delivery allows a job to reach a worker more than once."
+        },
+        {
+          "term": "cron",
+          "meaning": "Cron expresses scheduled times with ordered time fields."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Retry email and park a failing report",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Supports fixed attempts in memory; omits persistence, delays, and duplicate protection.\nconst queue = [{ id: \"email\", retries: 0 }, { id: \"report\", retries: 0 }];\nconst dead = [];\nconst worker = job => {\n  if (job.id === \"report\" || job.retries === 0) throw new Error(\"failed\");\n  return `done ${job.id}`;\n};\nwhile (queue.length) {\n  const job = queue.shift();\n  try { console.log(worker(job)); }\n  catch {\n    if (job.retries++ < 1) { queue.push(job); console.log(`retry ${job.id}`); }\n    else { dead.push(job); console.log(`dead ${job.id}`); }\n  }\n}",
+          "walkthrough": [
+            "Step 1: The comment limits this model to fixed attempts without saved storage or waiting.",
+            "Step 2: Add two fixed jobs, each with no retries yet, to act as the producer.",
+            "Step 3: Prepare a separate list for jobs that exhaust their retries.",
+            "Step 4: Define the worker that processes a single job.",
+            "Step 5: Make every report fail and make email fail before its first retry.",
+            "Step 6: Return a completion message when email succeeds.",
+            "Step 7: Keep taking jobs until the queue is empty.",
+            "Step 8: Remove the oldest waiting job so later jobs can take their turn.",
+            "Step 9: Call the worker and print its result only when it succeeds.",
+            "Step 10: Handle a worker failure so the remaining queue can continue.",
+            "Step 11: Increase the retry count and put the first failure at the back, then print its retry.",
+            "Step 12: Park the next failure in the dead-letter list and print its status.",
+            "Step 13: Output: retry email, retry report, done email, and dead report appear on separate lines in that order."
+          ],
+          "output": "retry email\nretry report\ndone email\ndead report\n"
+        }
+      ],
+      "keyPoints": [
+        "Save important jobs before replying that work was accepted.",
+        "A worker handles queued work separately from the request.",
+        "Configure delayed retries and a limit for repeated failures.",
+        "At-least-once delivery requires safe repeated work.",
+        "Choose a scheduler owner when several server copies run."
+      ],
+      "commonMistakes": [
+        "Keeping important jobs only in an array loses them on a crash.",
+        "Retrying email without duplicate protection can send it twice.",
+        "Starting the same timer in every server copy repeats scheduled work."
+      ],
+      "links": [
+        {
+          "title": "Retrying failing jobs",
+          "url": "https://docs.bullmq.io/guide/retrying-failing-jobs",
+          "kind": "article",
+          "language": "English",
+          "why": "Shows retry limits and delays with small settings examples."
+        }
+      ]
+    },
+    {
+      "topicId": "ne-sse-downloads",
+      "summary": "Server-Sent Events send live text updates through one open response. Streaming downloads send data in pieces instead of loading the whole file first.",
+      "syntax": [
+        {
+          "title": "SSE response headers and a complete message",
+          "language": "javascript",
+          "code": "const headers = { \"Content-Type\": \"text/event-stream\", \"Cache-Control\": \"no-cache\" };\nconst message = \"event: progress\\nid: job-7\\ndata: ready\\n\\n\";",
+          "parts": [
+            {
+              "part": "\"text/event-stream\"",
+              "meaning": "This response type tells the browser to read an event stream."
+            },
+            {
+              "part": "\"no-cache\"",
+              "meaning": "This asks caches to revalidate before reusing the response."
+            },
+            {
+              "part": "event: progress",
+              "meaning": "This optional line gives the event a name."
+            },
+            {
+              "part": "id: job-7",
+              "meaning": "This optional line sets the identifier used when reconnecting."
+            },
+            {
+              "part": "data: ready",
+              "meaning": "This line carries the event’s text."
+            },
+            {
+              "part": "\\n\\n",
+              "meaning": "The blank line completes the message."
+            }
+          ]
+        },
+        {
+          "title": "Express response calls inside a handler",
+          "language": "javascript",
+          "code": "function sendUpdate(res) {\n  res.set({ \"Content-Type\": \"text/event-stream\", \"Cache-Control\": \"no-cache\" });\n  res.write(\"data: ready\\n\\n\");\n  res.end();\n}\nfunction sendDownload(res, readable) {\n  res.attachment(\"report.txt\");\n  readable.pipe(res);\n}",
+          "parts": [
+            {
+              "part": "res.write",
+              "meaning": "Send another piece without ending the response."
+            },
+            {
+              "part": "res.end",
+              "meaning": "Finish the response; live SSE handlers usually keep it open until closing is needed."
+            },
+            {
+              "part": "res.attachment(\"report.txt\")",
+              "meaning": "Set download headers and a suggested filename without sending a file."
+            },
+            {
+              "part": "readable.pipe(res)",
+              "meaning": "Transfer stream pieces into the response; production code also handles errors and disconnections."
+            }
+          ]
+        },
+        {
+          "title": "A file-download handler form",
+          "language": "javascript",
+          "code": "function downloadReport(res, absolutePath) {\n  res.download(absolutePath, \"report.txt\");\n}",
+          "parts": [
+            {
+              "part": "absolutePath",
+              "meaning": "Supply an authorized absolute file path rather than an unchecked user path."
+            },
+            {
+              "part": "res.download",
+              "meaning": "Send the chosen file with attachment headers."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "An open update channel",
+          "points": [
+            "Server-Sent Events, or SSE, resemble a noticeboard that keeps receiving new slips. One long GET response sends updates from server to browser.",
+            "Set Content-Type to text/event-stream and Cache-Control to no-cache. Send data: lines, ending each message with a blank line.",
+            "Optional event: lines name events; id: lines identify them. EventSource, the browser’s SSE reader, reconnects automatically and sends Last-Event-ID after receiving an identifier.",
+            "The server must use that identifier to resume missed updates. WebSockets allow two-way messages; see the separate WebSockets topic in the parked skills."
+          ]
+        },
+        {
+          "heading": "Send pieces and finish",
+          "points": [
+            "res.write sends another piece; res.end finishes the response. Like noticeboard slips, the helper’s message needs its final blank line before delivery.",
+            "res.download sends a file as a download. res.attachment only sets headers, including Content-Disposition, which suggests a filename and asks for download handling.",
+            "Pipe a Readable, a source of pieces, into res to send a download. Handle stream failures and stop work when clients disconnect.",
+            "The example sends memory pieces into a Writable, a receiver of pieces, then prints the collected download. It opens no connection."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "SSE",
+          "meaning": "SSE sends text events from a server through a long response."
+        },
+        {
+          "term": "EventSource",
+          "meaning": "EventSource is the browser interface that receives SSE and normally reconnects after interruptions."
+        },
+        {
+          "term": "Content-Disposition",
+          "meaning": "Content-Disposition describes how a response should be presented, including a suggested download filename."
+        },
+        {
+          "term": "Writable",
+          "meaning": "A Writable accepts pieces of data from a source."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Format an event and collect download pieces",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { Readable, Writable } from \"node:stream\";\nimport { pipeline } from \"node:stream/promises\";\n// Supports JSON data messages; omits event names, IDs, and browser reconnection.\nconst event = value => `data: ${JSON.stringify(value)}\\n\\n`;\nconsole.log(event({ status: \"ready\" }));\nconst chunks = [];\nconst sink = new Writable({\n  write(chunk, encoding, done) { chunks.push(chunk.toString()); done(); }\n});\nawait pipeline(Readable.from([\"small \", \"report\"]), sink);\nconsole.log(`download: ${chunks.join(\"\")}`);",
+          "walkthrough": [
+            "Step 1: Import the source and receiver classes for an in-memory transfer.",
+            "Step 2: Import pipeline so completion and stream errors can be awaited.",
+            "Step 3: The comment explains which SSE features the formatter supports.",
+            "Step 4: Convert fixed JSON data into a data line followed by the required blank line.",
+            "Step 5: Print the event text; console.log adds another newline after its blank line.",
+            "Step 6: Prepare a list to collect the small download’s pieces.",
+            "Step 7: Create a receiver that will accept each piece.",
+            "Step 8: Save each piece as text and acknowledge it so the transfer continues.",
+            "Step 9: Send the fixed pieces and wait until the receiver has finished.",
+            "Step 10: Join the collected pieces and print the download text.",
+            "Step 11: Output: the data line is followed by two empty printed lines, then download: small report."
+          ],
+          "output": "data: {\"status\":\"ready\"}\n\n\ndownload: small report\n"
+        }
+      ],
+      "keyPoints": [
+        "SSE sends server-to-browser updates through a long GET response.",
+        "End every event with a blank line.",
+        "EventSource reconnects, but the server must implement replay.",
+        "res.attachment sets headers; res.download sends a file.",
+        "Handle stream errors and disconnected clients."
+      ],
+      "commonMistakes": [
+        "Missing the blank line prevents a complete SSE event from being dispatched.",
+        "Calling res.end after each update closes the live response.",
+        "Collecting a large download entirely in memory removes the memory benefit of streaming."
+      ],
+      "links": [
+        {
+          "title": "Server-sent events: Introduction",
+          "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html#server-sent-events",
+          "kind": "article",
+          "language": "English",
+          "why": "The introduction shows small browser and message-format examples before the detailed rules."
         }
       ]
     },
@@ -3535,6 +4180,564 @@ export const NODE_EXPRESS_NOTES: TopicNotes[] = [
           "kind": "article",
           "language": "English",
           "why": "Shows single files, text fields, storage choices, and limits."
+        }
+      ]
+    },
+    {
+      "topicId": "ne-typescript",
+      "summary": "TypeScript adds descriptions of allowed values to JavaScript. These descriptions help catch coding mistakes, but incoming request data still needs validation.",
+      "syntax": [
+        {
+          "title": "Commands as strings: native running and a production build",
+          "language": "javascript",
+          "code": "const earlyNode22 = \"node --experimental-strip-types server.ts\";\nconst node22From18 = \"node server.ts\";\nconst productionBuild = \"tsc --outDir dist\";\nconst productionStart = \"node dist/server.js\";",
+          "parts": [
+            {
+              "part": "--experimental-strip-types",
+              "meaning": "Enable native stripping in Node 22.6.0 through 22.17.x."
+            },
+            {
+              "part": "node22From18",
+              "meaning": "Within Node 22, stripping is enabled by default starting at 22.18.0."
+            },
+            {
+              "part": "tsc",
+              "meaning": "The TypeScript compiler checks types and builds JavaScript according to the project configuration."
+            },
+            {
+              "part": "--outDir dist",
+              "meaning": "Write compiled output beneath dist; the resulting file layout depends on the project."
+            },
+            {
+              "part": "\"node dist/server.js\"",
+              "meaning": "Start this build’s JavaScript entry file after configuring its output path and module format."
+            }
+          ]
+        },
+        {
+          "title": "TypeScript handler forms stored as a string",
+          "language": "javascript",
+          "code": "const handlerTypes = [\n  \"import type { Request, Response, NextFunction, RequestHandler } from 'express';\",\n  \"type Params = { id: string }; type Reply = { ok: boolean };\",\n  \"type Body = { name: string }; type Query = { preview?: string };\",\n  \"const handler = (req: Request<Params, Reply, Body, Query>, res: Response<Reply>, next: NextFunction) => { res.json({ ok: true }); };\",\n  \"const sameHandler: RequestHandler<Params, Reply, Body, Query> = handler;\"\n].join(\"\\n\");",
+          "parts": [
+            {
+              "part": "import type",
+              "meaning": "Import descriptions that should disappear when types are removed."
+            },
+            {
+              "part": "Request<Params, Reply, Body, Query>",
+              "meaning": "The first four type slots describe route parameters, response body, request body, and query values."
+            },
+            {
+              "part": "Response<Reply>",
+              "meaning": "Describe the body sent by the response."
+            },
+            {
+              "part": "NextFunction",
+              "meaning": "Describe the middleware continuation function."
+            },
+            {
+              "part": "RequestHandler<Params, Reply, Body, Query>",
+              "meaning": "Describe the complete handler with the same four type slots."
+            }
+          ]
+        },
+        {
+          "title": "Validation and a separate declaration file, stored as strings",
+          "language": "javascript",
+          "code": "const validation = \"import { z } from 'zod'; const BodySchema = z.object({ name: z.string() }); type Body = z.infer<typeof BodySchema>;\";\nconst validatedRead = \"const body = BodySchema.parse(req.body);\";\nconst declarationFile = \"export {}; declare global { namespace Express { interface Request { user?: { id: string } } } }\";",
+          "parts": [
+            {
+              "part": "BodySchema.parse(req.body)",
+              "meaning": "Check incoming values while the program runs; use the returned validated body."
+            },
+            {
+              "part": "z.infer<typeof BodySchema>",
+              "meaning": "Derive a TypeScript type from the validation rules."
+            },
+            {
+              "part": "declarationFile",
+              "meaning": "Place this TypeScript declaration in a .d.ts file included by your type checker."
+            },
+            {
+              "part": "interface Request",
+              "meaning": "Extend the existing request description through declaration merging."
+            },
+            {
+              "part": "user?",
+              "meaning": "Describe an optional field; middleware still needs to set and verify the actual value."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Labels that disappear",
+          "points": [
+            "Types describe allowed values, like labels on storage boxes. Type stripping removes erasable syntax, meaning descriptions that leave ordinary JavaScript behind.",
+            "Node 22.6.0 introduced --experimental-strip-types; Node 22.18.0 enabled stripping by default. It performs no type checking and ignores tsconfig.json, the compiler settings file.",
+            "Stripping rejects enum declarations and namespaces containing running code; type-only namespaces can work. tsx and ts-node offer other ways to run TypeScript.",
+            "For production, tsc, the compiler, can build JavaScript into dist. Install @types/node and @types/express for descriptions of their functions and objects."
+          ]
+        },
+        {
+          "heading": "Describe requests and check values",
+          "points": [
+            "Request, Response, and NextFunction describe handler arguments; RequestHandler describes the whole function. Generics are type slots; Request’s first slots cover parameters, response, body, query.",
+            "Typing req.body does not check incoming data during execution. Validate with Zod, then infer, or derive, its type from the validation schema.",
+            "Declaration merging combines interface descriptions. Extend Request with req.user in a .d.ts declaration file; authentication middleware must still supply the real value.",
+            "JSDoc puts type labels inside JavaScript comments. The example labels a request using @param and names its parameter shape using @typedef, like box labels."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "type stripping",
+          "meaning": "Type stripping removes supported type descriptions before JavaScript runs."
+        },
+        {
+          "term": "generics",
+          "meaning": "Generics are slots where you supply types for a shared description."
+        },
+        {
+          "term": "declaration merging",
+          "meaning": "Declaration merging combines compatible descriptions under the same name."
+        },
+        {
+          "term": "JSDoc",
+          "meaning": "JSDoc comments can describe JavaScript values and parameters for editor type checking."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Describe a fixed request with JSDoc",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Supports reading fixed params; does not create a real request or validate values.\n/** @typedef {{ id: string }} Params */\n/** @param {import(\"express\").Request<Params>} req */\nfunction readId(req) {\n  return req.params.id;\n}\nconst request = /** @type {import(\"express\").Request<Params>} */ ({ params: { id: \"item-7\" } });\nconsole.log(readId(request));",
+          "walkthrough": [
+            "Step 1: The comment explains that this is a small request-shaped stand-in.",
+            "Step 2: Name the parameter shape Params and describe its id as text.",
+            "Step 3: Describe req with the Express Request type; this comment loads no package at runtime.",
+            "Step 4: Define the function whose argument the comment describes.",
+            "Step 5: Read the already supplied route identifier without claiming to validate it.",
+            "Step 6: Create a fixed partial stand-in and assert its request type only for this demonstration.",
+            "Step 7: Call the function and print the identifier.",
+            "Step 8: Output: item-7 is printed on one line."
+          ],
+          "output": "item-7\n"
+        }
+      ],
+      "keyPoints": [
+        "Check your Node patch version before choosing native TypeScript flags.",
+        "Native stripping removes supported syntax without checking types.",
+        "Use a separate type-checking step in your workflow.",
+        "Request types do not replace runtime validation.",
+        "Declaration merging describes fields that middleware must actually provide."
+      ],
+      "commonMistakes": [
+        "Assuming every Node 22 release runs TypeScript without a flag ignores the patch-version requirement.",
+        "Using enum with stripping alone requires a transformation that stripping does not provide.",
+        "Asserting a request type makes no promise that real incoming data matches it."
+      ],
+      "links": [
+        {
+          "title": "Running TypeScript Natively",
+          "url": "https://nodejs.org/learn/typescript/run-natively",
+          "kind": "article",
+          "language": "English",
+          "why": "Explains native running and its limits before adding more tools."
+        }
+      ]
+    },
+    {
+      "topicId": "ne-uploads-deep",
+      "summary": "A safe upload flow checks file contents and size before making a file available. Choose storage and upload permissions that protect server memory and keep files manageable.",
+      "syntax": [
+        {
+          "title": "Memory storage with upload limits",
+          "language": "javascript",
+          "code": "import multer from 'multer';\nconst upload = multer({\n  storage: multer.memoryStorage(),\n  limits: { fileSize: 1024, files: 1, fields: 2 }\n});",
+          "parts": [
+            {
+              "part": "multer.memoryStorage()",
+              "meaning": "Keeps the complete uploaded file in server memory."
+            },
+            {
+              "part": "fileSize: 1024",
+              "meaning": "Allows at most 1024 bytes per file."
+            },
+            {
+              "part": "files: 1",
+              "meaning": "Allows at most one file in the request."
+            },
+            {
+              "part": "fields: 2",
+              "meaning": "Allows at most two text fields in the request."
+            }
+          ]
+        },
+        {
+          "title": "Disk storage with a generated name",
+          "language": "javascript",
+          "code": "import multer from 'multer';\nimport { randomUUID } from 'node:crypto';\nimport { tmpdir } from 'node:os';\nconst storage = multer.diskStorage({\n  destination: tmpdir(),\n  filename: (req, file, done) => done(null, randomUUID())\n});",
+          "parts": [
+            {
+              "part": "destination: tmpdir()",
+              "meaning": "Chooses the operating system's temporary folder for uploaded files."
+            },
+            {
+              "part": "filename",
+              "meaning": "Chooses the stored name independently of the name supplied by the uploader."
+            },
+            {
+              "part": "randomUUID()",
+              "meaning": "Generates a random identifier suitable for a stored filename."
+            },
+            {
+              "part": "done(null, randomUUID())",
+              "meaning": "Reports success and supplies the generated filename to the storage engine."
+            }
+          ]
+        },
+        {
+          "title": "Response headers for a checked PNG file",
+          "language": "javascript",
+          "code": "const contentType = 'Content-Type: image/png';\nconst preventGuessing = 'X-Content-Type-Options: nosniff';",
+          "parts": [
+            {
+              "part": "Content-Type: image/png",
+              "meaning": "Tells the browser that the checked response contains a PNG image."
+            },
+            {
+              "part": "X-Content-Type-Options: nosniff",
+              "meaning": "Tells the browser to respect the declared type instead of guessing another type."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Treat every upload as an unchecked parcel",
+          "points": [
+            "Think of an upload as a parcel arriving at a warehouse. Read its contents and check its weight before putting it on display.",
+            "The earlier light topic on multer covers basic upload handling; return there for a recap. Here, focus on storage choices and checks after receiving bytes.",
+            "A Buffer holds raw bytes in memory, rather than ordinary text. With multer.memoryStorage(), the complete uploaded file becomes req.file.buffer after handling finishes.",
+            "Memory storage is convenient for small files, but large uploads consume server memory. Several simultaneous uploads can exhaust memory even when each file seems manageable."
+          ]
+        },
+        {
+          "heading": "Choose where the bytes live",
+          "points": [
+            "With multer.diskStorage(), destination chooses the folder and filename chooses the stored name. Generate a random stored name instead of using the uploader's original filename.",
+            "Many hosts erase local disk contents during a redeploy, when updated code replaces the running service. Durable cloud storage is safer for files needing persistence.",
+            "An object key is the name identifying a file inside cloud storage. Save that key in the database, rather than saving a temporary download URL.",
+            "To upload from memory, pass Readable.from([req.file.buffer]) to the storage client's supported stream upload method. This still retains the original Buffer; it cannot undo earlier memory use."
+          ]
+        },
+        {
+          "heading": "Check contents instead of labels",
+          "points": [
+            "Magic bytes are identifying patterns near a file's beginning. Like opening the parcel, checking these patterns gives stronger evidence than trusting its outside label.",
+            "The client supplies req.file.mimetype, and fileFilter commonly checks that supplied value. Both this value and a filename extension can lie about the actual contents.",
+            "JPEG starts FF D8 FF; PNG starts 89 50 4E 47 0D 0A 1A 0A. GIF begins GIF87a or GIF89a; WebP has RIFF at position 0 and WEBP at position 8.",
+            "The first example checks those patterns using fixed Buffers, including an unknown input. A matching prefix does not prove the complete file is valid or safe."
+          ]
+        },
+        {
+          "heading": "Reject uploads that exceed your budget",
+          "points": [
+            "Set limits.fileSize for bytes per file, limits.files for file count, and limits.fields for text field count. Choose limits that fit your route's actual needs.",
+            "MulterError identifies an upload handling error through its code property. Map LIMIT_FILE_SIZE to a 413 response, meaning the request content is too large.",
+            "Map LIMIT_UNEXPECTED_FILE to a 400 response for an unexpected file field or excess files for that field. Give a clear message without revealing server paths.",
+            "The second example models a size check before streaming accepted bytes into a pretend store. Real upload handling must enforce limits while receiving the request."
+          ]
+        },
+        {
+          "heading": "Choose a server upload or a direct upload",
+          "points": [
+            "Sending bytes through your server lets it check the file before storage. Direct browser uploads reduce server traffic, but require checks before files become available.",
+            "A presigned URL contains a signature proving permission and an expiry limiting its lifetime. The server grants permission for a chosen object key and operation.",
+            "Bind the expected content type and enforce a size limit using supported storage rules. A signed upload URL alone does not universally enforce a maximum size.",
+            "For size ranges, choose a signed upload policy that supports them; otherwise check and delete oversized results. After upload, verify ownership, bytes, and size before saving the key."
+          ]
+        },
+        {
+          "heading": "Verify permission and finish the file lifecycle",
+          "points": [
+            "HMAC creates a signature from a message and a shared secret, allowing detection of changed messages. The third example fixes a bug that trusts unsigned permissions.",
+            "Use the storage provider's signing library in production, and keep upload permission brief. Treat a presigned URL as private because anyone holding it may exercise its permission.",
+            "Serve checked files from storage or a CDN, a network that delivers stored content near readers. Set the checked Content-Type and X-Content-Type-Options: nosniff when serving.",
+            "Scan uploads for malware, meaning harmful software, before publishing them. When deleting a database record, also delete its stored file, and retry failed cleanup work."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "Buffer",
+          "meaning": "A Buffer holds raw bytes in Node memory."
+        },
+        {
+          "term": "object key",
+          "meaning": "An object key identifies a stored file inside cloud storage."
+        },
+        {
+          "term": "magic bytes",
+          "meaning": "Magic bytes are recognizable patterns near the beginning of a file that suggest its format."
+        },
+        {
+          "term": "presigned URL",
+          "meaning": "A presigned URL grants a chosen storage operation using a signature and an expiry."
+        },
+        {
+          "term": "HMAC",
+          "meaning": "HMAC signs a message with a shared secret so a verifier can detect changes."
+        },
+        {
+          "term": "CDN",
+          "meaning": "A CDN is a network that delivers stored content from locations near readers."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Recognize image prefixes",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Supports image prefixes only; does not validate complete images or scan malware.\nfunction detect(bytes) {\n  const hex = bytes.toString('hex');\n  if (hex.startsWith('ffd8ff')) return 'image/jpeg';\n  if (hex.startsWith('89504e470d0a1a0a')) return 'image/png';\n  if (/^GIF8[79]a/.test(bytes.toString('ascii', 0, 6))) return 'image/gif';\n  if (bytes.toString('ascii', 0, 4) === 'RIFF' && bytes.toString('ascii', 8, 12) === 'WEBP') return 'image/webp';\n  return 'unknown';\n}\nconst samples = ['ffd8ff', '89504e470d0a1a0a', '474946383761', '474946383961', '524946460000000057454250', '6869'];\nfor (const sample of samples) console.log(detect(Buffer.from(sample, 'hex')));",
+          "walkthrough": [
+            "Step 1: Read the comment explaining that identifying a prefix cannot prove image safety.",
+            "Step 2: Define detect to inspect the supplied bytes without reading a file.",
+            "Step 3: Convert bytes to hexadecimal text, which writes each byte using two characters.",
+            "Step 4: Recognize the JPEG prefix and return its content type.",
+            "Step 5: Recognize the complete PNG signature and return its content type.",
+            "Step 6: Read the first six bytes as text and accept either GIF87a or GIF89a.",
+            "Step 7: Require RIFF at the beginning and WEBP at byte position eight to identify WebP.",
+            "Step 8: Return unknown when no supported prefix matches.",
+            "Step 9: Prepare fixed prefixes for JPEG, PNG, both GIF versions, WebP, and an unknown input.",
+            "Step 10: Turn each hexadecimal sample into a Buffer and print its detected type in order.",
+            "Step 11: The output is image/jpeg, image/png, image/gif, image/gif, image/webp, and unknown on separate lines."
+          ],
+          "output": "image/jpeg\nimage/png\nimage/gif\nimage/gif\nimage/webp\nunknown"
+        },
+        {
+          "title": "Reject excess bytes before a pretend storage upload",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { Readable, Writable } from 'node:stream';\nimport { pipeline } from 'node:stream/promises';\n// Models size decisions and an in-memory store; not multipart parsing or a cloud client.\nfunction checkSize(buffer, maximum) {\n  return buffer.length > maximum ? 'LIMIT_FILE_SIZE' : 'accepted';\n}\nconst maximum = 4;\nconst uploads = [Buffer.from('fake'), Buffer.from('extra')];\nfor (const buffer of uploads) {\n  const result = checkSize(buffer, maximum);\n  if (result === 'LIMIT_FILE_SIZE') {\n    console.log('413 LIMIT_FILE_SIZE');\n    continue;\n  }\n  let storedBytes = 0;\n  const destination = new Writable({\n    write(chunk, encoding, done) {\n      storedBytes += chunk.length;\n      done();\n    }\n  });\n  await pipeline(Readable.from([buffer]), destination);\n  console.log(`stored ${storedBytes} bytes`);\n}",
+          "walkthrough": [
+            "Step 1: Import a readable source and writable destination for moving bytes in memory.",
+            "Step 2: Import pipeline so completion and stream errors can be awaited.",
+            "Step 3: Read the comment describing the size model and its omitted upload infrastructure.",
+            "Step 4: Define a helper that receives a Buffer and an allowed maximum.",
+            "Step 5: Reject sizes above the maximum while allowing a file exactly at the limit.",
+            "Step 6: Set a tiny fixed four-byte maximum so the boundary is easy to see.",
+            "Step 7: Prepare a four-byte accepted upload and a five-byte rejected upload.",
+            "Step 8: Process each upload in order to keep the printed result predictable.",
+            "Step 9: Check the current upload before attempting to store its bytes.",
+            "Step 10: Enter the rejection branch when the helper reports excess bytes.",
+            "Step 11: Print the intended HTTP status and upload error code.",
+            "Step 12: Skip storage for the rejected upload.",
+            "Step 13: Start a counter for bytes accepted by the pretend store.",
+            "Step 14: Create a writable destination that keeps only a byte count.",
+            "Step 15: Define how the destination handles each incoming chunk.",
+            "Step 16: Add the chunk's byte length to the stored total.",
+            "Step 17: Tell the stream that this chunk finished successfully.",
+            "Step 18: Stream the existing Buffer into the destination and wait until storage finishes.",
+            "Step 19: Print the accepted byte count after successful completion.",
+            "Step 20: The output is stored 4 bytes followed by 413 LIMIT_FILE_SIZE on the next line."
+          ],
+          "output": "stored 4 bytes\n413 LIMIT_FILE_SIZE"
+        },
+        {
+          "title": "Fix an upload permission that trusts changed fields",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { createHmac, timingSafeEqual } from 'node:crypto';\nconst secret = 'fake-demo-secret-only';\n// Models the idea only, not any storage provider's signing scheme or a production verifier.\nfunction sign(url) {\n  const fields = ['key', 'type', 'max', 'expires'].map(name => url.searchParams.get(name));\n  return createHmac('sha256', secret).update(JSON.stringify(['PUT', url.origin, url.pathname, ...fields])).digest('hex');\n}\nconst url = new URL('https://uploads.example.invalid/upload?key=demo-a&type=image%2Fpng&max=4&expires=1000');\nurl.searchParams.set('signature', sign(url));\nconst changed = new URL(url);\nchanged.searchParams.set('key', 'demo-b');\nconst buggy = candidate => candidate.searchParams.has('signature');\nfunction verify(candidate, now, size, type) {\n  const params = candidate.searchParams;\n  if (now >= Number(params.get('expires')) || size > Number(params.get('max')) || type !== params.get('type')) return false;\n  const received = Buffer.from(params.get('signature') ?? '', 'hex');\n  const expected = Buffer.from(sign(candidate), 'hex');\n  return received.length === expected.length && timingSafeEqual(received, expected);\n}\nconsole.log(`bug accepts changed key: ${buggy(changed)}`);\nconsole.log(`valid: ${verify(url, 900, 4, 'image/png')}`);\nconsole.log(`changed: ${verify(changed, 900, 4, 'image/png')}`);\nconsole.log(`expired: ${verify(url, 1000, 4, 'image/png')}`);\nconsole.log(`oversized: ${verify(url, 900, 5, 'image/png')}`);\nconsole.log(`wrong type: ${verify(url, 900, 4, 'image/jpeg')}`);",
+          "walkthrough": [
+            "Step 1: Import HMAC creation and a comparison function designed to avoid revealing matching byte positions through comparison timing.",
+            "Step 2: Set a visibly fake secret for this isolated demonstration.",
+            "Step 3: Read the warning that this helper does not implement a storage provider's signing scheme.",
+            "Step 4: Define a function that signs the upload permission fields.",
+            "Step 5: Collect the object key, content type, maximum size, and expiry in a fixed order.",
+            "Step 6: Sign the method, destination, path, and fields using HMAC with SHA-256, returning hexadecimal text.",
+            "Step 7: Build a fixed URL as data only, using a reserved invalid domain and fixed expiry.",
+            "Step 8: Attach the signature for the original upload permission.",
+            "Step 9: Copy the signed URL so the original remains available for comparison.",
+            "Step 10: Change the object key without updating the signature, modeling an altered permission.",
+            "Step 11: Define the bug: treating a signature's presence as proof of permission.",
+            "Step 12: Define the replacement verifier with explicit time, byte count, and content type inputs.",
+            "Step 13: Read the candidate's permission fields.",
+            "Step 14: Reject expired permission, an excessive byte count, or a content type different from the signed value.",
+            "Step 15: Decode the received signature into bytes, using an empty value when it is missing.",
+            "Step 16: Recompute the expected signature from the candidate's current fields.",
+            "Step 17: Require equal byte lengths before comparing the signatures safely.",
+            "Step 18: Show that the buggy check accepts the changed key.",
+            "Step 19: Show that the fixed verifier accepts the original permission at the size boundary.",
+            "Step 20: Show that the fixed verifier refuses the changed key.",
+            "Step 21: Show that permission is refused exactly at its fixed expiry.",
+            "Step 22: Show that a five-byte upload exceeds the signed four-byte maximum.",
+            "Step 23: Show that a JPEG declaration does not match the signed PNG content type.",
+            "Step 24: The output reports true for the bug and valid permission, then false for changed, expired, oversized, and wrong type."
+          ],
+          "output": "bug accepts changed key: true\nvalid: true\nchanged: false\nexpired: false\noversized: false\nwrong type: false"
+        }
+      ],
+      "keyPoints": [
+        "Memory storage retains the whole Buffer; streaming that Buffer later does not remove its original memory cost.",
+        "Generate stored names, keep durable files in durable storage, and save object keys in database records.",
+        "Check content signatures and complete file validity; client types and extensions are only untrusted labels.",
+        "Enforce file size and count limits, and turn known upload errors into clear 400 or 413 responses.",
+        "Direct uploads need scoped, expiring permission, storage-supported size enforcement, and checks before publication.",
+        "Serve checked content with correct headers, scan before publication, and delete stored files when deleting their records."
+      ],
+      "commonMistakes": [
+        "Trusting req.file.mimetype, fileFilter checks of client labels, or a filename extension as proof of file contents.",
+        "Using the original filename as the stored name or treating temporary server disk as durable storage.",
+        "Assuming a presigned URL automatically enforces a size range or that a nonempty signature proves permission.",
+        "Publishing direct uploads before checking the stored result or forgetting cleanup when a database record is deleted."
+      ],
+      "links": [
+        {
+          "title": "Multer middleware — Express documentation",
+          "url": "https://expressjs.com/en/resources/middleware/multer/",
+          "kind": "article",
+          "language": "English",
+          "why": "Small examples explain memory storage, disk storage, upload limits, and error handling."
+        }
+      ]
+    },
+    {
+      "topicId": "ne-test-runner",
+      "summary": "The built-in test runner organizes checks without another test package. Watch mode restarts work after edits, and --env-file loads configuration before startup.",
+      "syntax": [
+        {
+          "title": "Built-in testing imports and a small test",
+          "language": "javascript",
+          "code": "import { test, describe, it, before, after, mock } from \"node:test\";\nimport assert from \"node:assert/strict\";\ntest(\"fixed sum\", () => {\n  assert.equal(2 + 3, 5);\n});",
+          "parts": [
+            {
+              "part": "test",
+              "meaning": "Register a named check with the built-in runner."
+            },
+            {
+              "part": "describe",
+              "meaning": "Group related checks."
+            },
+            {
+              "part": "it",
+              "meaning": "Name a check inside a group."
+            },
+            {
+              "part": "before",
+              "meaning": "Register setup work before the related tests."
+            },
+            {
+              "part": "after",
+              "meaning": "Register cleanup work after the related tests."
+            },
+            {
+              "part": "assert.equal(2 + 3, 5)",
+              "meaning": "Fail if the actual sum differs from the expected value, using strict equality."
+            }
+          ]
+        },
+        {
+          "title": "Test, watch, and environment commands as strings",
+          "language": "javascript",
+          "code": "const tests = \"node --test\";\nconst restartServer = \"node --watch server.mjs\";\nconst rerunTests = \"node --test --watch\";\nconst configuredStart = \"node --env-file=.env server.mjs\";",
+          "parts": [
+            {
+              "part": "\"node --test\"",
+              "meaning": "Find and run matching test files."
+            },
+            {
+              "part": "--watch",
+              "meaning": "Restart after watched files change; combined with --test, rerun affected tests."
+            },
+            {
+              "part": "--env-file=.env",
+              "meaning": "Read named configuration values before startup; an existing environment value takes precedence."
+            },
+            {
+              "part": "server.mjs",
+              "meaning": "This is a placeholder for your program’s entry file."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Checks with clear expectations",
+          "points": [
+            "A test runner organizes checks, like a checklist before handing over a repaired bike. node:test supplies test; describe groups checks, and it names checks.",
+            "before and after register setup and cleanup work. node:assert/strict supplies assertions, checks that throw an error when an expected result does not match.",
+            "Run node --test to find matching test files. Built-in mock.fn creates a replacement function that records calls so checks can inspect them.",
+            "The example checks a fixed result and call count, like ticking the bike checklist. It uses real assertion helpers without registering tests."
+          ]
+        },
+        {
+          "heading": "Repeat checks and load settings",
+          "points": [
+            "node --watch restarts a program after watched files change; combine --test and --watch to rerun tests. Watch mode is useful while editing.",
+            "An environment variable is a named startup setting. Introduced in Node 20.6.0, --env-file=.env loads such settings without another package.",
+            "Unlike dotenv’s default lookup, --env-file requires a filename and errors if it is missing. Existing environment values win; automatic variable expansion is absent.",
+            "Choose Jest when its integrations or established team setup matter; see the separate Jest skill. Keep test inputs fixed so expected results stay clear."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "test runner",
+          "meaning": "A test runner organizes checks and reports their results."
+        },
+        {
+          "term": "assertion",
+          "meaning": "An assertion checks an expected condition and throws an error when it fails."
+        },
+        {
+          "term": "mock",
+          "meaning": "A mock replaces behavior or records calls so tests can inspect what happened."
+        },
+        {
+          "term": "environment variable",
+          "meaning": "An environment variable is a named setting available to a running program."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Check a mock result and its call count",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import assert from \"node:assert/strict\";\nimport { mock } from \"node:test\";\nconst add = mock.fn((left, right) => left + right);\nassert.equal(add(2, 3), 5);\nassert.equal(add.mock.callCount(), 1);\nconsole.log(\"result and call count passed\");",
+          "walkthrough": [
+            "Step 1: Import strict assertion helpers to check expected values.",
+            "Step 2: Import the built-in mock helper without registering tests.",
+            "Step 3: Wrap addition with a mock that records each call.",
+            "Step 4: Call addition with fixed numbers and assert its result.",
+            "Step 5: Assert that the replacement function was called exactly once.",
+            "Step 6: Print success only after both real assertions pass.",
+            "Step 7: Output: result and call count passed is printed on one line."
+          ],
+          "output": "result and call count passed\n"
+        }
+      ],
+      "keyPoints": [
+        "node:test organizes tests and node:assert/strict checks results.",
+        "Use before and after for setup and cleanup.",
+        "mock.fn records calls to a replacement function.",
+        "Watch mode repeats work after edits.",
+        "--env-file loads explicit configuration; existing environment values take precedence."
+      ],
+      "commonMistakes": [
+        "Printing a success message without assertions does not verify behavior.",
+        "Forgetting to await asynchronous work can let a test finish before its checks.",
+        "Expecting --env-file to automatically find an unnamed file confuses it with dotenv’s default lookup."
+      ],
+      "links": [
+        {
+          "title": "Test runner",
+          "url": "https://nodejs.org/download/release/v22.17.0/docs/api/test.html",
+          "kind": "article",
+          "language": "English",
+          "why": "Starts with a small built-in test and explains grouping and mocks."
         }
       ]
     }

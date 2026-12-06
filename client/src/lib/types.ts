@@ -209,7 +209,18 @@ export interface RoundInput {
 export type SkillTier = "required" | "moderate" | "skippable";
 export type LevelState = "locked" | "open" | "waiting" | "passed" | "skipped";
 
+export interface TimeRange {
+  learningMin: number;
+  learningMax: number;
+  practiceMin: number;
+  practiceMax: number;
+}
+export interface StudyEstimate extends TimeRange {
+  basis: "content" | "provisional";
+}
+
 export interface RoadmapTopic {
+  estimate: StudyEstimate;
   id: string;
   title: string;
   category: string;
@@ -236,6 +247,7 @@ export interface RoadmapLevel {
 }
 
 export interface RoadmapSkill {
+  estimate: StudyEstimate;
   id: string;
   name: string;
   tier: SkillTier;

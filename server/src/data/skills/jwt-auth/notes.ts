@@ -1,4 +1,4 @@
-// The JWT authentication topic notes (22 topics, in the order of data/roadmap.ts; jsonwebtoken, bcryptjs, Express 5 and React 19): 16 deep notes (3 of them extra deep, 4 with a "How to decide" section) and 6 light notes; 24 syntax forms.
+// The JWT authentication topic notes (28 topics, in roadmap order): 19 deep notes and 9 light notes; 30 syntax forms.
 // Written with Codex, then checked: every Node example was run twice and printed exactly the text of its note, the React examples were rendered in jsdom and showed exactly the screens of their notes, every syntax form was parsed, every link was opened and every fact was read against the JWT standard, the OWASP cheat sheets and the package documentation. A correction is made here, in the data, with no change to the code.
 
 import type { TopicNotes } from "../../content/types";
@@ -1890,6 +1890,116 @@ export const JWT_AUTH_NOTES: TopicNotes[] = [
       ]
     },
     {
+      "topicId": "jwt-reuse-detection-jwks",
+      "summary": "Refresh token reuse detection helps contain stolen tokens. Key rotation lets signing keys change while existing tokens remain verifiable.",
+      "syntax": [
+        {
+          "title": "Select a public key using the token header",
+          "language": "javascript",
+          "code": "const header = { kid: \"fake-key-id\" };\nconst jwks = { keys: [{ kid: \"fake-key-id\", publicKey: \"FAKE-KEY\" }] };\nconst key = jwks.keys.find(item => item.kid === header.kid);",
+          "parts": [
+            {
+              "part": "kid",
+              "meaning": "This key identifier selects a candidate key; it does not establish trust."
+            },
+            {
+              "part": "jwks.keys",
+              "meaning": "This array represents a previously trusted key set."
+            },
+            {
+              "part": "find",
+              "meaning": "Look for the matching identifier, then verify the signature separately."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Spot a reused refresh token",
+          "points": [
+            "A token family means refresh tokens descended from one sign-in, like replacement tickets belonging to one booking.",
+            "Each successful refresh issues a new refresh token and invalidates the old one. Keep evidence of used tokens until detection ends.",
+            "Reusing an old token suggests theft: revoke the whole family, reject its descendants, and require another sign-in.",
+            "A grace window, a short overlap allowance, can handle simultaneous requests from two tabs but needs careful limits to preserve detection."
+          ]
+        },
+        {
+          "heading": "Choose the right signing key",
+          "points": [
+            "A kid, or key identifier, names a signing key in the token header. Select its matching public key, then verify the signature.",
+            "A JWKS, JSON Web Key Set, is a JSON document of public keys at a well-known URL. Cache it; re-fetch for unknown identifiers.",
+            "Keep old public keys until their tokens expire. For HS256, keep a protected list of shared signing secrets during rotation instead.",
+            "Trust configured key sources, constrain unknown-key fetches, and reject unresolved keys. The example revokes one booking's replacement tickets and selects a fake key."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "token family",
+          "meaning": "Refresh tokens descended from the same sign-in form a group that can be revoked together."
+        },
+        {
+          "term": "grace window",
+          "meaning": "A brief overlap allowance handles closely timed refresh requests under a carefully limited policy."
+        },
+        {
+          "term": "kid",
+          "meaning": "A token header field identifies the candidate signing key."
+        },
+        {
+          "term": "JWKS",
+          "meaning": "A JSON Web Key Set contains public keys used to verify signatures."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Revoke a family and select a fake key",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Models one family and key lookup; no signatures, persistence, or concurrency.\nconst family = { current: \"fake-old\", revoked: false };\nconst used = new Set();\nfunction refresh(token) {\n  if (family.revoked) return \"sign in again\";\n  if (used.has(token)) { family.revoked = true; return \"reuse: family revoked\"; }\n  if (token !== family.current) return \"invalid token\";\n  used.add(token);\n  family.current = \"fake-next\";\n  return \"rotated: fake-next\";\n}\nconsole.log(refresh(\"fake-old\"));\nconsole.log(refresh(\"fake-old\"));\nconst jwks = { keys: [{ kid: \"fake-k1\", publicKey: \"FAKE-PUBLIC-KEY\" }] }, header = { kid: \"fake-k1\" };\nconsole.log(jwks.keys.find(key => key.kid === header.kid).publicKey);",
+          "walkthrough": [
+            "Step 1: Explain that this small model omits signature checks, durable storage, and simultaneous requests.",
+            "Step 2: Create one family with a fake current token and an active status.",
+            "Step 3: Keep a record of tokens already exchanged so reuse remains detectable.",
+            "Step 4: Define a helper that processes one supplied refresh token.",
+            "Step 5: Reject requests after the family has been revoked.",
+            "Step 6: Recognize a used token, revoke its family, and report reuse.",
+            "Step 7: Reject an unrecognized token without changing the family.",
+            "Step 8: Remember the successfully exchanged token for later reuse detection.",
+            "Step 9: Replace the old token with the next fake token.",
+            "Step 10: Return the successful rotation message.",
+            "Step 11: Exchange the original fake token and print the rotation message.",
+            "Step 12: Exchange that token again and print the family revocation message.",
+            "Step 13: Create a fixed fake key set and a token header identifying its candidate key.",
+            "Step 14: Select the fake key using the header identifier and print its placeholder value.",
+            "Step 15: Expected output is \"rotated: fake-next\\nreuse: family revoked\\nFAKE-PUBLIC-KEY\"."
+          ],
+          "output": "rotated: fake-next\nreuse: family revoked\nFAKE-PUBLIC-KEY"
+        }
+      ],
+      "keyPoints": [
+        "Each successful refresh invalidates the previous refresh token.",
+        "Detect reuse using retained token history.",
+        "Revoke the affected family after detected reuse.",
+        "Select a trusted public key by kid, then verify the signature.",
+        "Cache JWKS and retain old verification keys until old tokens expire."
+      ],
+      "commonMistakes": [
+        "Deleting all evidence of used refresh tokens prevents reuse detection.",
+        "Treating a matching kid as proof of a valid signature skips authentication.",
+        "Publishing HS256 secrets in a public key set exposes signing authority."
+      ],
+      "links": [
+        {
+          "title": "JSON Web Key specification",
+          "url": "https://www.rfc-editor.org/rfc/rfc7517.html",
+          "kind": "article",
+          "language": "English",
+          "why": "The key-set examples show how public keys and identifiers fit together."
+        }
+      ]
+    },
+    {
       "topicId": "jwt-login-route",
       "summary": "The login route checks submitted credentials before issuing access and refresh tokens. It returns safe user fields and avoids revealing which credential was wrong.",
       "syntax": [
@@ -2715,6 +2825,533 @@ export const JWT_AUTH_NOTES: TopicNotes[] = [
       ]
     },
     {
+      "topicId": "jwt-cookie-sessions",
+      "summary": "A cookie can carry a session id while the server keeps the login data. This makes logout and access changes easier to control.",
+      "syntax": [
+        {
+          "title": "Session middleware options",
+          "language": "javascript",
+          "code": "const options = {\n  secret: 'FAKE-EXAMPLE-SECRET-NEVER-DEPLOY',\n  resave: false,\n  saveUninitialized: false,\n  cookie: { httpOnly: true, secure: true, sameSite: 'lax' },\n  store: undefined\n};",
+          "parts": [
+            {
+              "part": "secret",
+              "meaning": "Signs the session id cookie; replace this fake value with a protected production secret."
+            },
+            {
+              "part": "resave: false",
+              "meaning": "Avoids saving an unchanged session again when the chosen store supports this setting."
+            },
+            {
+              "part": "saveUninitialized: false",
+              "meaning": "Avoids saving a new session before anything changes inside it."
+            },
+            {
+              "part": "cookie",
+              "meaning": "Groups browser cookie settings already covered in the earlier cookie flags topic."
+            },
+            {
+              "part": "store: undefined",
+              "meaning": "Uses the default memory store here; supply a production store when deploying."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "The idea",
+          "points": [
+            "A session store is a server-side place that connects a session id to login data. Think of a coatroom holding your coat.",
+            "The browser holds a random session id in a cookie, like the coatroom ticket. The server keeps the user data behind that id.",
+            "On each request, the server reads the cookie and looks up its matching record. An unknown or expired id means no valid session.",
+            "The examples use a Map, an in-memory collection of keys and values. Its id plays the ticket role throughout login and logout."
+          ]
+        },
+        {
+          "heading": "Where the records live",
+          "points": [
+            "Memory storage belongs to one running server process. A restart loses those records, and another server copy cannot read them automatically.",
+            "A database stores shared records outside that process. Redis is a separate data store often used for shared sessions across server copies.",
+            "Persistence means keeping data after a restart. Database durability and Redis persistence settings determine whether records survive; shared storage alone promises neither.",
+            "The default express-session MemoryStore is for development. It does not scale across processes and can leak memory under common usage."
+          ]
+        },
+        {
+          "heading": "Options and login changes",
+          "points": [
+            "The secret option signs the session id cookie to detect changes. It does not encrypt stored data or make predictable ids safe.",
+            "resave controls saving unchanged sessions; saveUninitialized controls saving untouched new sessions. Choose resave using the store's documented support for updating expiry.",
+            "The cookie option sets browser rules, while store selects record storage. See the earlier cookie flags topic for HttpOnly, Secure, and SameSite.",
+            "Session fixation means trapping someone into using an id an attacker already knows. Regeneration replaces that id after successful login and removes it."
+          ]
+        },
+        {
+          "heading": "Ending access",
+          "points": [
+            "Wait for regeneration to finish before recording the authenticated user. Copy only needed data into the new session, then finish saving.",
+            "On logout, destroy the server record and clear the browser cookie using matching cookie settings. Handle failures before claiming logout succeeded.",
+            "Deleting the record stops subsequent checks immediately when every server uses that store. Requests already authorized may still finish their work.",
+            "A stateless JWT remains usable until expiry unless you add server-side rejection checks. The second example shows deletion making an old id fail."
+          ]
+        },
+        {
+          "heading": "How to decide",
+          "points": [
+            "For one server and a browser client, a cookie session often gives simple login control. Shared storage supports adding more server copies.",
+            "For several services and mobile clients, JWTs may simplify independent verification. Still plan expiry, refresh handling, and how urgent revocation will work.",
+            "Choose sessions when central access changes matter most. Choose JWTs when independent verification solves a real need rather than following fashion."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "session store",
+          "meaning": "A server-side place that maps session ids to stored login data."
+        },
+        {
+          "term": "persistence",
+          "meaning": "Keeping stored data available after a restart."
+        },
+        {
+          "term": "resave",
+          "meaning": "A session option controlling whether unchanged sessions are saved again."
+        },
+        {
+          "term": "saveUninitialized",
+          "meaning": "A session option controlling whether untouched new sessions are saved."
+        },
+        {
+          "term": "session fixation",
+          "meaning": "An attack that makes someone log in using an id the attacker already knows."
+        },
+        {
+          "term": "regeneration",
+          "meaning": "Replacing a session id after login and removing the old session."
+        }
+      ],
+      "examples": [
+        {
+          "title": "A tiny login and logout",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { randomBytes } from 'node:crypto';\n// Models stored sessions only; fixed byte injection replaces real random generation.\nconst sessions = new Map();\nconst issueId = (bytes = randomBytes) => bytes(32).toString('hex');\nconst id = issueId(size => Buffer.alloc(size, 1));\nsessions.set(id, { userId: 'fake-user' });\nconsole.log('login:', sessions.has(id));\nconsole.log('request:', sessions.get(id).userId);\nsessions.delete(id);\nconsole.log('logout:', sessions.has(id));",
+          "walkthrough": [
+            "Step 1: Import the real byte generator so the id helper has the production API shape.",
+            "Step 2: State that this model covers storage and substitutes fixed bytes for real randomness.",
+            "Step 3: Create the server-side store with no saved sessions.",
+            "Step 4: Define an id helper that uses an injected byte generator when provided.",
+            "Step 5: Supply fixed fake bytes, making this teaching id repeatable.",
+            "Step 6: Save the fake user under the issued id, like keeping a coat behind its ticket.",
+            "Step 7: Print whether login created the stored session.",
+            "Step 8: Look up the id and print the stored user for a later request.",
+            "Step 9: Remove the server record to model logout.",
+            "Step 10: Print whether the logged-out id still has a record.",
+            "Step 11: The output is \"login: true\", then \"request: fake-user\", then \"logout: false\"."
+          ],
+          "output": "login: true\nrequest: fake-user\nlogout: false"
+        },
+        {
+          "title": "Replace the pre-login id",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { randomBytes } from 'node:crypto';\n// Models regeneration, expiry, and deletion; no HTTP cookies or concurrent store operations.\nconst sessions = new Map();\nconst issueId = (bytes = randomBytes) => bytes(32).toString('hex');\nconst before = issueId(size => Buffer.alloc(size, 1));\nsessions.set(before, { userId: null, expiresAt: 2000 });\nconst login = (oldId, bytes) => {\n  sessions.delete(oldId);\n  const freshId = issueId(bytes);\n  sessions.set(freshId, { userId: 'fake-user', expiresAt: 2000 });\n  return freshId;\n};\nconst request = (id, now) => {\n  const session = sessions.get(id);\n  return session && now < session.expiresAt ? session.userId : 'deny';\n};\nconst after = login(before, size => Buffer.alloc(size, 2));\nconsole.log('login: replaced', before !== after);\nconsole.log('old request:', request(before, 1000));\nconsole.log('new request:', request(after, 1000));\nconsole.log('expired request:', request(after, 2000));\nsessions.delete(after);\nconsole.log('logout request:', request(after, 1000));",
+          "walkthrough": [
+            "Step 1: Import the byte generator used by the helper's default parameter.",
+            "Step 2: Declare the model's scope and its missing HTTP and concurrency behavior.",
+            "Step 3: Create a shared lookup for this single running example.",
+            "Step 4: Define id creation with an injectable source of bytes.",
+            "Step 5: Create a fixed pre-login id for the anonymous visit.",
+            "Step 6: Save an anonymous session with a fixed expiry.",
+            "Step 7: Define login using the old id and a byte source.",
+            "Step 8: Invalidate the old id before keeping authenticated data.",
+            "Step 9: Create a replacement id from the supplied bytes.",
+            "Step 10: Store only the needed fake user data and fixed expiry under the replacement.",
+            "Step 11: Return the replacement id for subsequent requests.",
+            "Step 12: Define a request lookup using an explicit clock value.",
+            "Step 13: Read the session record for that id.",
+            "Step 14: Return its user only before expiry; otherwise deny the request.",
+            "Step 15: Log in using different fixed bytes so regeneration changes the id.",
+            "Step 16: Print that the authenticated id differs from the anonymous id.",
+            "Step 17: Print the denial for the invalidated pre-login id.",
+            "Step 18: Print the user found through the new id.",
+            "Step 19: Print the denial exactly at the expiry boundary.",
+            "Step 20: Destroy the authenticated session to model logout.",
+            "Step 21: Print the denial after deleting its server record.",
+            "Step 22: The output is \"login: replaced true\", then \"old request: deny\", then \"new request: fake-user\", then \"expired request: deny\", then \"logout request: deny\"."
+          ],
+          "output": "login: replaced true\nold request: deny\nnew request: fake-user\nexpired request: deny\nlogout request: deny"
+        }
+      ],
+      "keyPoints": [
+        "The browser carries an id; session data stays on the server.",
+        "Regenerate the id after successful login.",
+        "Destroy the server record on logout.",
+        "Use a shared production store when running several server copies.",
+        "Storage persistence depends on the store configuration."
+      ],
+      "commonMistakes": [
+        "Using the default memory store for production loses sharing and reliable lifecycle control.",
+        "Keeping the pre-login id lets session fixation remain possible.",
+        "Clearing only the cookie leaves a stolen id usable against its server record."
+      ],
+      "links": [
+        {
+          "title": "Session middleware documentation",
+          "url": "https://expressjs.com/en/resources/middleware/session.html",
+          "kind": "article",
+          "language": "English",
+          "why": "Explains session options, store limits, regeneration, and destruction with small examples."
+        }
+      ]
+    },
+    {
+      "topicId": "jwt-rbac-permissions",
+      "summary": "Roles group allowed actions, while permission checks decide whether a particular request may proceed. Ownership checks protect each user's records.",
+      "syntax": [
+        {
+          "title": "Allowed roles middleware shape",
+          "language": "javascript",
+          "code": "const allowRoles = (...allowed) => (req, res, next) => {\n  if (!req.user) return res.sendStatus(401);\n  if (!allowed.some(role => req.user.roles?.includes(role))) return res.sendStatus(403);\n  return next();\n};",
+          "parts": [
+            {
+              "part": "...allowed",
+              "meaning": "Collects the roles accepted by this route."
+            },
+            {
+              "part": "req.user",
+              "meaning": "Holds the identity established by trusted authentication middleware."
+            },
+            {
+              "part": "allowed.some",
+              "meaning": "Accepts a user when at least one allowed role matches."
+            },
+            {
+              "part": "return next()",
+              "meaning": "Continues to the next handler after the role check passes."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Start with a locked door",
+          "points": [
+            "Authentication identifies who you are; authorization decides what you may do. Think of showing identification before getting a key to one room.",
+            "Role-based access control, or RBAC, groups actions under named roles. A user receives roles, such as reader or editor, from trusted records.",
+            "A permission is an allowed action on something specific. Asking whether this user may update this document is more precise than checking editor.",
+            "Ownership means a record belongs to a particular user. In the examples, comparing ownerId with the trusted user's id checks that room's key."
+          ]
+        },
+        {
+          "heading": "Build the smallest useful rule",
+          "points": [
+            "Least privilege means giving only the access someone needs. An editor may update permitted documents without receiving the power to manage users.",
+            "Deny by default means rejecting access unless a rule explicitly allows it. Missing users, unknown actions, and missing role lists should fail safely.",
+            "Combine the action and ownership rules when editors may change only their own documents. A matching role alone does not establish ownership.",
+            "Attribute-based access control uses properties of the user, resource, and situation, such as department or working hours, to decide access."
+          ]
+        },
+        {
+          "heading": "Put checks beside the data",
+          "points": [
+            "Always check access on the server before reading or changing protected data. A hidden button is only a display choice someone can bypass.",
+            "Pass allowed roles into a helper that returns middleware for a route. Run it after authentication establishes the trusted user.",
+            "After the broad role check, load the requested document and apply its ownership rule. Querying only authorized records can also enforce this.",
+            "See the earlier roles and ownership in practice topic for route wiring. Here the focus is choosing and combining the underlying rules."
+          ]
+        },
+        {
+          "heading": "Keep decisions current",
+          "points": [
+            "Roles inside a JWT can become stale after an administrator removes access. A valid signature does not prove those roles remain current.",
+            "Keep changing roles in trusted server storage and read them during checks. Alternatively, renew short-lived tokens and accept their remaining access window.",
+            "Return 401 when valid authentication is missing. Return 403 when an authenticated user lacks permission under your chosen resource disclosure policy.",
+            "Return 404 when hiding a document's existence is your policy. Apply that choice consistently so different responses do not reveal protected records."
+          ]
+        },
+        {
+          "heading": "How to decide",
+          "points": [
+            "Use roles alone for broad actions shared by a group, such as opening a staff area. Keep each role's meaning clear.",
+            "Use permission checks when actions differ across resources. Add ownership checks whenever access depends on who owns the particular document.",
+            "Use richer property rules when roles become numerous and difficult to maintain. In interviews, say the server checks every protected action and record."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "authorization",
+          "meaning": "Deciding which actions an identified user may perform."
+        },
+        {
+          "term": "RBAC",
+          "meaning": "Grouping allowed actions into roles assigned to users."
+        },
+        {
+          "term": "permission",
+          "meaning": "An allowed action on a particular kind of resource or a specific record."
+        },
+        {
+          "term": "ownership",
+          "meaning": "A relationship showing which user a record belongs to."
+        },
+        {
+          "term": "least privilege",
+          "meaning": "Giving each user only the access needed for their work."
+        },
+        {
+          "term": "attribute-based access control",
+          "meaning": "Deciding access from properties of the user, resource, and situation."
+        }
+      ],
+      "examples": [
+        {
+          "title": "A broad role gate",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Models a broad server role check; ownership and HTTP handling are omitted.\nconst allowRoles = (...allowed) => user =>\n  !!user && allowed.some(role => user.roles?.includes(role));\nconst editorGate = allowRoles('editor');\nconst users = [{ id: 'fake-a', roles: ['editor'] }, { id: 'fake-b', roles: ['reader'] }];\nfor (const user of users) {\n  console.log(user.id, editorGate(user) ? 'allow' : 'deny');\n}",
+          "walkthrough": [
+            "Step 1: Limit this model to a role gate, leaving record access to the next example.",
+            "Step 2: Define a factory that accepts allowed roles and returns a user-check function.",
+            "Step 3: Require a user and at least one matching role, denying a missing roles list.",
+            "Step 4: Create a gate permitting the editor role.",
+            "Step 5: Create fixed fake users whose trusted role lists differ.",
+            "Step 6: Visit each fake user in the listed order.",
+            "Step 7: Print allow or deny from the role gate.",
+            "Step 8: The output is \"fake-a allow\", then \"fake-b deny\"."
+          ],
+          "output": "fake-a allow\nfake-b deny"
+        },
+        {
+          "title": "Check the action and the owner",
+          "language": "javascript",
+          "environment": "node",
+          "code": "// Models trusted users and document rules; no HTTP server or token verification.\nconst grants = { reader: ['read'], editor: ['read', 'update'] };\nconst documents = [\n  { id: 'fake-doc-a', ownerId: 'fake-a' },\n  { id: 'fake-doc-b', ownerId: 'fake-b' }\n];\nconst can = (user, action, doc) => {\n  if (!user || !doc) return false;\n  const permitted = user.roles?.some(role => grants[role]?.includes(action));\n  return !!permitted && doc.ownerId === user.id;\n};\nconst user = { id: 'fake-a', roles: ['editor'] };\nconsole.log('own update:', can(user, 'update', documents[0]) ? 'allow' : 'deny');\nconsole.log('other update:', can(user, 'update', documents[1]) ? 'allow' : 'deny');\nconsole.log('unknown action:', can(user, 'publish', documents[0]) ? 'allow' : 'deny');\nconsole.log('missing login:', can(null, 'read', documents[0]) ? 'allow' : 'deny');\nuser.roles = ['reader'];\nconsole.log('removed editor:', can(user, 'update', documents[0]) ? 'allow' : 'deny');",
+          "walkthrough": [
+            "Step 1: State that identities are trusted inputs and no server or JWT verification is modeled.",
+            "Step 2: Map each recognized role to its explicitly allowed actions.",
+            "Step 3: Start a fixed document collection.",
+            "Step 4: Add the first fake user's document.",
+            "Step 5: Add another fake user's document.",
+            "Step 6: Define a permission decision using the user, action, and requested document.",
+            "Step 7: Deny absent identities and missing documents before checking their properties.",
+            "Step 8: Find whether any current role explicitly grants the requested action.",
+            "Step 9: Require both a granted action and matching ownership.",
+            "Step 10: Create the first fake user with an editor role.",
+            "Step 11: Print the allowed update to that user's document.",
+            "Step 12: Print the denied update to someone else's document.",
+            "Step 13: Print the denial for an action absent from the grant list.",
+            "Step 14: Print the denial when authentication is missing.",
+            "Step 15: Change the trusted role list to model removal of editor access.",
+            "Step 16: Print the denial when the current role no longer grants update.",
+            "Step 17: The output is \"own update: allow\", then \"other update: deny\", then \"unknown action: deny\", then \"missing login: deny\", then \"removed editor: deny\"."
+          ],
+          "output": "own update: allow\nother update: deny\nunknown action: deny\nmissing login: deny\nremoved editor: deny"
+        }
+      ],
+      "keyPoints": [
+        "Authentication identifies; authorization decides access.",
+        "Enforce access on the server for every protected request.",
+        "Roles often need permission and ownership checks beside them.",
+        "Deny unknown actions and missing identities by default.",
+        "Plan for roles changing while issued tokens still live.",
+        "Use 401, 403, and concealment with 404 consistently."
+      ],
+      "commonMistakes": [
+        "Trusting roles sent by the client lets users choose their own access.",
+        "Checking editor without ownership can expose another user's documents.",
+        "Hiding a button leaves the server route reachable.",
+        "Keeping long-lived role claims without a freshness plan delays access removal."
+      ],
+      "links": [
+        {
+          "title": "Authorization Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+          "kind": "article",
+          "language": "English",
+          "why": "Explains server checks, least privilege, and access rules through practical guidance."
+        }
+      ]
+    },
+    {
+      "topicId": "jwt-verify-reset-tokens",
+      "summary": "Verification and password reset links carry a temporary secret that proves control of an email inbox. Store its hash and accept it only once.",
+      "syntax": [
+        {
+          "title": "Hash a link token and set its expiry",
+          "language": "javascript",
+          "code": "import { createHash } from 'node:crypto';\nconst fakeToken = 'FAKE-LINK-TOKEN-NEVER-DEPLOY';\nconst tokenHash = createHash('sha256').update(fakeToken).digest('hex');\nconst now = 1000000;\nconst expiresAt = now + 15 * 60 * 1000;",
+          "parts": [
+            {
+              "part": "createHash('sha256')",
+              "meaning": "Creates a SHA-256 hash calculation for the token."
+            },
+            {
+              "part": "update(fakeToken)",
+              "meaning": "Feeds the fake token text into that calculation."
+            },
+            {
+              "part": "digest('hex')",
+              "meaning": "Returns the finished hash as hexadecimal text."
+            },
+            {
+              "part": "expiresAt",
+              "meaning": "Stores the expiry time using the same clock units as now."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "A temporary claim ticket",
+          "points": [
+            "A verification token proves control of an email inbox before marking its address verified. A reset token permits choosing a new password.",
+            "Think of either token as a temporary claim ticket. Whoever holds it may use its specific power, so keep that power narrow.",
+            "A token hash is a one-way fingerprint stored instead of the token itself. Reading that fingerprint cannot directly reveal an unpredictable token.",
+            "The examples use fixed fake bytes to make that comparison repeatable. They are teaching inputs and must never become real link tokens."
+          ]
+        },
+        {
+          "heading": "Create and deliver the link",
+          "points": [
+            "Use crypto.randomBytes with at least 32 bytes of unpredictable input for real tokens. Encode the bytes into text safe for links.",
+            "Store the hash, purpose, and expiry on the intended user's record. Expiry is the time after which the server rejects the token.",
+            "Use a short lifetime, such as 15 minutes, chosen for the task. Password reset links commonly need tighter limits than email verification links.",
+            "Send the link by email using HTTPS, which protects traffic in transit. Build it from a configured trusted origin, not an untrusted request header."
+          ]
+        },
+        {
+          "heading": "Consume it safely",
+          "points": [
+            "Single-use means a token works for one successful operation only. Clear its saved hash after verification or password replacement completes successfully.",
+            "Check the account, purpose, hash, and expiry before allowing that operation. At the expiry boundary, treat the token as already expired.",
+            "An atomic update checks and changes a record together. Use it so simultaneous requests cannot both consume the same still-valid token.",
+            "A signed JWT can carry link data, but its signature alone cannot enforce single use. Keep a server record when reuse must fail."
+          ]
+        },
+        {
+          "heading": "Protect the surrounding flow",
+          "points": [
+            "Give the same response for known and unknown email addresses. Avoid noticeable timing differences too, so the form does not reveal registered accounts.",
+            "Rate limiting caps request frequency to reduce guessing and repeated email requests. Apply it to both requesting links and submitting tokens.",
+            "Do not log tokens or full reset links. A Referrer-Policy header controls address sharing; use no-referrer so navigation does not expose the link.",
+            "After resetting a password, invalidate other sessions and refresh tokens using your server records. Require the normal login flow afterward."
+          ]
+        },
+        {
+          "heading": "Read the examples carefully",
+          "points": [
+            "The first example stores a fingerprint and compares it without printing the ticket. This recalls the claim-ticket comparison while keeping output harmless.",
+            "The second rejects an expired request, accepts a timely request, and rejects reuse. Its fixed clock values let you inspect each decision.",
+            "Keep verification and reset purposes separate, even for one user. A successful email check must never silently grant permission to replace a password."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "verification token",
+          "meaning": "A temporary secret used to confirm control of an email inbox."
+        },
+        {
+          "term": "reset token",
+          "meaning": "A temporary secret permitting a password replacement."
+        },
+        {
+          "term": "token hash",
+          "meaning": "A one-way fingerprint saved instead of the raw link token."
+        },
+        {
+          "term": "expiry",
+          "meaning": "The time at which a token stops being accepted."
+        },
+        {
+          "term": "atomic update",
+          "meaning": "A storage operation that checks and changes a record as one indivisible step."
+        },
+        {
+          "term": "Referrer-Policy",
+          "meaning": "A response header controlling how much address information the browser shares when making other requests."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Save a fingerprint instead of a ticket",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { createHash, randomBytes } from 'node:crypto';\n// Models token hashing only; fixed bytes replace secure generation and no email is sent.\nconst issueToken = (bytes = randomBytes) => bytes(32).toString('hex');\nconst token = issueToken(size => Buffer.alloc(size, 7));\nconst hash = value => createHash('sha256').update(value).digest('hex');\nconst record = { tokenHash: hash(token), expiresAt: 1000 + 15 * 60 * 1000 };\nconsole.log('token bytes:', Buffer.from(token, 'hex').length);\nconsole.log('raw token saved:', Object.values(record).includes(token));\nconsole.log('hash matches:', hash(token) === record.tokenHash);",
+          "walkthrough": [
+            "Step 1: Import the hash function and the byte generator for the helper's default.",
+            "Step 2: Explain that this example models hashing with fixed fake input and sends nothing.",
+            "Step 3: Define token generation from bytes encoded as link-safe hexadecimal text.",
+            "Step 4: Inject fixed fake bytes, avoiding any random output.",
+            "Step 5: Define the SHA-256 fingerprint calculation for a token's text.",
+            "Step 6: Save only the fingerprint and a fixed fifteen-minute expiry in milliseconds.",
+            "Step 7: Print the source byte count without exposing the token.",
+            "Step 8: Print whether any stored record value contains the raw token.",
+            "Step 9: Print whether hashing the presented token matches the saved fingerprint.",
+            "Step 10: The output is \"token bytes: 32\", then \"raw token saved: false\", then \"hash matches: true\"."
+          ],
+          "output": "token bytes: 32\nraw token saved: false\nhash matches: true"
+        },
+        {
+          "title": "Reject expiry and reuse",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { createHash, randomBytes } from 'node:crypto';\n// Models serial reset consumption; production needs atomic storage and real password hashing.\nconst issueToken = (bytes = randomBytes) => bytes(32).toString('hex');\nconst token = issueToken(size => Buffer.alloc(size, 8));\nconst hash = value => createHash('sha256').update(value).digest('hex');\nconst user = {\n  tokenHash: hash(token), purpose: 'reset', expiresAt: 2000,\n  passwordState: 'old-hash', sessions: ['fake-session'], refreshTokens: ['fake-refresh']\n};\nconst reset = (record, presented, now, newPasswordHash) => {\n  if (record.purpose !== 'reset' || !record.tokenHash || now >= record.expiresAt) return 'deny';\n  if (hash(presented) !== record.tokenHash) return 'deny';\n  record.passwordState = newPasswordHash;\n  record.tokenHash = null;\n  record.purpose = null;\n  record.expiresAt = null;\n  record.sessions = [];\n  record.refreshTokens = [];\n  return 'allow';\n};\nconsole.log('expired:', reset({ ...user }, token, 2000, 'FAKE-NEW-HASH'));\nconsole.log('wrong token:', reset(user, 'FAKE-WRONG-TOKEN', 1000, 'FAKE-NEW-HASH'));\nconsole.log('first use:', reset(user, token, 1000, 'FAKE-NEW-HASH'));\nconsole.log('reuse:', reset(user, token, 1000, 'FAKE-NEW-HASH'));\nconsole.log('other sessions:', user.sessions.length);\nconsole.log('refresh tokens:', user.refreshTokens.length);",
+          "walkthrough": [
+            "Step 1: Import the cryptographic hashing function and default byte generator.",
+            "Step 2: Declare the serial model and the production requirements it does not implement.",
+            "Step 3: Define generation with a replaceable byte source.",
+            "Step 4: Inject fixed fake bytes for a repeatable link token.",
+            "Step 5: Define the hash used for stored and presented token comparisons.",
+            "Step 6: Start a fake user's server-side reset record.",
+            "Step 7: Store the token fingerprint, purpose, and fixed expiry.",
+            "Step 8: Add fake password state and existing access records for reset cleanup.",
+            "Step 9: Define reset with a record, presented token, explicit clock, and already-hashed replacement password.",
+            "Step 10: Reject wrong purposes, consumed tokens, and times at or beyond expiry.",
+            "Step 11: Reject a presented token whose fingerprint differs.",
+            "Step 12: Replace the fake password state after the checks succeed.",
+            "Step 13: Clear the saved fingerprint so another use fails.",
+            "Step 14: Clear the consumed token's purpose.",
+            "Step 15: Clear its no-longer-needed expiry.",
+            "Step 16: Invalidate the other saved sessions.",
+            "Step 17: Invalidate the saved refresh tokens.",
+            "Step 18: Return the successful decision after completing the state changes.",
+            "Step 19: Print the denial at expiry against an independent copy of the record.",
+            "Step 20: Print the denial for a wrong token before expiry.",
+            "Step 21: Print success for the legitimate token using the original record before expiry.",
+            "Step 22: Print the denial when trying the consumed token again.",
+            "Step 23: Print the remaining session count after reset cleanup.",
+            "Step 24: Print the remaining refresh token count after reset cleanup.",
+            "Step 25: The output is \"expired: deny\", then \"wrong token: deny\", then \"first use: allow\", then \"reuse: deny\", then \"other sessions: 0\", then \"refresh tokens: 0\"."
+          ],
+          "output": "expired: deny\nwrong token: deny\nfirst use: allow\nreuse: deny\nother sessions: 0\nrefresh tokens: 0"
+        }
+      ],
+      "keyPoints": [
+        "Generate real link tokens from unpredictable bytes; fixed bytes are only for these examples.",
+        "Save the hash, purpose, and expiry instead of the raw token.",
+        "Consume tokens once through an atomic storage change.",
+        "Keep request responses uniform and rate limit both routes.",
+        "Protect links with HTTPS, no-referrer, and careful logging.",
+        "End other sessions and refresh tokens after password reset."
+      ],
+      "commonMistakes": [
+        "Saving raw tokens lets someone with database read access immediately use outstanding links.",
+        "Clearing a token in a separate write can allow simultaneous uses.",
+        "Accepting reset and verification tokens interchangeably grants the wrong power.",
+        "Logging full link addresses can expose temporary credentials."
+      ],
+      "links": [
+        {
+          "title": "Forgot Password Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+          "kind": "article",
+          "language": "English",
+          "why": "Walks through safe reset requests, link tokens, and password changes in clear stages."
+        }
+      ]
+    },
+    {
       "topicId": "jwt-react-auth",
       "summary": "React keeps a server-confirmed user in shared state. A protected component waits for that check before choosing private content or a sign-in screen.",
       "syntax": [
@@ -3511,6 +4148,221 @@ export const JWT_AUTH_NOTES: TopicNotes[] = [
           "kind": "article",
           "language": "English",
           "why": "Shows requests and assertions against an Express instance without a manual listener."
+        }
+      ]
+    },
+    {
+      "topicId": "jwt-oauth-pkce",
+      "summary": "PKCE binds an authorization code to the client that started the sign-in. A stolen code alone cannot complete the token exchange.",
+      "syntax": [
+        {
+          "title": "Compute an S256 challenge",
+          "language": "javascript",
+          "code": "import { createHash } from \"node:crypto\";\nconst verifier = \"FAKE-VERIFIER-abcdefghijklmnopqrstuvwxyz-0123456789\";\nconst challenge = createHash(\"sha256\").update(verifier).digest(\"base64url\");",
+          "parts": [
+            {
+              "part": "createHash(\"sha256\")",
+              "meaning": "Create the SHA-256 hash operation required by S256."
+            },
+            {
+              "part": ".update(verifier)",
+              "meaning": "Supply the verifier text as the hash input."
+            },
+            {
+              "part": ".digest(\"base64url\")",
+              "meaning": "Encode the hash with URL-safe characters and no padding."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Follow the code journey",
+          "points": [
+            "Think of sign-in as collecting a ticket, then showing its matching receipt. The authorization code is the temporary ticket.",
+            "Send the user to the provider with client_id identifying your client, redirect_uri naming its callback, and scope listing requested access.",
+            "Include state, an unpredictable request marker, and code_challenge. After sign-in, the provider returns a code and the same state; verify state.",
+            "State prevents cross-site request forgery on this redirect. Your server exchanges the code and code_verifier for tokens directly, outside the browser."
+          ]
+        },
+        {
+          "heading": "Keep the matching receipt",
+          "points": [
+            "PKCE means Proof Key for Code Exchange. Its code_verifier is a fresh random string kept by the client, like that matching receipt.",
+            "The code_challenge is its SHA-256 hash, a one-way fingerprint, encoded with base64url, URL-safe text. S256 names this method; recompute during exchange.",
+            "A stolen code alone lacks the verifier. Use PKCE for every client; OAuth 2.1 specifies it. This example uses a fixed public test verifier.",
+            "For identity details, revisit earlier OpenID Connect notes: it adds the openid scope and an ID token describing authenticated identity."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "state",
+          "meaning": "An unpredictable request marker binds the returned redirect to the sign-in request."
+        },
+        {
+          "term": "PKCE",
+          "meaning": "Proof Key for Code Exchange binds an authorization code to a client-held verifier."
+        },
+        {
+          "term": "code_verifier",
+          "meaning": "The client keeps this fresh random string until it exchanges the authorization code."
+        },
+        {
+          "term": "code_challenge",
+          "meaning": "The provider receives a transformed verifier and later checks the submitted verifier against it."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Match a verifier to its S256 challenge",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { createHash } from \"node:crypto\";\n// Models S256 only; fixed public test data, no redirects or provider.\nconst verifier = \"dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk\";\nfunction challengeFor(value) {\n  return createHash(\"sha256\").update(value).digest(\"base64url\");\n}\nconst challenge = challengeFor(verifier);\nconsole.log(verifier);\nconsole.log(challenge);\nconsole.log(challengeFor(verifier) === challenge);",
+          "walkthrough": [
+            "Step 1: Import the built-in hash function used to calculate S256.",
+            "Step 2: Explain that the example models hashing with public test data only.",
+            "Step 3: Set the fixed public verifier from the specification's worked example.",
+            "Step 4: Define a helper that transforms a verifier into its challenge.",
+            "Step 5: Hash the supplied text with SHA-256 and encode the bytes as unpadded base64url.",
+            "Step 6: Calculate the challenge from the fixed verifier.",
+            "Step 7: Print the fixed verifier so the original input is visible.",
+            "Step 8: Print its S256 challenge so the transformed value is visible.",
+            "Step 9: Recompute the challenge and print whether it matches the saved challenge.",
+            "Step 10: Expected output is \"dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk\\nE9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM\\ntrue\"."
+          ],
+          "output": "dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk\nE9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM\ntrue"
+        }
+      ],
+      "keyPoints": [
+        "Use fresh state and verifier values for every real authorization request.",
+        "Send the challenge during authorization and the verifier during token exchange.",
+        "Use S256 to hash and base64url-encode the verifier.",
+        "In the server-based flow, tokens return directly to the server.",
+        "Check state and enforce the configured redirect URI."
+      ],
+      "commonMistakes": [
+        "Using the fixed example verifier in production removes its secrecy.",
+        "Sending the verifier with the authorization request exposes the matching receipt.",
+        "Skipping state checks leaves redirect request binding unprotected."
+      ],
+      "links": [
+        {
+          "title": "Proof Key for Code Exchange specification",
+          "url": "https://www.rfc-editor.org/rfc/rfc7636.html",
+          "kind": "article",
+          "language": "English",
+          "why": "The flow diagram and worked S256 example connect the verifier to its challenge."
+        }
+      ]
+    },
+    {
+      "topicId": "jwt-mfa-passkeys",
+      "summary": "Multiple authentication factors make a stolen password less useful. TOTP codes and passkeys prove possession in different ways.",
+      "syntax": [
+        {
+          "title": "Create the TOTP moving counter",
+          "language": "javascript",
+          "code": "const seconds = 59;\nconst counter = Buffer.alloc(8);\ncounter.writeBigUInt64BE(BigInt(Math.floor(seconds / 30)));",
+          "parts": [
+            {
+              "part": "seconds",
+              "meaning": "This fixed test time is measured in seconds since the Unix epoch."
+            },
+            {
+              "part": "Math.floor(seconds / 30)",
+              "meaning": "Divide time into steps and discard the fraction."
+            },
+            {
+              "part": "writeBigUInt64BE",
+              "meaning": "Write the counter as eight bytes, most significant byte first."
+            }
+          ]
+        }
+      ],
+      "explanation": [
+        {
+          "heading": "Use different kinds of proof",
+          "points": [
+            "Factors are proofs: something you know, have, or are. Multiple factors resemble a door needing both a key and a remembered combination.",
+            "TOTP means time-based one-time password; it uses a shared secret and a time counter. Encrypt the stored secret, since verification needs it.",
+            "RFC 6238 builds TOTP on HOTP, the counter-based code method in RFC 4226. HMAC-SHA1, a keyed hash, is the default.",
+            "Common settings use 30-second steps and six digits; accepting one step before and after allows clock drift. Reject replay within accepted steps."
+          ]
+        },
+        {
+          "heading": "Recover access and resist phishing",
+          "points": [
+            "Recovery codes are single-use backup proofs; store their hashes. SMS codes are weaker because SIM swaps can transfer control of the phone number.",
+            "Passkeys use WebAuthn, the browser authentication standard: a key pair per site, with a public verification key and private signing key.",
+            "Registration stores the public key server-side; login verifies a signed challenge, a fresh request. The private key stays with the authenticator.",
+            "Browser domain binding blocks phishing sites from reusing credentials; some passkeys securely sync across devices. Unlike the door comparison, this example only computes TOTP."
+          ]
+        }
+      ],
+      "terms": [
+        {
+          "term": "TOTP",
+          "meaning": "A time-based one-time password is derived from a shared secret and a time counter."
+        },
+        {
+          "term": "HMAC",
+          "meaning": "A keyed hash produces a check value using both a message and a secret."
+        },
+        {
+          "term": "recovery code",
+          "meaning": "A single-use backup proof restores access when the usual authentication method is unavailable."
+        },
+        {
+          "term": "passkey",
+          "meaning": "A site-bound public-key credential lets an authenticator sign a challenge for login."
+        }
+      ],
+      "examples": [
+        {
+          "title": "Reproduce the eight-digit TOTP test value",
+          "language": "javascript",
+          "environment": "node",
+          "code": "import { createHmac } from \"node:crypto\";\n// Models the SHA-1 test vector; eight digits, no login, storage, or replay checks.\nfunction totp(secret, seconds) {\n  const counter = Buffer.alloc(8);\n  counter.writeBigUInt64BE(BigInt(Math.floor(seconds / 30)));\n  const digest = createHmac(\"sha1\", secret).update(counter).digest();\n  const offset = digest[digest.length - 1] & 15;\n  const binary = digest.readUInt32BE(offset) & 0x7fffffff;\n  return String(binary % 100000000).padStart(8, \"0\");\n}\nconst fakeSecret = \"12345678901234567890\";\nconst code = totp(fakeSecret, 59);\nconsole.log(code);\nconsole.log(code === \"94287082\");",
+          "walkthrough": [
+            "Step 1: Import the built-in keyed-hash function used by TOTP.",
+            "Step 2: Explain that this isolated test uses eight digits and omits authentication safeguards.",
+            "Step 3: Define a helper accepting the shared secret and a fixed time in seconds.",
+            "Step 4: Allocate the eight-byte counter required by HOTP.",
+            "Step 5: Compute the time-step counter and write it in big-endian byte order.",
+            "Step 6: Compute the SHA-1 keyed hash of the counter with the supplied secret.",
+            "Step 7: Read the last byte's low four bits to select the truncation offset.",
+            "Step 8: Read four bytes at that offset and clear the sign bit.",
+            "Step 9: Reduce the positive value to eight decimal digits and add leading zeros if needed.",
+            "Step 10: Set the published ASCII test secret, which must never protect a real account.",
+            "Step 11: Generate the code at the fixed test time of 59 seconds.",
+            "Step 12: Print the generated eight-digit test code.",
+            "Step 13: Print whether the generated code equals the supplied specification test value.",
+            "Step 14: Expected output is \"94287082\\ntrue\"."
+          ],
+          "output": "94287082\ntrue"
+        }
+      ],
+      "keyPoints": [
+        "Combine different factors; two passwords remain one factor type.",
+        "Encrypt TOTP secrets and hash single-use recovery codes.",
+        "Set a bounded clock-drift allowance and prevent accepted-code replay.",
+        "The example uses eight digits to match the published test vector.",
+        "Passkeys bind signed challenges to the site's domain.",
+        "Synced passkeys mean private keys are not always confined to one physical device."
+      ],
+      "commonMistakes": [
+        "Hashing the TOTP secret prevents the server from generating comparison codes.",
+        "Accepting the same TOTP repeatedly permits replay during its valid window.",
+        "Claiming every passkey stays on one physical device ignores securely synced passkeys."
+      ],
+      "links": [
+        {
+          "title": "Time-Based One-Time Password Algorithm",
+          "url": "https://www.rfc-editor.org/rfc/rfc6238.html",
+          "kind": "article",
+          "language": "English",
+          "why": "The algorithm and test vectors provide a concrete reference for the small example."
         }
       ]
     }

@@ -12,6 +12,8 @@ import type { ProjectGroup, RoadmapSkill, Tier } from "../../data/roadmap";
 import type { ILevelProgress } from "../../models/RoadmapProgress";
 import { countSolved } from "../dsa/rules";
 import { passedCount } from "../practice/rules";
+import { defaultTopicEstimate, skillEstimate } from "./estimates";
+import type { StudyEstimate } from "./estimates";
 import type { PracticeProgress } from "../practice/rules";
 
 export type LevelNumber = 1 | 2 | 3;
@@ -145,7 +147,8 @@ export interface SkillView {
   unlocked: boolean;
   topicsDone: number;
   topicsTotal: number;
-  topics: { id: string; title: string; category: string; priority: "must" | "common"; hasNotes: boolean; done: boolean; resource: string }[];
+  estimate: StudyEstimate;
+  topics: { id: string; title: string; category: string; priority: "must" | "common"; hasNotes: boolean; done: boolean; resource: string; estimate: StudyEstimate }[];
   levels: LevelView[];
 }
 
@@ -164,6 +167,7 @@ export function buildView(progress: ProgressData, now: Date = new Date()): Roadm
       hasNotes: hasNotes(topic.id), // true when the Learn button has notes to show
       done: progress.doneTopics.includes(topic.id),
       resource: progress.resources.find((item) => item.topicId === topic.id)?.text ?? "",
+      estimate: defaultTopicEstimate(topic),
     }));
 
     const levels = LEVEL_RULES.map((rule): LevelView => {
@@ -195,6 +199,7 @@ export function buildView(progress: ProgressData, now: Date = new Date()): Roadm
       unlocked: isUnlocked(progress, index),
       topicsDone: topics.filter((topic) => topic.done).length,
       topicsTotal: topics.length,
+      estimate: skillEstimate(skill.id, topics.map((topic) => topic.estimate)),
       topics,
       levels,
     };
