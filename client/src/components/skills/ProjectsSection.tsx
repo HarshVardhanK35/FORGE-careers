@@ -10,18 +10,19 @@ interface ProjectsSectionProps {
   projects: RoadmapProject[];
   title: string; // the name of the section, for example CASTWISE
   note: string; // a short description inside the section header
+  mobileNote: string;
   icon: LucideIcon;
   open: boolean; // the section is open
   onToggle: () => void;
 }
 
 // A group of project parts: how many study flows are done, and whether the part is ready.
-export default function ProjectsSection({ id, projects, title, note, icon, open, onToggle }: ProjectsSectionProps) {
+export default function ProjectsSection({ id, projects, title, note, mobileNote, icon, open, onToggle }: ProjectsSectionProps) {
   return (
     <section id={id} className="flex scroll-mt-4 flex-col gap-2">
-      <SectionHeader title={title} description={note} icon={icon} count={`${projects.length} ${projects.length === 1 ? "part" : "parts"}`} open={open} onToggle={onToggle} />
+      <SectionHeader title={title} description={note} mobileDescription={mobileNote} icon={icon} count={`${projects.length} ${projects.length === 1 ? "part" : "parts"}`} open={open} onToggle={onToggle} />
 
-      {open && <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel">
+      {open && <div className="mx-2 divide-y divide-line overflow-hidden rounded-xl border border-line bg-panel md:mx-4">
         {projects.map((project) => {
           const percent = project.flowsTotal === 0 ? 0 : Math.round((project.flowsStudied / project.flowsTotal) * 100);
           // a Machine coding or System design part that has items opens its own page; every other part is still "coming soon"

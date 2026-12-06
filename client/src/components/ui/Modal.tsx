@@ -13,12 +13,13 @@ interface ModalProps {
   wide?: boolean;
   // a taller and a little wider box for a long form (Add job)
   large?: boolean;
+  bodyClassName?: string;
 }
 
 // A box in the centre of a dimmed page, with a margin around it (also on a phone).
 // The parent shows it only while it is open: {open && <Modal ...>}.
 // Escape or a click on the dark area closes it; the Tab key stays inside it.
-export default function Modal({ title, onClose, children, compact = false, wide = false, large = false }: ModalProps) {
+export default function Modal({ title, onClose, children, compact = false, wide = false, large = false, bodyClassName = "" }: ModalProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-5 backdrop-blur-md"
@@ -55,7 +56,7 @@ export default function Modal({ title, onClose, children, compact = false, wide 
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto overscroll-contain px-4 py-3 md:px-5 md:py-4">{children}</div>
+            <div className={`flex-1 overflow-y-auto overscroll-contain px-4 py-3 md:px-5 md:py-4 ${bodyClassName}`}>{children}</div>
           </>
         )}
       </div>

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Keep source discovery consistent when Vite is launched from a parent folder. */
+@source "./";
 
 /*
  * Design rules for FORGE Careers (dark theme only for now)

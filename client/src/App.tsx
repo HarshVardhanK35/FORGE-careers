@@ -20,6 +20,7 @@ import PracticePage, { PracticeIndex } from "./pages/PracticePage";
 import SkillsPage from "./pages/SkillsPage";
 import SkillTestPage from "./pages/SkillTestPage";
 import TrackerPage, { TrackerIndex } from "./pages/TrackerPage";
+import TimeLogPage from "./pages/TimeLogPage";
 
 export default function App() {
   return (
@@ -39,6 +40,7 @@ export default function App() {
         {/* the app itself */}
         <Route element={<AppShell />}>
           <Route index element={<HomePage />} />
+          <Route path="time" element={<TimeLogPage />} />
           {/* Jobs and Resumes are split pages: the list is the parent, the chosen item is the child */}
           <Route path="jobs" element={<JobsPage />}>
             <Route index element={<JobsIndex />} />

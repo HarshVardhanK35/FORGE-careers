@@ -5,6 +5,7 @@ import type { ElementType, ReactNode } from "react";
 export default function Panel({
   title,
   action,
+  titleSuffix,
   as: Heading = "h3",
   compact = false,
   className = "",
@@ -12,6 +13,7 @@ export default function Panel({
 }: {
   title: string;
   action?: ReactNode;
+  titleSuffix?: ReactNode;
   as?: ElementType;
   compact?: boolean;
   className?: string;
@@ -22,7 +24,7 @@ export default function Panel({
     <section aria-label={title} className={`flex flex-col ${compact ? "gap-3" : "gap-4"} rounded-xl border border-line bg-panel p-4 ${className}`}>
       {action ? (
         <div className="flex items-center justify-between gap-3">
-          {heading}
+          {titleSuffix ? <div className="flex min-w-0 items-center gap-2">{heading}{titleSuffix}</div> : heading}
           {action}
         </div>
       ) : (

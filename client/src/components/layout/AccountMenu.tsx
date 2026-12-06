@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { LogOut, User } from "lucide-react";
+import { Clock3, LogOut, User } from "lucide-react";
 
 import Dropdown from "../ui/Dropdown";
 import { useAuth } from "../../context/AuthContext";
@@ -43,6 +43,11 @@ export default function AccountMenu() {
           <Link to="/profile" role="menuitem" onClick={close} className={ITEM_CLASS}>
             <User size={16} />
             Profile
+          </Link>
+
+          <Link to="/time" role="menuitem" onClick={close} className={ITEM_CLASS}>
+            <Clock3 size={16} />
+            Time log
           </Link>
 
           <button

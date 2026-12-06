@@ -13,21 +13,21 @@ export const TIER_LABELS: Record<SkillTier, string> = {
 
 export const TIERS: SkillTier[] = ["required", "moderate", "skippable"];
 
-export const TIER_DETAILS: Record<SkillTier, { icon: LucideIcon; description: string }> = {
-  required: { icon: Target, description: "Your interview foundations. Start here and build confidence through practice." },
-  moderate: { icon: Layers, description: "Strengthen your testing, debugging, security and delivery skills." },
-  skippable: { icon: Compass, description: "Explore these after your core preparation is comfortable." },
+export const TIER_DETAILS: Record<SkillTier, { icon: LucideIcon; description: string; mobileDescription: string }> = {
+  required: { icon: Target, description: "Your interview foundations. Start here and build confidence through practice.", mobileDescription: "Build interview foundations." },
+  moderate: { icon: Layers, description: "Strengthen your testing, debugging, security and delivery skills.", mobileDescription: "Strengthen supporting skills." },
+  skippable: { icon: Compass, description: "Explore these after your core preparation is comfortable.", mobileDescription: "Explore after the essentials." },
 };
 
 // the sections after the skills, in order (their parts come from the server; the content of each part comes later)
-export const PROJECT_SECTIONS: { group: RoadmapProject["group"]; title: string; note: string; icon: LucideIcon }[] = [
-  { group: "castwise", title: "CASTWISE", icon: MonitorPlay, note: "Understand your project, explain its decisions and rebuild the core parts." },
-  { group: "machine-coding", title: "MACHINE CODING", icon: Code2, note: "Build common components from a blank file under interview conditions." },
-  { group: "system-design", title: "SYSTEM DESIGN", icon: Workflow, note: "Practise requirements, architecture and the trade-offs behind a design." },
-  { group: "behavioural", title: "BEHAVIOURAL AND HR", icon: MessageSquare, note: "Prepare your story, practise speaking and handle salary conversations." },
-  { group: "tips", title: "JOB SEARCH TIPS", icon: Briefcase, note: "Find opportunities, ask for referrals and improve your applications." },
-  { group: "career", title: "CAREER GROWTH", icon: TrendingUp, note: "Explore future roles and plan the skills that support your next steps." },
-  { group: "dsa", title: "DSA", icon: Binary, note: "Practise core patterns and keep track of the problems you solve." },
+export const PROJECT_SECTIONS: { group: RoadmapProject["group"]; title: string; note: string; mobileNote: string; icon: LucideIcon }[] = [
+  { group: "castwise", title: "CASTWISE", icon: MonitorPlay, note: "Understand your project, explain its decisions and rebuild the core parts.", mobileNote: "Explain and rebuild CastWise." },
+  { group: "machine-coding", title: "MACHINE CODING", icon: Code2, note: "Build common components from a blank file under interview conditions.", mobileNote: "Build interview components." },
+  { group: "system-design", title: "SYSTEM DESIGN", icon: Workflow, note: "Practise requirements, architecture and the trade-offs behind a design.", mobileNote: "Practise design decisions." },
+  { group: "behavioural", title: "BEHAVIOURAL AND HR", icon: MessageSquare, note: "Prepare your story, practise speaking and handle salary conversations.", mobileNote: "Prepare your interview story." },
+  { group: "tips", title: "JOB SEARCH TIPS", icon: Briefcase, note: "Find opportunities, ask for referrals and improve your applications.", mobileNote: "Improve your job search." },
+  { group: "career", title: "CAREER GROWTH", icon: TrendingUp, note: "Explore future roles and plan the skills that support your next steps.", mobileNote: "Plan your next career steps." },
+  { group: "dsa", title: "DSA", icon: Binary, note: "Practise core patterns and keep track of the problems you solve.", mobileNote: "Practise problem-solving." },
 ];
 
 // "2 h 40 min" (at least 1 min), from the time left in milliseconds

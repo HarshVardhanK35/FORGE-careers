@@ -9,6 +9,7 @@ import { api } from "../../lib/api";
 import { isTalk, LEVEL_FILTERS, LEVEL_LABELS, NOTES_NAMES, PART_NAMES, SKILLS_SECTION } from "../../lib/practice";
 import type { PracticeLevel, PracticePartList } from "../../lib/types";
 import LoadError from "../ui/LoadError";
+import FilterChips from "../ui/FilterChips";
 
 // The left side of a practice part: a way back, the level filter and the items with a mark each.
 // passed = a tick, not tried yet = an empty circle. The open one is highlighted by its address.
@@ -36,21 +37,7 @@ export default function PracticeList({ partId }: { partId: string }) {
         )}
       </div>
 
-      <div className={`flex flex-wrap gap-2 ${isTalk(partId) ? "hidden" : ""}`} role="group" aria-label="Filter by level">
-        {LEVEL_FILTERS.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            aria-pressed={filter === option.value}
-            onClick={() => setFilter(option.value)}
-            className={`rounded-full border px-3 py-1 text-xs font-medium focus-visible:outline-2 focus-visible:outline-accent ${
-              filter === option.value ? "border-accent bg-accent/15 text-accent" : "border-line text-muted hover:text-fg"
-            }`}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
+      <FilterChips options={LEVEL_FILTERS} value={filter} onChange={setFilter} label="Filter by level" className={isTalk(partId) ? "hidden" : ""} />
 
       {isPending && <LoadingText>Loading the tasks…</LoadingText>}
 
