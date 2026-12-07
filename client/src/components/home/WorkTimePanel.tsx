@@ -1,12 +1,11 @@
-import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import Button from "../ui/Button";
-import Panel from "../ui/Panel";
+import SummaryPanel from "./SummaryPanel";
 import LoadError from "../ui/LoadError";
 import { LoadingText } from "../ui/Spinner";
 import { useWorkTime } from "../../context/WorkTimeContext";
 import { workTimeDayQuery } from "../../lib/queries";
-import { clockLabel, durationLabel, TIME_STATUS } from "../../lib/workTime";
+import { durationLabel, TIME_STATUS } from "../../lib/workTime";
 
 export function DetectionNotice({ compact = false }: { compact?: boolean }) {
   const { detection, connected, config, enable } = useWorkTime();
@@ -35,20 +34,15 @@ export default function WorkTimePanel({ today }: { today: string }) {
   const showSetup = detection === "permission" || detection === "error" || !connected;
   const query = useQuery({ ...workTimeDayQuery(today), enabled: !!config });
   return (
-    <Panel as="h2" compact title="Work time today" className="min-w-0 lg:gap-1.5 lg:p-3" action={<div className="flex items-center gap-3">
-      {query.data && !showSetup && <span role="img" aria-label={TIME_STATUS[query.data.status]} title={TIME_STATUS[query.data.status]} className={`h-2 w-2 shrink-0 rounded-full ${query.data.status === "working" && detection === "ready" ? "bg-ok" : "bg-muted"}`} />}
-      <Link to="/time" className="text-xs text-accent">Time log</Link>
-    </div>}>
+    <SummaryPanel title="Work time today" actionTo="/time" actionLabel="Time log"
+      titleSuffix={query.data && !showSetup && <span role="img" aria-label={TIME_STATUS[query.data.status]} title={TIME_STATUS[query.data.status]} className={`h-2 w-2 shrink-0 -translate-y-px self-center rounded-full ${query.data.status === "working" && detection === "ready" ? "bg-ok" : "bg-muted"}`} />}
+      metrics={query.data ? [
+        { label: "Worked", value: durationLabel(query.data.workMs) },
+        { label: "Breaks", value: durationLabel(query.data.breakMs) },
+      ] : undefined}>
       {query.isPending && <LoadingText>Loading time…</LoadingText>}
       {query.isError && <LoadError message="Work time could not be loaded." onRetry={() => query.refetch()} />}
       <DetectionNotice compact />
-      {query.data && <>
-        <dl className="grid grid-cols-2 gap-3 text-center">
-          <div><dt className="text-xs text-muted">Worked</dt><dd className="mt-1 text-xl font-semibold tabular-nums">{durationLabel(query.data.workMs)}</dd></div>
-          <div><dt className="text-xs text-muted">Breaks</dt><dd className="mt-1 text-xl font-semibold tabular-nums">{durationLabel(query.data.breakMs)}</dd></div>
-        </dl>
-        {detection === "ready" && connected && <p className="text-xs text-muted">Sign-in {clockLabel(query.data.signIn)} · India time</p>}
-      </>}
-    </Panel>
+    </SummaryPanel>
   );
 }

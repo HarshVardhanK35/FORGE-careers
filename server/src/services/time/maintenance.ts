@@ -16,7 +16,7 @@ export async function cleanTimeHistory(now = new Date()) {
   } })));
 }
 
-export async function startTimeRetention() {
+export async function prepareTimeRetention() {
   await Promise.all([WorkPresence.createIndexes(), WorkCorrection.createIndexes()]);
   // Existing tracking documents predate expiresAt. Backfill automatically; no manual migration needed.
   await WorkPresence.updateMany({ expiresAt: { $exists: false } }, [{ $set: { expiresAt: {
@@ -26,6 +26,10 @@ export async function startTimeRetention() {
     $dateAdd: { startDate: { $dateFromString: { dateString: "$date", format: "%Y-%m-%d", timezone: TIME_CONFIG.timezone } }, unit: "day", amount: RETAINED_DAYS, timezone: TIME_CONFIG.timezone },
   } } }], { updatePipeline: true });
   await cleanTimeHistory();
+}
+
+export async function startTimeRetention() {
+  await prepareTimeRetention();
   const timer = setInterval(() => { void cleanTimeHistory().catch(() => console.error("Time history cleanup failed; it will retry.")); }, 60 * 60_000);
   timer.unref();
 }

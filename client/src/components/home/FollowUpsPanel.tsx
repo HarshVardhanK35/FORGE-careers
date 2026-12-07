@@ -5,7 +5,7 @@ import type { UseQueryResult } from "@tanstack/react-query";
 import type { FollowUp } from "../../lib/types";
 import { formatDate } from "../../lib/dates";
 import { usePanelRows } from "../../hooks/usePanelRows";
-import Panel from "../ui/Panel";
+import SummaryPanel from "./SummaryPanel";
 import { LoadingText } from "../ui/Spinner";
 import PanelPager from "./PanelPager";
 import { paginate } from "../../lib/pagination";
@@ -16,7 +16,7 @@ export default function FollowUpsPanel({ query }: { query: UseQueryResult<Follow
   const items = query.data ?? [];
   const { pages, page, entries } = paginate(items, rows, requestedPage);
   return (
-    <Panel as="h2" compact title="Follow-ups due" className="min-h-0 min-w-0 lg:h-full lg:gap-2 lg:p-3">
+    <SummaryPanel title="Follow-ups due" className="lg:h-full">
       <div ref={setElement} className="min-h-0 lg:flex-1">
         {query.isPending && <LoadingText>Loading follow-ups…</LoadingText>}
         {query.isError && <p className="text-xs text-bad">The follow-ups could not be loaded.</p>}
@@ -39,6 +39,6 @@ export default function FollowUpsPanel({ query }: { query: UseQueryResult<Follow
         </ul>
       </div>
       {items.length > 0 && <PanelPager page={page} pages={pages} onChange={setPage} label="Follow-ups" />}
-    </Panel>
+    </SummaryPanel>
   );
 }
