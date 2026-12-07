@@ -27,6 +27,9 @@ jobs:
       - name: Type-check
         run: npx tsc --noEmit
 
+      - name: Type-check Netlify functions
+        run: npm run check:netlify
+
       - name: Build
         run: npm run build
 

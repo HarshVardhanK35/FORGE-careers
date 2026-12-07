@@ -28,10 +28,9 @@ export const JWT_REFRESH_SECRET = requireSecret("JWT_REFRESH_SECRET");
 export const NODE_ENV = process.env.NODE_ENV || "development";
 export const GROQ_API_KEY = requireEnv("GROQ_API_KEY");
 
-// Render sets RENDER=true on every service. If it is set but NODE_ENV is not "production", the cookies would lose
-// their Secure flag and error details would be shown, so the server refuses to start.
-if (process.env.RENDER && NODE_ENV !== "production") {
-  throw new Error("NODE_ENV must be production on Render");
+// Hosted servers must explicitly use production mode so authentication cookies keep their Secure flag.
+if ((process.env.RENDER || process.env.AWS_LAMBDA_FUNCTION_NAME) && NODE_ENV !== "production") {
+  throw new Error("NODE_ENV must be production on deployed servers");
 }
 
 // The two tokens must be signed with different secrets, or one could be used as the other.

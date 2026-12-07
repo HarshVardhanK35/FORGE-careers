@@ -62,13 +62,13 @@ export default function HomePage() {
       </HeaderAction>
       {adding && <AddJobModal onClose={() => setAdding(false)} />}
 
-      <div className="flex flex-col items-start gap-1.5">
-          <h2 aria-label="FORGE Careers" className="flex items-baseline gap-2 sm:gap-3">
-            <span aria-hidden="true" className="text-xl font-semibold tracking-tight text-fg">F.O.R.G.E</span>
-            <span aria-hidden="true" className="text-sm font-medium text-accent sm:text-base">Careers</span>
+      <div className="flex flex-col items-start gap-0.15">
+          <h2 aria-label="FORGE Careers" className="flex items-baseline gap-1.5">
+            <abbr aria-hidden="true" title="Future Opportunity & Readiness Growth Engine" className="text-xl font-semibold tracking-tight text-fg no-underline">F.O.R.G.E</abbr>
+            <span aria-hidden="true" className="text-xs font-normal text-muted sm:text-sm">Careers</span>
           </h2>
-          <p className="max-w-lg text-xs leading-relaxed text-muted sm:text-sm">
-            Future Opportunity &amp; Readiness Growth Engine
+          <p className="max-w-lg text-[11px] leading-relaxed tracking-wide text-muted/80 sm:text-xs">
+            <span className="font-medium text-muted">F</span>uture <span className="font-medium text-muted">O</span>pportunity &amp; <span className="font-medium text-muted">R</span>eadiness <span className="font-medium text-muted">G</span>rowth <span className="font-medium text-muted">E</span>ngine
           </p>
       </div>
 

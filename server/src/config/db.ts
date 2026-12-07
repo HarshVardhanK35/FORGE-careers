@@ -1,14 +1,15 @@
 import mongoose from "mongoose";
 import { MONGODB_URI } from "./env";
 
-/**
- * Promise<void> === declared return type of connectDb
- *  Promise - JS object for work that isn't finished yet (network call)
- *  <void> - when work finishes, nothing is returned back!
- * 
- * 
- */
+let connecting: Promise<void> | null = null;
+
+// Warm function invocations share one connection and concurrent calls share its startup.
 export async function connectDb(): Promise<void> {
-  await mongoose.connect(MONGODB_URI);
-  console.log("MongoDB connected");
+  if (mongoose.connection.readyState === 1) return;
+  if (!connecting) {
+    connecting = mongoose.connect(MONGODB_URI, { maxPoolSize: 5, serverSelectionTimeoutMS: 5000 })
+      .then(() => { console.log("MongoDB connected"); })
+      .finally(() => { connecting = null; });
+  }
+  await connecting;
 }
