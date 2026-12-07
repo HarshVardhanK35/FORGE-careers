@@ -1,6 +1,6 @@
 [build]
   base = "server"
-  command = "npm ci --prefix ../client && npm run check:netlify && npm run build && npm run build --prefix ../client"
+  command = "npm ci --include=dev --prefix ../client && npm run check:netlify && npm run build && npm run build --prefix ../client"
   publish = "../client/dist"
   functions = "netlify/functions"
 
