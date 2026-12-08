@@ -18,6 +18,23 @@ it("keeps Accessibility tests unavailable until question banks exist, even after
 });
 
 describe("notes-only skills", () => {
+  it("preserves the AI skill unlock and completes through notes without exposing tests", () => {
+    const progress = emptyProgress();
+    const ai = ROADMAP_SKILLS.find((skill) => skill.id === "reviewing-ai-code")!;
+    progress.manualUnlocks.push(ai.id); // a saved unlock from the original placeholder
+    const nextId = ROADMAP_SKILLS[ROADMAP_SKILLS.indexOf(ai) + 1].id;
+    const view = () => buildView(progress).skills.find((skill) => skill.id === ai.id)!;
+    const next = () => buildView(progress).skills.find((skill) => skill.id === nextId)!;
+    expect(view()).toMatchObject({ notesOnly: true, unlocked: true, levels: [] });
+    expect(view().notesOnlyNote).toContain("No question sets or skill tests");
+    expect(next().unlocked).toBe(false);
+    for (const topic of ai.topics) updateTopic(progress, topic.id, { done: true });
+    expect(next().unlocked).toBe(true);
+    expect(progress.levels.some((level) => level.skillId === ai.id)).toBe(false);
+    expect(() => recordAttempt(progress, ai.id, 1, 21)).toThrow("Notes only");
+    updateTopic(progress, ai.topics[0].id, { done: false });
+    expect(next().unlocked).toBe(false);
+  });
   const vue = ROADMAP_SKILLS.find((skill) => skill.id === "vue")!;
 
   it("exposes Vue notes without tests and rejects a test result", () => {

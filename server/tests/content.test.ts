@@ -43,6 +43,18 @@ const notesSchema = z.object({
 const topicIds = ROADMAP_SKILLS.flatMap((skill) => skill.topics.map((topic) => topic.id));
 
 describe("topic notes", () => {
+  it("covers Building with AI APIs once, with all reviewed topics and examples", () => {
+    const skill = ROADMAP_SKILLS.find((item) => item.id === "reviewing-ai-code")!;
+    expect(skill).toMatchObject({ name: "Building with AI APIs", tier: "moderate", notesOnly: true });
+    expect(skill.topics).toHaveLength(12);
+    expect(ROADMAP_SKILLS.some((item) => item.name === "Reviewing AI-written code")).toBe(false);
+    const notes = allNotes().filter((item) => item.topicId.startsWith("ai-"));
+    expect(notes.map((item) => item.topicId)).toEqual(skill.topics.map((topic) => topic.id));
+    expect(notes.flatMap((item) => item.examples)).toHaveLength(21);
+    const view = buildView(emptyProgress()).skills.find((item) => item.id === skill.id)!;
+    expect(view.topics.every((topic) => topic.hasNotes && topic.estimate.basis === "content")).toBe(true);
+    expect(view.estimate.basis).toBe("content");
+  });
   it("covers Accessibility in learning order, including the interleaved light topics", () => {
     const skill = ROADMAP_SKILLS.find((item) => item.id === "accessibility")!;
     expect(skill.tier).toBe("moderate");

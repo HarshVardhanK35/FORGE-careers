@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarClock, CloudOff, GraduationCap, LockOpen } from "lucide-react";
+import { CalendarClock, CloudOff, Compass, GraduationCap, LockOpen } from "lucide-react";
 
 import DailyPlanModal from "../components/skills/DailyPlanModal";
+import SkillsGuideModal from "../components/skills/SkillsGuideModal";
 import ProjectsSection from "../components/skills/ProjectsSection";
 import SkillPanel from "../components/skills/SkillPanel";
 import SectionHeader from "../components/skills/SectionHeader";
@@ -67,6 +68,8 @@ export default function SkillsPage() {
   // the skill that is open (null = all closed)
   const [openId, setOpenId] = useState<string | null>(null);
   const [planOpen, setPlanOpen] = useState(false); // the Daily plan window
+  const [guideOpen, setGuideOpen] = useState(false);
+  const [studyOpen, setStudyOpen] = useState(false);
   const [unlockId, setUnlockId] = useState<string | null>(null);
 
   // every change answers with the new roadmap, which replaces the cached one
@@ -133,16 +136,36 @@ export default function SkillsPage() {
   const unlockTarget = unlockSkillIndex >= 0 ? skills[unlockSkillIndex] : null;
   const unlockPrevious = unlockSkillIndex > 0 ? skills[unlockSkillIndex - 1] : null;
 
+  function closeGuide() {
+    setGuideOpen(false);
+    document.querySelector<HTMLButtonElement>("[data-skills-roadmap]")?.focus();
+  }
+
+  function closeStudy() {
+    setStudyOpen(false);
+    document.querySelector<HTMLButtonElement>("[data-study-guide]")?.focus();
+  }
+
   return (
     <div className="mx-auto flex max-w-250 flex-col gap-3">
+      <Button data-study-guide variant="secondary" aria-label="Study and notes guide" title="How to study and take notes"
+        className="fixed right-3 top-20 z-40 h-10 w-10 !rounded-full !p-0 text-lg shadow-lg md:right-6" onClick={() => setStudyOpen(true)}>
+        <span aria-hidden="true">?</span>
+      </Button>
       <HeaderAction>
         <Button size="sm" variant="secondary" aria-label="Daily plan" onClick={() => setPlanOpen(true)}>
           <CalendarClock size={16} aria-hidden="true" />
           <span className="hidden sm:inline">Daily plan</span>
         </Button>
+        <Button data-skills-roadmap size="sm" variant="secondary" aria-label="Roadmap" title="How to use Skills" onClick={() => setGuideOpen(true)}>
+          <Compass size={16} aria-hidden="true" />
+          <span className="hidden sm:inline">Roadmap</span>
+        </Button>
       </HeaderAction>
 
       {planOpen && <DailyPlanModal onClose={() => setPlanOpen(false)} />}
+      {guideOpen && <SkillsGuideModal kind="roadmap" onClose={closeGuide} />}
+      {studyOpen && <SkillsGuideModal kind="study" onClose={closeStudy} />}
 
       {TIERS.map((tier) => {
         const inTier = skills.filter((skill) => skill.tier === tier);

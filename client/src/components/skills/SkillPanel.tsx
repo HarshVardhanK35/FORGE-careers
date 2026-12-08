@@ -74,7 +74,7 @@ export default function SkillPanel({ skill, previousName, now, onUnlock, onTick,
             <dd className="text-sm font-semibold tabular-nums">{estimateTotal(skill.estimate)}</dd>
           </div>
         </dl>
-        <p className="border-t border-line pt-3 text-center text-xs text-muted">{skill.estimate.basis === "provisional" ? "Provisional budget until the topic list and notes are complete. " : "A first-pass planning range based on the notes and examples. "}Tests, revision and breaks are extra.</p>
+        <p className="border-t border-line pt-3 text-center text-xs text-muted">{skill.estimate.basis === "provisional" ? "Provisional budget until the topic list and notes are complete. " : "A first-pass planning range based on the notes and examples. "}{skill.notesOnly ? "Revision and breaks are extra." : "Tests, revision and breaks are extra."}</p>
       </section>
 
       <section aria-label="Topics" className="flex flex-col gap-2">
@@ -136,7 +136,7 @@ export default function SkillPanel({ skill, previousName, now, onUnlock, onTick,
       </section>
 
       {skill.notesOnly ? (
-        <p className="text-sm text-muted">Notes only. Questions will be added later.</p>
+        <p className="text-sm text-muted">{skill.notesOnlyNote ?? "Notes only. Questions will be added later."}</p>
       ) : (
         <section aria-label="Tests" className="flex flex-col gap-2">
           <div className="flex flex-wrap items-baseline gap-2">
