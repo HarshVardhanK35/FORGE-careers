@@ -3,6 +3,54 @@ import { buildView, emptyProgress, recordAttempt, RuleError, unlockSkill, update
 import type { ProgressData } from "../src/services/roadmap/rules";
 
 const NOW = new Date("2026-11-23T10:00:00Z");
+
+it("keeps Accessibility tests unavailable until question banks exist, even after every topic is ticked", () => {
+  const progress = emptyProgress();
+  unlockSkill(progress, "accessibility");
+  const skill = ROADMAP_SKILLS.find((item) => item.id === "accessibility")!;
+  for (const topic of skill.topics) updateTopic(progress, topic.id, { done: true });
+  const view = buildView(progress).skills.find((item) => item.id === skill.id)!;
+  expect(view.notesOnly).toBe(false);
+  expect(view.topicsDone).toBe(17);
+  expect(view.levels).toHaveLength(3);
+  expect(view.levels.every((level) => !level.canTake && level.reason === "Questions coming soon")).toBe(true);
+  expect(() => recordAttempt(progress, skill.id, 1, 21)).toThrow("Questions coming soon");
+});
+
+describe("notes-only skills", () => {
+  const vue = ROADMAP_SKILLS.find((skill) => skill.id === "vue")!;
+
+  it("exposes Vue notes without tests and rejects a test result", () => {
+    const progress = emptyProgress();
+    unlockSkill(progress, "vue");
+    const skill = buildView(progress).skills.find((item) => item.id === "vue")!;
+    expect(skill).toMatchObject({ tier: "moderate", notesOnly: true, unlocked: true, topicsTotal: 24, levels: [] });
+    expect(skill.topics.every((topic) => topic.hasNotes)).toBe(true);
+    progress.doneTopics = vue.topics.map((topic) => topic.id);
+    expect(() => recordAttempt(progress, "vue", 1, 21)).toThrow("Notes only");
+  });
+
+  it("opens the following skill after the notes are completed, without level results", () => {
+    const progress = emptyProgress();
+    unlockSkill(progress, "vue");
+    const nextId = ROADMAP_SKILLS[ROADMAP_SKILLS.indexOf(vue) + 1].id;
+    const next = () => buildView(progress).skills.find((skill) => skill.id === nextId)!;
+    expect(next().unlocked).toBe(false);
+    for (const topic of vue.topics) updateTopic(progress, topic.id, { done: true });
+    expect(next().unlocked).toBe(true);
+    expect(progress.levels.some((level) => level.skillId === "vue")).toBe(false);
+    updateTopic(progress, vue.topics[0].id, { done: false });
+    expect(next().unlocked).toBe(false);
+  });
+
+  it("allows bypassing unfinished notes without creating fictitious skipped tests", () => {
+    const progress = emptyProgress();
+    const nextId = ROADMAP_SKILLS[ROADMAP_SKILLS.indexOf(vue) + 1].id;
+    unlockSkill(progress, nextId);
+    expect(buildView(progress).skills.find((skill) => skill.id === nextId)?.unlocked).toBe(true);
+    expect(progress.levels.some((level) => level.skillId === "vue")).toBe(false);
+  });
+});
 const hours = (n: number) => new Date(NOW.getTime() + n * 60 * 60 * 1000);
 
 // a progress with every JavaScript topic ticked (JavaScript is the first skill)
