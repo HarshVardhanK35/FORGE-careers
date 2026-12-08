@@ -99,7 +99,7 @@ export type LevelState = "locked" | "open" | "waiting" | "passed" | "skipped";
 
 // why a level cannot be taken yet, or "" when it can
 function whyNotOpen(progress: ProgressData, skill: RoadmapSkill, index: number, level: LevelNumber): string {
-  if (skill.notesOnly) return "Notes only; questions are planned later";
+  if (skill.notesOnly) return "Notes only; no skill tests";
   if (!isUnlocked(progress, index)) return "Opens with the skill";
   if (skill.topics.length === 0) return "Topics coming soon";
   if (!allTopicsDone(progress, skill)) return "Tick every topic to open";
@@ -149,6 +149,7 @@ export interface SkillView {
   name: string;
   tier: Tier;
   notesOnly: boolean;
+  notesOnlyNote?: string;
   order: number;
   unlocked: boolean;
   topicsDone: number;
@@ -202,6 +203,7 @@ export function buildView(progress: ProgressData, now: Date = new Date()): Roadm
       name: skill.name,
       tier: skill.tier,
       notesOnly: skill.notesOnly ?? false,
+      ...(skill.notesOnlyNote ? { notesOnlyNote: skill.notesOnlyNote } : {}),
       order: index + 1,
       unlocked: isUnlocked(progress, index),
       topicsDone: topics.filter((topic) => topic.done).length,

@@ -17,6 +17,7 @@ export interface RoadmapSkill {
   name: string;
   tier: Tier;
   notesOnly?: boolean; // study topics without level tests
+  notesOnlyNote?: string; // explains this skill's practice or deferred questions
   topics: RoadmapTopic[];
 }
 
@@ -542,7 +543,28 @@ export const ROADMAP_SKILLS: RoadmapSkill[] = [
       { id: "dk-ci", title: "Docker in CI: build and push with GitHub Actions", category: "Shipping and keeping it safe", priority: "common" },
     ],
   },
-  { id: "reviewing-ai-code", name: "Reviewing AI-written code", tier: "moderate", topics: [] },
+  {
+    // Preserve the existing identifier for saved unlocks and daily-task references.
+    id: "reviewing-ai-code",
+    name: "Building with AI APIs",
+    tier: "moderate",
+    notesOnly: true,
+    notesOnlyNote: "Notes and a separate interview practice assistant project using RAG. No question sets or skill tests.",
+    topics: [
+      { id: "ai-foundations", title: "Generative AI, LLMs, tokens and context windows", category: "AI foundations", priority: "must" },
+      { id: "ai-model-access", title: "Chat apps, model APIs and open models", category: "AI foundations", priority: "must" },
+      { id: "ai-prompting", title: "Prompting with instructions, context, examples and constraints", category: "AI foundations", priority: "must" },
+      { id: "ai-node-api", title: "Calling an LLM API securely from Node.js", category: "Building AI features", priority: "must" },
+      { id: "ai-streaming", title: "Streaming responses from the server to React", category: "Building AI features", priority: "must" },
+      { id: "ai-structured-output", title: "Structured outputs and validation with Zod", category: "Building AI features", priority: "must" },
+      { id: "ai-tools-agents", title: "Tool calling and agents fundamentals", category: "Building AI features", priority: "must" },
+      { id: "ai-embeddings", title: "Embeddings and vector search fundamentals", category: "Working with your own data", priority: "must" },
+      { id: "ai-rag", title: "Retrieval-augmented generation basics", category: "Working with your own data", priority: "must" },
+      { id: "ai-cost-limits-privacy", title: "Costs, rate limits and data privacy", category: "Reliability and responsible use", priority: "common" },
+      { id: "ai-safety", title: "Prompt injection, hallucinations and checking model output", category: "Reliability and responsible use", priority: "common" },
+      { id: "ai-reviewing-code", title: "Reviewing, testing and debugging AI-generated code", category: "Reliability and responsible use", priority: "common" },
+    ],
+  },
   {
     id: "vue",
     name: "Vue 3",

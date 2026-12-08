@@ -76,7 +76,7 @@ export function skillStatus(skill: RoadmapSkill, now: number): SkillStatus {
     if (skill.topicsTotal > 0 && skill.topicsDone === skill.topicsTotal) {
       return { kind: "passed", text: "Notes completed", tone: "ok", action: null };
     }
-    return { kind: skill.topicsDone > 0 ? "progress" : "new", text: "Notes only - questions later", tone: "accent", action: null };
+    return { kind: skill.topicsDone > 0 ? "progress" : "new", text: "Notes only", tone: "accent", action: null };
   }
   if (states.every((state) => state === "passed")) return { kind: "passed", text: "All levels passed", tone: "ok", action: null };
   if (skipped) return { kind: "skipped", text: `L${skipped.level} skipped`, tone: "warn", action: "open" };

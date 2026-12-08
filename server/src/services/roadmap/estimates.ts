@@ -21,7 +21,6 @@ const DEEP: TimeRange = { learningMin: 35, learningMax: 55, practiceMin: 40, pra
 const PROVISIONAL: Record<string, TimeRange> = {
   "redux-toolkit": { learningMin: 180, learningMax: 300, practiceMin: 240, practiceMax: 420 },
   accessibility: { learningMin: 180, learningMax: 300, practiceMin: 180, practiceMax: 360 },
-  "reviewing-ai-code": { learningMin: 120, learningMax: 240, practiceMin: 180, practiceMax: 360 },
   playwright: { learningMin: 240, learningMax: 360, practiceMin: 300, practiceMax: 480 },
   nextjs: { learningMin: 360, learningMax: 600, practiceMin: 420, practiceMax: 720 },
 };
