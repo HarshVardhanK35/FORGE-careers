@@ -16,6 +16,7 @@ export interface RoadmapSkill {
   id: string;
   name: string;
   tier: Tier;
+  notesOnly?: boolean; // study topics without level tests
   topics: RoadmapTopic[];
 }
 
@@ -387,7 +388,30 @@ export const ROADMAP_SKILLS: RoadmapSkill[] = [
       { id: "rtl-snapshots-mistakes", title: "Snapshots for components, and common mistakes", category: "Quality", priority: "common" },
     ],
   },
-  { id: "accessibility", name: "Accessibility", tier: "moderate", topics: [] },
+  {
+    id: "accessibility",
+    name: "Accessibility",
+    tier: "moderate",
+    topics: [
+      { id: "a11y-foundations", title: "Accessibility, screen readers and WCAG principles", category: "Foundations", priority: "must" },
+      { id: "a11y-semantics", title: "Semantic HTML, headings, landmarks and page structure", category: "Foundations", priority: "must" },
+      { id: "a11y-names", title: "Accessible names, labels and descriptions", category: "Foundations", priority: "must" },
+      { id: "a11y-images", title: "Images, meaningful alt text and decorative images", category: "Foundations", priority: "must" },
+      { id: "a11y-forms", title: "Accessible forms, instructions, validation and errors", category: "Forms and keyboard interaction", priority: "must" },
+      { id: "a11y-keyboard", title: "Keyboard operation and native interactive elements", category: "Forms and keyboard interaction", priority: "must" },
+      { id: "a11y-focus", title: "Focus order, tabindex, visible focus and skip links", category: "Forms and keyboard interaction", priority: "must" },
+      { id: "a11y-hidden", title: "Hidden content, aria-hidden and inert", category: "Forms and keyboard interaction", priority: "must" },
+      { id: "a11y-aria", title: "Native HTML versus ARIA roles, states and properties", category: "ARIA and dynamic content", priority: "must" },
+      { id: "a11y-states", title: "Expanded, pressed, selected and controlled relationships", category: "ARIA and dynamic content", priority: "must" },
+      { id: "a11y-live", title: "Live regions, loading states and status announcements", category: "ARIA and dynamic content", priority: "must" },
+      { id: "a11y-dialogs", title: "Dialogs, initial focus, containment, Escape and restoration", category: "Accessible components", priority: "must" },
+      { id: "a11y-tabs-accordion", title: "Accordion and tab keyboard patterns", category: "Accessible components", priority: "common" },
+      { id: "a11y-dropdowns", title: "Choosing native selects, listboxes, menus and comboboxes", category: "Accessible components", priority: "common" },
+      { id: "a11y-presentation", title: "Contrast, non-colour meaning, zoom and reflow", category: "Presentation and verification", priority: "must" },
+      { id: "a11y-motion-media", title: "Reduced motion and accessible media", category: "Presentation and verification", priority: "common" },
+      { id: "a11y-testing", title: "Keyboard, screen-reader and automated accessibility testing", category: "Presentation and verification", priority: "must" },
+    ],
+  },
   {
     id: "debugging",
     name: "Debugging",
@@ -519,6 +543,38 @@ export const ROADMAP_SKILLS: RoadmapSkill[] = [
     ],
   },
   { id: "reviewing-ai-code", name: "Reviewing AI-written code", tier: "moderate", topics: [] },
+  {
+    id: "vue",
+    name: "Vue 3",
+    tier: "moderate",
+    notesOnly: true,
+    topics: [
+      { id: "vue-introduction", title: "Vue 3 and how a component updates", category: "Foundations", priority: "must" },
+      { id: "vue-sfc-setup", title: "Single-file components and script setup", category: "Foundations", priority: "must" },
+      { id: "vue-template-bindings", title: "Template expressions, attributes and class bindings", category: "Foundations", priority: "must" },
+      { id: "vue-conditionals", title: "Conditional rendering with v-if and v-show", category: "Templates and interaction", priority: "must" },
+      { id: "vue-lists-keys", title: "List rendering and stable keys", category: "Templates and interaction", priority: "must" },
+      { id: "vue-dom-events", title: "DOM events and event modifiers", category: "Templates and interaction", priority: "must" },
+      { id: "vue-forms", title: "Forms and v-model", category: "State and effects", priority: "must" },
+      { id: "vue-reactivity", title: "Reactive state with ref and reactive", category: "State and effects", priority: "must" },
+      { id: "vue-computed", title: "Computed values and derived state", category: "State and effects", priority: "must" },
+      { id: "vue-watchers", title: "watch, watchEffect and cleanup", category: "State and effects", priority: "must" },
+      { id: "vue-lifecycle", title: "Lifecycle, nextTick and resource cleanup", category: "State and effects", priority: "must" },
+      { id: "vue-props", title: "Props and one-way data flow", category: "Components", priority: "must" },
+      { id: "vue-component-events", title: "Component events and custom v-model", category: "Components", priority: "must" },
+      { id: "vue-slots", title: "Default, named and scoped slots", category: "Components", priority: "must" },
+      { id: "vue-composables", title: "Reusable logic with composables", category: "Application patterns", priority: "must" },
+      { id: "vue-api-state", title: "API requests, loading, errors and stale responses", category: "Application patterns", priority: "must" },
+      { id: "vue-router", title: "Routing, route parameters and navigation guards", category: "Application patterns", priority: "must" },
+      { id: "vue-pinia", title: "Shared state with Pinia", category: "Application patterns", priority: "must" },
+      { id: "vue-options-api", title: "Reading Options API alongside Composition API", category: "Existing code and supporting tools", priority: "common" },
+      { id: "vue-provide-inject", title: "Passing dependencies with provide and inject", category: "Existing code and supporting tools", priority: "common" },
+      { id: "vue-template-refs", title: "Template refs and DOM access", category: "Existing code and supporting tools", priority: "common" },
+      { id: "vue-styling", title: "Scoped styles and component styling", category: "Existing code and supporting tools", priority: "common" },
+      { id: "vue-typescript", title: "TypeScript in Vue components", category: "Existing code and supporting tools", priority: "common" },
+      { id: "vue-debugging-performance", title: "Debugging and practical rendering performance", category: "Existing code and supporting tools", priority: "common" },
+    ],
+  },
   { id: "playwright", name: "Playwright", tier: "skippable", topics: [] },
   { id: "nextjs", name: "Next.js", tier: "skippable", topics: [] },
 ];

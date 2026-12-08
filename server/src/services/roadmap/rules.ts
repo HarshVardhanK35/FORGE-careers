@@ -3,6 +3,7 @@
 // (his ticks, results and unlocks), every time; none of it is stored.
 
 import { hasNotes } from "../../data/content";
+import { getQuestionBank } from "../../data/questions";
 import { hasCastwiseNotes } from "../../data/castwise";
 import { DSA_PROBLEM_IDS } from "../../data/dsa/problems";
 import { getPracticeItems } from "../../data/practice";
@@ -77,6 +78,8 @@ function levelRecord(progress: ProgressData, skillId: string, level: LevelNumber
 
 // every level passed or skipped
 function isResolved(progress: ProgressData, skillId: string): boolean {
+  const skill = ROADMAP_SKILLS.find((item) => item.id === skillId);
+  if (skill?.notesOnly) return allTopicsDone(progress, skill);
   return LEVEL_RULES.every(({ level }) => levelOf(progress, skillId, level).status !== "none");
 }
 
@@ -96,9 +99,11 @@ export type LevelState = "locked" | "open" | "waiting" | "passed" | "skipped";
 
 // why a level cannot be taken yet, or "" when it can
 function whyNotOpen(progress: ProgressData, skill: RoadmapSkill, index: number, level: LevelNumber): string {
+  if (skill.notesOnly) return "Notes only; questions are planned later";
   if (!isUnlocked(progress, index)) return "Opens with the skill";
   if (skill.topics.length === 0) return "Topics coming soon";
   if (!allTopicsDone(progress, skill)) return "Tick every topic to open";
+  if (!getQuestionBank(skill.id, level)) return "Questions coming soon";
   if (level > 1 && levelOf(progress, skill.id, (level - 1) as LevelNumber).status !== "passed") {
     return `Pass L${level - 1} to open`;
   }
@@ -143,6 +148,7 @@ export interface SkillView {
   id: string;
   name: string;
   tier: Tier;
+  notesOnly: boolean;
   order: number;
   unlocked: boolean;
   topicsDone: number;
@@ -170,7 +176,7 @@ export function buildView(progress: ProgressData, now: Date = new Date()): Roadm
       estimate: defaultTopicEstimate(topic),
     }));
 
-    const levels = LEVEL_RULES.map((rule): LevelView => {
+    const levels = (skill.notesOnly ? [] : LEVEL_RULES).map((rule): LevelView => {
       const data = levelOf(progress, skill.id, rule.level);
       const { state, reason } = levelState(progress, skill, index, rule.level, now);
       const next = data.attempts + 1;
@@ -195,6 +201,7 @@ export function buildView(progress: ProgressData, now: Date = new Date()): Roadm
       id: skill.id,
       name: skill.name,
       tier: skill.tier,
+      notesOnly: skill.notesOnly ?? false,
       order: index + 1,
       unlocked: isUnlocked(progress, index),
       topicsDone: topics.filter((topic) => topic.done).length,
@@ -258,6 +265,7 @@ export function unlockSkill(progress: ProgressData, skillId: string): void {
   if (isUnlocked(progress, index)) throw new RuleError(409, "This skill is already open");
 
   for (let before = 0; before < index; before++) {
+    if (ROADMAP_SKILLS[before].notesOnly) continue;
     const id = ROADMAP_SKILLS[before].id;
     if (isResolved(progress, id)) continue;
     for (const { level } of LEVEL_RULES) {

@@ -43,6 +43,30 @@ const notesSchema = z.object({
 const topicIds = ROADMAP_SKILLS.flatMap((skill) => skill.topics.map((topic) => topic.id));
 
 describe("topic notes", () => {
+  it("covers Accessibility in learning order, including the interleaved light topics", () => {
+    const skill = ROADMAP_SKILLS.find((item) => item.id === "accessibility")!;
+    expect(skill.tier).toBe("moderate");
+    expect(skill.topics).toHaveLength(17);
+    const notes = allNotes().filter((item) => item.topicId.startsWith("a11y-"));
+    expect(notes.map((item) => item.topicId)).toEqual(skill.topics.map((topic) => topic.id));
+    expect(notes.flatMap((item) => item.examples)).toHaveLength(34);
+    expect(buildView(emptyProgress()).skills.find((item) => item.id === skill.id)?.topics.every((topic) => topic.hasNotes)).toBe(true);
+  });
+  it("covers Vue in roadmap order with complete browser fixtures and no duplicate displayed numbering", () => {
+    const vue = ROADMAP_SKILLS.find((skill) => skill.id === "vue")!;
+    expect(vue.topics).toHaveLength(24);
+    expect(allNotes().filter((notes) => notes.topicId.startsWith("vue-")).map((notes) => notes.topicId))
+      .toEqual(vue.topics.map((topic) => topic.id));
+    for (const topic of vue.topics) {
+      const notes = getNotes(topic.id)!;
+      expect(notes.explanation.flatMap((section) => section.points).some((point) => /^\d+\. /.test(point))).toBe(false);
+      for (const example of notes.examples) {
+        expect(example.environment).toBe("browser");
+        expect(example.html).toContain('id="app"');
+        expect(example.code).toContain(".mount('#app')");
+      }
+    }
+  });
   it("has a valid shape for every entry", () => {
     for (const notes of allNotes()) {
       const result = notesSchema.safeParse(notes);

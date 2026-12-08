@@ -52,7 +52,7 @@ export default function SkillPanel({ skill, previousName, now, onUnlock, onTick,
       {!skill.unlocked && (
         <div className="flex flex-wrap items-center gap-3 rounded-xl border border-line bg-panel px-4 py-3">
           <Lock size={20} className="text-muted" aria-hidden="true" />
-          <p className="min-w-[220px] flex-1 text-sm">Topics unlock when every level of {previousName} is passed.</p>
+          <p className="min-w-[220px] flex-1 text-sm">Complete {previousName} to unlock these topics.</p>
           <Button variant="secondary" onClick={onUnlock}>
             Unlock anyway
           </Button>
@@ -80,7 +80,7 @@ export default function SkillPanel({ skill, previousName, now, onUnlock, onTick,
       <section aria-label="Topics" className="flex flex-col gap-2">
         <div className="flex flex-wrap items-baseline gap-2">
           <h3 className="text-base font-semibold">Topics</h3>
-          <small className="text-xs text-muted">basic to hard</small>
+          <small className="text-xs text-muted">{skill.notesOnly ? "basics to intermediate" : "basic to hard"}</small>
           <span className="ml-auto text-xs text-muted">
             {skill.topicsDone} of {skill.topicsTotal} ticked
           </span>
@@ -135,17 +135,21 @@ export default function SkillPanel({ skill, previousName, now, onUnlock, onTick,
         )}
       </section>
 
-      <section aria-label="Tests" className="flex flex-col gap-2">
-        <div className="flex flex-wrap items-baseline gap-2">
-          <h3 className="text-base font-semibold">Tests</h3>
-          <small className="text-xs text-muted">{testsNote}</small>
-        </div>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(236px,1fr))] gap-3">
-          {skill.levels.map((level) => (
-            <LevelCard key={level.level} skillId={skill.id} level={level} now={now} />
-          ))}
-        </div>
-      </section>
+      {skill.notesOnly ? (
+        <p className="text-sm text-muted">Notes only. Questions will be added later.</p>
+      ) : (
+        <section aria-label="Tests" className="flex flex-col gap-2">
+          <div className="flex flex-wrap items-baseline gap-2">
+            <h3 className="text-base font-semibold">Tests</h3>
+            <small className="text-xs text-muted">{testsNote}</small>
+          </div>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(236px,1fr))] gap-3">
+            {skill.levels.map((level) => (
+              <LevelCard key={level.level} skillId={skill.id} level={level} now={now} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

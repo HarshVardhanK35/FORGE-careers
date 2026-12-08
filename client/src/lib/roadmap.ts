@@ -72,6 +72,12 @@ export function skillStatus(skill: RoadmapSkill, now: number): SkillStatus {
   const open = skill.levels.find((_, index) => states[index] === "open");
 
   if (!skill.unlocked) return { kind: "locked", text: "Locked", tone: "muted", action: "unlock" };
+  if (skill.notesOnly) {
+    if (skill.topicsTotal > 0 && skill.topicsDone === skill.topicsTotal) {
+      return { kind: "passed", text: "Notes completed", tone: "ok", action: null };
+    }
+    return { kind: skill.topicsDone > 0 ? "progress" : "new", text: "Notes only - questions later", tone: "accent", action: null };
+  }
   if (states.every((state) => state === "passed")) return { kind: "passed", text: "All levels passed", tone: "ok", action: null };
   if (skipped) return { kind: "skipped", text: `L${skipped.level} skipped`, tone: "warn", action: "open" };
   if (waiting && waiting.nextAttemptAt) {
@@ -80,6 +86,9 @@ export function skillStatus(skill: RoadmapSkill, now: number): SkillStatus {
   }
   if (open) return { kind: "ready", text: `L${open.level} test ready`, tone: "accent", action: null };
   if (skill.topicsTotal === 0) return { kind: "soon", text: "Topics coming soon", tone: "muted", action: null };
+  if (skill.topicsDone === skill.topicsTotal && skill.levels.every((level) => level.reason === "Questions coming soon")) {
+    return { kind: "soon", text: "Questions coming soon", tone: "muted", action: null };
+  }
   if (skill.topicsDone > 0) return { kind: "progress", text: "Topics in progress", tone: "accent", action: null };
   return { kind: "new", text: "Not started", tone: "accent", action: null };
 }

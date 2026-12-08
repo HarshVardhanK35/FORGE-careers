@@ -69,7 +69,7 @@ function Shell() {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* the header, on a desktop and on a phone: the page title, then the chip,
             the page's main button and the account menu */}
-        <header className="flex items-center gap-3 border-b border-line bg-panel px-4 py-3 md:px-8">
+        <header className="relative z-30 flex items-center gap-3 border-b border-line bg-panel px-4 py-3 md:px-8">
           <img src="/favicon.png" alt="" width={28} height={28} className="h-7 w-7 shrink-0 rounded-md border border-line bg-white object-contain md:hidden" />
           <FitTitle text={title} className="min-w-0 flex-1 font-semibold" />
           <AppliedTodayChip />

@@ -247,6 +247,7 @@ export interface RoadmapLevel {
 }
 
 export interface RoadmapSkill {
+  notesOnly?: boolean;
   estimate: StudyEstimate;
   id: string;
   name: string;

@@ -1,16 +1,19 @@
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { useQuery } from "@tanstack/react-query";
 import { Plus } from "lucide-react";
 
 import ApplicationsPanel from "../components/home/ApplicationsPanel";
 import TodayPanel from "../components/home/TodayPanel";
 import WorkTimePanel from "../components/home/WorkTimePanel";
+import InactivityPermissionModal from "../components/home/InactivityPermissionModal";
 import AddJobModal from "../components/jobs/AddJobModal";
 import FollowUpsPanel from "../components/home/FollowUpsPanel";
 import RecentApplicationsPanel from "../components/home/RecentApplicationsPanel";
 import Button from "../components/ui/Button";
 import MobileActionBar from "../components/ui/MobileActionBar";
 import { HeaderAction, usePageTitle } from "../context/PageHeaderContext";
+import { useWorkTime } from "../context/WorkTimeContext";
 import { api } from "../lib/api";
 import { istDateKey } from "../lib/dates";
 import type { ApplicationStats, FollowUp } from "../lib/types";
@@ -23,6 +26,29 @@ import { nextDay } from "../lib/today";
 export default function HomePage() {
   usePageTitle("Home");
   const [adding, setAdding] = useState(false); // the Add job modal is open
+  const { detection, config, enable } = useWorkTime();
+  const [permissionDismissed, setPermissionDismissed] = useState(false);
+  const [permissionOpen, setPermissionOpen] = useState(false);
+  const permissionNeeded = detection === "permission" || detection === "error";
+  const showPermission = !!config && permissionNeeded && (permissionOpen || (detection === "permission" && !permissionDismissed));
+
+  function closePermission() {
+    // Close before invoking the native prompt, without losing the button's user activation.
+    flushSync(() => {
+      setPermissionDismissed(true);
+      setPermissionOpen(false);
+    });
+  }
+
+  function denyPermission() {
+    closePermission();
+    document.querySelector<HTMLButtonElement>("[data-enable-inactivity]")?.focus();
+  }
+
+  function allowPermission() {
+    closePermission();
+    void enable();
+  }
 
   const stats = useQuery({
     queryKey: ["applications", "stats"],
@@ -60,7 +86,7 @@ export default function HomePage() {
           </Button>
         </div>
       </HeaderAction>
-      {adding && <AddJobModal onClose={() => setAdding(false)} />}
+      {adding && !showPermission && <AddJobModal onClose={() => setAdding(false)} />}
 
       <div className="flex flex-col items-start gap-0.15">
           <h2 aria-label="FORGE Careers" className="flex items-baseline gap-1.5">
@@ -81,7 +107,7 @@ export default function HomePage() {
         </div>
         <div className="contents lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:grid lg:min-h-0 lg:grid-rows-[auto_auto_minmax(0,1fr)] lg:gap-3">
           <div className="order-3 min-w-0 lg:order-1"><ApplicationsPanel checklist={checklist} stats={stats} /></div>
-          <div className="order-2 min-w-0 lg:order-2"><WorkTimePanel today={today} /></div>
+          <div className="order-2 min-w-0 lg:order-2"><WorkTimePanel today={today} onEnableDetection={() => setPermissionOpen(true)} /></div>
           <div className="order-5 min-h-0 min-w-0 lg:order-3"><FollowUpsPanel query={followUps} /></div>
         </div>
       </div>
@@ -91,6 +117,7 @@ export default function HomePage() {
           Add job
         </Button>
       </MobileActionBar>
+      {showPermission && <InactivityPermissionModal onAllow={allowPermission} onClose={denyPermission} />}
     </div>
   );
 }
