@@ -3,6 +3,7 @@ import type { Response } from "express";
 import { z } from "zod";
 
 import { getNotes } from "../data/content";
+import { getCodeReviews } from "../data/codeReview";
 import { protect, AuthRequest } from "../middleware/protect";
 import { loadProgress, saveProgress } from "../services/roadmap/progressStore";
 import { buildView, RESOURCE_MAX, RuleError, unlockSkill, updateTopic } from "../services/roadmap/rules";
@@ -22,6 +23,16 @@ function sendRuleError(error: unknown, res: Response): void {
 
 router.get("/", async (req: AuthRequest, res) => {
   res.json(buildView(await loadProgress(req.userId)));
+});
+
+// Static reading practice: no grading or progress writes.
+router.get("/skills/:skillId/code-review", (req, res) => {
+  const exercises = getCodeReviews(String(req.params.skillId));
+  if (!exercises.length) {
+    res.status(404).json({ message: "Code review practice is not available for this skill yet" });
+    return;
+  }
+  res.json(exercises);
 });
 
 // the learning notes of one topic (the Learn button on the Skills page)

@@ -3,6 +3,7 @@
 // (his ticks, results and unlocks), every time; none of it is stored.
 
 import { hasNotes } from "../../data/content";
+import { getCodeReviews } from "../../data/codeReview";
 import { getQuestionBank } from "../../data/questions";
 import { hasCastwiseNotes } from "../../data/castwise";
 import { DSA_PROBLEM_IDS } from "../../data/dsa/problems";
@@ -150,6 +151,8 @@ export interface SkillView {
   tier: Tier;
   notesOnly: boolean;
   notesOnlyNote?: string;
+  codeReviewCount: number;
+  codeReviewCounts: { easy: number; medium: number; hard: number };
   order: number;
   unlocked: boolean;
   topicsDone: number;
@@ -166,6 +169,7 @@ export interface RoadmapView {
 
 export function buildView(progress: ProgressData, now: Date = new Date()): RoadmapView {
   const skills = ROADMAP_SKILLS.map((skill, index): SkillView => {
+    const reviews = getCodeReviews(skill.id);
     const topics = skill.topics.map((topic) => ({
       id: topic.id,
       title: topic.title,
@@ -203,6 +207,12 @@ export function buildView(progress: ProgressData, now: Date = new Date()): Roadm
       name: skill.name,
       tier: skill.tier,
       notesOnly: skill.notesOnly ?? false,
+      codeReviewCount: reviews.length,
+      codeReviewCounts: {
+        easy: reviews.filter((exercise) => exercise.difficulty === "easy").length,
+        medium: reviews.filter((exercise) => exercise.difficulty === "medium").length,
+        hard: reviews.filter((exercise) => exercise.difficulty === "hard").length,
+      },
       ...(skill.notesOnlyNote ? { notesOnlyNote: skill.notesOnlyNote } : {}),
       order: index + 1,
       unlocked: isUnlocked(progress, index),

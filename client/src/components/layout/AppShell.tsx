@@ -1,14 +1,16 @@
+import { useEffect, useRef } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { BrainCircuit, Briefcase, FileText, LayoutDashboard, ListChecks, User } from "lucide-react";
+import { ArrowLeft, BrainCircuit, Briefcase, FileText, LayoutDashboard, ListChecks, User } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import { PageHeaderProvider, usePageHeaderState } from "../../context/PageHeaderContext";
-import { ToastProvider } from "../../context/ToastContext";
+import { ToastProvider, useToast } from "../../context/ToastContext";
 import FitTitle from "../ui/FitTitle";
 import SessionWarning from "../session/SessionWarning";
 import AccountMenu from "./AccountMenu";
 import AppliedTodayChip from "./AppliedTodayChip";
 import Logo from "./Logo";
+import Button from "../ui/Button";
 
 interface NavItem {
   to: string;
@@ -38,15 +40,64 @@ function tabClass({ isActive }: { isActive: boolean }) {
 }
 
 function Shell() {
-  const { title, setActionSlot } = usePageHeaderState();
+  const { title, setActionSlot, skillsFullScreen, setSkillsFullScreen } = usePageHeaderState();
   const { pathname } = useLocation();
+  const { showToast } = useToast();
+  const fullScreen = skillsFullScreen && pathname === "/skills";
+  const wasFullScreen = useRef(false);
+
+  useEffect(() => {
+    if (pathname === "/skills" || !skillsFullScreen) return;
+    setSkillsFullScreen(false);
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => showToast("Press Esc to leave browser full screen.", "error"));
+    }
+  }, [pathname, skillsFullScreen, setSkillsFullScreen, showToast]);
+
+  useEffect(() => {
+    // Native Esc and browser controls can exit without an application button click.
+    function syncFullScreen() {
+      if (!document.fullscreenElement) setSkillsFullScreen(false);
+    }
+    document.addEventListener("fullscreenchange", syncFullScreen);
+    return () => document.removeEventListener("fullscreenchange", syncFullScreen);
+  }, [setSkillsFullScreen]);
+
+  function exitFullScreen() {
+    if (!document.fullscreenElement) {
+      setSkillsFullScreen(false);
+      return;
+    }
+    void document.exitFullscreen()
+      .then(() => setSkillsFullScreen(false))
+      .catch(() => showToast("Could not leave full screen. Press Esc to exit.", "error"));
+  }
+
+  useEffect(() => {
+    if (fullScreen) document.querySelector<HTMLButtonElement>("[data-exit-skills-fullscreen]")?.focus({ preventScroll: true });
+    else if (wasFullScreen.current) document.querySelector<HTMLButtonElement>("[data-skills-fullscreen]")?.focus({ preventScroll: true });
+    wasFullScreen.current = fullScreen;
+  }, [fullScreen]);
+
+  useEffect(() => {
+    if (!fullScreen) return;
+    function exitOnEscape(event: KeyboardEvent) {
+      // An open modal handles its own Escape; native browser exits are synced above.
+      if (event.key !== "Escape" || document.querySelector('[role="dialog"][aria-modal="true"]')) return;
+      event.preventDefault();
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+      else setSkillsFullScreen(false);
+    }
+    document.addEventListener("keydown", exitOnEscape, true);
+    return () => document.removeEventListener("keydown", exitOnEscape, true);
+  }, [fullScreen, setSkillsFullScreen]);
 
   return (
     // h-dvh follows the visible height of a phone (the address bar and the keyboard change it); overflow-hidden keeps
     // the page itself from scrolling, only the main area scrolls
     <div className="flex h-dvh overflow-hidden">
       {/* desktop: the side bar */}
-      <aside className="hidden w-56 flex-col border-r border-line bg-panel p-4 md:flex">
+      <aside className={fullScreen ? "hidden" : "hidden w-56 flex-col border-r border-line bg-panel p-4 md:flex"}>
         <div className="px-3 pb-6 pt-2">
           <Logo sidebar />
         </div>
@@ -69,14 +120,22 @@ function Shell() {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* the header, on a desktop and on a phone: the page title, then the chip,
             the page's main button and the account menu */}
-        <header className="relative z-30 flex items-center gap-3 border-b border-line bg-panel px-4 py-3 md:px-8">
+        <header className={fullScreen ? "hidden" : "relative z-30 flex items-center gap-3 border-b border-line bg-panel px-4 py-3 md:px-8"}>
           <img src="/favicon.png" alt="" width={28} height={28} className="h-7 w-7 shrink-0 rounded-md border border-line bg-white object-contain md:hidden" />
           <FitTitle text={title} className="min-w-0 flex-1 font-semibold" />
-          <AppliedTodayChip />
+          <div className={pathname === "/skills" ? "hidden sm:contents" : "contents"}><AppliedTodayChip /></div>
           {/* an empty box: a page fills it with <HeaderAction> */}
           <div ref={setActionSlot} className="flex items-center gap-2" />
           <AccountMenu />
         </header>
+
+        {fullScreen && <div className="relative z-30 flex shrink-0 items-center gap-3 border-b border-line bg-panel px-4 py-2 md:px-8">
+          <Button data-exit-skills-fullscreen variant="secondary" size="sm" aria-label="Exit full screen" onClick={exitFullScreen}>
+            <ArrowLeft size={16} aria-hidden="true" /> Back
+          </Button>
+          <span className="text-sm font-semibold">Skills</span>
+          <span className="ml-auto text-xs text-muted">Esc to exit</span>
+        </div>}
 
         {/* relative: the hidden (sr-only) texts inside a page are absolutely positioned; without a positioned parent
             they escape this scroll area and make the whole document scroll, which shifts the shell up */}
@@ -85,7 +144,7 @@ function Shell() {
         </main>
 
         {/* phone: the bottom tabs */}
-        <nav className="flex border-t border-line bg-panel md:hidden">
+        <nav className={fullScreen ? "hidden" : "flex border-t border-line bg-panel md:hidden"}>
           {MAIN_ITEMS.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} end={to === "/"} className={tabClass}>
               <Icon size={20} />
