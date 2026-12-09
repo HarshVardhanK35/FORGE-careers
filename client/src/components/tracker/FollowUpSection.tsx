@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Trash2 } from "lucide-react";
 
 import { isDue, istDateKey } from "../../lib/dates";
 import Button from "../ui/Button";
@@ -26,17 +27,17 @@ export default function FollowUpSection({ followUpDate, busy, onSave }: FollowUp
         Set a reminder date. You will see it as Due now when the day comes.
       </p>
 
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
-        <div className="sm:w-64">
-          <Input label="Follow-up date" type="date" value={date} onChange={(event) => setDate(event.target.value)} />
+      <div className="flex items-end gap-2">
+        <div className="min-w-0 flex-1">
+          <Input label="Follow-up date" type="date" className="min-w-0" value={date} onChange={(event) => setDate(event.target.value)} />
         </div>
-        <div className="flex gap-2">
+        <div className="flex shrink-0 gap-2">
           <Button loading={busy} disabled={!date || date === saved} onClick={() => onSave(date)}>
             Save
           </Button>
           {saved && (
-            <Button variant="secondary" disabled={busy} onClick={() => onSave(null)}>
-              Clear
+            <Button variant="secondary" aria-label="Clear follow-up date" title="Clear follow-up date" className="!px-2.5" disabled={busy} onClick={() => onSave(null)}>
+              <Trash2 size={16} aria-hidden="true" />
             </Button>
           )}
         </div>
