@@ -1,0 +1,21 @@
+// Read-only practice content, independent of graded tests and saved progress.
+export interface CodeReviewExercise {
+  id: string;
+  skillId: string;
+  order: number;
+  difficulty: "easy" | "medium" | "hard";
+  title: string;
+  topicIds: string[];
+  scenario: string;
+  environment: "node" | "browser";
+  language: "javascript";
+  html?: string;
+  code: string;
+  hint: { expectedBehavior: string[] };
+  solution: {
+    rootCause: string[];
+    fixedCode: string;
+    explanation: string[];
+    checks: { action: string; expected: string }[];
+  };
+}

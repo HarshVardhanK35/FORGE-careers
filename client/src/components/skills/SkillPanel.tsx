@@ -1,11 +1,14 @@
-import { useState } from "react";
-import { CheckCircle2, ChevronDown, ChevronUp, Lock } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowRight, CheckCircle2, ChevronDown, ChevronUp, Lock } from "lucide-react";
 
 import LevelCard from "./LevelCard";
+import CodeReviewModal from "./CodeReviewModal";
 import TopicRow from "./TopicRow";
 import Button from "../ui/Button";
 import type { RoadmapSkill, RoadmapTopic } from "../../lib/types";
 import { estimateTotal, formatEstimateRange } from "../../lib/estimates";
+import { CODE_REVIEW_LEVELS } from "../../lib/codeReview";
+import type { CodeReviewDifficulty } from "../../lib/codeReview";
 
 // the topics of one category, in order (the topic list is already in learning order)
 interface TopicGroup {
@@ -40,6 +43,8 @@ export default function SkillPanel({ skill, previousName, now, onUnlock, onTick,
   // an accordion: one category is open at a time; at first all are closed
   const groups = groupByCategory(skill.topics);
   const [openName, setOpenName] = useState<string | null>(null);
+  const [reviewLevel, setReviewLevel] = useState<CodeReviewDifficulty | null>(null);
+  const reviewTrigger = useRef<HTMLDivElement>(null);
 
   const allTicked = skill.topicsTotal > 0 && skill.topicsDone === skill.topicsTotal;
   const testsNote =
@@ -131,9 +136,36 @@ export default function SkillPanel({ skill, previousName, now, onUnlock, onTick,
                 </div>
               );
             })}
+            {!!skill.codeReviewCount && (
+              <div>
+                <button type="button" aria-expanded={openName === "code-review"} onClick={() => setOpenName(openName === "code-review" ? null : "code-review")}
+                  className="flex w-full items-center gap-2 bg-canvas/40 px-4 py-2.5 text-left hover:bg-muted/5 focus-visible:outline-2 focus-visible:outline-accent">
+                  <span className="flex-1 text-xs font-semibold uppercase tracking-wide text-muted">Code Review Practice</span>
+                  <span className="text-xs text-muted">{skill.codeReviewCount} exercises</span>
+                  {openName === "code-review" ? <ChevronUp size={16} className="text-muted" aria-hidden="true" /> : <ChevronDown size={16} className="text-muted" aria-hidden="true" />}
+                </button>
+                {openName === "code-review" && <div ref={reviewTrigger} className="divide-y divide-line border-t border-line">
+                  {CODE_REVIEW_LEVELS.map((level) => {
+                    const count = skill.codeReviewCounts?.[level.id] ?? 0;
+                    return <button key={level.id} type="button" data-review-difficulty={level.id} disabled={!skill.unlocked || count === 0}
+                      onClick={() => setReviewLevel(level.id)}
+                      className="flex w-full items-center gap-3 px-4 py-3 text-left text-sm hover:bg-muted/5 focus-visible:outline-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-50">
+                      <span className="flex-1 font-medium">{level.label}</span>
+                      <span className="text-xs text-muted">{count} exercises</span>
+                      <ArrowRight size={15} className="text-muted" aria-hidden="true" />
+                    </button>;
+                  })}
+                </div>}
+              </div>
+            )}
           </div>
         )}
       </section>
+
+      {reviewLevel && <CodeReviewModal skillId={skill.id} skillName={skill.name} difficulty={reviewLevel} onClose={() => {
+        setReviewLevel(null);
+        reviewTrigger.current?.querySelector<HTMLButtonElement>(`[data-review-difficulty="${reviewLevel}"]`)?.focus();
+      }} />}
 
       {skill.notesOnly ? (
         <p className="text-sm text-muted">{skill.notesOnlyNote ?? "Notes only. Questions will be added later."}</p>

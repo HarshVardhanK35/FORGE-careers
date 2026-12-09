@@ -247,6 +247,8 @@ export interface RoadmapLevel {
 }
 
 export interface RoadmapSkill {
+  codeReviewCount?: number;
+  codeReviewCounts?: { easy: number; medium: number; hard: number };
   notesOnly?: boolean;
   notesOnlyNote?: string;
   estimate: StudyEstimate;

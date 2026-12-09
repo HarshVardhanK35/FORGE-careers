@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CalendarClock, CloudOff, Compass, GraduationCap, LockOpen } from "lucide-react";
+import { CalendarClock, CloudOff, Compass, GraduationCap, LockOpen, Maximize } from "lucide-react";
 
 import DailyPlanModal from "../components/skills/DailyPlanModal";
 import SkillsGuideModal from "../components/skills/SkillsGuideModal";
@@ -12,7 +12,7 @@ import SkillRow from "../components/skills/SkillRow";
 import BackToTop from "../components/ui/BackToTop";
 import Button from "../components/ui/Button";
 import ConfirmModal from "../components/ui/ConfirmModal";
-import { HeaderAction, usePageTitle } from "../context/PageHeaderContext";
+import { HeaderAction, usePageTitle, useSkillsFullScreen } from "../context/PageHeaderContext";
 import { useToast } from "../context/ToastContext";
 import { useNow } from "../hooks/useNow";
 import { api, errorMessage } from "../lib/api";
@@ -48,6 +48,7 @@ function Skeleton() {
 // The Skills page: the skills in three tiers (each opens to its topics and level cards), and the project parts.
 export default function SkillsPage() {
   usePageTitle("Skills");
+  const { skillsFullScreen, setSkillsFullScreen } = useSkillsFullScreen();
   const queryClient = useQueryClient();
   const { showToast } = useToast();
   const now = useNow();
@@ -146,13 +147,31 @@ export default function SkillsPage() {
     document.querySelector<HTMLButtonElement>("[data-study-guide]")?.focus();
   }
 
+  async function enterFullScreen() {
+    if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) {
+      showToast("Full screen is not supported in this browser.", "error");
+      return;
+    }
+    try {
+      // Request real browser full screen directly from this button's user gesture.
+      await document.documentElement.requestFullscreen({ navigationUI: "hide" });
+      setSkillsFullScreen(true);
+    } catch {
+      showToast("Could not enter full screen. Please try again.", "error");
+    }
+  }
+
   return (
-    <div className="mx-auto flex max-w-250 flex-col gap-3">
+    <div className={`mx-auto flex flex-col gap-3 ${skillsFullScreen ? "w-full" : "max-w-250"}`}>
       <Button data-study-guide variant="secondary" aria-label="Study and notes guide" title="How to study and take notes"
-        className="fixed right-3 top-20 z-40 h-10 w-10 !rounded-full !p-0 text-lg shadow-lg md:right-6" onClick={() => setStudyOpen(true)}>
+        className="fixed right-3 top-20 z-20 h-10 w-10 !rounded-full !p-0 text-lg shadow-lg md:right-6" onClick={() => setStudyOpen(true)}>
         <span aria-hidden="true">?</span>
       </Button>
       <HeaderAction>
+        <Button data-skills-fullscreen size="sm" variant="secondary" aria-label="Full screen" title="Full screen" onClick={() => { void enterFullScreen(); }}>
+          <Maximize size={16} aria-hidden="true" />
+          <span className="hidden lg:inline">Full screen</span>
+        </Button>
         <Button size="sm" variant="secondary" aria-label="Daily plan" onClick={() => setPlanOpen(true)}>
           <CalendarClock size={16} aria-hidden="true" />
           <span className="hidden sm:inline">Daily plan</span>

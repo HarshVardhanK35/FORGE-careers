@@ -11,6 +11,8 @@ interface PageHeaderValue {
   // the empty box in the header where a page's main button appears
   actionSlot: HTMLElement | null;
   setActionSlot: (element: HTMLElement | null) => void;
+  skillsFullScreen: boolean;
+  setSkillsFullScreen: (fullScreen: boolean) => void;
 }
 
 const PageHeaderContext = createContext<PageHeaderValue | null>(null);
@@ -18,9 +20,10 @@ const PageHeaderContext = createContext<PageHeaderValue | null>(null);
 export function PageHeaderProvider({ children }: { children: ReactNode }) {
   const [title, setTitle] = useState("");
   const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null);
+  const [skillsFullScreen, setSkillsFullScreen] = useState(false);
 
   return (
-    <PageHeaderContext.Provider value={{ title, setTitle, actionSlot, setActionSlot }}>
+    <PageHeaderContext.Provider value={{ title, setTitle, actionSlot, setActionSlot, skillsFullScreen, setSkillsFullScreen }}>
       {children}
     </PageHeaderContext.Provider>
   );
@@ -36,8 +39,13 @@ function usePageHeaderContext(): PageHeaderValue {
 
 // used by the shell to draw the header
 export function usePageHeaderState() {
-  const { title, setActionSlot } = usePageHeaderContext();
-  return { title, setActionSlot };
+  const { title, setActionSlot, skillsFullScreen, setSkillsFullScreen } = usePageHeaderContext();
+  return { title, setActionSlot, skillsFullScreen, setSkillsFullScreen };
+}
+
+export function useSkillsFullScreen() {
+  const { skillsFullScreen, setSkillsFullScreen } = usePageHeaderContext();
+  return { skillsFullScreen, setSkillsFullScreen };
 }
 
 // a page calls this with its title; it also sets the browser tab title
