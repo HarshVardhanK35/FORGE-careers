@@ -12,7 +12,7 @@ const notesSchema = z.object({
     .array(
       z.object({
         title: z.string().min(1),
-        language: z.enum(["javascript", "jsx", "html", "css", "typescript", "tsx"]),
+        language: z.enum(["javascript", "jsx", "html", "css", "typescript", "tsx", "json"]),
         code: z.string().min(3),
         parts: z.array(z.object({ part: z.string().min(1), meaning: z.string().min(5) })).min(1),
       })
@@ -27,9 +27,14 @@ const notesSchema = z.object({
       z.object({
         title: z.string().min(1),
         environment: z.enum(["node", "browser"]),
-        language: z.enum(["javascript", "html", "css", "jsx", "typescript", "tsx"]).optional(),
+        language: z.enum(["javascript", "html", "css", "jsx", "typescript", "tsx", "json"]).optional(),
         html: z.string().optional(),
         code: z.string().min(1),
+        files: z.array(z.object({
+          name: z.string().min(1),
+          language: z.enum(["javascript", "html", "css", "jsx", "typescript", "tsx", "json"]),
+          code: z.string().min(1),
+        })).min(1).optional(),
         walkthrough: z.array(z.string().min(3)).min(1),
         output: z.string(),
       })
@@ -121,7 +126,10 @@ describe("topic notes", () => {
     for (const topic of typescript?.topics ?? []) {
       expect(hasNotes(topic.id)).toBe(true);
       for (const example of getNotes(topic.id)?.examples ?? []) expect(["typescript", "tsx"]).toContain(example.language);
-      for (const form of getNotes(topic.id)?.syntax ?? []) expect(["typescript", "tsx"]).toContain(form.language);
+      for (const form of getNotes(topic.id)?.syntax ?? []) {
+        expect(topic.id === "ts-tsconfig" ? ["json"] : ["typescript", "tsx"]).toContain(form.language);
+        if (form.language === "json") expect(() => JSON.parse(form.code)).not.toThrow();
+      }
     }
   });
 

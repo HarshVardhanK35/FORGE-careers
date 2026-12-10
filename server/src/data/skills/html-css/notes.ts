@@ -1,6 +1,6 @@
-// The HTML+CSS topic notes (29 topics, in the order of data/roadmap.ts): 23 deep notes and 6 light notes.
-// Written with Codex, then checked: every CSS example was loaded in a real browser and measured, and every fact was read.
-// A correction is made here, in the data, with no change to the code.
+// HTML+CSS notes: 29 topics in roadmap order.
+// Revised by Codex: 18 topics now separate syntax, basic examples and later variants.
+// Companion files are displayed beside examples that require local assets or CSS imports.
 
 import type { TopicNotes } from "../../content/types";
 
@@ -322,150 +322,80 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Links connect pages, and images, video, and audio add other ways to share information. Clear labels and suitable alternatives keep that content usable.",
     "syntax": [
       {
-        "title": "Link and image attributes",
+        "title": "Links and ordinary images",
         "language": "html",
-        "code": "<a href=\"/destination\" target=\"_blank\" rel=\"noopener noreferrer\">Link text</a>\n<img src=\"image.jpg\" alt=\"Image description\" width=\"640\" height=\"360\">",
+        "code": "<a href=\"#details\">Read details</a>\n<p id=\"details\">Details here.</p>\n<img src=\"scene-240.svg\" alt=\"A navy circle\" width=\"240\" height=\"120\">",
         "parts": [
           {
-            "part": "<a",
-            "meaning": "Creates a hyperlink when an href attribute is present."
+            "part": "href=\"#details\"",
+            "meaning": "Links to the element with id details in this document."
           },
           {
-            "part": "href=\"/destination\"",
-            "meaning": "Sets the destination URL."
-          },
-          {
-            "part": "target=\"_blank\"",
-            "meaning": "Opens the destination in a new browsing context, usually a tab."
-          },
-          {
-            "part": "rel=\"noopener noreferrer\"",
-            "meaning": "Prevents opener access and omits referrer information."
-          },
-          {
-            "part": "<img src=\"image.jpg\"",
-            "meaning": "Embeds an image from the given URL."
-          },
-          {
-            "part": "alt=\"Image description\"",
-            "meaning": "Supplies a text alternative; use an empty value for a decorative image."
-          },
-          {
-            "part": "width=\"640\"",
-            "meaning": "Declares the image width in CSS pixels and helps reserve space."
-          },
-          {
-            "part": "height=\"360\"",
-            "meaning": "Declares the image height in CSS pixels and helps establish its aspect ratio."
+            "part": "src / alt / width / height",
+            "meaning": "Supply the picture URL, text alternative and intrinsic dimensions."
           }
         ]
       },
       {
-        "title": "Responsive image sources",
+        "title": "Responsive sources and a different crop",
         "language": "html",
-        "code": "<picture>\n  <source media=\"(min-width: 48rem)\" srcset=\"wide.jpg\">\n  <img src=\"image.jpg\" alt=\"Image description\">\n</picture>\n<img src=\"image.jpg\" alt=\"Image description\"\n     srcset=\"image-small.jpg 480w, image-large.jpg 960w\"\n     sizes=\"(min-width: 48rem) 50vw, 100vw\">",
+        "code": "<img src=\"wide.jpg\" srcset=\"small.jpg 400w, wide.jpg 800w\" sizes=\"(max-width: 600px) 100vw, 600px\" alt=\"Harbour\" >\n<picture>\n  <source media=\"(max-width: 600px)\" srcset=\"close-up.jpg\">\n  <img src=\"wide.jpg\" alt=\"Harbour with boats\">\n</picture>",
         "parts": [
           {
-            "part": "<picture>",
-            "meaning": "Groups alternate image sources with a required fallback image."
+            "part": "srcset / sizes",
+            "meaning": "Offer intrinsic-width candidates and describe the display slot; CSS still controls layout."
           },
           {
-            "part": "<source",
-            "meaning": "Provides a candidate source for the following image."
-          },
-          {
-            "part": "media=\"(min-width: 48rem)\"",
-            "meaning": "Makes this source eligible when viewport width is at least 48 times the initial font size."
-          },
-          {
-            "part": "srcset=\"wide.jpg\"",
-            "meaning": "Supplies the image candidate for this source."
-          },
-          {
-            "part": "<img src=\"image.jpg\" alt=\"Image description\">",
-            "meaning": "Provides the fallback image URL and text alternative."
-          },
-          {
-            "part": "srcset=\"image-small.jpg 480w, image-large.jpg 960w\"",
-            "meaning": "Lists candidate URLs with their intrinsic pixel widths; each w descriptor must match its image."
-          },
-          {
-            "part": "sizes=\"(min-width: 48rem) 50vw, 100vw\"",
-            "meaning": "Declares half-viewport image width at the breakpoint, otherwise full-viewport width, to guide candidate selection."
+            "part": "picture / source media",
+            "meaning": "Use the first matching source, for example a close-up crop; img remains required."
           }
         ]
       },
       {
-        "title": "Video with playback controls",
+        "title": "Playback, captions and audio",
         "language": "html",
-        "code": "<video controls>\n  <source src=\"video.mp4\" type=\"video/mp4\">\n  <track kind=\"captions\" src=\"captions.vtt\" srclang=\"en\" label=\"English\" default>\n  <a href=\"video.mp4\">Download video</a>\n</video>",
+        "code": "<video controls width=\"320\">\n  <source src=\"clip.webm\" type=\"video/webm\">\n  <track kind=\"captions\" src=\"captions.vtt\" srclang=\"en\" label=\"English\" default>\n  Your browser cannot play this video.\n</video>\n<audio controls src=\"tone.wav\">Audio unavailable.</audio>",
         "parts": [
           {
-            "part": "<video controls>",
-            "meaning": "Embeds video with browser playback controls."
+            "part": "controls",
+            "meaning": "Shows browser playback controls; does not make missing files playable."
           },
           {
-            "part": "<source src=\"video.mp4\" type=\"video/mp4\">",
-            "meaning": "Provides a video URL and its media type."
+            "part": "source / type",
+            "meaning": "Names a media file and its format."
           },
           {
-            "part": "<track kind=\"captions\"",
-            "meaning": "Adds synchronized captions for speech and relevant sounds."
+            "part": "track / kind / srclang / default",
+            "meaning": "Adds a captions file, its language and an initial selection preference."
           },
           {
-            "part": "src=\"captions.vtt\"",
-            "meaning": "Points to the WebVTT caption file."
-          },
-          {
-            "part": "srclang=\"en\"",
-            "meaning": "Declares the caption language."
-          },
-          {
-            "part": "label=\"English\"",
-            "meaning": "Names the track in the language selection interface."
-          },
-          {
-            "part": "default",
-            "meaning": "Requests this track when user preferences do not select another."
-          },
-          {
-            "part": "<a href=\"video.mp4\">Download video</a>",
-            "meaning": "Provides a download link when the video element is unsupported."
+            "part": "audio",
+            "meaning": "Embeds sound without a video picture."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Connect one place to another",
+        "heading": "Start with navigation",
         "points": [
-          "Think of a link as a sign pointing to a destination. An element is a piece of HTML; the a element makes a link when its href attribute gives a destination address.",
-          "An attribute is a named detail in an opening tag. The href value can be a relative path, such as guide.html, which is resolved using the document’s base address.",
-          "An absolute URL is a complete address, such as https://example.org/guide.html. A path beginning with / starts at the site root; a value beginning with # points within the current page."
+          "An a element with href is a link. Use a URL for another page or #id for a location in this page. Link text should name the destination.",
+          "An img element embeds a picture. Its alt text describes information the picture contributes; alt=\"\" is appropriate for a purely decorative image. width and height reserve a proportional slot before loading."
         ]
       },
       {
-        "heading": "Make links understandable",
+        "heading": "Choose an image source",
         "points": [
-          "Write link text that explains the destination, such as Read the guide. Like the sign in the comparison, the words should help someone decide where to go before they follow it.",
-          "The target attribute chooses where to open the destination. With target=\"_blank\", the browser usually opens another tab; warn readers in the link text when opening a new tab matters.",
-          "Use rel=\"noopener\" with target=\"_blank\" to prevent the opened page from accessing its opener through window.opener. Modern browsers already imply this protection for _blank, but writing it makes the intent clear."
+          "srcset with w descriptors offers the same picture at different intrinsic widths. sizes describes the intended layout slot, then the browser considers pixel density and other conditions.",
+          "picture has a different job when sources use media conditions: it can offer a different crop for a narrow layout. Put source elements before the required fallback img. The img owns the alt text and displayed size."
         ]
       },
       {
-        "heading": "Describe and size pictures",
+        "heading": "Add media only after the basics",
         "points": [
-          "The img element embeds an image using src, its source address. Its alt attribute supplies replacement text that communicates the image’s purpose when someone cannot see the picture.",
-          "Use alt=\"\" for a purely decorative image so reading tools can ignore it. Describe useful information for meaningful images; avoid repeating nearby words without adding anything the reader needs.",
-          "Give img width and height attributes matching the image’s proportions. They help reserve space before loading and reduce layout shift, which is the movement of surrounding content as resources arrive."
-        ]
-      },
-      {
-        "heading": "Offer suitable media",
-        "points": [
-          "Responsive images are images chosen for different viewing conditions: srcset lists image candidates, while picture groups source choices for conditions or formats. With width-based candidates, sizes describes the expected display width.",
-          "Video and audio embed moving pictures and sound. Add controls so the browser offers playback buttons; the exact controls and their appearance depend on the browser and available media.",
-          "Provide captions, meaning synchronized text for speech and relevant sounds, with video that needs them. Supply a transcript, a written equivalent, for audio; media files and caption files must actually exist to play."
+          "video and audio controls expose native playback buttons. source supplies a file URL and its media type; use files you have permission to share.",
+          "A captions track is a timed WebVTT text file. Captions include speech and meaningful sounds. Supply a transcript too; controls and a track element alone do not prove accessible media.",
+          "The playback examples need real clip.webm and tone.wav files beside the page. Missing assets still show controls but cannot play. Browser codec support and autoplay policies differ; do not promise autoplay."
         ]
       }
     ],
@@ -520,20 +450,79 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
           "Step 4: The browser shows: Two links appear in separate paragraphs, followed by a blue rectangle 120px wide and 60px high. The second link requests a new tab when followed."
         ],
         "output": "Two links appear in separate paragraphs, followed by a blue rectangle 120px wide and 60px high. The second link requests a new tab when followed."
+      },
+      {
+        "title": "Choose a source for the displayed image width",
+        "environment": "browser",
+        "language": "html",
+        "code": "<style>img { width: 240px; max-width: 100%; height: auto; }</style>\n<img src=\"scene-240.svg\"\n     srcset=\"scene-240.svg 240w, scene-480.svg 480w\"\n     sizes=\"240px\" width=\"240\" height=\"120\"\n     alt=\"A navy circle on a blue background\">",
+        "walkthrough": [
+          "Save the two companion SVG files beside this HTML page. Their intrinsic widths really are 240 and 480 pixels.",
+          "src is the ordinary fallback URL. Each w descriptor in srcset gives that file's intrinsic width, not its CSS width.",
+          "CSS displays the image at 240px, or less when its container is narrower. sizes tells the browser to plan for a 240px slot; it does not set layout.",
+          "At device pixel ratio 2 a 240px slot may need around 480 source pixels. Inspect currentSrc in DevTools; cache and browser policy can affect selection.",
+          "Try a responsive layout with sizes=\"(max-width: 260px) calc(100vw - 16px), 240px\" if the image must also use the narrow viewport width."
+        ],
+        "output": "A blue 240 by 120 image (or proportionally smaller) appears. Inspect currentSrc to see the chosen file; do not assume every browser picks the same URL.",
+        "files": [
+          {
+            "name": "scene-240.svg",
+            "language": "html",
+            "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"120\" viewBox=\"0 0 240 120\"><rect width=\"240\" height=\"120\" fill=\"skyblue\"/><circle cx=\"120\" cy=\"60\" r=\"40\" fill=\"navy\"/></svg>"
+          },
+          {
+            "name": "scene-480.svg",
+            "language": "html",
+            "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"240\" viewBox=\"0 0 240 120\"><rect width=\"240\" height=\"120\" fill=\"skyblue\"/><circle cx=\"120\" cy=\"60\" r=\"40\" fill=\"navy\"/></svg>"
+          }
+        ]
+      },
+      {
+        "title": "Use picture for art direction",
+        "environment": "browser",
+        "language": "html",
+        "code": "<picture>\n  <source media=\"(max-width: 600px)\" srcset=\"scene-240.svg\">\n  <img src=\"scene-480.svg\" width=\"240\" height=\"120\" alt=\"A navy circle on blue\">\n</picture>",
+        "walkthrough": [
+          "Save the companion images from the preceding example. Here they use the same artwork so source changes are easy to inspect.",
+          "At a viewport no wider than 600px, the source media condition selects scene-240.svg. Otherwise img supplies scene-480.svg.",
+          "For real art direction replace the small file with a carefully chosen close crop. Resize and inspect currentSrc."
+        ],
+        "output": "The same circle appears; the selected file changes at the media condition."
+      },
+      {
+        "title": "Video controls and timed captions",
+        "environment": "browser",
+        "language": "html",
+        "code": "<video controls width=\"320\">\n  <source src=\"clip.webm\" type=\"video/webm\">\n  <track kind=\"captions\" src=\"captions.vtt\" srclang=\"en\" label=\"English\" default>\n</video>\n<p>Transcript: A blue circle is shown. There is no speech.</p>",
+        "walkthrough": [
+          "Supply a real clip.webm beside the page; a filename in markup does not create a video.",
+          "Create captions.vtt as UTF-8 text: WEBVTT, a blank line, then 00:00.000 --> 00:02.000 and a line saying [No speech]. Use real speech/sound captions for real content.",
+          "Serve through a local HTTP server. Press Play, enable captions, and check that the timed line matches the video. Native controls vary by browser.",
+          "The paragraph provides a simple transcript for this silent fixture. A real informative visual may need fuller description."
+        ],
+        "output": "With valid local assets, playback works and the caption track can be enabled. Without them only the controls are visible."
+      },
+      {
+        "title": "Audio needs a playable sound file",
+        "environment": "browser",
+        "language": "html",
+        "code": "<audio controls src=\"tone.wav\"></audio>\n<p>Transcript: One short steady tone; no speech.</p>",
+        "walkthrough": [
+          "Supply a real WAV file named tone.wav next to the page and serve locally.",
+          "Press Play. Native controls provide playback, volume and seeking according to browser support.",
+          "A file URL is not evidence that the file exists; inspect Network for failures. This transcript describes the fixture only."
+        ],
+        "output": "A native audio control plays the supplied tone. Missing files produce a load error instead."
       }
     ],
     "keyPoints": [
-      "Use descriptive text for a href links.",
-      "Relative paths depend on the base address.",
-      "Use useful alt text or an empty alt for decoration.",
-      "Image width and height help reserve space.",
-      "Use controls for video and audio.",
-      "Srcset and picture offer image choices."
+      "Use descriptive links and appropriate alt text.",
+      "srcset/sizes choose resolution; picture can choose a crop.",
+      "Media needs actual assets, captions and a transcript appropriate to its content."
     ],
     "commonMistakes": [
-      "Leaving out alt gives reading tools no deliberate text alternative.",
-      "Using a file path that does not exist produces a broken resource.",
-      "Omitting playback controls can prevent people from controlling media."
+      "Expecting sizes to set an image's CSS width.",
+      "Claiming captions or playback work without loading the media files."
     ],
     "links": [
       {
@@ -550,115 +539,90 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Forms collect information and send it to a destination. Labels, suitable input types, and simple checks help people enter useful values.",
     "syntax": [
       {
-        "title": "Form and required input",
+        "title": "Label, named input and submit",
         "language": "html",
-        "code": "<form action=\"/submit\" method=\"post\">\n  <label for=\"field\">Field</label>\n  <input type=\"text\" name=\"field\" id=\"field\" required>\n  <button type=\"submit\">Submit</button>\n</form>",
+        "code": "<form action=\"/echo\" method=\"get\">\n  <label for=\"name\">Name</label>\n  <input id=\"name\" name=\"name\" type=\"text\" required>\n  <button type=\"submit\">Send</button>\n</form>\n<button type=\"button\">Help</button>\n<button type=\"reset\">Reset</button>",
         "parts": [
           {
-            "part": "<form action=\"/submit\" method=\"post\">",
-            "meaning": "Submits successful named controls to the given URL using an HTTP POST request."
+            "part": "for / id",
+            "meaning": "Match to associate the visible label with its input."
           },
           {
-            "part": "<label for=\"field\">",
-            "meaning": "Associates the visible label with the control whose id is field."
+            "part": "name / action / method",
+            "meaning": "Choose the submitted key, receiving URL and GET or POST transport."
           },
           {
-            "part": "<input",
-            "meaning": "Creates an input control."
+            "part": "required / type=\"submit\"",
+            "meaning": "Require a value and trigger form submission/validation."
           },
           {
-            "part": "type=\"text\"",
-            "meaning": "Selects a single-line text input."
-          },
-          {
-            "part": "name=\"field\"",
-            "meaning": "Sets the key used for the submitted value."
-          },
-          {
-            "part": "id=\"field\"",
-            "meaning": "Gives the control a unique document identifier for its label."
-          },
-          {
-            "part": "required",
-            "meaning": "Requires a nonempty value before normal form submission."
-          },
-          {
-            "part": "<button type=\"submit\">",
-            "meaning": "Creates a button that submits its form."
+            "part": "type=\"button\" / type=\"reset\"",
+            "meaning": "Avoid form submission for an ordinary action, or restore the form's initial values."
           }
         ]
       },
       {
-        "title": "Selection and multiline controls",
+        "title": "Input types and constraints",
         "language": "html",
-        "code": "<form action=\"/submit\" method=\"post\">\n  <label for=\"choice\">Choice</label>\n  <select name=\"choice\" id=\"choice\">\n    <option value=\"option-value\">Option label</option>\n  </select>\n  <label for=\"message\">Message</label>\n  <textarea name=\"message\" id=\"message\" rows=\"4\" cols=\"40\"></textarea>\n  <button type=\"submit\">Submit</button>\n</form>",
+        "code": "<input type=\"email\" name=\"email\" required>\n<input type=\"number\" name=\"seats\" min=\"1\" max=\"5\" step=\"1\">\n<input type=\"text\" name=\"code\" pattern=\"[A-Z]{3}\" aria-label=\"Three uppercase letters\">",
         "parts": [
           {
-            "part": "<form action=\"/submit\" method=\"post\">",
-            "meaning": "Submits the named controls to the given URL using HTTP POST."
+            "part": "email / number / text",
+            "meaning": "Choose browser input behaviour appropriate to the answer."
           },
           {
-            "part": "<label for=\"choice\">",
-            "meaning": "Labels the control with the matching id."
+            "part": "min / max / step",
+            "meaning": "Constrain numeric range and increments."
           },
           {
-            "part": "<select name=\"choice\" id=\"choice\">",
-            "meaning": "Creates a selection control with a submission key and unique label target."
+            "part": "pattern",
+            "meaning": "Requires the entire nonempty text value to match; add required to reject an empty value."
+          }
+        ]
+      },
+      {
+        "title": "Choices and longer answers",
+        "language": "html",
+        "code": "<fieldset><legend>Plan</legend>\n  <label><input type=\"radio\" name=\"plan\" value=\"basic\"> Basic</label>\n  <label><input type=\"radio\" name=\"plan\" value=\"pro\"> Pro</label>\n</fieldset>\n<label><input type=\"checkbox\" name=\"updates\" value=\"yes\"> Send updates</label>\n<label>City <select name=\"city\"><option value=\"hyd\">Hyderabad</option></select></label>\n<label>Message <textarea name=\"message\" rows=\"3\"></textarea></label>",
+        "parts": [
+          {
+            "part": "fieldset / legend",
+            "meaning": "Group related controls under a shared question."
           },
           {
-            "part": "<option value=\"option-value\">Option label</option>",
-            "meaning": "Defines a selectable label and the value sent when selected."
+            "part": "radio / checkbox",
+            "meaning": "One choice per radio name versus independent checked choices."
           },
           {
-            "part": "<label for=\"message\">",
-            "meaning": "Labels the textarea with the matching id."
-          },
-          {
-            "part": "<textarea name=\"message\" id=\"message\"",
-            "meaning": "Creates a multiline text control with a submission key and unique label target."
-          },
-          {
-            "part": "rows=\"4\" cols=\"40\"",
-            "meaning": "Requests a visible size of four lines and forty average character widths."
-          },
-          {
-            "part": "<button type=\"submit\">",
-            "meaning": "Submits the form."
+            "part": "select / option / textarea",
+            "meaning": "Choose from options or write multiple lines."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Collect named answers",
+        "heading": "Start with one field",
         "points": [
-          "Think of a form as a paper questionnaire with named answer boxes. The form element groups controls, which are fields and buttons a person can use to provide or send information.",
-          "An attribute is a named setting inside an opening tag. An input uses the type attribute to choose its behavior, such as text for ordinary writing or email for an email address.",
-          "The name attribute gives a field its submission key, meaning the label used for its value in sent data. A field without a name generally contributes no named value to that data."
+          "A form groups controls to submit together. A label connected through for and id names an input; a placeholder is not a replacement for a visible label.",
+          "name is the key sent to the server. id connects the label; the two attributes have different jobs. A submit button works with a mouse and keyboard.",
+          "Use type=\"button\" for a button that must not submit, type=\"submit\" to send the form and type=\"reset\" to restore its initial values. A button inside a form defaults to submit, so write the type intentionally."
         ]
       },
       {
-        "heading": "Label and group fields",
+        "heading": "Choose a control for the answer",
         "points": [
-          "A label supplies visible text explaining a field. Set label for to exactly match the input id, which is a unique identifier, so the browser connects the words and the control.",
-          "Clicking a connected label can focus its field or activate a choice control. This connection also helps reading tools announce the right name, unlike placeholder text that disappears while someone types.",
-          "A fieldset groups related controls, and its legend names that group. Like a heading above several paper answer boxes, the legend gives shared context for the fields that follow."
+          "Use text for a short answer, email for an address and number for quantities. min, max and step constrain a number; type=email checks shape, not ownership of an address.",
+          "Radio buttons with the same name allow one selection. Checkboxes allow independent yes/no choices. fieldset and legend give related controls a shared question.",
+          "select offers a fixed set of options; textarea collects multiline text. Set option values for the submitted data."
         ]
       },
       {
-        "heading": "Choose types and checks",
+        "heading": "Validate, then submit",
         "points": [
-          "Use number for numeric values, date for dates, checkbox for an independent choice, and radio for one choice in a group. Radio inputs share a name to form that group.",
-          "Validation means checking whether a value follows rules. Required rejects an empty value for supported fields, while min and max set bounds for types such as number and date.",
-          "Pattern supplies a regular expression, a text-matching rule, for supported text-like inputs. It must match the whole nonempty value; add required separately when an empty answer must also be rejected."
-        ]
-      },
-      {
-        "heading": "Send the answers",
-        "points": [
-          "A button with type=\"submit\" requests submission of its form. A button with type=\"button\" has no built-in submit action, so it needs separate behavior if it is meant to perform a task.",
-          "On ordinary submission, the browser checks eligible fields first and blocks invalid entries. If they pass, action selects the destination and method selects how data travels, commonly GET or POST.",
-          "GET places form data in the destination URL; POST sends it in the request body. The receiving server must check the values again because browser checks can be bypassed, and HTML alone does not save them."
+          "required checks that a value is present. pattern checks the whole nonempty value for applicable text input types; provide clear instructions, not only an error.",
+          "Native validation blocks an invalid ordinary submit. It can be bypassed, so the server must validate and authorize all data again.",
+          "GET puts successful control values into the URL, useful for searches. POST sends them in the request body; it still needs HTTPS. Unchecked checkboxes and controls without name are omitted. These examples use a local /echo fixture when submitting."
         ]
       }
     ],
@@ -704,40 +668,76 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
         "output": "A Search words label, a text field, and a Search button appear. Empty submission is blocked; entering tea submits q=tea to /search."
       },
       {
-        "title": "A small reservation form",
+        "title": "Email and quantity validation",
         "environment": "browser",
         "language": "html",
-        "code": "<form action=\"/reserve\" method=\"post\">\n<fieldset>\n<legend>Reservation</legend>\n<label for=\"email\">Email</label>\n<input id=\"email\" name=\"email\" type=\"email\" required>\n<label for=\"seats\">Seats</label>\n<input id=\"seats\" name=\"seats\" type=\"number\" min=\"1\" max=\"4\" required>\n<label for=\"code\">Three-letter code</label>\n<input id=\"code\" name=\"code\" type=\"text\" pattern=\"[A-Za-z]{3}\" required>\n<button type=\"submit\">Reserve</button>\n<button type=\"button\">Help</button>\n</fieldset>\n</form>",
+        "code": "<form action=\"/echo\">\n<label>Email <input name=\"email\" type=\"email\" required></label>\n<label>Seats <input name=\"seats\" type=\"number\" min=\"1\" max=\"5\" step=\"1\" required></label>\n<button>Send</button>\n</form>",
         "walkthrough": [
-          "Step 1: Choose POST submission to /reserve for the grouped answers.",
-          "Step 2: Group the related reservation controls.",
-          "Step 3: Name the group Reservation.",
-          "Step 4: Connect the Email label to the email field.",
-          "Step 5: Require an email value in a browser-recognized email format.",
-          "Step 6: Connect the Seats label to the seats field.",
-          "Step 7: Require a numeric seat count from 1 through 4; the default number step is one.",
-          "Step 8: Connect the code label to its field and show the requested format.",
-          "Step 9: Require exactly three ASCII letters, uppercase or lowercase.",
-          "Step 10: Add the submit button that runs the ordinary submission process.",
-          "Step 11: Add a plain button that has no submit action or other behavior here.",
-          "Step 12: The browser shows: A Reservation group shows Email, Seats, and Three-letter code fields plus Reserve and Help buttons. Invalid values block Reserve; Help does nothing in this HTML-only example."
+          "Try an empty form: both required fields are invalid.",
+          "Type bad as the email and 6 as seats: each violates its type/range rule.",
+          "Type learner@example.com and 2: checkValidity() is true, but this does not verify that the email exists.",
+          "On a real service the server repeats validation; the example has no production signup endpoint."
         ],
-        "output": "A Reservation group shows Email, Seats, and Three-letter code fields plus Reserve and Help buttons. Invalid values block Reserve; Help does nothing in this HTML-only example."
+        "output": "Invalid values block ordinary submission. A shaped email and an integer from 1 to 5 pass these native checks."
+      },
+      {
+        "title": "One plan and independent updates",
+        "environment": "browser",
+        "language": "html",
+        "code": "<form>\n<fieldset><legend>Plan</legend>\n<label><input type=\"radio\" name=\"plan\" value=\"basic\" checked> Basic</label>\n<label><input type=\"radio\" name=\"plan\" value=\"pro\"> Pro</label>\n</fieldset>\n<label><input type=\"checkbox\" name=\"updates\" value=\"yes\"> Send updates</label>\n</form>",
+        "walkthrough": [
+          "The initial radio value is basic. Choose Pro: Basic becomes unchecked because the names match.",
+          "Tick Send updates independently; it does not change the selected plan.",
+          "In DevTools, [...new FormData(document.querySelector(\"form\"))] contains plan=pro and updates=yes. Untick updates and its key is absent."
+        ],
+        "output": "Only one plan is selected at a time; updates remains an independent checkbox."
+      },
+      {
+        "title": "Select and multiline message",
+        "environment": "browser",
+        "language": "html",
+        "code": "<form>\n<label>City <select name=\"city\"><option value=\"hyd\">Hyderabad</option><option value=\"blr\">Bengaluru</option></select></label>\n<label>Message <textarea name=\"message\" rows=\"3\"></textarea></label>\n</form>",
+        "walkthrough": [
+          "The first option is selected initially. Choosing Bengaluru sends blr, not its visible label.",
+          "Write two lines in the textarea; its value preserves the line break.",
+          "Inspect new FormData(form) in DevTools; both controls have names and are included."
+        ],
+        "output": "The page shows a city dropdown and a three-row message field."
+      },
+      {
+        "title": "Pattern instructions and required",
+        "environment": "browser",
+        "language": "html",
+        "code": "<form><label>Code (three uppercase letters) <input name=\"code\" pattern=\"[A-Z]{3}\" required></label><button>Check</button></form>",
+        "walkthrough": [
+          "Try AB: it is too short. Try abc: lowercase does not match this pattern.",
+          "ABC matches. An empty value fails required, rather than pattern by itself.",
+          "The visible instruction tells the user what to enter before an error occurs."
+        ],
+        "output": "Only exactly three uppercase A-Z letters pass these two native constraints."
+      },
+      {
+        "title": "Button types have different jobs",
+        "environment": "browser",
+        "language": "html",
+        "code": "<form action=\"/echo\" method=\"get\">\n<label>Name <input name=\"name\" value=\"Harsha\"></label>\n<button type=\"button\">Help</button>\n<button type=\"reset\">Reset</button>\n<button type=\"submit\">Send</button>\n</form>",
+        "walkthrough": [
+          "Change Name to another value. Help has no attached action and does not submit the form.",
+          "Reset restores the input's initial Harsha value, not an empty string. Use reset sparingly because it discards user changes.",
+          "Send submits name=Harsha to /echo after the reset. The receiving route must exist; use a local fixture for this demonstration.",
+          "An omitted type on a button inside this form normally behaves as submit, so explicit types prevent accidental requests."
+        ],
+        "output": "Help leaves the form unchanged; Reset restores Harsha; Send requests /echo?name=Harsha."
       }
     ],
     "keyPoints": [
-      "Connect label for with a unique input id.",
-      "Use name for each value that must be submitted.",
-      "Choose appropriate input types and validation attributes.",
-      "Use fieldset and legend for related controls.",
-      "Write button types explicitly.",
-      "The server must validate submitted values too."
+      "Label controls and give submitted fields a name.",
+      "Choose input types and native constraints before custom validation.",
+      "Server-side validation remains mandatory."
     ],
     "commonMistakes": [
-      "Using only placeholder text leaves a field without a persistent visible label.",
-      "Omitting name can leave a field out of submitted data.",
-      "Treating pattern as a replacement for required allows an empty value.",
-      "Assuming HTML submission automatically stores data overlooks the receiving server."
+      "Relying on placeholders as labels.",
+      "Treating native validation or POST alone as security."
     ],
     "links": [
       {
@@ -754,79 +754,58 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Lists group related items. Tables connect values to row and column headings so readers can compare them.",
     "syntax": [
       {
-        "title": "Unordered and ordered lists",
+        "title": "Three list kinds",
         "language": "html",
-        "code": "<ul>\n  <li>Item text</li>\n</ul>\n<ol>\n  <li>Item text</li>\n</ol>",
+        "code": "<ul><li>HTML</li><li>CSS</li></ul>\n<ol><li>Open file</li><li>Save file</li></ol>\n<dl><dt>HTML</dt><dd>Describes page structure.</dd></dl>",
         "parts": [
           {
-            "part": "<ul>",
-            "meaning": "Groups list items whose order is not significant."
+            "part": "ul / li",
+            "meaning": "An unordered collection of list items."
           },
           {
-            "part": "<li>",
-            "meaning": "Defines one item in its containing list."
+            "part": "ol / li",
+            "meaning": "An ordered sequence of list items."
           },
           {
-            "part": "<ol>",
-            "meaning": "Groups list items whose order is significant."
+            "part": "dl / dt / dd",
+            "meaning": "A description list containing a term and its description."
           }
         ]
       },
       {
-        "title": "Table with headers",
+        "title": "Simple data table",
         "language": "html",
-        "code": "<table>\n  <caption>Table title</caption>\n  <thead>\n    <tr><th scope=\"col\">Column label</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Cell value</td></tr>\n  </tbody>\n</table>",
+        "code": "<table>\n<caption>Fruit counts</caption>\n<thead><tr><th scope=\"col\">Fruit</th><th scope=\"col\">Count</th></tr></thead>\n<tbody><tr><th scope=\"row\">Apples</th><td>3</td></tr></tbody>\n</table>",
         "parts": [
           {
-            "part": "<table>",
-            "meaning": "Groups tabular data into rows and cells."
+            "part": "caption",
+            "meaning": "Gives the table a visible name."
           },
           {
-            "part": "<caption>",
-            "meaning": "Provides the table title."
+            "part": "thead / tbody / tr",
+            "meaning": "Group rows and define each row."
           },
           {
-            "part": "<thead>",
-            "meaning": "Groups the header rows."
-          },
-          {
-            "part": "<tr>",
-            "meaning": "Defines a table row."
-          },
-          {
-            "part": "<th scope=\"col\">",
-            "meaning": "Defines a header cell."
-          },
-          {
-            "part": "scope=\"col\"",
-            "meaning": "Associates this header with cells in its column."
-          },
-          {
-            "part": "<tbody>",
-            "meaning": "Groups the table body rows."
-          },
-          {
-            "part": "<td>",
-            "meaning": "Defines a data cell."
+            "part": "th scope / td",
+            "meaning": "Associate simple row/column headers with data cells."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Group related items",
+        "heading": "Pick a list before a table",
         "points": [
-          "A list groups items like a shopping list on paper. Use ul for an unordered list, where changing the item order does not change the meaning.",
-          "Use ol for an ordered list, such as cooking steps where order matters. Put each item inside li, which means one list item in either kind.",
-          "A description list pairs names with explanations: dl holds the list, dt holds a name, and dd holds its description. Use it for a small glossary."
+          "ul describes items with no required order; ol describes a sequence where order matters. Each entry is li.",
+          "dl groups terms and descriptions using dt and dd. It is useful for a glossary or metadata, not a sequence of steps."
         ]
       },
       {
-        "heading": "Describe rows and columns",
+        "heading": "Use tables for relationships",
         "points": [
-          "A table arranges related data into rows and columns, like a small spreadsheet. Use table for the whole structure and caption for its visible, descriptive title.",
-          "Use thead to group heading rows and tbody to group data rows. Each tr creates one row; th creates a heading cell, while td holds ordinary data.",
-          "The scope attribute tells which cells a heading describes: col means its column, and row means its row. These relationships help screen readers explain simple tables."
+          "A table describes data across rows and columns. caption names the table. tr is a row, th is a header and td is a data cell.",
+          "thead and tbody group header and data rows. In a simple table, scope=\"col\" names a column and scope=\"row\" names a row.",
+          "Do not use tables just to position page content. Complex merged headers require additional care beyond this simple example."
         ]
       }
     ],
@@ -850,32 +829,59 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "A list and a small table",
+        "title": "Unordered options",
         "environment": "browser",
         "language": "html",
-        "code": "<ul><li>Apples</li><li>Pears</li></ul>\n<ol><li>Wash fruit</li><li>Slice fruit</li></ol>\n<table>\n  <caption>Fruit counts</caption>\n  <thead><tr><th scope=\"col\">Fruit</th><th scope=\"col\">Count</th></tr></thead>\n  <tbody><tr><th scope=\"row\">Apples</th><td>3</td></tr></tbody>\n</table>",
+        "code": "<ul><li>HTML</li><li>CSS</li></ul>",
         "walkthrough": [
-          "Step 1: Create a bulleted list containing Apples and Pears.",
-          "Step 2: Create a numbered list containing Wash fruit and Slice fruit.",
-          "Step 3: Start the table.",
-          "Step 4: Give the table the visible title Fruit counts.",
-          "Step 5: Create a heading row with Fruit and Count as column headings.",
-          "Step 6: Create a data row with Apples as its row heading and 3 as its count.",
-          "Step 7: Close the table.",
-          "Step 8: The browser shows two bulleted items, two numbered steps, and a table titled Fruit counts with column headings Fruit and Count and one data row: Apples, 3."
+          "ul groups two items without implying a required sequence.",
+          "Each li is a separate list item; browsers normally show bullets."
         ],
-        "output": "The browser shows two bulleted items, two numbered steps, and a table titled Fruit counts with column headings Fruit and Count and one data row: Apples, 3."
+        "output": "Two bulleted items: HTML and CSS."
+      },
+      {
+        "title": "Ordered steps",
+        "environment": "browser",
+        "language": "html",
+        "code": "<ol><li>Open file</li><li>Save file</li></ol>",
+        "walkthrough": [
+          "ol communicates sequence, not just a visual numbering preference.",
+          "Open file is first and Save file is second."
+        ],
+        "output": "Two numbered steps in that order."
+      },
+      {
+        "title": "Terms and descriptions",
+        "environment": "browser",
+        "language": "html",
+        "code": "<dl><dt>HTML</dt><dd>Describes page structure.</dd><dt>CSS</dt><dd>Styles the page.</dd></dl>",
+        "walkthrough": [
+          "Each dt is a term, followed by its dd description.",
+          "The browser may indent descriptions; the important distinction is the relationship, not a particular indentation."
+        ],
+        "output": "HTML and CSS each appear with their explanation."
+      },
+      {
+        "title": "A table with row and column headers",
+        "environment": "browser",
+        "language": "html",
+        "code": "<table><caption>Fruit counts</caption><thead><tr><th scope=\"col\">Fruit</th><th scope=\"col\">Count</th></tr></thead><tbody><tr><th scope=\"row\">Apples</th><td>3</td></tr></tbody></table>",
+        "walkthrough": [
+          "caption names the data set.",
+          "The header row establishes Fruit and Count columns. Apples is also a row header.",
+          "The data cell 3 belongs to Count and Apples. This markup exposes simple relationships; test spoken navigation manually with a screen reader."
+        ],
+        "output": "A table titled Fruit counts, with Apples and count 3."
       }
     ],
     "keyPoints": [
-      "Use li inside ul or ol.",
-      "Use tables for related data.",
-      "Give tables clear captions and headings.",
-      "Use scope=\"col\" and scope=\"row\" for simple header relationships."
+      "ul is unordered, ol is ordered, dl pairs terms and descriptions.",
+      "Tables represent related data, not page layout.",
+      "Use caption and header relationships."
     ],
     "commonMistakes": [
-      "Using tables to position unrelated page content makes the structure misleading.",
-      "Using td for every cell loses heading information."
+      "Choosing ol merely to indent text.",
+      "Using td for every table cell."
     ],
     "links": [
       {
@@ -1070,91 +1076,54 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Selectors tell CSS which HTML elements to style. Combinators connect selectors so a rule can depend on where elements appear.",
     "syntax": [
       {
-        "title": "Basic selectors and selector lists",
+        "title": "Names, attributes and selector lists",
         "language": "css",
-        "code": "p { /* declarations */ }\n.item { /* declarations */ }\n#content { /* declarations */ }\n[data-state=\"active\"] { /* declarations */ }\nh1, h2 { /* declarations */ }",
+        "code": "p { color: navy; }\n.note { font-weight: bold; }\n#intro { text-decoration: underline; }\ninput[type=\"email\"] { border: 2px solid navy; }\np.note { background: lightblue; }\nh1, h2 { font-family: sans-serif; }",
         "parts": [
           {
-            "part": "p",
-            "meaning": "Selects elements with this tag name."
+            "part": "p / .note / #intro",
+            "meaning": "Select a tag, class, or unique id."
           },
           {
-            "part": "/* declarations */",
-            "meaning": "Marks where property-value declarations belong inside each rule."
+            "part": "[type=\"email\"]",
+            "meaning": "Select only the matching attribute value."
           },
           {
-            "part": ".item",
-            "meaning": "Selects elements whose class list contains item."
-          },
-          {
-            "part": "#content",
-            "meaning": "Selects the element whose id is content."
-          },
-          {
-            "part": "[data-state=\"active\"]",
-            "meaning": "Selects elements whose data-state attribute equals active."
-          },
-          {
-            "part": "h1, h2",
-            "meaning": "Applies the rule to either selector in the comma-separated list."
+            "part": "p.note / h1, h2",
+            "meaning": "Require both conditions versus match either listed selector."
           }
         ]
       },
       {
-        "title": "Relationship combinators",
+        "title": "Descendants, children and siblings",
         "language": "css",
-        "code": ".parent .item { /* declarations */ }\n.parent > .item { /* declarations */ }\n.item + .sibling { /* declarations */ }\n.item ~ .sibling { /* declarations */ }",
+        "code": ".box p { color: navy; }\n.box > p { font-weight: bold; }\nh2 + p { text-decoration: underline; }\nh2 ~ p { background: lightblue; }",
         "parts": [
           {
-            "part": ".parent .item",
-            "meaning": "Selects item-class descendants at any depth within a parent-class element."
+            "part": "space / >",
+            "meaning": "Select any-depth descendants versus direct children."
           },
           {
-            "part": ".parent > .item",
-            "meaning": "Selects item-class elements that are direct children of a parent-class element."
-          },
-          {
-            "part": ".item + .sibling",
-            "meaning": "Selects a sibling-class element immediately following an item-class element with the same parent."
-          },
-          {
-            "part": ".item ~ .sibling",
-            "meaning": "Selects sibling-class elements following an item-class element with the same parent."
+            "part": "+ / ~",
+            "meaning": "Select the next element sibling versus all later matching siblings."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Choose the pieces to style",
+        "heading": "Read one selector at a time",
         "points": [
-          "Think of choosing people from a seating chart: everyone wearing a badge, one named person, or the person beside someone else. A selector similarly chooses which HTML elements receive a style.",
-          "CSS is the language for controlling appearance, and an element is a piece of HTML. A CSS rule combines a selector with declarations, which are property-and-value instructions inside braces, such as color: blue.",
-          "A type selector uses an element name, such as p, to choose every paragraph. The universal selector, written *, matches any element, so use it when a shared rule truly belongs everywhere."
+          "A selector finds elements; the declarations inside braces style those matches. p matches a tag, .note matches a class, and #intro matches an id that should be unique.",
+          "[type=\"email\"] matches an attribute value. p.note requires a paragraph with the note class; p, .note is a list that matches either selector."
         ]
       },
       {
-        "heading": "Match names and details",
+        "heading": "Then follow relationships",
         "points": [
-          "A class is a reusable label in the HTML class attribute, a named detail on a tag. The class selector .notice matches elements whose class list includes notice, even alongside other classes.",
-          "An id is an identifier that should be unique within a document. The selector #intro matches the element with id=\"intro\"; the dot and hash belong to CSS, not to the HTML values.",
-          "An attribute selector matches the presence or value of an HTML attribute. For example, [disabled] finds elements carrying disabled, and [type=\"email\"] finds elements whose type value matches email."
-        ]
-      },
-      {
-        "heading": "Match family relationships",
-        "points": [
-          "A combinator is a symbol or space expressing a relationship between elements. In .card p, the space means descendant: a paragraph anywhere inside a card, even when another container sits between them.",
-          "The child combinator > means one level down. In .card > p, the paragraph must belong directly to the card, which is its parent, rather than sit inside another nested container.",
-          "Sibling elements share the same parent. The next-sibling combinator + matches the immediately following element sibling, so h2 + p selects the paragraph directly after a heading; intervening whitespace does not prevent matching."
-        ]
-      },
-      {
-        "heading": "Combine and inspect matches",
-        "points": [
-          "The subsequent-sibling combinator ~ matches later element siblings sharing that parent. The selector h2 ~ p can match several later paragraphs, while + can match only the immediately following element.",
-          "A comma groups separate selectors that share declarations, as in h1, h2. Without the comma, h1 h2 means an h2 inside an h1, which expresses a completely different relationship.",
-          "Return to the seating chart idea: labels match individual seats, while combinators inspect relationships. In the larger example, .card > p colors only the direct paragraph, and h2 + p underlines it too."
+          "A space selects descendants at any depth. > selects direct children only.",
+          "+ selects the immediately following element sibling. ~ selects all later matching element siblings under the same parent; neither selects earlier siblings.",
+          "Use DevTools to highlight matches before changing declarations. Matching an element and winning a style conflict are separate questions; the cascade decides the winner."
         ]
       }
     ],
@@ -1214,20 +1183,53 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
           "Step 7: The browser shows: The heading reads Reading. The First tip paragraph is blue and underlined; the nested Second tip paragraph is green and has no underline."
         ],
         "output": "The heading reads Reading. The First tip paragraph is blue and underlined; the nested Second tip paragraph is green and has no underline."
+      },
+      {
+        "title": "ID targets one element",
+        "environment": "browser",
+        "language": "css",
+        "code": "#intro { color: rgb(0, 0, 128); }",
+        "walkthrough": [
+          "#intro matches only the paragraph whose id is intro.",
+          "Next has no matching id; it keeps the inherited/default text color."
+        ],
+        "output": "Start is navy; Next is not selected by this rule.",
+        "html": "<p id=\"intro\">Start</p><p>Next</p>"
+      },
+      {
+        "title": "Attribute value narrows the match",
+        "environment": "browser",
+        "language": "css",
+        "code": "input[type=\"email\"] { border: 3px solid navy; }",
+        "walkthrough": [
+          "The email input matches both the tag and attribute condition.",
+          "The text input is still an input, but its type is different."
+        ],
+        "output": "Only Email gets the 3px navy border.",
+        "html": "<label>Email <input type=\"email\"></label><label>Name <input type=\"text\"></label>"
+      },
+      {
+        "title": "All later matching siblings",
+        "environment": "browser",
+        "language": "css",
+        "code": "h2 ~ p { color: rgb(0, 0, 128); }",
+        "walkthrough": [
+          "Before is earlier, so it does not match.",
+          "First after and Later are later p siblings of h2. The intervening div does not stop ~.",
+          "Nested has a different parent, so it does not match. Compare h2 + p, which would select only First after here."
+        ],
+        "output": "First after and Later are navy; Before and Nested are not.",
+        "html": "<section><p>Before</p><h2>Title</h2><p>First after</p><div><p>Nested</p></div><p>Later</p></section>"
       }
     ],
     "keyPoints": [
-      "Type selectors match tag names; * matches any element.",
-      "Classes use a dot, and ids use a hash in CSS.",
-      "Attribute selectors match attribute presence or values.",
-      "A space matches descendants; > matches direct children.",
-      "The + and ~ combinators match following siblings.",
-      "A comma groups independent selectors."
+      "Match tags, classes, IDs and attributes before learning combinations.",
+      "Combinators describe relationships, not visual position.",
+      "Inspect actual matches before debugging priority."
     ],
     "commonMistakes": [
-      "Writing .card p when only direct children are intended can style nested paragraphs.",
-      "Forgetting a comma changes a selector list into a relationship.",
-      "Putting a dot into the HTML class value prevents the intended class match."
+      "Confusing p.note with p, .note.",
+      "Expecting ~ to reach nested or earlier elements."
     ],
     "links": [
       {
@@ -1244,126 +1246,83 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "The cascade chooses which CSS value wins when rules compete. Specificity and inheritance explain many results that otherwise seem surprising.",
     "syntax": [
       {
-        "title": "Inline declarations",
-        "language": "html",
-        "code": "<p id=\"content\" class=\"text\" style=\"color: navy;\">\n  Text\n</p>",
+        "title": "Source order, specificity and inheritance",
+        "language": "css",
+        "code": "p { color: red; }\np { color: blue; }\n.note { color: green; }\n#intro { color: navy; }\n.parent { color: purple; }\n.child { color: teal; }",
         "parts": [
           {
-            "part": "<p",
-            "meaning": "Creates a paragraph, which can also match an element selector."
+            "part": "Repeated p rules",
+            "meaning": "With equal priority and specificity, the later blue declaration wins."
           },
           {
-            "part": "id=\"content\"",
-            "meaning": "Provides the target for an ID selector."
+            "part": ".note / #intro",
+            "meaning": "A class beats a type; an ID beats a class in this same priority context."
           },
           {
-            "part": "class=\"text\"",
-            "meaning": "Provides the target for a class selector."
-          },
-          {
-            "part": "style=\"color: navy;\"",
-            "meaning": "Sets a normal inline declaration, which outranks normal author stylesheet declarations."
+            "part": ".parent / .child",
+            "meaning": "Color may inherit, but a direct child declaration supplies its own value."
           }
         ]
       },
       {
-        "title": "Specificity, importance and inheritance",
-        "language": "css",
-        "code": "p { color: gray; }\n.text { color: blue; }\n#content { color: green; }\n.override { color: red !important; }\n.child { color: inherit; }",
+        "title": "Inline and important author declarations",
+        "language": "html",
+        "code": "<style>.note { color: blue !important; }</style>\n<p class=\"note\" style=\"color: red\">Read</p>",
         "parts": [
           {
-            "part": "p",
-            "meaning": "Has specificity 0-0-1, below class and ID selectors when earlier cascade criteria tie."
-          },
-          {
-            "part": "color",
-            "meaning": "Sets the text foreground color."
-          },
-          {
-            "part": ".text",
-            "meaning": "Has specificity 0-1-0, above element selectors and below ID selectors when earlier cascade criteria tie."
-          },
-          {
-            "part": "#content",
-            "meaning": "Has specificity 1-0-0, above class and element selectors when earlier cascade criteria tie."
-          },
-          {
-            "part": ".override",
-            "meaning": "Selects elements assigned the override class."
+            "part": "style attribute",
+            "meaning": "Normal inline red beats ordinary author stylesheet declarations."
           },
           {
             "part": "!important",
-            "meaning": "Makes this declaration important; importance is considered before specificity."
-          },
-          {
-            "part": ".child",
-            "meaning": "Selects elements assigned the child class."
-          },
-          {
-            "part": "inherit",
-            "meaning": "Uses the parent element computed value for this property."
+            "meaning": "This author important blue beats the normal inline red; it is not extra selector weight."
           }
         ]
       },
       {
-        "title": "Ordered cascade layers",
+        "title": "Normal cascade layer order",
         "language": "css",
-        "code": "@layer base, components;\n@layer base {\n  .text { color: gray; }\n}\n@layer components {\n  .text { color: navy; }\n}",
+        "code": "@layer base, components;\n@layer base { #intro { color: red; } }\n@layer components { p { color: blue; } }",
         "parts": [
           {
-            "part": "@layer base, components;",
-            "meaning": "Establishes layer order; later layers win for normal declarations, while important declarations reverse layer order."
+            "part": "@layer base, components",
+            "meaning": "Establishes the order once; normal components declarations outrank normal base declarations."
           },
           {
-            "part": "@layer base",
-            "meaning": "Places enclosed rules in the base layer."
-          },
-          {
-            "part": ".text",
-            "meaning": "Selects elements assigned the text class."
-          },
-          {
-            "part": "color",
-            "meaning": "Sets the text foreground color."
-          },
-          {
-            "part": "@layer components",
-            "meaning": "Places enclosed rules in the later components layer."
+            "part": "#intro versus p",
+            "meaning": "Layer precedence is resolved before specificity; the later layer wins here."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Understand competing instructions",
+        "heading": "First solve a simple tie",
         "points": [
-          "Think of a noticeboard with instructions from different authorities. CSS, the language for page appearance, needs a way to choose when several instructions set the same property on the same element.",
-          "A declaration is a property-and-value instruction, such as color: blue. The cascade is the ordered process that chooses a winning declaration; it does not simply choose whichever rule looks most detailed.",
-          "Origin means where a style comes from: the browser, the user, or the page author. Importance is a priority category marked with !important; these categories are considered before selector specificity."
+          "The cascade selects a winning value when several declarations apply. Start with two ordinary author rules, in the same layer, matching the same element.",
+          "If their specificity is equal, the later declaration wins. This is source order, not the order of class names in the HTML."
         ]
       },
       {
-        "heading": "Compare the right priorities",
+        "heading": "Then compare selector weight",
         "points": [
-          "For ordinary declarations, author styles outrank user styles, which outrank browser defaults. For important declarations, that origin order reverses, allowing important user preferences to override important author rules.",
-          "Specificity is the comparison of selector weights within otherwise tied priorities. An id selector contributes to the first count, classes and attributes to the second, and element names to the third.",
-          "Compare counts from left to right, rather than adding a decimal score. The selector #intro has weight 1-0-0, while .card p has 0-1-1; an id therefore wins this comparison."
+          "Within the same relevant origin, importance and layer, compare specificity as ID count, class/attribute/pseudo-class count, then type/pseudo-element count.",
+          "Compare counts from left to right; do not turn them into a decimal total. One ID beats many classes in this comparison. Inline normal styles outrank normal stylesheet declarations in the author origin."
         ]
       },
       {
-        "heading": "Handle ties and exceptions",
+        "heading": "Separate inheritance from conflicts",
         "points": [
-          "An inline style is a declaration inside an element’s style attribute. Ordinary inline author styles beat ordinary author stylesheet selectors; they are not an extra id, and an important declaration can outrank them.",
-          "Source order means the order declarations appear. When earlier comparisons tie, the later declaration wins; a later low-weight selector does not automatically beat an earlier selector with greater specificity.",
-          "Cascade layers are named groups of rules that establish another priority order before specificity. Animations and transitions also have priority rules, so selector counts alone cannot explain every possible CSS conflict."
+          "Some properties, including color, inherit from a parent when the child has no winning specified value. Border and margin do not normally inherit.",
+          "A rule directly targeting a child overrides an inherited color even if its selector is less specific than the parent's selector. They are values on different elements."
         ]
       },
       {
-        "heading": "Understand values passed down",
+        "heading": "Later: importance and layers",
         "points": [
-          "Inheritance is a child using its parent’s computed value when an inherited property has no winning declaration on that child. Computed value means the value resolved after the browser processes style rules.",
-          "Text color normally inherits, while margin does not. The inherit keyword explicitly takes the parent’s computed value; initial instead uses the property’s specification default, which need not match the browser’s default stylesheet.",
-          "On the noticeboard, first establish authority, then compare tied instructions. In the examples, equal selectors use source order, while the larger example shows an id winning and a child explicitly inheriting green."
+          "For author declarations, !important beats normal author declarations, including normal inline styles. It is a priority change, not a specificity increase; avoid using it to patch every conflict.",
+          "For normal author rules, later declared layers outrank earlier layers; unlayered normal rules outrank layered normal rules. For important declarations that layer order is reversed, and layered important rules outrank unlayered important rules.",
+          "This is a scoped starting model, not the whole cascade. User/browser origins, animations, transitions and scoped-style proximity also matter; active transitions can outrank important values. Use DevTools for a real conflict."
         ]
       }
     ],
@@ -1410,37 +1369,73 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
         "output": "Both First and Second appear in blue."
       },
       {
-        "title": "Specificity and inheritance together",
+        "title": "Specificity within the same priority",
         "environment": "browser",
         "language": "css",
-        "html": "<div class=\"panel\">\n<p id=\"message\" class=\"note\">Priority</p>\n<span>Passed down</span>\n</div>",
-        "code": ".note {\n  color: red;\n}\n#message {\n  color: blue;\n}\n.panel {\n  color: green;\n}\n.panel span {\n  color: inherit;\n}",
+        "code": "p { color: red; }\n.note { color: green; }\n#intro { color: navy; }",
         "walkthrough": [
-          "Step 1: Match the paragraph with class note.",
-          "Step 2: Offer red as its text color.",
-          "Step 3: Match that same paragraph by its message id.",
-          "Step 4: Choose blue because the id outweighs the class within these otherwise tied rules.",
-          "Step 5: Match the panel container.",
-          "Step 6: Give the container green text, which inherited properties can pass down.",
-          "Step 7: Match spans inside the panel.",
-          "Step 8: Explicitly take the parent’s computed color, which is green for this span.",
-          "Step 9: The browser shows: Priority is blue because its id rule beats its class rule. Passed down is green because the span inherits the panel’s color."
+          "All three declarations are normal, unlayered author declarations on one paragraph.",
+          "The ID selector wins before source order is considered; moving the p rule last would not beat it."
         ],
-        "output": "Priority is blue because its id rule beats its class rule. Passed down is green because the span inherits the panel’s color."
+        "output": "Read is navy.",
+        "html": "<p id=\"intro\" class=\"note\">Read</p>"
+      },
+      {
+        "title": "Inheritance is a separate step",
+        "environment": "browser",
+        "language": "css",
+        "code": "#parent { color: navy; }\nspan { color: green; }",
+        "walkthrough": [
+          "The div has navy text. em has no color rule and inherits navy.",
+          "span has a directly specified green value, so it does not use the inherited navy. The parent ID is not competing for the child's declaration."
+        ],
+        "output": "Parent and Inherited are navy; Child is green.",
+        "html": "<div id=\"parent\">Parent <span>Child</span><em>Inherited</em></div>"
+      },
+      {
+        "title": "Normal inline style wins",
+        "environment": "browser",
+        "language": "html",
+        "code": "<style>#intro { color: navy; }</style><p id=\"intro\" style=\"color: red\">Read</p>",
+        "walkthrough": [
+          "Both values are normal author declarations.",
+          "Inline red wins over the stylesheet ID rule."
+        ],
+        "output": "Read is red."
+      },
+      {
+        "title": "Important is not specificity",
+        "environment": "browser",
+        "language": "html",
+        "code": "<style>p { color: blue !important; }</style><p style=\"color: red\">Read</p>",
+        "walkthrough": [
+          "The normal inline value is red.",
+          "The author important declaration wins despite its simple type selector."
+        ],
+        "output": "Read is blue."
+      },
+      {
+        "title": "Layer priority comes before specificity",
+        "environment": "browser",
+        "language": "css",
+        "code": "@layer base, components;\n@layer base { #intro { color: red; } }\n@layer components { p { color: blue; } }",
+        "walkthrough": [
+          "The first line establishes normal layer precedence.",
+          "The later components layer wins, even though its selector is just p. This example uses normal declarations only."
+        ],
+        "output": "Read is blue.",
+        "html": "<p id=\"intro\">Read</p>"
       }
     ],
     "keyPoints": [
-      "Compare origin and importance before specificity.",
-      "Selector weights compare ids, then classes and attributes, then element names.",
-      "Ordinary inline author styles outrank ordinary author stylesheet rules.",
-      "Source order breaks a tie after earlier comparisons.",
-      "Some properties inherit; not all do.",
-      "Inherit takes the parent value; initial takes the specification default."
+      "For equal priority, compare specificity before source order.",
+      "Direct declarations and inheritance are different steps.",
+      "Importance and layers can change which selectors are even compared."
     ],
     "commonMistakes": [
-      "Treating !important as extra specificity confuses two different cascade stages.",
-      "Adding specificity counts into one decimal number gives incorrect comparisons.",
-      "Assuming initial always restores the browser’s default appearance overlooks browser stylesheet rules."
+      "Saying the last rule always wins.",
+      "Treating !important as an increase in specificity.",
+      "Using normal layer order for important declarations."
     ],
     "links": [
       {
@@ -1683,37 +1678,32 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "CSS units tell the browser how to measure sizes. Choose a unit based on what the size should follow.",
     "explanation": [
       {
-        "heading": "Start with a ruler",
+        "heading": "Start with pixels and percentages",
         "points": [
-          "A unit tells the browser what a number measures. Think of choosing a ruler: sometimes you need a fixed mark, and sometimes you need half of the shelf available.",
-          "A CSS pixel, written px, is a standard screen measurement used by styles. It is not always one physical screen dot, because screen density and browser zoom can change that relationship.",
-          "Use px for small details such as a thin border, the line around a box. Browser zoom still enlarges these details, so pixel sizes are not immune to user settings.",
-          "A relative unit takes its size from something else. Before choosing one, ask whether the measurement should follow text, a surrounding box, or the visible page area."
+          "A CSS pixel is a reference unit, not necessarily a hardware pixel. width: 100px asks for a 100 CSS-pixel width.",
+          "For a normal block width, % refers to the containing block's width. Percentages depend on the property; do not assume every percentage uses the viewport."
         ]
       },
       {
-        "heading": "Follow the text size",
+        "heading": "Compare rem and em",
         "points": [
-          "The rem unit follows the font size of the root element, the outer html element. When that size is 16px, 2rem means 32px regardless of how deeply the element sits.",
-          "The em unit follows a font size too. For font-size itself, it uses the parent font size; for padding, the space inside a box, it uses the element’s own font size.",
-          "If a parent has 20px text, a child with font-size: 1.5em gets 30px text. Giving that child padding: 1em then adds 30px of space on each side.",
-          "Use rem for a consistent text and spacing scale across a page. Use em when a small part, such as a button’s inner space, should grow with its own text."
+          "rem refers to the root element's font size: at 16px, 2rem is 32px.",
+          "For font-size, em refers to the parent's computed font size. Nesting 2em font sizes gives 16 -> 32 -> 64px. For padding, em uses the element's own font size, so 1em padding on a 32px element is 32px."
         ]
       },
       {
-        "heading": "Follow a box or screen",
+        "heading": "Measure viewport space",
         "points": [
-          "A percentage, written %, needs a reference that depends on the property. In an ordinary block layout, width: 50% uses half the content width of its surrounding reference box.",
-          "Do not assume percentage height works like percentage width. A height percentage usually needs a definite reference height; an ordinary parent whose height follows its content often cannot provide that.",
-          "The viewport is the browser area used to show the page. One vw is one hundredth of its width; 50vw therefore measures half that width rather than half a parent.",
-          "One vh is one hundredth of the large viewport height, based on retracted browser controls. One dvh follows the dynamic viewport height, which can change as mobile controls appear or disappear."
+          "1vw is 1% of viewport width. vh uses the large viewport height in current mobile viewport-unit definitions; browser controls can cover part of that space.",
+          "dvh follows the dynamic viewport height as mobile browser controls expand/collapse. svh uses the small viewport; lvh uses the large viewport.",
+          "Desktop/headless browsers often show vh=dvh. Test real mobile toolbar changes before claiming a difference. Keep vh as a preceding fallback where older browsers need it."
         ]
       },
       {
-        "heading": "Choose for the job",
+        "heading": "How to decide",
         "points": [
-          "Use percentages for boxes that follow their surrounding space. This is the shelf comparison in code: a 50% child in a 300px content area gets a 150px width.",
-          "Use min-height: 100dvh when a page section should reach the current viewport height while still growing for content. Expect its size to adjust when browser controls change."
+          "Use rem for readable text scales, em for component-relative spacing, and percentages for container-relative widths.",
+          "Viewport units can support page-height layouts, but avoid forcing overflowing content into a fixed screen height. Prefer min-height when content may grow."
         ]
       }
     ],
@@ -1770,19 +1760,42 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
           "Step 4: The browser shows: The card is 150px wide including its padding, with 20px text and 20px padding on each side."
         ],
         "output": "The card is 150px wide including its padding, with 20px text and 20px padding on each side."
+      },
+      {
+        "title": "Nested em grows at each font-size step",
+        "environment": "browser",
+        "language": "css",
+        "code": "html { font-size: 16px; }\nbody { font-size: 16px; }\n.outer { font-size: 2em; }\n.inner { font-size: 2em; padding: 1em; }",
+        "walkthrough": [
+          "Outer: 2 times the body's 16px gives 32px.",
+          "Inner: 2 times Outer's 32px gives 64px.",
+          "Inner padding uses its own 64px font size, so each side is 64px. Nesting rem instead would not compound like this."
+        ],
+        "output": "Outer is 32px, Inner is 64px with 64px padding.",
+        "html": "<div class=\"outer\">Outer <div class=\"inner\">Inner</div></div>"
+      },
+      {
+        "title": "Compare viewport measurements",
+        "environment": "browser",
+        "language": "css",
+        "code": "body { margin: 0; }\n.width { width: 50vw; height: 10px; background: navy; }\n.legacy { height: 100vh; }\n.dynamic { height: 100dvh; }",
+        "walkthrough": [
+          "At an 800px-wide viewport the width bar is 400px; at 400px it is 200px.",
+          "Inspect both height boxes. On a desktop viewport 600px tall both are usually 600px.",
+          "On a supported mobile browser show/hide its controls and compare again; dvh can change while vh stays based on the large viewport. The page stacks the boxes for comparison, so scrolling is intentional."
+        ],
+        "output": "The bar is half the viewport width. Height equality on desktop is expected and does not disprove mobile dynamic behaviour.",
+        "html": "<div class=\"width\"></div><div class=\"legacy\">100vh</div><div class=\"dynamic\">100dvh</div>"
       }
     ],
     "keyPoints": [
-      "px is a CSS measurement, not necessarily one screen dot.",
-      "rem follows the root font size.",
-      "em uses the parent size for font-size and the element size for padding.",
-      "Percentages depend on the property’s reference.",
-      "vw follows viewport width; vh uses large height; dvh follows dynamic height."
+      "A unit's reference depends on the property.",
+      "rem uses the root; font-size em compounds through parents.",
+      "Test dynamic viewport units on a real mobile browser too."
     ],
     "commonMistakes": [
-      "Assuming 50% always refers to the viewport gives incorrect sizes.",
-      "Nesting em font sizes can multiply text sizes unexpectedly.",
-      "Using a fixed height for growing text can make content spill outside its box."
+      "Treating em as always relative to the parent.",
+      "Claiming desktop vh/dvh measurements prove mobile toolbar behaviour."
     ],
     "links": [
       {
@@ -1792,6 +1805,61 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
         "language": "English",
         "why": "Introduces measurements with small examples and visual explanations."
       }
+    ],
+    "syntax": [
+      {
+        "title": "Absolute and container-relative widths",
+        "language": "css",
+        "code": ".fixed { width: 100px; }\n.parent { width: 400px; }\n.child { width: 50%; }",
+        "parts": [
+          {
+            "part": "px",
+            "meaning": "A CSS reference pixel, not necessarily one device pixel."
+          },
+          {
+            "part": "50% width",
+            "meaning": "Half of the containing block width in this ordinary layout."
+          }
+        ]
+      },
+      {
+        "title": "Root and local font sizes",
+        "language": "css",
+        "code": "html { font-size: 16px; }\n.root-sized { font-size: 2rem; }\n.outer { font-size: 2em; }\n.inner { font-size: 2em; padding: 1em; }",
+        "parts": [
+          {
+            "part": "rem",
+            "meaning": "Uses the root font size."
+          },
+          {
+            "part": "font-size: 2em",
+            "meaning": "Uses twice the parent font size."
+          },
+          {
+            "part": "padding: 1em",
+            "meaning": "Uses this element's computed font size."
+          }
+        ]
+      },
+      {
+        "title": "Viewport width and height variants",
+        "language": "css",
+        "code": ".wide { width: 50vw; }\n.screen { min-height: 100vh; min-height: 100dvh; }\n.small { min-height: 100svh; }\n.large { min-height: 100lvh; }",
+        "parts": [
+          {
+            "part": "vw / vh",
+            "meaning": "Percentages of viewport width and large viewport height."
+          },
+          {
+            "part": "dvh / svh / lvh",
+            "meaning": "Dynamic, small and large viewport-height references."
+          },
+          {
+            "part": "Repeated min-height",
+            "meaning": "Older engines can keep the preceding vh declaration if dvh is unsupported."
+          }
+        ]
+      }
     ]
   },
   {
@@ -1799,66 +1867,59 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "The display property controls how a box joins the page layout. Different hiding methods also affect space, interaction, and reading tools.",
     "syntax": [
       {
-        "title": "Display and visibility values",
+        "title": "The same element in three display modes",
         "language": "css",
-        "code": ".block { display: block; }\n.inline { display: inline; }\n.inline-block { display: inline-block; }\n.removed { display: none; }\n.invisible { visibility: hidden; }",
+        "code": ".block { display: block; width: 100px; height: 40px; }\n.inline { display: inline; width: 100px; height: 40px; }\n.inline-block { display: inline-block; width: 100px; height: 40px; }",
         "parts": [
           {
-            "part": ".block { display: block; }",
-            "meaning": "Selects the block class and gives it block-level outer display."
+            "part": "block",
+            "meaning": "Starts a block-level box; width and height apply here."
           },
           {
-            "part": ".inline { display: inline; }",
-            "meaning": "Selects the inline class and lays it out inline with surrounding text."
+            "part": "inline",
+            "meaning": "Shares a text line; these width/height declarations do not size this non-replaced inline span."
           },
           {
-            "part": ".inline-block { display: inline-block; }",
-            "meaning": "Selects the inline-block class and creates an inline-level box that accepts width and height."
+            "part": "inline-block",
+            "meaning": "Shares a line and accepts width/height."
+          }
+        ]
+      },
+      {
+        "title": "Three distinct hiding behaviours",
+        "language": "css",
+        "code": ".removed { display: none; }\n.hidden { visibility: hidden; }\n.transparent { opacity: 0; }",
+        "parts": [
+          {
+            "part": "display: none",
+            "meaning": "Removes layout boxes."
           },
           {
-            "part": ".removed { display: none; }",
-            "meaning": "Selects the removed class and generates no boxes for it or its descendants."
+            "part": "visibility: hidden",
+            "meaning": "Keeps the space while hiding the content."
           },
           {
-            "part": ".invisible { visibility: hidden; }",
-            "meaning": "Selects the invisible class and hides its boxes while preserving their layout space."
+            "part": "opacity: 0",
+            "meaning": "Keeps the box interactive unless separately controlled."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Boxes on a page",
+        "heading": "Compare the same content",
         "points": [
-          "Think of a page as a shelf holding boxes and labels. The display property chooses whether an element, one piece of HTML, behaves like a separate box or a label within a line.",
-          "Normal flow is the browser’s usual arrangement of content before special placement rules. In normal flow, block boxes stack in the page’s block direction, usually from top to bottom.",
-          "With display: block, a box starts on a new line in ordinary text layout. Its automatic width normally fills the available width, though an explicit width can make it narrower."
+          "display determines how an element participates in layout. In normal flow a block starts a new line and its auto width generally fills the available width.",
+          "A non-replaced inline element, such as span, flows within a text line. width and height do not size it like a block. Vertical padding can paint outside the line without pushing following lines away.",
+          "inline-block flows inline but accepts width and height. Its baseline alignment can leave space below it; vertical-align can adjust that alignment."
         ]
       },
       {
-        "heading": "Share a line",
+        "heading": "Separate layout from hiding",
         "points": [
-          "With display: inline, ordinary text content shares a line with surrounding words. A span is a common HTML wrapper for such text, and it can wrap across several lines.",
-          "For an ordinary non-replaced inline box, such as a text span, width and height do not set its size. Replaced elements, such as images with their own dimensions, follow different sizing rules.",
-          "With display: inline-block, a box sits within a line but accepts width and height. This is like placing a small rigid box among the shelf labels instead of stretching a paper label.",
-          "Spaces between inline-block elements in the HTML can produce visible gaps. Their default vertical alignment follows the text baseline, the line on which most letters sit, rather than automatically aligning their tops."
-        ]
-      },
-      {
-        "heading": "Choose what hiding means",
-        "points": [
-          "With display: none, the element and its descendants generate no layout boxes. Descendants are the elements inside it, and nearby content moves into the space that those boxes would have occupied.",
-          "With visibility: hidden, the box keeps its layout space but is not painted. A descendant can explicitly use visibility: visible, so hiding an outer box does not forbid every visible inner box.",
-          "Opacity means how opaque the painted result is. With opacity: 0, the element and its contents look transparent, but the box still occupies space and can still receive pointer input.",
-          "Opacity also does not automatically remove a control from keyboard navigation. A transparent button may still receive focus, meaning it becomes the current target for keyboard actions, despite being invisible."
-        ]
-      },
-      {
-        "heading": "Remember reading tools",
-        "points": [
-          "The accessibility tree is the browser’s structured view of content for assistive tools. Screen readers use this information to announce text and controls rather than simply reading visible pixels.",
-          "In normal use, display: none removes an element and its descendants from that tree. Visibility: hidden also hides that content from screen readers, while a descendant made visible can be exposed.",
-          "Opacity: 0 alone generally leaves content available to screen readers. Hidden text referenced as a control’s accessible name or description can still contribute that information, so those references are a special case."
+          "display:none removes the box and its descendants from layout and normally from the accessibility tree.",
+          "visibility:hidden keeps layout space but hides the box; hidden controls are not normally keyboard-focusable.",
+          "opacity:0 makes a box transparent but leaves layout, hit-testing, focus and accessibility exposure in place. It is not a complete hiding technique. Use the three-way example to see the difference."
         ]
       }
     ],
@@ -1890,16 +1951,17 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "A box in a sentence",
+        "title": "Block, inline and inline-block side by side",
         "environment": "browser",
         "language": "css",
-        "html": "<div>\n  Label <span class=\"badge\">New</span> text\n</div>",
-        "code": ".badge { display: inline-block; width: 60px; height: 24px; background: gold; }",
+        "code": ".row { border: 1px solid gray; margin-bottom: 12px; }\n.sample { width: 100px; height: 40px; background: lightblue; }\n.block { display: block; }\n.inline { display: inline; }\n.inline-block { display: inline-block; }",
         "walkthrough": [
-          "Step 1: Make the badge a sized box that stays in the surrounding text line, and color its background gold.",
-          "Step 2: The browser shows: A gold badge with a 60px content width and 24px content height sits between Label and text."
+          "All three spans have the same text and declared dimensions.",
+          "Block occupies a 100 by 40 box on its own line. Inline stays in the sentence, sized by its text rather than those dimensions.",
+          "Inline-block stays in the sentence while occupying a 100 by 40 box. Compare the actual rectangles in DevTools."
         ],
-        "output": "A gold badge with a 60px content width and 24px content height sits between Label and text."
+        "output": "Block breaks the line; Inline fits its text; Inline-block stays in line with a 100 by 40 box.",
+        "html": "<div class=\"row\">Before <span class=\"sample block\">Read</span> After</div><div class=\"row\">Before <span class=\"sample inline\">Read</span> After</div><div class=\"row\">Before <span class=\"sample inline-block\">Read</span> After</div>"
       },
       {
         "title": "Three ways to hide",
@@ -1919,16 +1981,13 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
       }
     ],
     "keyPoints": [
-      "block normally starts a new line; inline shares text lines.",
-      "inline-block accepts explicit width and height.",
-      "display: none removes layout space and normal screen-reader exposure.",
-      "visibility: hidden preserves space but normally hides content from screen readers.",
-      "opacity: 0 preserves space, accessibility exposure, and possible interaction."
+      "Display controls participation in layout.",
+      "Ordinary inline spans do not honor width/height like blocks.",
+      "Transparent is not the same as hidden or removed."
     ],
     "commonMistakes": [
-      "Using opacity: 0 to disable a control can leave an invisible interactive target.",
-      "Setting width on an ordinary text span with display: inline does not size it.",
-      "Assuming visibility: hidden closes a layout gap confuses painting with layout."
+      "Using opacity:0 to disable a control.",
+      "Assuming every HTML element is permanently block or inline."
     ],
     "links": [
       {
@@ -1945,109 +2004,72 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Positioning changes where an element is placed and whether it keeps its usual space. The right choice lets you attach a badge, pin a control, or keep a heading nearby while scrolling.",
     "syntax": [
       {
-        "title": "Relative parent and absolute child",
+        "title": "Static, relative and absolute",
         "language": "css",
-        "code": ".container { position: relative; }\n.container > .positioned {\n  position: absolute;\n  top: 1rem;\n  right: 2rem;\n  bottom: 3rem;\n  left: 4rem;\n}",
+        "code": ".normal { position: static; }\n.card { position: relative; top: 10px; }\n.badge { position: absolute; top: 0; right: 0; }",
         "parts": [
           {
-            "part": ".container",
-            "meaning": "Selects the containing element by class."
+            "part": "static",
+            "meaning": "Uses normal flow; top does not move this box."
           },
           {
-            "part": "position: relative",
-            "meaning": "Keeps the element in normal flow and establishes a containing block for absolutely positioned descendants."
+            "part": "relative / top",
+            "meaning": "Keeps the original flow space and shifts the visual box."
           },
           {
-            "part": ".container > .positioned",
-            "meaning": "Selects a positioned-class element directly inside a container-class element."
-          },
-          {
-            "part": "position: absolute",
-            "meaning": "Removes the element from normal flow and positions it against its absolute-positioning containing block."
-          },
-          {
-            "part": "top: 1rem",
-            "meaning": "Sets the top inset relative to the containing block."
-          },
-          {
-            "part": "right: 2rem",
-            "meaning": "Sets the right inset relative to the containing block."
-          },
-          {
-            "part": "bottom: 3rem",
-            "meaning": "Sets the bottom inset relative to the containing block."
-          },
-          {
-            "part": "left: 4rem",
-            "meaning": "Sets the left inset relative to the containing block."
+            "part": "absolute / right",
+            "meaning": "Removes the badge from flow and offsets it from its containing block."
           }
         ]
       },
       {
-        "title": "Fixed insets and sticky threshold",
+        "title": "Fixed and sticky while scrolling",
         "language": "css",
-        "code": ".fixed {\n  position: fixed;\n  inset: 1rem 2rem 3rem 4rem;\n}\n.sticky {\n  position: sticky;\n  top: 0;\n}",
+        "code": ".corner { position: fixed; bottom: 12px; right: 12px; }\n.scroller { height: 160px; overflow: auto; }\n.heading { position: sticky; top: 0; }",
         "parts": [
           {
-            "part": ".fixed",
-            "meaning": "Selects elements assigned the fixed class."
+            "part": "fixed",
+            "meaning": "Normally uses the viewport, unless an ancestor establishes another containing block."
           },
           {
-            "part": "position: fixed",
-            "meaning": "Removes the element from flow and positions it against its fixed-positioning containing block, usually the viewport."
+            "part": "overflow: auto",
+            "meaning": "Creates the scrollable region when content is too tall."
           },
           {
-            "part": "inset: 1rem 2rem 3rem 4rem",
-            "meaning": "Sets top, right, bottom and left offsets, in that order."
-          },
-          {
-            "part": ".sticky",
-            "meaning": "Selects elements assigned the sticky class."
-          },
-          {
-            "part": "position: sticky",
-            "meaning": "Keeps normal-flow space while adjusting position within its containing block relative to the nearest scrollport."
-          },
-          {
-            "part": "top: 0",
-            "meaning": "Sets the top sticky inset to zero."
+            "part": "sticky / top: 0",
+            "meaning": "Sticks at this scroll threshold while constrained by its containing block."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Start from the usual place",
+        "heading": "Begin in normal flow",
         "points": [
-          "Imagine people standing in a queue. Normal flow is the browser’s usual placement of boxes, like each person keeping a place before anyone steps aside or moves closer to the front.",
-          "The position property chooses a placement method. Its default value, static, keeps the ordinary arrangement; top, right, bottom, and left do not move a statically positioned element.",
-          "An offset is a distance used to adjust placement. Top, right, bottom, and left are physical offset properties, so their names refer to actual screen sides rather than the text’s reading direction.",
-          "With position: relative, the element keeps its place in normal flow but can be drawn elsewhere. Top: 10px moves it down, and left: 10px moves it right from that original place."
+          "position:static is the default. The element occupies its usual place; inset properties such as top do not move a static box.",
+          "relative keeps that original space but visually offsets the box. It can also establish a containing block for an absolute descendant."
         ]
       },
       {
-        "heading": "Attach a small piece",
+        "heading": "Attach a child deliberately",
         "points": [
-          "With position: absolute, an element leaves normal flow. Other boxes do not reserve space for it, just as a person leaving the queue no longer determines where everyone else stands.",
-          "A containing block is the reference rectangle used for an element’s placement and some sizes. For an absolute element, the nearest ancestor with non-static positioning usually provides this rectangle.",
-          "An ancestor is any surrounding element above another in the HTML structure. Setting position: relative on a card commonly makes that card the reference for an absolute badge inside it.",
-          "The reference normally includes that ancestor’s padding area, its inner space around content. With no qualifying ancestor, absolute placement uses an initial reference rectangle based on the page’s initial viewport."
+          "absolute removes the box from normal flow. In common cases its inset offsets use the nearest ancestor that establishes an absolute-positioning containing block, such as a positioned ancestor.",
+          "top/right/bottom/left name physical edges; inset is their shorthand. Without an intended containing block a badge may attach to an unexpected ancestor."
         ]
       },
       {
-        "heading": "Handle scrolling",
+        "heading": "Then test scrolling",
         "points": [
-          "The viewport is the browser area displaying the page. Position: fixed normally anchors an element to this area, so the element stays there when the document scrolls and reserves no normal-flow space.",
-          "A transform is a visual change such as moving or rotating a box. A transformed ancestor can supply the containing block for fixed descendants, so fixed does not always mean attached to the viewport.",
-          "With position: sticky, an element keeps its normal-flow space and can remain near a scroll container’s edge. A scroll container is a box whose content has a scrolling mechanism.",
-          "Use a non-auto offset such as top: 0 to request vertical sticking. The element stays constrained by its containing block, so it stops sticking when that surrounding area reaches its limit."
+          "fixed is removed from flow and normally pinned to the viewport. Some ancestors, including transformed ancestors, establish a different containing block, so fixed does not always mean viewport.",
+          "sticky keeps its place in flow and sticks once a threshold such as top:0 is reached, within its containing-block boundary and relevant scroll container.",
+          "An overflow ancestor can change the scroll container even if it does not visibly scroll. Sticky also needs room to move. Inspect these before adding z-index."
         ]
       },
       {
-        "heading": "Choose and debug",
+        "heading": "How to decide",
         "points": [
-          "Return to the queue comparison when debugging overlap: relative keeps an original place, while absolute and fixed do not. An absolute child alone therefore does not give its parent a content height.",
-          "If sticky fails, inspect surrounding overflow rules, which control content spilling outside a box. An ancestor with overflow: hidden or auto may become the scrolling reference even when it barely scrolls."
+          "Use normal flow for page layout, relative/absolute for a small attached badge, fixed for a deliberate viewport control, and sticky for a heading within a scrolling region.",
+          "Check zoom and narrow screens: an overlay must not cover content or keyboard focus."
         ]
       }
     ],
@@ -2103,20 +2125,43 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
           "Step 3: The browser shows: A gold 40px by 20px badge appears inside the beige card, 8px from its top and right edges."
         ],
         "output": "A gold 40px by 20px badge appears inside the beige card, 8px from its top and right edges."
+      },
+      {
+        "title": "Fixed stays at the viewport corner",
+        "environment": "browser",
+        "language": "css",
+        "code": "body { margin: 0; }\n.content { height: 1800px; }\n.corner { position: fixed; right: 12px; bottom: 12px; background: lightblue; padding: 8px; }",
+        "walkthrough": [
+          "Scroll the document down by 300px.",
+          "The fixed button stays 12px from the viewport's bottom and right in this fixture, which has no transformed ancestors.",
+          "It reserves no normal-flow space. In a real page reserve room so it does not cover important content."
+        ],
+        "output": "Help remains in the same viewport corner after document scrolling.",
+        "html": "<main class=\"content\">Scroll the page.</main><button class=\"corner\">Help</button>"
+      },
+      {
+        "title": "Sticky follows its own scrolling region",
+        "environment": "browser",
+        "language": "css",
+        "code": ".scroller { width: 240px; height: 160px; overflow: auto; border: 1px solid; }\n.heading { position: sticky; top: 0; margin: 0; background: lightblue; }\n.spacer { height: 100px; }\n.content { height: 400px; }",
+        "walkthrough": [
+          "At first the heading is 100px below the start of the scroll content.",
+          "Scroll inside the bordered region, not the document. Once scrollTop exceeds 100, the heading sticks to its inner top edge.",
+          "Its original flow space remains. Remove top:0 in DevTools and compare: without a threshold it will not stick on this axis."
+        ],
+        "output": "After scrolling this region by 120px, Lessons is pinned to its inner top edge.",
+        "html": "<section class=\"scroller\"><div class=\"spacer\">Scroll down here</div><h2 class=\"heading\">Lessons</h2><div class=\"content\">Long content</div></section>"
       }
     ],
     "keyPoints": [
-      "static is the default and ignores the four placement offsets.",
-      "relative keeps its original layout space.",
-      "absolute and fixed leave normal flow.",
-      "Find the containing block before interpreting offsets.",
-      "fixed usually follows the viewport; transformed ancestors can change this.",
-      "sticky needs a suitable offset and room within its containing block."
+      "Normal flow is the default.",
+      "Absolute/fixed remove boxes from flow; relative/sticky retain their place.",
+      "Sticky requires a threshold, a relevant scroll container and room."
     ],
     "commonMistakes": [
-      "Forgetting position: relative on a card can attach its badge to a different reference.",
-      "Using absolute children alone can leave a parent with no content height.",
-      "Expecting sticky to work without an offset misses the sticking threshold."
+      "Adding absolute without finding its containing block.",
+      "Assuming fixed always uses the viewport.",
+      "Expecting sticky to work without an inset threshold."
     ],
     "links": [
       {
@@ -2457,130 +2502,80 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Backgrounds fill a box, borders outline it, and shadows add depth. Gradients blend colours without an image file.",
     "syntax": [
       {
-        "title": "Background shorthand",
+        "title": "Color, border and rounded corners",
         "language": "css",
-        "code": ".surface {\n  background: url(\"image.jpg\") center / cover no-repeat padding-box border-box scroll #fff;\n}",
+        "code": ".card {\n  background-color: lightblue;\n  border-width: 2px; border-style: solid; border-color: navy;\n  border-radius: 12px;\n}",
         "parts": [
           {
-            "part": ".surface",
-            "meaning": "Selects elements assigned the surface class."
+            "part": "background-color",
+            "meaning": "Paints the surface behind content."
           },
           {
-            "part": "background",
-            "meaning": "Sets background longhands together and resets omitted ones to their initial values."
+            "part": "border-width / style / color",
+            "meaning": "Specify thickness, line style and color."
           },
           {
-            "part": "url(\"image.jpg\")",
-            "meaning": "Supplies the background image URL."
+            "part": "border-radius",
+            "meaning": "Rounds the border corners."
+          }
+        ]
+      },
+      {
+        "title": "Image fit and shorthand",
+        "language": "css",
+        "code": ".cover {\n  background-image: url(\"scene-240.svg\");\n  background-position: center; background-size: cover;\n  background-repeat: no-repeat;\n}\n.short { background: lightblue url(\"scene-240.svg\") center / cover no-repeat; }\n.contain { background-size: contain; }",
+        "parts": [
+          {
+            "part": "url / position / size / repeat",
+            "meaning": "Choose a decorative image, its position, scaling and repetition."
           },
           {
             "part": "center / cover",
-            "meaning": "Centers the image and scales it to cover the background positioning area."
+            "meaning": "The slash separates position from size in shorthand."
           },
           {
-            "part": "no-repeat",
-            "meaning": "Prevents background image tiling."
-          },
-          {
-            "part": "padding-box border-box",
-            "meaning": "Uses the padding box for positioning and the border box for clipping, in that order."
-          },
-          {
-            "part": "scroll",
-            "meaning": "Makes the background move with its element rather than remain fixed to the viewport."
-          },
-          {
-            "part": "#fff",
-            "meaning": "Sets a white background color beneath the image."
+            "part": "cover / contain",
+            "meaning": "Fill while potentially cropping, or fit the whole picture with possible empty bands."
           }
         ]
       },
       {
-        "title": "Rounded corners and shadows",
+        "title": "Shadow and gradient",
         "language": "css",
-        "code": ".surface {\n  border-radius: 0.5rem;\n  box-shadow: 2px 4px 8px 1px rgb(0 0 0 / 20%);\n}",
+        "code": ".shadow { box-shadow: 0 4px 8px 0 rgb(0 0 0 / 25%); }\n.gradient { background-image: linear-gradient(to right, navy, skyblue); }",
         "parts": [
           {
-            "part": ".surface",
-            "meaning": "Selects elements assigned the surface class."
+            "part": "0 4px 8px 0",
+            "meaning": "Horizontal offset, vertical offset, blur radius and spread radius."
           },
           {
-            "part": "border-radius: 0.5rem",
-            "meaning": "Rounds all four corners by half the root font size."
-          },
-          {
-            "part": "box-shadow",
-            "meaning": "Draws an outer shadow using the following offsets, blur, spread and color."
-          },
-          {
-            "part": "2px",
-            "meaning": "Sets the horizontal shadow offset; positive values move right."
-          },
-          {
-            "part": "4px",
-            "meaning": "Sets the vertical shadow offset; positive values move down."
-          },
-          {
-            "part": "8px",
-            "meaning": "Sets the nonnegative blur radius."
-          },
-          {
-            "part": "1px",
-            "meaning": "Expands the shadow by this spread distance."
-          },
-          {
-            "part": "rgb(0 0 0 / 20%)",
-            "meaning": "Sets black shadow color at twenty percent opacity."
-          }
-        ]
-      },
-      {
-        "title": "Linear gradient background",
-        "language": "css",
-        "code": ".surface {\n  background-image: linear-gradient(to right, #fff 0%, #000 100%);\n}",
-        "parts": [
-          {
-            "part": ".surface",
-            "meaning": "Selects elements assigned the surface class."
-          },
-          {
-            "part": "background-image",
-            "meaning": "Sets the image layer used for the background."
-          },
-          {
-            "part": "linear-gradient",
-            "meaning": "Creates an image that blends colors along a straight line."
-          },
-          {
-            "part": "to right",
-            "meaning": "Directs the gradient from left to right."
-          },
-          {
-            "part": "#fff 0%",
-            "meaning": "Places a white color stop at the start."
-          },
-          {
-            "part": "#000 100%",
-            "meaning": "Places a black color stop at the end."
+            "part": "linear-gradient(to right, ...)",
+            "meaning": "Creates a left-to-right blend as a background image."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Fill and outline a box",
+        "heading": "Start with one surface",
         "points": [
-          "Think of each page element as a small paper card. Its background is the area behind its content, and background-color fills that area with one colour.",
-          "A background image adds decoration behind the content using background-image: url(...). Keep a background colour too, so the box still looks sensible if the image fails.",
-          "The background-size setting controls how large that image appears. The cover value fills the area while preserving its proportions, but some image edges may be cropped."
+          "background-color fills a box behind its content. border adds a line around its padding box; width, style and color can be specified individually.",
+          "border-radius rounds corners. It does not by itself guarantee that overflowing descendant content will be clipped."
         ]
       },
       {
-        "heading": "Add depth and blended colour",
+        "heading": "Then fit a background image",
         "points": [
-          "A border is a line around the box; specify its width, style, and colour. The border-radius setting rounds corners, but does not automatically clip overflowing child content.",
-          "A box shadow is a painted shape behind or inside a box. With box-shadow, set horizontal movement, vertical movement, blur amount, and colour; it reserves no space.",
-          "A linear gradient is an image made by blending colours along a straight direction. Use linear-gradient(to right, lightblue, white) as background-image to blend from left to right."
+          "background-image can reference a file or a CSS gradient. A background has no alt attribute; meaningful content generally belongs in img with an appropriate text alternative.",
+          "background-size:cover fills the background area proportionally and can crop. contain preserves the whole image and can leave gaps. background-repeat:no-repeat prevents tiling.",
+          "background-position chooses where the image is placed. In background shorthand a slash separates position from size, such as center / cover; learn the individual properties before using it."
+        ]
+      },
+      {
+        "heading": "Add restrained decoration",
+        "points": [
+          "box-shadow takes horizontal and vertical offsets, blur, optional spread and color. It paints without reserving layout space.",
+          "linear-gradient creates an image by blending colors along a direction. It does not change the element's content or semantics."
         ]
       }
     ],
@@ -2604,6 +2599,56 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
+        "title": "One fill and one border",
+        "environment": "browser",
+        "language": "css",
+        "code": ".card { width: 160px; padding: 12px; background-color: lightblue; border: 2px solid navy; border-radius: 12px; }",
+        "walkthrough": [
+          "The light-blue fill paints behind the text and padding.",
+          "The 2px solid navy line surrounds the padding. Radius rounds its corners.",
+          "With the default content-box sizing, total width is 160+24+4=188px. Decoration does not replace box-model arithmetic."
+        ],
+        "output": "A light-blue card with a 2px navy border and 12px corners; its outer width is 188px.",
+        "html": "<div class=\"card\">Read</div>"
+      },
+      {
+        "title": "Cover versus contain for a background",
+        "environment": "browser",
+        "language": "css",
+        "code": ".box { display: inline-block; width: 120px; height: 120px; background-image: url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22120%22%20viewBox%3D%220%200%20240%20120%22%3E%3Crect%20width%3D%22240%22%20height%3D%22120%22%20fill%3D%22skyblue%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2260%22%20r%3D%2240%22%20fill%3D%22navy%22%2F%3E%3C%2Fsvg%3E\"); background-position: center; background-repeat: no-repeat; background-color: #eee; }\n.cover { background-size: cover; }\n.contain { background-size: contain; }",
+        "walkthrough": [
+          "The source is 240 by 120, twice as wide as tall.",
+          "Cover scales it to 240 by 120 for this square and crops the left/right edges.",
+          "Contain scales it to 120 by 60 and leaves 30px above and below. Neither repeats the image."
+        ],
+        "output": "Cover fills its square; Contain leaves blank bands above and below.",
+        "html": "<div class=\"box cover\"></div><div class=\"box contain\"></div>"
+      },
+      {
+        "title": "A shadow outside the box",
+        "environment": "browser",
+        "language": "css",
+        "code": ".card { width: 100px; height: 40px; background: white; box-shadow: 0 4px 8px 0 rgb(0 0 0 / 25%); }",
+        "walkthrough": [
+          "The shadow has no horizontal offset, a 4px downward offset and an 8px blur.",
+          "It paints outside the box, while its layout rectangle stays 100 by 40."
+        ],
+        "output": "A soft shadow below a 100 by 40 card.",
+        "html": "<div class=\"card\">Read</div>"
+      },
+      {
+        "title": "A gradient is an image",
+        "environment": "browser",
+        "language": "css",
+        "code": ".banner { width: 200px; height: 60px; background-image: linear-gradient(to right, navy, skyblue); }",
+        "walkthrough": [
+          "to right chooses the direction.",
+          "The left starts navy and blends toward skyblue at the right. The text remains ordinary HTML content."
+        ],
+        "output": "A banner blending from navy on the left to skyblue on the right.",
+        "html": "<div class=\"banner\">Lessons</div>"
+      },
+      {
         "title": "A decorated card",
         "environment": "browser",
         "language": "css",
@@ -2625,14 +2670,13 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
       }
     ],
     "keyPoints": [
-      "Gradients count as background images.",
-      "cover can crop image edges.",
-      "Borders occupy space around content.",
-      "Shadows do not reserve layout space."
+      "Learn individual background properties before shorthand.",
+      "Cover crops; contain can leave empty space.",
+      "Shadows paint without reserving layout space."
     ],
     "commonMistakes": [
-      "Using background images for essential information hides that information from screen readers.",
-      "Expecting border-radius alone to clip child content can leave content outside rounded corners."
+      "Using a background for an informative picture with no text alternative.",
+      "Expecting radius to clip every descendant automatically."
     ],
     "links": [
       {
@@ -2649,91 +2693,80 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Transitions smooth a change between two values. Animations can run a named sequence of changes, while reduced-motion preferences help avoid unwanted movement.",
     "syntax": [
       {
-        "title": "Transition shorthand",
+        "title": "Transition longhands and shorthand",
         "language": "css",
-        "code": ".element {\n  transition: opacity 200ms ease-in-out 50ms;\n}",
+        "code": ".button {\n  transition-property: transform; transition-duration: 200ms;\n  transition-timing-function: ease; transition-delay: 0ms;\n}\n.button:hover, .button:focus-visible { transform: translateY(-4px); }\n/* Equivalent: transition: transform 200ms ease 0ms; */",
         "parts": [
           {
-            "part": ".element",
-            "meaning": "Selects elements assigned the element class."
+            "part": "property / duration",
+            "meaning": "Choose the property to interpolate and the time taken."
           },
           {
-            "part": "transition",
-            "meaning": "Combines property, duration, easing and delay for a property-value change."
+            "part": "timing-function / delay",
+            "meaning": "Choose pacing and a wait before it starts."
           },
           {
-            "part": "opacity",
-            "meaning": "Names the property whose changes should transition."
-          },
-          {
-            "part": "200ms",
-            "meaning": "Sets the transition duration in milliseconds."
-          },
-          {
-            "part": "ease-in-out",
-            "meaning": "Starts and ends the transition slowly."
-          },
-          {
-            "part": "50ms",
-            "meaning": "Delays the transition start by this many milliseconds."
+            "part": ":hover / :focus-visible",
+            "meaning": "Supply changed values for pointer and keyboard interactions."
           }
         ]
       },
       {
-        "title": "Keyframes and animation shorthand",
+        "title": "Named keyframes and animation controls",
         "language": "css",
-        "code": "@keyframes fade {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n.element {\n  animation: fade 1s ease-in-out 0s infinite alternate both running;\n}",
+        "code": "@keyframes slide { from { transform: translateX(0); } to { transform: translateX(80px); } }\n.tile {\n animation-name: slide; animation-duration: 1s; animation-timing-function: linear;\n animation-delay: 0s; animation-iteration-count: 1; animation-direction: normal;\n animation-fill-mode: forwards;\n}\n/* Equivalent: animation: slide 1s linear 0s 1 normal forwards; */",
         "parts": [
           {
-            "part": "@keyframes fade",
-            "meaning": "Defines named animation keyframes referenced by the animation shorthand."
+            "part": "@keyframes / from / to",
+            "meaning": "Name a sequence and define its start/end checkpoints; percentages can add intermediate ones."
           },
           {
-            "part": "from { opacity: 0; }",
-            "meaning": "Sets the starting keyframe to fully transparent."
+            "part": "duration / delay / timing",
+            "meaning": "Control time and pacing."
           },
           {
-            "part": "to { opacity: 1; }",
-            "meaning": "Sets the ending keyframe to fully opaque."
+            "part": "iteration-count / direction / fill-mode",
+            "meaning": "Choose repeat count, travel direction and styles retained outside the active interval."
+          }
+        ]
+      },
+      {
+        "title": "Reduced motion override",
+        "language": "css",
+        "code": "@media (prefers-reduced-motion: reduce) {\n  .button { transition: none; }\n  .tile { animation: none; }\n}",
+        "parts": [
+          {
+            "part": "prefers-reduced-motion: reduce",
+            "meaning": "Matches the user's request for reduced motion."
           },
           {
-            "part": ".element",
-            "meaning": "Selects the elements receiving the animation."
-          },
-          {
-            "part": "animation: fade",
-            "meaning": "Assigns the keyframes named fade."
-          },
-          {
-            "part": "1s ease-in-out 0s",
-            "meaning": "Sets one-second duration, gradual starting and ending, and zero delay, in that order."
-          },
-          {
-            "part": "infinite alternate",
-            "meaning": "Repeats indefinitely and reverses direction on every other iteration."
-          },
-          {
-            "part": "both running",
-            "meaning": "Applies endpoint styles before and after playback and starts the animation in its running state."
+            "part": "none",
+            "meaning": "Removes these nonessential motion effects; retain usable nonmoving states."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Make a change gradual",
+        "heading": "First change one property",
         "points": [
-          "A transition makes a change happen gradually, like gently closing a drawer. It needs an old value and a new value; declaring transition alone creates no movement.",
-          "Choose the property, meaning the setting that changes, and a duration, meaning how long the change takes. Easing is the speed pattern; linear keeps that speed steady.",
-          "A transform changes how a box is drawn, such as moving or turning it. A translateX transform moves it horizontally without moving nearby boxes into new positions."
+          "A transition smooths a change between two computed values. It needs an actual value change, such as focus or hover, and an animatable property.",
+          "Duration is how long the change takes; delay is how long it waits. linear moves at a constant rate; ease changes pace. Specify the intended property rather than all."
         ]
       },
       {
-        "heading": "Run a sequence responsibly",
+        "heading": "Then define an independent sequence",
         "points": [
-          "Keyframes are named checkpoints in a change over time. Write @keyframes with from and to values, then apply the name through animation to run the sequence.",
-          "An animation can start when the element appears, without a pointer action. Set its duration and repeat count deliberately; endless decorative movement can make reading harder for people.",
-          "The prefers-reduced-motion setting reports whether the reader requested less motion. Use its reduce condition to disable decorative animations and transitions while keeping the content and controls usable."
+          "@keyframes defines named checkpoints. animation attaches that sequence to an element and can run without a hover event.",
+          "animation-duration, timing-function, delay, iteration-count, direction and fill-mode control playback. forwards keeps the final visual state after the animation ends; it does not rewrite the original CSS rule.",
+          "Not every property interpolates continuously. These examples use transform; they do not promise that every transform runs only on the compositor."
+        ]
+      },
+      {
+        "heading": "Respect motion preferences",
+        "points": [
+          "prefers-reduced-motion:reduce reports a user preference for less motion. Put a targeted override after the normal rule and remove nonessential transitions/animations.",
+          "The examples also respond to keyboard focus. Try both motion preferences. Real comfort and accessibility need user testing, not only checking the media query."
         ]
       }
     ],
@@ -2757,6 +2790,58 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
+        "title": "One transition triggered by focus",
+        "environment": "browser",
+        "language": "css",
+        "code": ".button { transition: transform 200ms linear; }\n.button:hover, .button:focus-visible { transform: translateY(-4px); }",
+        "walkthrough": [
+          "Before interaction transform is none.",
+          "Use Tab to focus the button or hover it; the transform changes to -4px vertically over 200ms.",
+          "Remove focus/hover to interpolate back. A transition does not start merely because its rule exists."
+        ],
+        "output": "The button rises by 4px over 200ms when focused or hovered, then returns when the state ends.",
+        "html": "<button class=\"button\">Focus or hover</button>"
+      },
+      {
+        "title": "Keyframes without a hover event",
+        "environment": "browser",
+        "language": "css",
+        "code": "@keyframes slide { from { transform: translateX(0); } to { transform: translateX(80px); } }\n.tile { width: 40px; background: lightblue; animation: slide 1s linear forwards; }",
+        "walkthrough": [
+          "Loading the page attaches the animation immediately.",
+          "At halfway, linear pacing gives a 40px horizontal translation. At the end it reaches 80px.",
+          "forwards keeps that final animated appearance. Use DevTools Animations or the Web Animations API to pause and inspect exact times."
+        ],
+        "output": "The tile moves 80px to the right in one second and stays visually there.",
+        "html": "<div class=\"tile\">Read</div>"
+      },
+      {
+        "title": "Compare timing functions at the same moment",
+        "environment": "browser",
+        "language": "css",
+        "code": "@keyframes slide { from { transform: translateX(0); } to { transform: translateX(80px); } }\n.tile { animation: slide 1s both; }\n.linear { animation-timing-function: linear; }\n.steps { animation-timing-function: steps(4, end); }",
+        "walkthrough": [
+          "Both animations have the same distance and duration.",
+          "At 375ms, linear has travelled 30px. steps(4,end) has completed one 20px step and waits for the next boundary.",
+          "Changing pacing does not change the one-second total duration."
+        ],
+        "output": "At 375ms Linear is 30px right; Steps is 20px right.",
+        "html": "<div class=\"tile linear\">Linear</div><div class=\"tile steps\">Steps</div>"
+      },
+      {
+        "title": "Disable nonessential motion on request",
+        "environment": "browser",
+        "language": "css",
+        "code": "@keyframes slide { to { transform: translateX(80px); } }\n.tile { animation: slide 1s linear infinite alternate; }\n@media (prefers-reduced-motion: reduce) { .tile { animation: none; } }",
+        "walkthrough": [
+          "With no reduced-motion preference, this tile animates back and forth.",
+          "Set reduced motion in your OS or DevTools emulation. The later rule removes the animation; content remains visible.",
+          "Prefer a finite effect in a real interface unless repeated motion is necessary."
+        ],
+        "output": "Reduced motion: no animation. Otherwise: a repeating alternating slide.",
+        "html": "<div class=\"tile\">Read</div>"
+      },
+      {
         "title": "A button with optional motion",
         "environment": "browser",
         "language": "css",
@@ -2779,14 +2864,13 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
       }
     ],
     "keyPoints": [
-      "Transitions need a value change.",
-      "Animations use named keyframes.",
-      "Transform movement does not rearrange nearby boxes.",
-      "Respect prefers-reduced-motion."
+      "Transitions need a value change; keyframes define a named sequence.",
+      "Timing controls pace, not just duration.",
+      "Provide an appropriate reduced-motion version."
     ],
     "commonMistakes": [
-      "Setting transition without a duration leaves its default duration at zero.",
-      "Removing content when reduced motion is requested makes the page harder to use."
+      "Using transition:all without considering what may change.",
+      "Treating animation as proof of GPU acceleration."
     ],
     "links": [
       {
@@ -2803,70 +2887,65 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Flexbox arranges direct children along one main direction. Its alignment properties help place items and share space in rows or columns.",
     "syntax": [
       {
-        "title": "Flex container and alignment",
+        "title": "Container, direction and alignment",
         "language": "css",
-        "code": ".container {\n  display: flex;\n  flex-direction: row;\n  justify-content: space-between;\n  align-items: center;\n  flex-wrap: wrap;\n}",
+        "code": ".row { display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 8px; }\n.column { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 8px; }",
         "parts": [
           {
-            "part": ".container",
-            "meaning": "Selects elements assigned the container class."
-          },
-          {
             "part": "display: flex",
-            "meaning": "Creates a block-level flex container whose in-flow children become flex items."
+            "meaning": "Makes direct children flex items."
           },
           {
-            "part": "flex-direction: row",
-            "meaning": "Runs the main axis along the inline direction."
+            "part": "row / column",
+            "meaning": "Choose the main axis; cross-axis direction changes with it."
           },
           {
-            "part": "justify-content: space-between",
-            "meaning": "Distributes main-axis free space between items, with the first and last at the edges."
+            "part": "justify-content / align-items",
+            "meaning": "Align along main / cross axis after sizing."
           },
           {
-            "part": "align-items: center",
-            "meaning": "Centers items along the cross axis within each flex line."
+            "part": "gap",
+            "meaning": "Spacing between adjacent items or flex lines."
+          }
+        ]
+      },
+      {
+        "title": "One item can align separately",
+        "language": "css",
+        "code": ".item { align-self: flex-end; }\n.action { margin-left: auto; }",
+        "parts": [
+          {
+            "part": "align-self",
+            "meaning": "Overrides align-items for this item on the cross axis."
           },
           {
-            "part": "flex-wrap: wrap",
-            "meaning": "Allows items to form additional flex lines."
+            "part": "margin-left: auto",
+            "meaning": "Can absorb available row space before a trailing action."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Put items on a shelf",
+        "heading": "Begin with the container",
         "points": [
-          "Imagine arranging books on a shelf and deciding where spare space should go. Flexbox is a layout method for arranging a group primarily along one direction, such as a row or a column.",
-          "Set display: flex on the surrounding element. That element becomes the flex container, the box managing the arrangement, and its direct children become flex items, the boxes being arranged.",
-          "A direct child sits immediately inside the container in the HTML structure. A button inside a nested wrapper is not automatically a flex item of the outer container; its wrapper is."
+          "display:flex makes direct children flex items. Text nodes can also create anonymous flex items; start with simple element children here.",
+          "Flexbox arranges items along one main axis at a time. row runs along the inline direction; column runs along the block direction. These examples use normal horizontal English writing."
         ]
       },
       {
-        "heading": "Learn the two directions",
+        "heading": "Name axes before alignment",
         "points": [
-          "An axis is a direction used for measurement and alignment. The main axis is the direction items follow, and the cross axis runs perpendicular to it, like shelf length and shelf height.",
-          "The flex-direction property chooses the main axis. Row is the default; with ordinary horizontal English text, row places items from left to right and the cross axis runs vertically.",
-          "With flex-direction: column in the same writing setup, items run from top to bottom. The main axis is now vertical and the cross axis horizontal, so alignment properties act in different physical directions.",
-          "Row follows the text’s inline direction, so it is not universally left to right. Row-reverse and column-reverse reverse visual direction; they do not rewrite the HTML reading or keyboard order."
+          "justify-content places items along the main axis after flex sizing and auto margins. align-items places items along the cross axis, perpendicular to the main one.",
+          "In row the main axis is horizontal and the cross axis vertical. In column they swap: justify-content moves vertically and align-items horizontally.",
+          "A container needs spare space along an axis for these alignment differences to be visible. align-self overrides the cross-axis alignment for one item."
         ]
       },
       {
-        "heading": "Place the whole group",
+        "heading": "Then combine small patterns",
         "points": [
-          "The justify-content property distributes available space along the main axis after item sizing. With center, a group sits in the middle; with flex-end, it moves toward the main-axis end.",
-          "With justify-content: space-between, the first and last items meet opposite ends and remaining space goes between items. There must be extra main-axis space for visible separation to appear.",
-          "The align-items property supplies the default alignment of items within each line along the cross axis. In a simple row, center vertically centers items within the line’s available height.",
-          "Stretch is the default cross-axis behavior for ordinary flex items. It stretches items with an automatic cross size, subject to their size limits; an explicit height in a row usually prevents that stretching."
-        ]
-      },
-      {
-        "heading": "Adjust a single item",
-        "points": [
-          "The align-self property overrides align-items for one item. For example, a short action label can sit at cross-axis end while its neighbors remain centered within the same line.",
-          "In the shelf comparison, justify-content places the books along the shelf, while align-items controls their cross-shelf alignment. Turning the shelf into a column swaps which physical direction each property affects.",
-          "Give the container enough height when demonstrating vertical centering in a row. If its height merely follows its children, there may be no extra cross-axis space to make the alignment visible."
+          "Use gap for consistent spacing between items. margin-left:auto in a row can absorb free space before a trailing action.",
+          "Changing visual direction/order does not rewrite document reading or Tab order. Keep meaningful source order."
         ]
       }
     ],
@@ -2923,20 +3002,42 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
           "Step 4: The browser shows: Title starts at horizontal offset 0px and vertical offset 40px; Save starts at horizontal offset 240px and vertical offset 80px."
         ],
         "output": "Title starts at horizontal offset 0px and vertical offset 40px; Save starts at horizontal offset 240px and vertical offset 80px."
+      },
+      {
+        "title": "A column swaps the alignment axes",
+        "environment": "browser",
+        "language": "css",
+        "code": ".column { display: flex; flex-direction: column; justify-content: center; align-items: flex-end; width: 240px; height: 200px; gap: 10px; }\n.item { flex: none; width: 60px; height: 40px; background: lightblue; }",
+        "walkthrough": [
+          "The main axis is vertical. Two 40px items and a 10px gap use 90px of the 200px height.",
+          "There is 110px free space. justify-content:center puts 55px before and after the group.",
+          "The cross axis is horizontal. align-items:flex-end puts the 60px boxes at the right edge: 240-60=180px from the container's left."
+        ],
+        "output": "The items start 55px and 105px down the container, both 180px from its left.",
+        "html": "<div class=\"column\"><div class=\"item\">One</div><div class=\"item\">Two</div></div>"
+      },
+      {
+        "title": "Override the alignment of one item",
+        "environment": "browser",
+        "language": "css",
+        "code": ".row { display: flex; align-items: flex-start; height: 100px; gap: 8px; }\n.item { height: 30px; width: 60px; background: lightblue; }\n.lower { align-self: flex-end; }",
+        "walkthrough": [
+          "A row has a vertical cross axis in this writing mode.",
+          "align-items puts both at the top by default. align-self moves only Bottom to the bottom edge.",
+          "The row's explicit height gives 70px of cross-axis room."
+        ],
+        "output": "Top starts at the row's top; Bottom starts 70px below it.",
+        "html": "<div class=\"row\"><div class=\"item\">Top</div><div class=\"item lower\">Bottom</div></div>"
       }
     ],
     "keyPoints": [
-      "display: flex makes direct children into flex items.",
-      "flex-direction determines the main axis.",
-      "justify-content works along the main axis.",
-      "align-items controls the default cross-axis alignment.",
-      "align-self changes cross-axis alignment for one item.",
-      "Alignment needs available space to produce a visible difference."
+      "Name main/cross axes from flex-direction before aligning.",
+      "justify-content is main-axis; align-items is cross-axis.",
+      "Alignment needs available space."
     ],
     "commonMistakes": [
-      "Assuming justify-content always means horizontal alignment fails for columns.",
-      "Putting display: flex on each child does not arrange those children as a group.",
-      "Using reverse directions to fix reading order can separate visual order from keyboard order."
+      "Assuming justify-content always means horizontal.",
+      "Reordering content visually without checking keyboard order."
     ],
     "links": [
       {
@@ -2953,74 +3054,72 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Flex sizing decides how items share extra room or give up room when space is tight. Wrapping and gaps make the same row useful at different widths.",
     "syntax": [
       {
-        "title": "Container gap and item controls",
+        "title": "Item starting size and factors",
         "language": "css",
-        "code": ".container { display: flex; gap: 1rem; }\n.container > .item {\n  flex: 1 1 12rem;\n  align-self: flex-start;\n  order: 1;\n}",
+        "code": ".item { flex-basis: 100px; flex-grow: 1; flex-shrink: 1; min-width: 0; }\n.fixed { flex: 0 0 100px; }",
         "parts": [
           {
-            "part": ".container",
-            "meaning": "Selects the flex container by class."
+            "part": "flex-basis",
+            "meaning": "The starting main-axis size before distribution."
           },
           {
-            "part": "display: flex",
-            "meaning": "Creates a flex formatting context for the container children."
+            "part": "flex-grow / flex-shrink",
+            "meaning": "Factors for sharing extra space or absorbing missing space."
           },
           {
-            "part": "gap: 1rem",
-            "meaning": "Sets gaps between items and flex lines without adding outer spacing."
+            "part": "flex: 0 0 100px",
+            "meaning": "Grow, shrink and basis in that order."
           },
           {
-            "part": ".container > .item",
-            "meaning": "Selects item-class direct children of the container."
+            "part": "min-width: 0",
+            "meaning": "Allows shrinking below the automatic content-based minimum in a row."
+          }
+        ]
+      },
+      {
+        "title": "Lines and long text",
+        "language": "css",
+        "code": ".row { display: flex; flex-wrap: wrap; gap: 12px; }\n.label { min-width: 0; overflow-wrap: anywhere; }",
+        "parts": [
+          {
+            "part": "wrap / gap",
+            "meaning": "Allow new lines and add real space between items/lines."
           },
           {
-            "part": "flex: 1 1 12rem",
-            "meaning": "Sets grow factor, shrink factor and initial main size, in that order."
-          },
-          {
-            "part": "align-self: flex-start",
-            "meaning": "Overrides container alignment for this item, aligning it to the cross-start edge."
-          },
-          {
-            "part": "order: 1",
-            "meaning": "Sets visual ordering; lower numbers appear first, without changing document or keyboard order."
+            "part": "overflow-wrap: anywhere",
+            "meaning": "Permit otherwise unbreakable text to wrap."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Start with a shared shelf",
+        "heading": "Start from the basis",
         "points": [
-          "Imagine several adjustable boxes sharing a shelf. Each starts with a preferred size, then gets more room or gives some up; flexbox applies a similar negotiation to direct children of a container.",
-          "A flex container is a box with display: flex, and its direct children are flex items. The main axis is the direction of their arrangement, usually horizontal when flex-direction is row.",
-          "The flex-basis property sets an item’s initial main-axis size for this negotiation. In a row, flex-basis: 120px supplies a starting width rather than an unconditional promise about the final width."
+          "flex-basis is an item's starting main size before free space is distributed. In a row, an explicit non-auto basis takes precedence over width for this sizing step.",
+          "The flex shorthand is grow shrink basis. flex:0 0 100px means do not grow, do not shrink, start at 100px. These are sizing requests, still affected by min/max constraints."
         ]
       },
       {
-        "heading": "Share extra or missing room",
+        "heading": "Distribute extra room",
         "points": [
-          "The flex-grow property is a nonnegative weight for sharing extra main-axis space. If two items have grow weights 1 and 2, the second receives twice the added space, not necessarily twice the final width.",
-          "The flex-shrink property is a nonnegative weight for giving up space when items do not fit. The calculation also uses each item’s basis, so equal shrink values need not remove equal pixel amounts.",
-          "Minimum and maximum sizes can stop resizing, so ratios are only a starting explanation. Flex-shrink: 0 refuses shrinking but cannot create room.",
-          "The flex shorthand writes grow, shrink, and basis together. Flex: 1 1 120px allows growth and shrinking from 120px; flex: 0 0 120px requests neither change from that starting size."
+          "flex-grow shares positive free space in ratios. With two 100px bases in a 300px row, there is 100px extra. Grow factors 1 and 3 add 25px and 75px: final widths 125 and 175.",
+          "A grow factor is a share of extra space, not a direct final-width ratio when starting bases differ."
         ]
       },
       {
-        "heading": "Make another row",
+        "heading": "Distribute missing room",
         "points": [
-          "The flex-wrap property controls whether items may form additional lines. Its default, nowrap, keeps one line, which can shrink items or let content extend beyond the available width.",
-          "Set flex-wrap: wrap to allow new lines when the items’ relevant starting sizes do not fit. Each line then shares its own available space, so columns across different lines need not align.",
-          "The gap property adds gutters, meaning empty space between neighboring items and lines. Gap: 12px adds 12px between them but does not add matching space around the container’s outside edges.",
-          "Include these gutters in width calculations. Three 100px items with two 12px gaps need 324px in one row, so a 220px shelf must wrap if those items cannot shrink."
+          "flex-shrink uses scaled factors: shrink factor times basis. Two 200px bases in a 300px row need to lose 100px. Factors 1 and 3 have weights 200 and 600, so lose 25 and 75px: widths 175 and 125.",
+          "min-width:auto can prevent shrinking below content size; min-width:0 allows a row item to shrink further. Real min/max constraints can freeze items and cause redistribution.",
+          "shrink:0 protects that item's basis but creates no room. If everything refuses to shrink, the row can overflow."
         ]
       },
       {
-        "heading": "Let long content fit",
+        "heading": "Wrap and handle long labels",
         "points": [
-          "Overflow means content extending outside its box. A row flex item’s automatic minimum width can be based on its content, so one long unbroken word may prevent the item from becoming narrow enough.",
-          "Set min-width: 0 on the item that needs to become narrower. This permits shrinking below that content-based minimum, but it does not by itself break a long word or hide the extra text.",
-          "Use overflow-wrap: anywhere when long text may break wherever needed. For a single-line shortened label, a different combination of clipping and text rules is needed; choose the intended behavior explicitly."
+          "flex-wrap:wrap allows another flex line rather than forcing every item onto one line. gap occupies real space; include it in your fit calculation.",
+          "min-width:0 on the appropriate flex item and overflow-wrap:anywhere on long text solve different constraints. Use both only when the layout needs them; do not hide content to conceal a sizing error."
         ]
       }
     ],
@@ -3052,18 +3151,56 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Share the extra room",
+        "title": "Basis sets the starting width",
         "environment": "browser",
         "language": "css",
-        "html": "<div class=\"row\">\n  <div class=\"one\">A</div><div class=\"two\">B</div>\n</div>",
-        "code": ".row { display: flex; width: 300px; }\n.one { flex: 1 1 100px; }\n.two { flex: 2 1 100px; }",
+        "code": ".row { display: flex; width: 300px; }\n.item { width: 20px; flex: 0 0 100px; min-width: 0; background: lightblue; }",
         "walkthrough": [
-          "Step 1: Make a 300px row with no explicit gap.",
-          "Step 2: Start A at 100px and give it one growth share.",
-          "Step 3: Start B at 100px and give it two growth shares, sharing the remaining 100px in a one-to-two ratio.",
-          "Step 4: The browser shows: A is approximately 133.33px wide and B is approximately 166.67px wide, subject to browser rounding."
+          "Each basis is 100px. Grow and shrink are zero, so each stays 100px in this unconstrained example.",
+          "The width:20px is not the starting main size because the explicit basis controls that step.",
+          "The row has 100px unused space after the two items."
         ],
-        "output": "A is approximately 133.33px wide and B is approximately 166.67px wide, subject to browser rounding."
+        "output": "Two 100px items in a 300px row, leaving 100px unused.",
+        "html": "<div class=\"row\"><div class=\"item\">One</div><div class=\"item\">Two</div></div>"
+      },
+      {
+        "title": "Grow shares only extra space",
+        "environment": "browser",
+        "language": "css",
+        "code": ".row { display: flex; width: 300px; }\n.item { flex: 1 1 100px; min-width: 0; }\n.second { flex-grow: 3; }",
+        "walkthrough": [
+          "Bases use 200px, leaving 100px.",
+          "Factors 1:3 divide that extra 100 into 25 and 75.",
+          "Add each share to its 100px basis: 125 and 175."
+        ],
+        "output": "Item widths: 125px and 175px.",
+        "html": "<div class=\"row\"><div class=\"item\">One</div><div class=\"item second\">Two</div></div>"
+      },
+      {
+        "title": "Shrink uses factor times basis",
+        "environment": "browser",
+        "language": "css",
+        "code": ".row { display: flex; width: 300px; }\n.item { flex: 0 1 200px; min-width: 0; }\n.second { flex-shrink: 3; }",
+        "walkthrough": [
+          "Bases use 400px but the row has only 300px: lose 100px.",
+          "Scaled shrink weights are 1x200=200 and 3x200=600.",
+          "Lose 25px and 75px respectively: 175 and 125. No borders, padding or gap complicate this calculation."
+        ],
+        "output": "Item widths: 175px and 125px.",
+        "html": "<div class=\"row\"><div class=\"item\">One</div><div class=\"item second\">Two</div></div>"
+      },
+      {
+        "title": "Refusing shrink can cause overflow",
+        "environment": "browser",
+        "language": "css",
+        "code": ".row { display: flex; width: 300px; }\n.item { flex: 0 0 200px; }",
+        "walkthrough": [
+          "Both items keep their 200px basis.",
+          "Together they need 400px, which cannot fit inside 300px.",
+          "Use wrapping, suitable shrinking or a different design; shrink:0 is not an overflow fix."
+        ],
+        "output": "The row overflows horizontally by 100px.",
+        "html": "<div class=\"row\"><div class=\"item\">One</div><div class=\"item\">Two</div></div>"
       },
       {
         "title": "Wrap cards with long labels",
@@ -3080,17 +3217,13 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
       }
     ],
     "keyPoints": [
-      "flex-basis is a starting size, not always the final size.",
-      "flex-grow shares extra space by weight.",
-      "Shrinking is weighted by both flex-shrink and the basis.",
-      "flex: grow shrink basis sets all three controls.",
-      "flex-wrap permits new lines; gap separates items and lines.",
-      "min-width: 0 allows shrinking but does not itself wrap text."
+      "Grow distributes extra space; shrink distributes missing space using scaled bases.",
+      "An explicit basis is the starting point, not always the final width.",
+      "Include gaps and min/max constraints in real sizing."
     ],
     "commonMistakes": [
-      "Expecting flex-grow: 2 to guarantee twice the final width ignores starting sizes.",
-      "Forgetting gaps in width calculations can cause an unexpected new row.",
-      "Setting min-width: 0 without handling long text can leave visible overflow."
+      "Reading grow factors as final-width ratios.",
+      "Applying shrink:0 and expecting overflow to disappear."
     ],
     "links": [
       {
@@ -3273,110 +3406,73 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Grid arranges content in rows and columns. Named areas and flexible columns help you build page layouts and card lists with less repeated CSS.",
     "syntax": [
       {
-        "title": "Automatically fitting columns",
+        "title": "Named map and placement",
         "language": "css",
-        "code": ".container {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));\n}",
+        "code": ".page { display: grid; grid-template-columns: 100px 1fr; grid-template-areas: \"head head\" \"side main\"; }\nheader { grid-area: head; }\nnav { grid-area: side; }\nmain { grid-area: main; }",
         "parts": [
           {
-            "part": ".container",
-            "meaning": "Selects the grid container by class."
+            "part": "grid-template-areas",
+            "meaning": "Draws rows of named cells; repeated names must form rectangles."
           },
           {
-            "part": "display: grid",
-            "meaning": "Creates a grid formatting context."
-          },
-          {
-            "part": "grid-template-columns",
-            "meaning": "Defines the column track list."
-          },
-          {
-            "part": "repeat",
-            "meaning": "Repeats the supplied track definition."
-          },
-          {
-            "part": "auto-fit",
-            "meaning": "Creates as many tracks as fit and collapses empty repeated tracks."
-          },
-          {
-            "part": "minmax(12rem, 1fr)",
-            "meaning": "Gives each track a twelve-rem minimum and a flexible maximum sharing available space."
+            "part": "grid-area",
+            "meaning": "Places an item in its named region."
           }
         ]
       },
       {
-        "title": "Named grid areas and automatic placement",
+        "title": "Automatic repeated tracks",
         "language": "css",
-        "code": ".container {\n  display: grid;\n  grid-template-areas:\n    \"header header\"\n    \"sidebar content\";\n  grid-auto-flow: row;\n}\n.header { grid-area: header; }\n.sidebar { grid-area: sidebar; }\n.content { grid-area: content; }",
+        "code": ".fit { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }\n.fill { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }",
         "parts": [
           {
-            "part": ".container",
-            "meaning": "Selects the grid container by class."
+            "part": "repeat / minmax / fr",
+            "meaning": "Repeat tracks with a minimum and a flexible share of remaining space."
           },
           {
-            "part": "display: grid",
-            "meaning": "Creates a grid formatting context."
+            "part": "auto-fit / auto-fill",
+            "meaning": "Collapse empty repeated tracks versus retain them."
+          }
+        ]
+      },
+      {
+        "title": "A child sharing parent columns",
+        "language": "css",
+        "code": ".parent { display: grid; grid-template-columns: 120px 180px; gap: 10px; }\n.child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }",
+        "parts": [
+          {
+            "part": "grid-column: 1 / -1",
+            "meaning": "Spans from the first to last explicit parent grid line."
           },
           {
-            "part": "grid-template-areas",
-            "meaning": "Defines named rectangular areas using one quoted string per row and equal cell counts."
-          },
-          {
-            "part": "\"header header\"",
-            "meaning": "Names a header area spanning both columns in the first row."
-          },
-          {
-            "part": "\"sidebar content\"",
-            "meaning": "Names separate sidebar and content areas in the second row."
-          },
-          {
-            "part": "grid-auto-flow: row",
-            "meaning": "Places items without explicit positions by filling rows and adding rows as needed."
-          },
-          {
-            "part": ".header { grid-area: header; }",
-            "meaning": "Selects the header-class grid item and places it in the header area."
-          },
-          {
-            "part": ".sidebar { grid-area: sidebar; }\n.content { grid-area: content; }",
-            "meaning": "Selects sidebar-class and content-class grid items and places each in its matching named area."
+            "part": "grid-template-columns: subgrid",
+            "meaning": "Reuses the parent column tracks across that span."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Start with a shelf",
+        "heading": "Start with named regions",
         "points": [
-          "Imagine a shelf with labeled spaces. CSS Grid divides a box into rows and columns, so page content can occupy planned spaces.",
-          "Set display: grid on the surrounding element, the HTML item containing the others. Its direct children become grid items; deeper children do not automatically join the same grid.",
-          "A track is one row or column of the grid. Define column tracks with grid-template-columns, and use gap to leave space between tracks without adding space around the outside.",
-          "The fr unit shares leftover space between flexible tracks. Two columns sized 1fr and 2fr request one share and two shares, after fixed sizes and gaps are accounted for."
+          "Grid defines rows and columns. grid-template-areas names a map using quoted rows; assign children with grid-area.",
+          "Every row in the map needs the same number of cells, and each repeated name must form a rectangle. A dot represents an empty cell. Visual placement does not change source/keyboard order."
         ]
       },
       {
-        "heading": "Give spaces names",
+        "heading": "Then fit repeated columns",
         "points": [
-          "A grid area is a named region of cells. Write grid-template-areas as quoted rows, such as \"head head\" followed by \"side main\", to draw a small map in CSS.",
-          "Each quoted row must have the same number of cells. Repeating a name makes that area larger, but every named area must form one filled rectangle.",
-          "Assign a child with grid-area: head to put it in the matching region. A dot in the map means an empty cell rather than another named region.",
-          "The shelf labels now connect to code: the head name reserves a place for the header. Keep the HTML reading order sensible, because visual placement does not rearrange keyboard navigation."
+          "minmax(160px,1fr) gives a track a 160px minimum and a flexible maximum. repeat(auto-fit,...) creates as many repeated tracks as can fit.",
+          "auto-fill keeps empty repeated tracks; auto-fit collapses them after placement. At 500px with a 10px gap, three 160px tracks fit exactly. With two cards auto-fill keeps the empty third; auto-fit expands the two occupied tracks to 245px.",
+          "A container narrower than the minimum can overflow. For a robust narrow layout consider minmax(min(100%,160px),1fr), after understanding the simpler fixed-minimum example."
         ]
       },
       {
-        "heading": "Let columns fit",
+        "heading": "Later: share tracks through subgrid",
         "points": [
-          "The repeat() function repeats a track pattern. Use repeat(auto-fit, minmax(160px, 1fr)) for as many columns as fit, with each column starting at a minimum of 160px.",
-          "The minmax() function sets a track's smallest and largest allowed sizes. Here, 1fr lets occupied columns share spare width; a container narrower than 160px can still overflow.",
-          "With auto-fit, empty repeated tracks collapse after items are placed. With auto-fill, those empty tracks remain, so occupied cards do not necessarily stretch across all the available width.",
-          "At 500px wide with a 10px gap, three 160px columns would just fit (160 + 160 + 160 + 20 = 500). With only two cards and auto-fit, the empty third column collapses, so each card becomes 245px wide."
-        ]
-      },
-      {
-        "heading": "Share alignment carefully",
-        "points": [
-          "Subgrid lets a child grid reuse the parent grid's tracks along a chosen direction. It helps content inside separate cards line up with the same outer rows or columns.",
-          "A child using grid-template-columns: subgrid must itself be a grid item. If it spans two parent columns, its own children can align with those two inherited column tracks.",
-          "An ordinary nested grid creates its own tracks instead. Choose subgrid when shared alignment matters, and check support for the browser versions that your page needs to serve."
+          "An ordinary nested grid owns independent tracks. A subgrid uses its parent's track sizes on the selected axis.",
+          "The subgrid container must itself be a grid item. Span two parent columns with grid-column:1 / -1, then use display:grid and grid-template-columns:subgrid to align its children with those columns.",
+          "Check target-browser support and provide an ordinary nested-grid fallback if needed. The example uses equal fallback fractions only for simplicity; they would not reproduce arbitrary parent tracks."
         ]
       }
     ],
@@ -3423,35 +3519,54 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
         "output": "Page heading appears in the single head area."
       },
       {
-        "title": "Cards that fit the shelf",
+        "title": "A named page map",
         "environment": "browser",
         "language": "css",
-        "html": "<section class=\"cards\" aria-label=\"Lessons\">\n  <article>HTML lesson</article>\n  <article>CSS lesson</article>\n</section>",
-        "code": ".cards {\n  display: grid;\n  width: 500px;\n  gap: 10px;\n  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));\n}\narticle { background: #eee; }",
+        "code": ".page { display: grid; width: 300px; grid-template-columns: 100px 200px; grid-template-areas: \"head head\" \"side main\"; }\nheader { grid-area: head; }\nnav { grid-area: side; }\nmain { grid-area: main; }",
         "walkthrough": [
-          "Step 1: .cards selects the lesson list to arrange its children.",
-          "Step 2: display: grid makes each article a grid item.",
-          "Step 3: width sets the available content width to 500px for a measurable example.",
-          "Step 4: gap leaves 10px between occupied columns.",
-          "Step 5: repeat fits minimum 160px columns and lets occupied columns share the remaining width.",
-          "Step 6: article gives each card a light gray background so its width is visible.",
-          "Step 7: The browser shows two 245px cards side by side with a 10px gap."
+          "The first map row spans Header across both columns.",
+          "The second assigns Navigation to 100px and Content to 200px.",
+          "The document still reads header, navigation, content; CSS does not replace that order."
         ],
-        "output": "The list is 500px wide; two light gray cards are each 245px wide, separated by 10px."
+        "output": "Header spans 300px; Navigation and Content sit below in 100px and 200px columns.",
+        "html": "<div class=\"page\"><header>Header</header><nav>Navigation</nav><main>Content</main></div>"
+      },
+      {
+        "title": "Auto-fit and auto-fill with an empty track",
+        "environment": "browser",
+        "language": "css",
+        "code": ".grid { display: grid; width: 500px; gap: 10px; margin-bottom: 10px; }\n.fit { grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); }\n.fill { grid-template-columns: repeat(auto-fill,minmax(160px,1fr)); }\narticle { background: lightblue; }",
+        "walkthrough": [
+          "500px fits three 160px minimums plus two 10px gaps.",
+          "Auto-fill retains the empty third track, so each occupied card is 160px.",
+          "Auto-fit collapses that empty track and its adjacent gap; the two cards share (500-10)/2 = 245px."
+        ],
+        "output": "Fit cards: 245px each. Fill cards: 160px each with one empty track.",
+        "html": "<section class=\"grid fit\"><article>One</article><article>Two</article></section><section class=\"grid fill\"><article>One</article><article>Two</article></section>"
+      },
+      {
+        "title": "Subgrid really inherits unequal columns",
+        "environment": "browser",
+        "language": "css",
+        "code": ".parent { display: grid; grid-template-columns: 120px 180px; gap: 10px; width: 310px; }\n.child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }\n@supports (grid-template-columns: subgrid) { .child { grid-template-columns: subgrid; } }\nspan { background: lightblue; }",
+        "walkthrough": [
+          "The parent explicitly has 120px and 180px tracks.",
+          "The child spans both and first defines a basic equal-column fallback.",
+          "When subgrid is supported, child tracks become 120px and 180px too. Their left edges align with the parent items.",
+          "Without support the fallback is two 150px tracks; it is usable but does not reproduce the unequal parent widths."
+        ],
+        "output": "With subgrid support, child widths are 120px and 180px, aligned to the parent columns.",
+        "html": "<div class=\"parent\"><span>Parent left</span><span>Parent right</span><div class=\"child\"><span>Child left</span><span>Child right</span></div></div>"
       }
     ],
     "keyPoints": [
-      "Only direct children become items of a grid.",
       "Named areas must form rectangles.",
-      "minmax() bounds track sizes.",
-      "auto-fit collapses empty repeated tracks; auto-fill preserves them.",
-      "Subgrid shares parent tracks.",
-      "Visual placement should preserve a sensible reading order."
+      "Compare auto-fit/auto-fill with fewer items than available tracks.",
+      "Subgrid shares tracks; an ordinary nested grid does not."
     ],
     "commonMistakes": [
-      "Writing unequal numbers of cells in the quoted area rows makes the area map invalid.",
-      "Expecting a 160px minimum column to shrink into a narrower container can cause overflow.",
-      "Expecting every nested grid to share its parent's tracks misses the purpose of subgrid."
+      "Expecting auto-fit and auto-fill to always look different.",
+      "Using subgrid on an element that does not span the intended parent tracks."
     ],
     "links": [
       {
@@ -3770,79 +3885,79 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Fluid sizes adjust to the space available. Image sizing rules preserve useful proportions, while responsive image choices can reduce unnecessary downloads.",
     "syntax": [
       {
-        "title": "Bounded and compared sizes",
+        "title": "Minimum, maximum and clamp",
         "language": "css",
-        "code": ".element {\n  font-size: clamp(1rem, 2vw, 2rem);\n  width: min(100%, 60rem);\n  min-height: max(12rem, 30vh);\n}",
+        "code": ".capped { width: min(100%, 300px); }\n.floor { width: max(100px, 50%); }\n.bounded { width: clamp(100px, 50%, 200px); }",
         "parts": [
           {
-            "part": ".element",
-            "meaning": "Selects elements assigned the element class."
+            "part": "min / max",
+            "meaning": "Select the smallest / largest computed candidate."
           },
           {
-            "part": "font-size: clamp(1rem, 2vw, 2rem)",
-            "meaning": "Sets font size using minimum, preferred and maximum values, in that order."
-          },
-          {
-            "part": "2vw",
-            "meaning": "Equals two percent of the viewport width."
-          },
-          {
-            "part": "width: min(100%, 60rem)",
-            "meaning": "Chooses the smaller of the containing block width and sixty root font sizes."
-          },
-          {
-            "part": "min-height: max(12rem, 30vh)",
-            "meaning": "Chooses the larger value as minimum height."
-          },
-          {
-            "part": "30vh",
-            "meaning": "Equals thirty percent of the viewport height."
+            "part": "clamp(minimum, preferred, maximum)",
+            "meaning": "Bound the preferred size; conflicting limits favor the minimum."
           }
         ]
       },
       {
-        "title": "Responsive image box and fitting",
+        "title": "Ratio and image fitting",
         "language": "css",
-        "code": "img {\n  width: 100%;\n  height: auto;\n  aspect-ratio: 16 / 9;\n  object-fit: cover;\n}",
+        "code": ".box { width: 200px; height: auto; aspect-ratio: 2 / 1; }\nimg { width: 120px; height: 120px; object-position: center; }\n.cover { object-fit: cover; }\n.contain { object-fit: contain; }",
         "parts": [
           {
-            "part": "img",
-            "meaning": "Selects image elements."
+            "part": "aspect-ratio",
+            "meaning": "A preferred width/height ratio; it can supply an automatic dimension."
           },
           {
-            "part": "width: 100%",
-            "meaning": "Makes the image box as wide as its containing block."
+            "part": "object-fit / object-position",
+            "meaning": "Control the replaced image content inside its already sized box."
+          }
+        ]
+      },
+      {
+        "title": "Resolution choices",
+        "language": "html",
+        "code": "<img src=\"scene-240.svg\" srcset=\"scene-240.svg 240w, scene-480.svg 480w\" sizes=\"240px\" width=\"240\" height=\"120\" alt=\"Navy circle on blue\">",
+        "parts": [
+          {
+            "part": "srcset / w",
+            "meaning": "Give URLs with their actual intrinsic widths."
           },
           {
-            "part": "height: auto",
-            "meaning": "Lets the browser calculate height using the preferred aspect ratio."
-          },
-          {
-            "part": "aspect-ratio: 16 / 9",
-            "meaning": "Sets the box preferred width-to-height ratio to sixteen divided by nine."
-          },
-          {
-            "part": "object-fit: cover",
-            "meaning": "Scales image content to fill the box while preserving its own ratio and cropping overflow."
+            "part": "sizes",
+            "meaning": "Describe the image's expected CSS layout slot, not a new width rule."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Choose sizes with limits",
+        "heading": "First compare two values",
         "points": [
-          "A fluid size grows or shrinks instead of staying fixed, like water filling different cups. A percentage width uses a share of the available width in simple layouts.",
-          "The min() function picks the smallest of its values, so width: min(100%, 600px) fits narrow spaces. The max() function picks the largest value and can enforce a floor.",
-          "The clamp() function chooses a preferred value between lower and upper limits. In clamp(160px, 50vw, 320px), vw means one percent of the browser viewing area width."
+          "min() selects the smallest candidate, useful for a maximum width that still fits a narrow container. max() selects the largest candidate, useful for a floor that can also cause overflow.",
+          "For width:min(100%,300px), a 200px parent gives 200px and a 500px parent gives 300px. For max(100px,50%), a 300px parent gives 150px."
         ]
       },
       {
-        "heading": "Fit images into the space",
+        "heading": "Then add both bounds",
         "points": [
-          "An aspect ratio compares width with height. Set aspect-ratio: 2 / 1 and leave height automatic to make the box twice as wide as it is tall.",
-          "The object-fit property controls how an image fills its own box. With cover, the picture keeps its proportions and fills the box, but its edges may be cropped.",
-          "The srcset attribute lists alternative image files for the browser to choose from. With width labels such as 400w, add sizes to describe the expected displayed image width."
+          "clamp(minimum,preferred,maximum) bounds a preferred value. width:clamp(100px,50%,200px) gives 150px in a 300px parent.",
+          "When limits conflict, the minimum wins. A floor larger than a narrow container still overflows; clamp is not an automatic responsiveness guarantee. For text, include scalable font-relative units rather than relying only on viewport units."
+        ]
+      },
+      {
+        "heading": "Size the box before fitting its picture",
+        "points": [
+          "aspect-ratio is a preferred width-to-height ratio. width:200px, height:auto and aspect-ratio:2 / 1 makes a simple div 100px tall.",
+          "When both width and height are definite, those dimensions determine the box. An image's intrinsic ratio and content constraints also matter; use the examples to separate box sizing from image fitting.",
+          "object-fit:cover preserves image proportions while filling a fixed box, cropping where needed. contain preserves the entire picture and can leave empty bands. object-position controls alignment within that box."
+        ]
+      },
+      {
+        "heading": "Offer suitable source resolution",
+        "points": [
+          "srcset lists candidate images and sizes describes their intended layout width. CSS sets the actual displayed box. The browser chooses a source using that information plus density and its own policy.",
+          "Reserve width/height or an appropriate aspect ratio to reduce layout shifts. This does not prove any particular performance score; measure the actual page."
         ]
       }
     ],
@@ -3866,33 +3981,106 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "An image box with limits",
+        "title": "Min caps a width",
         "environment": "browser",
         "language": "css",
-        "html": "<div>\n  <img class=\"photo\" alt=\"A blue rectangle\" src=\"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27400%27 height=%27100%27%3E%3Cpath fill=%27skyblue%27 d=%27M0 0H400V100H0Z%27/%3E%3C/svg%3E\">\n</div>",
-        "code": ".photo {\n  display: block;\n  width: clamp(160px, 50vw, 320px);\n  max-width: 100%;\n  aspect-ratio: 2 / 1;\n  object-fit: cover;\n}",
+        "code": ".parent { width: 200px; }\n.child { width: min(100%,300px); height: 20px; background: lightblue; }",
         "walkthrough": [
-          "Step 1: Start the image rule.",
-          "Step 2: Display the image as a block on its own line.",
-          "Step 3: Prefer half the viewing area width, with limits of 160px and 320px.",
-          "Step 4: Also prevent the image from exceeding its parent width.",
-          "Step 5: Make the image box twice as wide as it is tall.",
-          "Step 6: Fill that box with the picture while preserving the picture proportions and cropping excess content.",
-          "Step 7: Close the image rule.",
-          "Step 8: With at least 320px of parent space, the blue image box is 200px by 100px at a 400px viewing width and 320px by 160px at an 800px viewing width. The original 4:1 image is cropped to fill the 2:1 box."
+          "In this parent, 100% is 200px.",
+          "min compares 200px and 300px and picks 200px.",
+          "Change parent width to 500px: the child stops at 300px."
         ],
-        "output": "With at least 320px of parent space, the blue image box is 200px by 100px at a 400px viewing width and 320px by 160px at an 800px viewing width. The original 4:1 image is cropped to fill the 2:1 box."
+        "output": "Child width is 200px; after changing its parent to 500px it becomes 300px.",
+        "html": "<div class=\"parent\"><div class=\"child\">Read</div></div>"
+      },
+      {
+        "title": "Max supplies a floor",
+        "environment": "browser",
+        "language": "css",
+        "code": ".parent { width: 300px; }\n.child { width: max(100px,50%); height: 20px; background: lightblue; }",
+        "walkthrough": [
+          "50% of 300px is 150px, larger than 100px.",
+          "Change the parent to 120px: 50% becomes 60px, so max picks 100px.",
+          "If the parent is narrower than 100px, this floor can overflow."
+        ],
+        "output": "Child starts at 150px; in a 120px parent it is 100px.",
+        "html": "<div class=\"parent\"><div class=\"child\">Read</div></div>"
+      },
+      {
+        "title": "Clamp demonstrates all three ranges",
+        "environment": "browser",
+        "language": "css",
+        "code": ".parent { width: 300px; }\n.child { width: clamp(100px,50%,200px); height: 20px; background: lightblue; }",
+        "walkthrough": [
+          "At parent 300px, preferred 150px lies between the limits: use 150px.",
+          "At 100px, preferred 50px is below the floor: use 100px.",
+          "At 600px, preferred 300px exceeds the ceiling: use 200px."
+        ],
+        "output": "Widths for parents 300, 100 and 600px: 150, 100 and 200px respectively.",
+        "html": "<div class=\"parent\"><div class=\"child\">Read</div></div>"
+      },
+      {
+        "title": "Aspect ratio supplies automatic height",
+        "environment": "browser",
+        "language": "css",
+        "code": ".box { width: 200px; aspect-ratio: 2 / 1; background: lightblue; }",
+        "walkthrough": [
+          "No fixed height is supplied.",
+          "A 2:1 width/height ratio with 200px width gives a preferred 100px height.",
+          "Set height:60px in DevTools: now both dimensions are definite, so the box stays 200 by 60 instead."
+        ],
+        "output": "The initial box is 200 by 100px.",
+        "html": "<div class=\"box\">Read</div>"
+      },
+      {
+        "title": "Cover crops while contain preserves the whole picture",
+        "environment": "browser",
+        "language": "css",
+        "code": "img { width: 120px; height: 120px; object-position: center; background: #eee; }\n.cover { object-fit: cover; }\n.contain { object-fit: contain; }",
+        "walkthrough": [
+          "Both image boxes are 120px square, while the source is 240 by 120.",
+          "Cover fills the square by cropping left/right source edges. Contain fits the picture into 120 by 60 and leaves 30px bands at top/bottom.",
+          "The image element's box stays 120 by 120 in both cases. object-fit changes content inside that box."
+        ],
+        "output": "Cover fills its square; Contain shows the whole image with empty bands above and below.",
+        "html": "<img class=\"cover\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22120%22%20viewBox%3D%220%200%20240%20120%22%3E%3Crect%20width%3D%22240%22%20height%3D%22120%22%20fill%3D%22skyblue%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2260%22%20r%3D%2240%22%20fill%3D%22navy%22%2F%3E%3C%2Fsvg%3E\" alt=\"Circle, cropped to fill\"><img class=\"contain\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%22120%22%20viewBox%3D%220%200%20240%20120%22%3E%3Crect%20width%3D%22240%22%20height%3D%22120%22%20fill%3D%22skyblue%22%2F%3E%3Ccircle%20cx%3D%22120%22%20cy%3D%2260%22%20r%3D%2240%22%20fill%3D%22navy%22%2F%3E%3C%2Fsvg%3E\" alt=\"Whole circle with blank bands\">"
+      },
+      {
+        "title": "Choose a source for the displayed image width",
+        "environment": "browser",
+        "language": "html",
+        "code": "<style>img { width: 240px; max-width: 100%; height: auto; }</style>\n<img src=\"scene-240.svg\"\n     srcset=\"scene-240.svg 240w, scene-480.svg 480w\"\n     sizes=\"240px\" width=\"240\" height=\"120\"\n     alt=\"A navy circle on a blue background\">",
+        "walkthrough": [
+          "Save the two companion SVG files beside this HTML page. Their intrinsic widths really are 240 and 480 pixels.",
+          "src is the ordinary fallback URL. Each w descriptor in srcset gives that file's intrinsic width, not its CSS width.",
+          "CSS displays the image at 240px, or less when its container is narrower. sizes tells the browser to plan for a 240px slot; it does not set layout.",
+          "At device pixel ratio 2 a 240px slot may need around 480 source pixels. Inspect currentSrc in DevTools; cache and browser policy can affect selection.",
+          "Try a responsive layout with sizes=\"(max-width: 260px) calc(100vw - 16px), 240px\" if the image must also use the narrow viewport width."
+        ],
+        "output": "A blue 240 by 120 image (or proportionally smaller) appears. Inspect currentSrc to see the chosen file; do not assume every browser picks the same URL.",
+        "files": [
+          {
+            "name": "scene-240.svg",
+            "language": "html",
+            "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"240\" height=\"120\" viewBox=\"0 0 240 120\"><rect width=\"240\" height=\"120\" fill=\"skyblue\"/><circle cx=\"120\" cy=\"60\" r=\"40\" fill=\"navy\"/></svg>"
+          },
+          {
+            "name": "scene-480.svg",
+            "language": "html",
+            "code": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"480\" height=\"240\" viewBox=\"0 0 240 120\"><rect width=\"240\" height=\"120\" fill=\"skyblue\"/><circle cx=\"120\" cy=\"60\" r=\"40\" fill=\"navy\"/></svg>"
+          }
+        ]
       }
     ],
     "keyPoints": [
-      "min() chooses the smaller value; max() chooses the larger.",
-      "clamp() adds lower and upper limits.",
-      "object-fit changes image content fitting, not the box size.",
-      "Use sizes with width-based srcset choices."
+      "min chooses the smallest; max the largest; clamp bounds a preferred value.",
+      "Aspect ratio can supply an automatic dimension.",
+      "object-fit changes image content, not its box dimensions.",
+      "sizes describes the layout slot; CSS controls layout."
     ],
     "commonMistakes": [
-      "Setting both width and height to fixed values prevents aspect-ratio from choosing the automatic size.",
-      "Omitting max-width can let a minimum width overflow a narrow parent."
+      "Expecting max or clamp to prevent every narrow-screen overflow.",
+      "Confusing image-source resolution with its CSS width."
     ],
     "links": [
       {
@@ -4019,75 +4207,73 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Custom properties store reusable CSS values under names you choose. Changing a few shared values can update a whole theme or one small part of a page.",
     "syntax": [
       {
-        "title": "Root variables, fallbacks and overrides",
+        "title": "Shared values and local scope",
         "language": "css",
-        "code": ":root {\n  --text-color: #222;\n}\n.element {\n  color: var(--text-color);\n  background-color: var(--surface-color, #fff);\n}\n.theme-dark { --text-color: #eee; }",
+        "code": ":root { --ink: navy; }\n.panel { color: var(--ink); }\n.special { --ink: green; }",
         "parts": [
           {
-            "part": ":root",
-            "meaning": "Selects the document root element."
+            "part": "--ink / var(--ink)",
+            "meaning": "Define and read a custom property value."
           },
           {
-            "part": "--text-color: #222",
-            "meaning": "Defines an inherited custom property with a dark color value."
+            "part": ":root / .special",
+            "meaning": "Set shared defaults or a local inherited override."
+          }
+        ]
+      },
+      {
+        "title": "Missing versus invalid substitution",
+        "language": "css",
+        "code": ".missing { color: var(--missing, navy); }\n.invalid { --ink: 20px; color: var(--ink, navy); }",
+        "parts": [
+          {
+            "part": "--missing",
+            "meaning": "Missing variable uses the supplied navy fallback."
           },
           {
-            "part": ".element",
-            "meaning": "Selects elements that consume the custom properties."
+            "part": "--ink: 20px",
+            "meaning": "Existing text is substituted but is invalid for color; navy is not selected."
+          }
+        ]
+      },
+      {
+        "title": "Automatic and explicit theme rules",
+        "language": "css",
+        "code": ":root { --surface: white; --ink: #111; }\n@media (prefers-color-scheme: dark) { :root { --surface: #111; --ink: white; } }\n[data-theme=\"dark\"] { --surface: #111; --ink: white; }\n.panel { color: var(--ink); background: var(--surface); }",
+        "parts": [
+          {
+            "part": "prefers-color-scheme",
+            "meaning": "Matches a user dark/light preference."
           },
           {
-            "part": "color: var(--text-color)",
-            "meaning": "Uses the computed custom property value as the text color."
-          },
-          {
-            "part": "background-color: var(--surface-color, #fff)",
-            "meaning": "Uses the surface property, or white if that property is missing or guaranteed-invalid."
-          },
-          {
-            "part": ".theme-dark",
-            "meaning": "Selects the element whose custom property override is inherited by descendants."
-          },
-          {
-            "part": "--text-color: #eee",
-            "meaning": "Overrides the inherited text color property with a light color."
+            "part": "data-theme selector",
+            "meaning": "An explicit local override in markup; JavaScript is needed for a persistent interactive switch."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Give repeated values names",
+        "heading": "Name a value, then read it",
         "points": [
-          "Imagine a paint tin labeled main background. A custom property is a named CSS value that other declarations can reuse instead of repeating the color everywhere.",
-          "A declaration is one property and value pair, such as color: navy. Define a custom property with two starting dashes, for example --ink: navy, inside a CSS rule.",
-          "Use :root, a selector that matches the outer html element, to define page-wide defaults. A selector is the part of a rule that chooses which elements receive its declarations.",
-          "Read the value with var(--ink), such as color: var(--ink). The paint label now connects to code: many pieces of text can read one named color instead of repeating navy."
+          "Define a custom property using --, such as --ink:navy. Read it in a property value with var(--ink). Names are case-sensitive.",
+          ":root gives page defaults. Ordinary unregistered custom properties inherit down the element tree; a local definition can override a value for that subtree."
         ]
       },
       {
-        "heading": "Understand where values reach",
+        "heading": "Test missing and invalid values separately",
         "points": [
-          "Ordinary custom properties inherit, meaning their values pass from an element to its children unless replaced. A default defined on html therefore reaches many parts of the page.",
-          "Scope is the part of the page where a value applies. Define --ink on a card to give that card and its descendants a local color while neighboring cards keep theirs.",
-          "A descendant is an element inside another element, at any depth. Local values travel down to descendants through inheritance; they do not travel upward to change a parent.",
-          "Names are case-sensitive: --ink and --Ink differ. Choose consistent names describing each value's purpose, especially when several themes share it."
+          "var(--ink,navy) uses the fallback when --ink cannot supply a variable value, such as when it is missing.",
+          "If --ink exists as 20px, substitution succeeds but 20px is invalid for color. The fallback navy does not rescue it. The color declaration becomes invalid at computed-value time and color inherits here.",
+          "Do not expect an earlier color declaration to be reconsidered after failed substitution. Inspect computed color, not just the raw --ink value."
         ]
       },
       {
-        "heading": "Use fallbacks correctly",
+        "heading": "Build themes from shared tokens",
         "points": [
-          "A fallback is a backup value used when the requested custom property is missing or unusable as a variable. Write color: var(--ink, navy) to provide that backup.",
-          "A fallback does not check whether every stored value fits the receiving property. If --ink is 20px, substituting it into color is invalid even when var() includes navy afterward.",
-          "You can store colors, lengths, or other useful value parts, but var() goes in property values. It cannot directly supply a selector, a property name, or an ordinary media-query condition.",
-          "Change shared values instead of duplicating rules. When something looks wrong, inspect which value the element inherited and whether a local definition replaced it."
-        ]
-      },
-      {
-        "heading": "Build light and dark themes",
-        "points": [
-          "A theme is a coordinated set of appearance values. Start with --surface for the background and --ink for text, then use those names in the rules that draw each box.",
-          "A data attribute stores a custom label in HTML, such as data-theme=\"dark\". The selector [data-theme=\"dark\"] can replace both values for that element and its descendants.",
-          "For an automatic alternative, a media query, a condition controlling when CSS applies, can use prefers-color-scheme: dark. It reports a user's dark preference without requiring a scripted toggle."
+          "Use a pair such as --surface and --ink so text and background change together. [data-theme=\"dark\"] can create a local explicit theme.",
+          "prefers-color-scheme:dark detects a user preference; it is not a manual toggle or proof that every browser form control matches your custom colors.",
+          "If you combine automatic and manual selection, define an intentional precedence. This lesson shows them separately before adding persistence or a theme switch."
         ]
       }
     ],
@@ -4149,20 +4335,42 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
           "Step 8: The browser shows a light panel, a dark panel, and a yellow hint inside the dark panel."
         ],
         "output": "The first panel has #111 text on #fff; the second has #fff text on #111. Local accent is #ffdf00, and both panels have 16px padding."
+      },
+      {
+        "title": "An existing invalid value does not use the fallback",
+        "environment": "browser",
+        "language": "css",
+        "code": "body { color: rgb(0,128,0); }\n.missing { color: var(--missing, navy); }\n.invalid { --ink: 20px; color: red; color: var(--ink, navy); }",
+        "walkthrough": [
+          "Missing variable uses navy as its fallback.",
+          "In Invalid color value the custom property exists, so 20px replaces var(...). That is not a valid color.",
+          "The winning color becomes invalid at computed-value time. It inherits body's green, rather than using fallback navy or going back to the earlier red declaration."
+        ],
+        "output": "Missing variable is navy; Invalid color value is green.",
+        "html": "<p class=\"missing\">Missing variable</p><p class=\"invalid\">Invalid color value</p>"
+      },
+      {
+        "title": "Follow the system color preference",
+        "environment": "browser",
+        "language": "css",
+        "code": ":root { --surface: white; --ink: rgb(17,17,17); }\n@media (prefers-color-scheme: dark) { :root { --surface: rgb(17,17,17); --ink: white; } }\n.panel { color: var(--ink); background: var(--surface); padding: 12px; }",
+        "walkthrough": [
+          "The default supplies dark text on white.",
+          "Switch the OS/browser emulated preference to dark: the root tokens change and the panel reads the new values.",
+          "No JavaScript, stored preference or manual toggle exists in this example."
+        ],
+        "output": "Light preference: dark text on white. Dark preference: white text on #111.",
+        "html": "<section class=\"panel\">Lesson</section>"
       }
     ],
     "keyPoints": [
-      "Custom property names start with -- and are case-sensitive.",
-      "Use :root for shared defaults and var() to read them.",
-      "Ordinary custom properties inherit down the element tree.",
-      "Local definitions can override shared defaults.",
-      "var() fallbacks do not validate a value against the receiving property.",
-      "Theme rules should update related text and background values together."
+      "Custom properties have case-sensitive -- names and normally inherit.",
+      "A var fallback is not receiving-property validation.",
+      "Theme text and surfaces together."
     ],
     "commonMistakes": [
-      "Writing ink without two starting dashes does not define a custom property.",
-      "Expecting a child override to change a parent's value reverses inheritance.",
-      "Expecting var(--ink, navy) to fix --ink: 20px in a color declaration misunderstands the fallback."
+      "Expecting var(--ink,navy) to fix an existing 20px color value.",
+      "Assuming an OS media query is a saved manual theme preference."
     ],
     "links": [
       {
@@ -4179,38 +4387,32 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "CSS architecture is a plan for naming, sharing, and organizing styles. In a React app, a clear plan helps reusable pieces avoid accidental style conflicts.",
     "explanation": [
       {
-        "heading": "Organize before the cupboard fills",
+        "heading": "Give each approach one job",
         "points": [
-          "Think of a shared cupboard with labeled drawers. CSS architecture organizes styles so people can find rules and understand which parts of the page they affect.",
-          "A class is a reusable label on an HTML element. A class selector, such as .card, matches that label throughout the document unless further limits apply.",
-          "Global styles can match across the whole page. They suit common defaults, but a broad rule such as button { color: red; } can unexpectedly change buttons in unrelated features.",
-          "Scoped styles restrict where names or rules apply. Different tools achieve this differently, so a file sitting beside a page component does not automatically make its ordinary CSS local."
+          "Organizing CSS means choosing clear ownership for styles as a product grows. Begin with a component name and a small set of rules; avoid selectors depending on many ancestor levels.",
+          "BEM is a naming convention: .card is a block, .card__title an element, .card--featured a modifier. Keep the base class with the modifier. The browser gives these names no special behaviour."
         ]
       },
       {
-        "heading": "Name meaningful pieces",
+        "heading": "Compose reusable presentation",
         "points": [
-          "BEM means Block, Element, Modifier, a naming convention for related classes. A block is a standalone piece, an element is a part of it, and a modifier describes a variation.",
-          "One common BEM spelling uses .card for the block, .card__title for a part, and .card--featured for a variation. Keep the base card class alongside the modifier in markup.",
-          "BEM names remain ordinary global classes; underscores and dashes have no special browser meaning. People must follow the naming plan consistently.",
-          "The cupboard labels become card__title in code, showing which drawer owns the title style. Avoid encoding every surrounding container into names, because layouts change."
+          "A utility class does one small job, such as .pad-16. A component can combine utilities with its own styles; avoid conflicting utilities with unclear order.",
+          "Tailwind is a tool-backed utility system, not a browser feature. Class names only work when the project's configured build generates or loads their CSS. The handwritten utilities here are not a Tailwind installation tutorial."
         ]
       },
       {
-        "heading": "Compose small jobs or local names",
+        "heading": "Use actual imports in React",
         "points": [
-          "Utility-first CSS combines small classes, each doing one focused job. A padding utility and a background utility can serve several different elements.",
-          "Tailwind is a utility-first CSS tool that generates styles for its utility classes. Its class names need the generated stylesheet; typing those names into an unprepared HTML page does not create styles.",
-          "CSS Modules are a tooling approach that gives local class names distinct generated names. A supported build process, which prepares source files for the browser, connects those names to the markup.",
-          "Modules reduce accidental class-name collisions, meaning two unrelated styles sharing the same name. They do not block inherited text styles or every global rule from reaching an element inside a component."
+          "A plain import \"./Lesson.css\" loads global rules through a bundler such as Vite. React JSX uses className=\"lesson\".",
+          "A .module.css import returns a local-name mapping: styles.lesson. The generated class string goes into className. Name generation reduces collisions, but ordinary inheritance/cascade still apply.",
+          "The examples require two files and a running Vite React project, not a single pasted browser script. Keep the template's main.jsx entry point and replace App.jsx plus the labelled stylesheet."
         ]
       },
       {
-        "heading": "Apply the plan in React",
+        "heading": "How to decide",
         "points": [
-          "A React component is a reusable piece of interface. JSX, the HTML-like notation often used to describe it, uses className to assign CSS classes rather than HTML's class spelling.",
-          "Apps can use ordinary CSS, utility stylesheets, or CSS Modules with compatible tooling. React does not make imported ordinary CSS local.",
-          "The React style attribute takes an object of individual style values, with names such as backgroundColor. Use classes for reusable states and styles that depend on hover or screen width."
+          "Use a small consistent naming convention in plain CSS; use CSS Modules for component-local selectors when your build supports them; use utilities where they make repeated layout choices clearer.",
+          "Match the existing project rather than introducing multiple styling systems for one small feature. Inspect generated CSS if classes appear in markup but no visual change occurs."
         ]
       }
     ],
@@ -4269,20 +4471,55 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
           "Step 6: The browser shows two bordered, padded cards with 20px headings; the CSS card is pale yellow and its recommendation is bold."
         ],
         "output": "Both cards have 1px borders, 16px padding, and 20px headings. Only the CSS card has a #fff4cc background; Recommended next uses font-weight 700."
+      },
+      {
+        "title": "React with an ordinary CSS import",
+        "environment": "browser",
+        "language": "jsx",
+        "code": "import \"./Lesson.css\";\n\nexport default function App() {\n  return <article className=\"lesson\">HTML lesson</article>;\n}",
+        "walkthrough": [
+          "Use an existing Vite React project. Replace its src/App.jsx with this code and save Lesson.css beside it. The template's main.jsx mounts App.",
+          "The import asks Vite to load a stylesheet. A CSS file imported this way remains global; .lesson can affect other matching elements too.",
+          "React uses className rather than the HTML class attribute. Inspect the article's computed style."
+        ],
+        "output": "HTML lesson appears in navy with 12px padding. The class attribute is the literal lesson.",
+        "files": [
+          {
+            "name": "Lesson.css",
+            "language": "css",
+            "code": ".lesson { color: navy; padding: 12px; border: 1px solid; }"
+          }
+        ]
+      },
+      {
+        "title": "React with a real CSS Module",
+        "environment": "browser",
+        "language": "jsx",
+        "code": "import styles from \"./Lesson.module.css\";\n\nexport default function App() {\n  return <article className={styles.lesson}>CSS lesson</article>;\n}",
+        "walkthrough": [
+          "Use an existing Vite React project; save this as src/App.jsx and the companion file as src/Lesson.module.css. The template's main.jsx still mounts App.",
+          "Vite recognizes the .module.css suffix and imports an object that maps local names to generated class names.",
+          "styles.lesson supplies the generated class. Inspect the DOM: the name is generated, not the literal lesson; the exact spelling is a build detail.",
+          "Local naming reduces accidental selector collisions; inheritance and deliberately global styles still exist. This is not Shadow DOM or a security boundary."
+        ],
+        "output": "CSS lesson has a pale-blue surface, navy text and 12px padding, with a generated class name.",
+        "files": [
+          {
+            "name": "Lesson.module.css",
+            "language": "css",
+            "code": ".lesson { color: navy; background: lightblue; padding: 12px; }"
+          }
+        ]
       }
     ],
     "keyPoints": [
-      "Ordinary CSS classes are global unless a scope mechanism restricts them.",
-      "BEM is a naming convention rather than browser-enforced isolation.",
-      "Utility classes combine focused reusable jobs.",
-      "Tailwind needs its generated CSS.",
-      "CSS Modules need compatible tooling and do not block all global effects.",
-      "React uses className to assign classes in JSX."
+      "Names communicate ownership; BEM has no special browser semantics.",
+      "CSS Modules need the appropriate build and real imports.",
+      "Utilities need actual CSS, generated or handwritten."
     ],
     "commonMistakes": [
-      "Assuming an ordinary CSS import becomes local to one React component can cause shared-page conflicts.",
-      "Using a modifier without its base class can omit the component's shared appearance.",
-      "Copying utility framework class names without loading their styles produces no intended styling."
+      "Pasting a CSS Module import into a plain browser script.",
+      "Assuming generated class names remove inheritance or all cascade conflicts."
     ],
     "links": [
       {
@@ -4292,6 +4529,42 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
         "language": "English",
         "why": "Uses concrete BEM class names to explain how naming makes related styles easier to follow."
       }
+    ],
+    "syntax": [
+      {
+        "title": "BEM and a handmade utility",
+        "language": "css",
+        "code": ".card { border: 1px solid gray; }\n.card__title { font-size: 20px; }\n.card--featured { background: lightblue; }\n.pad-16 { padding: 16px; }",
+        "parts": [
+          {
+            "part": "block / __element / --modifier",
+            "meaning": "A human naming convention describing ownership and variation."
+          },
+          {
+            "part": "utility",
+            "meaning": "A reusable class for one presentation job."
+          }
+        ]
+      },
+      {
+        "title": "Plain CSS versus CSS Module in Vite",
+        "language": "jsx",
+        "code": "import \"./Lesson.css\";\nimport styles from \"./Lesson.module.css\";\n\nexport default function App() {\n return <><p className=\"lesson\">Global class</p><p className={styles.lesson}>Local class</p></>;\n}",
+        "parts": [
+          {
+            "part": "Side-effect CSS import",
+            "meaning": "Loads ordinary global CSS; lesson stays a literal class name."
+          },
+          {
+            "part": "styles from .module.css",
+            "meaning": "Maps local names to generated class strings through the build."
+          },
+          {
+            "part": "className",
+            "meaning": "React's prop for the DOM class attribute."
+          }
+        ]
+      }
     ]
   },
   {
@@ -4299,19 +4572,27 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Rendering is the work a browser does to turn a page into visible pixels. Choosing suitable CSS can reduce repeated work and keep interactions smooth.",
     "explanation": [
       {
-        "heading": "Understand the browser work",
+        "heading": "Name the work before optimizing",
         "points": [
-          "The browser draws a page in stages, like arranging furniture before painting a room. Rendering means turning the page content and its styles into the picture you see.",
-          "Layout, also called reflow, calculates box sizes and positions. Changing width can repeat this work and move nearby content, so a small edit may affect several boxes.",
-          "Paint creates the coloured pixels for those boxes; repaint repeats that drawing after a visual change. A background colour change usually needs paint without changing box sizes or positions."
+          "Style calculation decides which values apply. Layout calculates box sizes and positions. Paint draws pixels, and compositing assembles the displayed result.",
+          "Changing width can affect layout and neighboring boxes. Changing background-color can repaint without changing those sizes. Transform changes visual placement without moving the normal-flow position.",
+          "Transform/opacity animations may avoid repeated layout or paint under suitable conditions, but this is not a guarantee of GPU acceleration, layer promotion or better real-world performance."
         ]
       },
       {
-        "heading": "Reduce repeated work",
+        "heading": "Observe one change at a time",
         "points": [
-          "Compositing combines already drawn layers into the final picture. Transform, which moves or reshapes a box visually, and opacity, which controls transparency, can often animate through this cheaper stage.",
-          "The will-change property hints that a setting may change soon. Use it sparingly after measuring a problem; extra preparation can consume memory, and the hint does not guarantee faster drawing.",
-          "Critical CSS means the small set of styles needed for initially visible content. Supplying it early can help the first display; keep it small and ensure remaining styles load too."
+          "Open browser DevTools Performance, record a short interaction, stop, and inspect style/layout/paint events. Use Rendering > Paint flashing if available to see repainted areas.",
+          "Use the fixture below and change exactly one declaration in Elements: width, then background-color, then transform. Compare visible geometry and the trace rather than inferring performance from a screenshot.",
+          "Measurements depend on browser, hardware, content and capture settings. A computed transform proves its value, not which rendering work the browser avoided."
+        ]
+      },
+      {
+        "heading": "Later: hints and initial display",
+        "points": [
+          "will-change hints at a likely future change. Add it only for a measured problem, shortly before the interaction if practical, and remove it afterward. It can consume resources and is not a command to use the GPU.",
+          "Critical CSS is the small set of rules needed for initially visible content. Deliver it early while ensuring remaining styles still load; excessive inline CSS duplicates work and can hurt caching.",
+          "Use Network/Performance traces with a realistic slow connection to judge initial display. This lesson demonstrates CSS behaviour, not a production speedup benchmark."
         ]
       }
     ],
@@ -4335,29 +4616,43 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Move a box without changing its layout width",
+        "title": "Inspect layout, paint and visual movement",
         "environment": "browser",
         "language": "css",
-        "html": "<div>\n  <div class=\"tile\">Read</div>\n</div>",
-        "code": ".tile { width: 100px; background: lightblue; }\n.tile { transform: translateX(20px); opacity: 0.8; }",
+        "code": ".row { display: flex; }\n.tile { flex: none; width: 100px; height: 40px; background: lightblue; }\n.after { flex: none; width: 40px; height: 40px; background: pink; }",
         "walkthrough": [
-          "Step 1: Give the tile a layout width of 100px and a light blue background.",
-          "Step 2: Draw it 20px right of its layout position with opacity set to 0.8, while keeping its layout width unchanged.",
-          "Step 3: The browser shows Read on a light blue tile with opacity 0.8, shifted 20px to the right. Its layout width remains 100px; the transform does not reserve extra space beside it."
+          "Open Elements and note tile width and Next's left edge. Start a Performance recording for each separate edit.",
+          "Set tile width to 160px: its layout grows by 60px and Next moves by 60px. Reset to 100px.",
+          "Set background-color to gold: geometry stays the same, but pixels change. Paint flashing can show the repaint. Reset it.",
+          "Set transform:translateX(20px): tile appears 20px right, while Next's original layout position stays put, so the boxes can overlap.",
+          "Inspect the recorded events. Do not conclude that no paint occurred merely because transform changed, or that the example proves an optimization."
         ],
-        "output": "The browser shows Read on a light blue tile with opacity 0.8, shifted 20px to the right. Its layout width remains 100px; the transform does not reserve extra space beside it."
+        "output": "Width changes move Next; a color edit preserves geometry; transform moves Tile visually without reserving new space.",
+        "html": "<div class=\"row\"><div class=\"tile\">Read</div><div class=\"after\">Next</div></div>"
+      },
+      {
+        "title": "Inspect a hint without assuming a speed gain",
+        "environment": "browser",
+        "language": "css",
+        "code": ".tile { width: 100px; height: 40px; background: lightblue; will-change: transform; }",
+        "walkthrough": [
+          "Inspect computed will-change: it reports transform.",
+          "Record an actual animation with and without the hint on a realistic page before deciding to keep it.",
+          "Set will-change:auto when the preparation is no longer needed. This static box alone has no performance comparison."
+        ],
+        "output": "A static blue box; the hint changes computed preparation, not its visible position or proof of speed.",
+        "html": "<div class=\"tile\">Read</div>"
       }
     ],
     "keyPoints": [
-      "Width changes can trigger layout.",
-      "Colour changes can require repainting.",
-      "Transform and opacity are often cheaper animation choices.",
-      "Measure before adding will-change.",
-      "Keep critical CSS small."
+      "Measure layout/paint work; do not infer it from a static visual.",
+      "Transform does not reserve a new normal-flow position.",
+      "Use will-change only when evidence supports it.",
+      "Critical CSS is a delivery strategy that still needs measurement."
     ],
     "commonMistakes": [
-      "Assuming transform always avoids painting ignores differences between pages and browsers.",
-      "Adding will-change to every element can waste memory."
+      "Promising every transform is GPU accelerated.",
+      "Adding will-change to every element indefinitely."
     ],
     "links": [
       {
@@ -4367,6 +4662,42 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
         "language": "English",
         "why": "The sections on reflows, repaints, transform, and opacity include concrete examples."
       }
+    ],
+    "syntax": [
+      {
+        "title": "Different changes to inspect separately",
+        "language": "css",
+        "code": ".tile { width: 100px; height: 40px; background: lightblue; }\n/* Try ONE edit at a time in DevTools: */\n/* width: 160px; */\n/* background-color: gold; */\n/* transform: translateX(20px); */",
+        "parts": [
+          {
+            "part": "width",
+            "meaning": "Can require layout and move later normal-flow content."
+          },
+          {
+            "part": "background-color",
+            "meaning": "Changes pixels without changing the box width."
+          },
+          {
+            "part": "transform",
+            "meaning": "Changes visual position without changing the reserved flow size."
+          }
+        ]
+      },
+      {
+        "title": "A hint is optional and temporary",
+        "language": "css",
+        "code": ".prepared { will-change: transform; }\n.finished { will-change: auto; }",
+        "parts": [
+          {
+            "part": "will-change: transform",
+            "meaning": "Hints that transform may change; measure before using."
+          },
+          {
+            "part": "will-change: auto",
+            "meaning": "Removes that explicit hint when preparation is no longer useful."
+          }
+        ]
+      }
     ]
   },
   {
@@ -4374,38 +4705,26 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
     "summary": "Debugging CSS means finding why the browser drew something differently from what you expected. Browser tools and small checks help separate competing rules, size problems, and unsupported features.",
     "explanation": [
       {
-        "heading": "Inspect before changing",
+        "heading": "Reduce the problem before editing",
         "points": [
-          "Think of checking a cupboard hinge before replacing the door. Debugging finds a problem's cause; first describe the expected and actual appearance clearly.",
-          "DevTools are the browser's built-in inspection tools. Open them with Inspect on an element, a piece of HTML, so the selected box becomes the starting point for your investigation.",
-          "Elements shows the current HTML structure. Check the selected item, its class labels, and surrounding elements before assuming its CSS is wrong.",
-          "The Styles panel shows matching rules and where they came from. A crossed-out declaration, a property and value pair, often lost to another rule; warnings can identify invalid values."
+          "Reproduce the issue at the actual viewport and interaction state. Inspect the element, confirm the expected selector matches, then check crossed-out declarations.",
+          "Computed shows the resolved values; the box model shows content, padding, border and margin. Change one cause at a time rather than stacking overrides."
         ]
       },
       {
-        "heading": "Find the winning value",
+        "heading": "Separate three kinds of failure",
         "points": [
-          "The cascade chooses between competing declarations. It checks where rules come from, importance, layers (ordered rule groups), selector strength, and finally order when earlier checks tie.",
-          "Specificity is the comparison of selector strength, meaning how strongly a rule's matching pattern targets an element. In otherwise equal ordinary rules, a class selector beats a plain element selector.",
-          "The Computed panel reports resolved property values for the selected element. Expand a property where supported to trace contributing rules, then compare the value with the declaration you expected to win.",
-          "Toggle one declaration at a time in Styles to test the cause. These temporary edits usually disappear on reload, so copy the confirmed correction back into the actual stylesheet."
+          "A selector may not match; a declaration may lose the cascade; or a property/value may be unsupported or invalid. These need different fixes.",
+          "An unsupported declaration is normally ignored, so an earlier supported declaration can provide a fallback. This differs from a var() value becoming invalid at computed-value time.",
+          "Use CSS.supports(property,value) or @supports to check whether the engine accepts a syntax. A true result does not prove the whole feature behaves correctly for your layout."
         ]
       },
       {
-        "heading": "Measure the box",
+        "heading": "Test actual target browsers",
         "points": [
-          "The box model describes content, padding inside its edge, a border around it, and margin outside it. DevTools often shows these layers as a diagram for the selected box.",
-          "With the default content-box sizing, width sets the content width. A 200px content width plus 20px padding on each side and two 2px borders occupies 244px before margins.",
-          "With box-sizing: border-box, the declared width includes padding and borders. The same box declared as 200px wide then has 156px of content, which the second example lets you inspect.",
-          "The hinge comparison becomes a smaller CSS experiment: remove one possible cause and measure again. Check parent space too, because it affects child layout."
-        ]
-      },
-      {
-        "heading": "Check browser differences",
-        "points": [
-          "A vendor prefix is a browser-specific start to a property name, such as -webkit-. Older implementations sometimes need one; do not add prefixes blindly or assume they make unsupported features work.",
-          "Check support on caniuse, a browser compatibility reference, including version notes. Use tables to guide investigation, then test important behavior in actual target browsers.",
-          "A CSS reset replaces browser defaults with a chosen baseline. Removing body margins and standardizing box sizing can help without fixing every browser difference."
+          "Start with usable base CSS, then add a supported enhancement. Browser compatibility tables help decide versions to test; they are not a substitute for real testing.",
+          "Use a real older engine/device for a genuine compatibility claim. This lesson uses an intentionally invalid value to make the ignored-declaration behaviour reproducible even in a modern browser.",
+          "If only one browser fails, make a small reproduction and inspect computed styles there before adding prefixes or browser-specific code."
         ]
       }
     ],
@@ -4466,20 +4785,42 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
           "Step 8: The browser shows a 244px first box and a 200px second box, which can be checked in the box model view."
         ],
         "output": "The first box has 200px content and a 244px outer border width. The second has 156px content and a 200px outer border width. The page margin is 0."
+      },
+      {
+        "title": "An invalid declaration leaves the earlier fallback",
+        "environment": "browser",
+        "language": "css",
+        "code": ".box { display: block; display: made-up-layout; width: 200px; }",
+        "walkthrough": [
+          "Inspect the rule in Elements: the invented display value is invalid and ignored.",
+          "Computed display is block, supplied by the earlier valid declaration.",
+          "In the Console CSS.supports(\"display\",\"made-up-layout\") is false. This is a deliberate invalid-value demonstration, not a claim about a real older browser."
+        ],
+        "output": "The element remains a block with width 200px.",
+        "html": "<div class=\"box\">Fallback works</div>"
+      },
+      {
+        "title": "Enhance a usable base with a feature query",
+        "environment": "browser",
+        "language": "css",
+        "code": ".cards { display: block; width: 220px; }\n@supports (display: grid) { .cards { display: grid; grid-template-columns: 100px 100px; gap: 20px; } }",
+        "walkthrough": [
+          "The base keeps cards as ordinary blocks without depending on Grid.",
+          "A browser accepting display:grid applies the enhancement: two 100px columns with a 20px gap.",
+          "Check CSS.supports and computed display in the same engine. To establish the fallback in an old browser, run this actual page there; disabling the query is only a simulation."
+        ],
+        "output": "In a Grid-supporting browser, two 100px cards sit side by side with 20px between them.",
+        "html": "<section class=\"cards\"><article>One</article><article>Two</article></section>"
       }
     ],
     "keyPoints": [
-      "Inspect the actual element and its matching rules first.",
-      "Styles explains declarations; Computed reports resolved values.",
-      "Specificity matters after earlier cascade checks tie.",
-      "Padding and borders enlarge a content-box width.",
-      "Compatibility tables need version notes and actual browser checks.",
-      "A reset changes chosen defaults rather than guaranteeing identical rendering."
+      "Distinguish unmatched selectors, lost declarations and unsupported syntax.",
+      "Inspect computed styles and measured boxes.",
+      "Feature queries test syntax support; real compatibility needs real engines."
     ],
     "commonMistakes": [
-      "Assuming the last written rule always wins ignores the earlier cascade checks.",
-      "Repeatedly forcing stronger overrides can hide the original cause of a style conflict.",
-      "Treating a viewport simulation as proof of another browser's rendering leaves compatibility problems unchecked."
+      "Adding random overrides without identifying the winning rule.",
+      "Calling one Chromium run cross-browser verification."
     ],
     "links": [
       {
@@ -4488,6 +4829,38 @@ export const HTML_CSS_NOTES: TopicNotes[] = [
         "kind": "article",
         "language": "English",
         "why": "Shows how to inspect elements and experiment with styles using browser panels."
+      }
+    ],
+    "syntax": [
+      {
+        "title": "Fallback declaration and supports condition",
+        "language": "css",
+        "code": ".box { display: block; display: made-up-layout; }\n@supports (display: grid) { .box { display: grid; } }",
+        "parts": [
+          {
+            "part": "Repeated display",
+            "meaning": "An unsupported value is ignored, leaving the earlier valid declaration."
+          },
+          {
+            "part": "@supports",
+            "meaning": "Applies an enhancement only when the syntax condition is supported."
+          }
+        ]
+      },
+      {
+        "title": "Read support and computed values in DevTools",
+        "language": "javascript",
+        "code": "console.log(CSS.supports(\"display\", \"grid\"));\nconsole.log(CSS.supports(\"display\", \"made-up-layout\"));\nconsole.log(getComputedStyle(document.querySelector(\".box\")).display);",
+        "parts": [
+          {
+            "part": "CSS.supports",
+            "meaning": "Tests accepted syntax, not a full layout or accessibility guarantee."
+          },
+          {
+            "part": "getComputedStyle",
+            "meaning": "Reads the computed winning value on the selected element."
+          }
+        ]
       }
     ]
   },
