@@ -405,17 +405,18 @@ export interface PracticeMarkResult {
 export interface TopicNotes {
   topicId: string;
   summary: string;
-  syntax?: { title: string; language: "javascript" | "jsx" | "html" | "css" | "typescript" | "tsx"; code: string; parts: { part: string; meaning: string }[] }[];
+  syntax?: { title: string; language: "javascript" | "jsx" | "html" | "css" | "typescript" | "tsx" | "json"; code: string; parts: { part: string; meaning: string }[] }[];
   explanation: { heading: string; points: string[] }[];
   terms: { term: string; meaning: string }[];
   examples: {
     title: string;
     environment: "node" | "browser";
-    language?: "javascript" | "html" | "css" | "jsx" | "typescript" | "tsx"; // what the code is; JavaScript when left out
+    language?: "javascript" | "html" | "css" | "jsx" | "typescript" | "tsx" | "json"; // what the code is; JavaScript when left out
     html?: string; // for a browser example: the page the code runs on (for CSS: the markup the CSS styles)
     code: string;
     walkthrough: string[];
     output: string; // what it prints, or for HTML and CSS what the browser shows, in words
+    files?: { name: string; language: "javascript" | "html" | "css" | "jsx" | "typescript" | "tsx" | "json"; code: string }[];
   }[];
   keyPoints: string[];
   commonMistakes: string[];

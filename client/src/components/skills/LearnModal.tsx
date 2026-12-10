@@ -92,14 +92,16 @@ function Notes({ notes }: { notes: TopicNotes }) {
             <CodeBlock
               code={example.code}
               label={
-                language === "css"
+                language === "json"
+                  ? "JSON"
+                  : language === "css"
                   ? "CSS"
                   : language === "html"
                     ? "HTML"
                     : language === "jsx"
-                      ? "React code (one file)"
+                      ? example.files?.length ? "React code (App.jsx)" : "React code (one file)"
                       : language === "tsx"
-                        ? "React code with types (one file)"
+                        ? example.files?.length ? "React code with types (App.tsx)" : "React code with types (one file)"
                         : language === "typescript"
                           ? "TypeScript code"
                           : example.environment === "browser"
@@ -107,6 +109,10 @@ function Notes({ notes }: { notes: TopicNotes }) {
                       : "Code (runs in Node)"
               }
             />
+
+            {example.files?.map((file) => (
+              <CodeBlock key={file.name} label={`${file.name} (${file.language})`} code={file.code} />
+            ))}
 
             <ol className="flex flex-col gap-1.5 text-sm leading-relaxed">
               {example.walkthrough.map((step, stepIndex) => (

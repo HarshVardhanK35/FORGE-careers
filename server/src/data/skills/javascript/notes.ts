@@ -1,5 +1,5 @@
 // The JavaScript topic notes (38 topics, in the order of data/roadmap.ts).
-// Written with Codex from the prompts in FORGE/prompts, then checked: every code example was run and every fact read.
+// Revised by Codex: progressive explanations and individually validated examples.
 // A correction is made here, in the data, with no change to the code.
 
 import type { TopicNotes } from "../../content/types";
@@ -450,7 +450,7 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-hoisting",
-    "summary": "Hoisting describes how declarations are processed before code runs in their scope. It matters because var, let, const, and function declarations behave differently before their written line.",
+    "summary": "Predict an early read by comparing var, let, const and a function declaration. Hoisting prepares bindings; it does not move your source text.",
     "explanation": [
       {
         "heading": "Read it in order",
@@ -487,6 +487,13 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
           "Prefer const when the variable name will not be reassigned, and let when it will.",
           "Treat an early reference error as a helpful signal to rearrange the program rather than a rule to work around."
         ]
+      },
+      {
+        "heading": "Read these examples as a comparison",
+        "points": [
+          "Compare the first read before the assignment, not just whether each example contains a function.",
+          "var gives undefined, let/const throw ReferenceError, and a function declaration is callable. Function expressions follow the rules of the variable that stores them."
+        ]
       }
     ],
     "terms": [
@@ -513,26 +520,60 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "var has an early name",
+        "title": "var: the name exists before assignment",
         "environment": "node",
+        "language": "javascript",
         "code": "console.log(score);\nvar score = 10;\nconsole.log(score);",
         "walkthrough": [
-          "Step 1: var score is prepared with undefined before the first line runs.",
-          "Step 2: The first log prints undefined.",
-          "Step 3: The assignment stores 10, so the second log prints 10."
+          "Step 1: The var binding is initialized to undefined before the first statement.",
+          "Step 2: The assignment still happens on its written line, changing score to 10."
         ],
         "output": "undefined\n10"
       },
       {
-        "title": "Function declaration first",
+        "title": "let: reading in the TDZ throws",
         "environment": "node",
-        "code": "console.log(add(2, 3));\nfunction add(left, right) {\n  return left + right;\n}\nconst answer = add(4, 5);\nconsole.log(answer);",
+        "language": "javascript",
+        "code": "try {\n  console.log(score);\n  let score = 10;\n} catch (error) {\n  console.log(error.name);\n}",
         "walkthrough": [
-          "Step 1: The function declaration is available before its written line.",
-          "Step 2: The first call returns 5.",
-          "Step 3: The later call returns 9 and the final log prints it."
+          "Step 1: The block has a score binding, but it is not initialized before the let line.",
+          "Step 2: The early read throws. The assignment is never reached on this path.",
+          "Step 3: catch prints the error name without depending on engine-specific message wording."
         ],
-        "output": "5\n9"
+        "output": "ReferenceError"
+      },
+      {
+        "title": "const: the same TDZ rule",
+        "environment": "node",
+        "language": "javascript",
+        "code": "try {\n  console.log(score);\n  const score = 10;\n} catch (error) {\n  console.log(error.name);\n}",
+        "walkthrough": [
+          "Step 1: const also cannot be read before its declaration executes.",
+          "Step 2: The early read throws ReferenceError, rather than returning undefined."
+        ],
+        "output": "ReferenceError"
+      },
+      {
+        "title": "Function declaration: callable before its written line",
+        "environment": "node",
+        "language": "javascript",
+        "code": "console.log(add(2, 3));\nfunction add(left, right) {\n  return left + right;\n}",
+        "walkthrough": [
+          "Step 1: The function declaration is initialized before these statements run.",
+          "Step 2: The early call executes add and receives 5."
+        ],
+        "output": "5"
+      },
+      {
+        "title": "An expression follows its variable declaration rules",
+        "environment": "node",
+        "language": "javascript",
+        "code": "try {\n  console.log(add(2, 3));\n  const add = function (a, b) { return a + b; };\n} catch (error) {\n  console.log(error.name);\n}",
+        "walkthrough": [
+          "Step 1: This is a const binding holding a function expression, not a function declaration.",
+          "Step 2: The binding is still in its TDZ at the call. Revisit the function forms in the next lesson."
+        ],
+        "output": "ReferenceError"
       }
     ],
     "keyPoints": [
@@ -707,141 +748,88 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-control-flow",
-    "summary": "Control flow chooses which statements run and how often they repeat. Conditions and loops let a program react to data instead of only running top to bottom.",
+    "summary": "Learn decisions first, then repetition: choose an if branch, repeat a small task with a loop, and trace exactly when the code stops.",
     "syntax": [
       {
-        "title": "Branches and switch",
+        "title": "One decision",
         "language": "javascript",
-        "code": "if (condition) { /* first branch */ }\nelse if (otherCondition) { /* next branch */ }\nelse { /* fallback branch */ }\nswitch (value) {\n  case candidate:\n    /* matching branch */\n    break;\n  default:\n    /* unmatched branch */\n}",
+        "code": "if (age >= 18) {\n  console.log('Adult');\n} else {\n  console.log('Under 18');\n}",
         "parts": [
           {
-            "part": "if (condition)",
-            "meaning": "Runs the first branch when condition is truthy."
-          },
-          {
-            "part": "else if (otherCondition)",
-            "meaning": "Tests another condition only when earlier branches were skipped."
+            "part": "age >= 18",
+            "meaning": "The condition checked before choosing a branch."
           },
           {
             "part": "else",
-            "meaning": "Runs when no earlier condition was truthy."
-          },
-          {
-            "part": "switch (value)",
-            "meaning": "Selects a case by strict equality with value."
-          },
-          {
-            "part": "case candidate:",
-            "meaning": "Starts the branch matching candidate; execution falls through unless control exits."
-          },
-          {
-            "part": "break;",
-            "meaning": "Exits the switch."
-          },
-          {
-            "part": "default:",
-            "meaning": "Starts execution here when no case matches."
+            "meaning": "The alternative block when the condition is falsy."
           }
         ]
       },
       {
-        "title": "Counted and conditional loops",
+        "title": "One counted loop",
         "language": "javascript",
-        "code": "for (let index = 0; index < count; index++) {\n  if (shouldSkip(index)) continue;\n  if (shouldStop(index)) break;\n  /* loop body */\n}\nwhile (condition) {\n  /* update condition or exit */\n}",
+        "code": "for (let count = 1; count <= 3; count++) {\n  console.log(count);\n}",
         "parts": [
           {
-            "part": "let index = 0",
-            "meaning": "Runs once to initialize the loop counter."
+            "part": "let count = 1",
+            "meaning": "Setup, run once before the first check."
           },
           {
-            "part": "index < count",
-            "meaning": "Checks whether the next iteration should run."
+            "part": "count <= 3",
+            "meaning": "Check before every turn; stop when false."
           },
           {
-            "part": "index++",
-            "meaning": "Increments the counter after each completed iteration, including continue."
-          },
-          {
-            "part": "shouldSkip(index)",
-            "meaning": "The predicate deciding whether to skip this iteration."
-          },
-          {
-            "part": "continue;",
-            "meaning": "Skips the remaining body and proceeds to the next iteration."
-          },
-          {
-            "part": "shouldStop(index)",
-            "meaning": "The predicate deciding whether to exit the loop."
-          },
-          {
-            "part": "break;",
-            "meaning": "Exits the nearest enclosing loop."
-          },
-          {
-            "part": "while (condition)",
-            "meaning": "Repeats the body while condition remains truthy."
-          }
-        ]
-      },
-      {
-        "title": "Iterate values and keys",
-        "language": "javascript",
-        "code": "for (const item of iterable) {\n  /* use item */\n}\nfor (const key in object) {\n  if (!Object.hasOwn(object, key)) continue;\n  /* use object[key] */\n}",
-        "parts": [
-          {
-            "part": "const item of iterable",
-            "meaning": "Binds each value produced by an iterable, such as an array, string, Map or Set."
-          },
-          {
-            "part": "const key in object",
-            "meaning": "Binds each enumerable string property name, including inherited names."
-          },
-          {
-            "part": "Object.hasOwn(object, key)",
-            "meaning": "Tests whether this property belongs directly to object."
-          },
-          {
-            "part": "continue;",
-            "meaning": "Skips inherited properties in this loop."
+            "part": "count++",
+            "meaning": "Add one after the body, including a turn ended by continue."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Choose a path",
+        "heading": "1. Choose with if, else and else if",
         "points": [
-          "Control flow is the order in which a program runs statements. By default, code runs from top to bottom.",
-          "An if statement runs a block when its condition is truthy. Think of a route sign: the condition chooses which road code takes.",
-          "else provides the path when the if condition is falsy. else if adds another condition before the final fallback.",
-          "Use a clear boolean condition instead of deeply nested choices where possible. Early returns in functions can reduce nesting."
+          "Normal code runs from top to bottom. A condition is an expression such as age >= 18 that is checked to choose the next step.",
+          "if runs its braces when its condition is truthy. else runs instead when that condition is falsy. The earlier truthy/falsy lesson explains these conversions.",
+          "Use else if for another condition. Checks happen from top to bottom and only the first matching branch runs. Separate if statements can each run; an if/else if chain chooses one branch."
         ]
       },
       {
-        "heading": "Many fixed choices",
+        "heading": "2. Choose an exact option with switch",
         "points": [
-          "A switch statement compares one expression with case values using strict equality. It can be clearer than many equality checks against the same value.",
-          "break exits the switch after a matching case. Without break, execution falls through into the next case.",
-          "default is the fallback when no case matches. Put it deliberately rather than assuming every input is known.",
-          "Use switch for a small fixed set of exact options; use if when conditions need ranges or different comparisons."
+          "switch compares one value with case values using strict equality, without converting their types. It is useful for fixed options such as order status.",
+          "break leaves the switch. Without an exit, execution continues through following case bodies, even without another matching value. default handles the no-match case."
         ]
       },
       {
-        "heading": "Repeat safely",
+        "heading": "3. Count with for",
         "points": [
-          "A loop repeats code. A for loop groups setup, a condition, and an update in one line.",
-          "A while loop repeats while its condition is truthy. A do...while loop runs its body once before checking its condition.",
-          "for...of reads values from an iterable, such as an array or string. It is often simpler than managing an array index.",
-          "A loop needs progress toward a false condition; otherwise it becomes an infinite loop and may freeze the program."
+          "A loop repeats a block. In for (let count = 1; count <= 3; count++), setup makes count equal 1 once.",
+          "Before each turn, check count <= 3. If true, run the body, then count++ adds 1. Go back to the condition. A false condition ends the loop.",
+          "Trace the example: count 1 -> print 1 -> update to 2; count 2 -> print 2 -> update to 3; count 3 -> print 3 -> update to 4; 4 <= 3 is false -> stop. This gives three turns, not four."
         ]
       },
       {
-        "heading": "Change the route",
+        "heading": "4. Repeat with while and do...while",
         "points": [
-          "break exits the nearest loop or switch immediately. continue skips the rest of the current loop turn and starts the next one.",
-          "Use break and continue sparingly because a well-written condition is often easier to read. They are useful for searching or skipping invalid data.",
-          "In the code, continue skips an unavailable item before it reaches the total. The shopping-basket route only visits usable items.",
-          "Do not change an array's length carelessly while looping through it, because positions and the stopping condition can shift."
+          "while checks before running the body, so it can run zero times. Update something inside the body so the condition can eventually become false.",
+          "do...while runs the body first and checks afterward, so it always runs at least once. Notice the semicolon after its condition.",
+          "A missing update or a condition that never becomes false can create an infinite loop. Do not run an unbounded example in the browser."
+        ]
+      },
+      {
+        "heading": "5. Stop, skip, then read a list",
+        "points": [
+          "break exits the nearest loop immediately. continue skips the rest of the current body; in a for loop the update still runs before the next condition check.",
+          "For continue, trace what is skipped, not just the next counter value. In a while loop an update placed after continue will be skipped too.",
+          "After learning the counted loop, for...of is a shorter way to read each value of a list or string. The examples use a small array, which is an ordered list; arrays get their own lesson next."
+        ]
+      },
+      {
+        "heading": "Later: object keys with for...in",
+        "points": [
+          "for...in visits enumerable string property names of an object, including inherited names. It is not the same as for...of, which reads values from an iterable.",
+          "Revisit this after Objects and Prototypes. Object.hasOwn checks whether a key belongs directly to the object. No prototype knowledge is needed for the earlier counting examples."
         ]
       }
     ],
@@ -873,45 +861,143 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Choose a message",
+        "title": "if: run a block when true",
         "environment": "node",
+        "language": "javascript",
         "code": "const age = 18;\nif (age >= 18) {\n  console.log('Adult');\n}",
         "walkthrough": [
-          "Step 1: age stores 18.",
-          "Step 2: The condition is true, so the block runs.",
-          "Step 3: The log prints the message.",
-          "Step 4: The output is Adult."
+          "Step 1: age is 18, so 18 >= 18 is true.",
+          "Step 2: The body prints Adult. With age 16, the body would be skipped."
         ],
         "output": "Adult"
       },
       {
-        "title": "Add available prices",
+        "title": "if and else: choose one result",
         "environment": "node",
-        "code": "const items = [5, 0, 12];\nlet total = 0;\nfor (const price of items) {\n  if (price === 0) continue;\n  total += price;\n}\nconsole.log(total);",
+        "language": "javascript",
+        "code": "const age = 16;\nif (age >= 18) {\n  console.log('Adult');\n} else {\n  console.log('Under 18');\n}",
         "walkthrough": [
-          "Step 1: items stores three prices.",
-          "Step 2: total starts at zero.",
-          "Step 3: The loop visits each price.",
-          "Step 4: The zero price triggers continue and skips addition.",
-          "Step 5: The other prices are added to total.",
-          "Step 6: The loop ends.",
-          "Step 7: The log prints total.",
-          "Step 8: The output is 17."
+          "Step 1: 16 >= 18 is false, so skip the first body.",
+          "Step 2: Run else instead; only Under 18 is printed."
         ],
-        "output": "17"
+        "output": "Under 18"
+      },
+      {
+        "title": "else if: test in order",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const score = 72;\nif (score >= 90) {\n  console.log('Excellent');\n} else if (score >= 60) {\n  console.log('Pass');\n} else {\n  console.log('Try again');\n}",
+        "walkthrough": [
+          "Step 1: 72 >= 90 is false; move to the next condition.",
+          "Step 2: 72 >= 60 is true; print Pass and skip the final else."
+        ],
+        "output": "Pass"
+      },
+      {
+        "title": "switch: choose an exact status",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const status = 'paid';\nswitch (status) {\n  case 'new':\n    console.log('Await payment');\n    break;\n  case 'paid':\n    console.log('Prepare order');\n    break;\n  default:\n    console.log('Check status');\n}",
+        "walkthrough": [
+          "Step 1: The string paid matches the second case.",
+          "Step 2: Print Prepare order. break leaves the switch, so default does not run."
+        ],
+        "output": "Prepare order"
+      },
+      {
+        "title": "for: print 1, 2 and 3",
+        "environment": "node",
+        "language": "javascript",
+        "code": "for (let count = 1; count <= 3; count++) {\n  console.log(count);\n}",
+        "walkthrough": [
+          "Step 1: Initialize count to 1 once.",
+          "Step 2: Check true, print 1, then update to 2; repeat for 2 and 3.",
+          "Step 3: The update makes count 4. The next condition is false, so no fourth line prints."
+        ],
+        "output": "1\n2\n3"
+      },
+      {
+        "title": "while: check before each turn",
+        "environment": "node",
+        "language": "javascript",
+        "code": "let count = 1;\nwhile (count <= 2) {\n  console.log(count);\n  count++;\n}",
+        "walkthrough": [
+          "Step 1: With count 1, the condition is true; print 1 and increment.",
+          "Step 2: With count 2, print 2 and increment.",
+          "Step 3: With count 3, the condition is false; stop."
+        ],
+        "output": "1\n2"
+      },
+      {
+        "title": "do...while: run once even when the condition fails",
+        "environment": "node",
+        "language": "javascript",
+        "code": "let count = 5;\ndo {\n  console.log(count);\n  count++;\n} while (count < 3);",
+        "walkthrough": [
+          "Step 1: Run the body before any condition check; print 5.",
+          "Step 2: Increment to 6, then check 6 < 3. It is false, so stop after one turn."
+        ],
+        "output": "5"
+      },
+      {
+        "title": "break: stop the whole loop",
+        "environment": "node",
+        "language": "javascript",
+        "code": "for (let count = 1; count <= 5; count++) {\n  if (count === 3) break;\n  console.log(count);\n}",
+        "walkthrough": [
+          "Step 1: Counts 1 and 2 reach the log.",
+          "Step 2: At count 3, break exits before logging; counts 4 and 5 are never visited."
+        ],
+        "output": "1\n2"
+      },
+      {
+        "title": "continue: skip only this turn",
+        "environment": "node",
+        "language": "javascript",
+        "code": "for (let count = 1; count <= 4; count++) {\n  if (count === 2) continue;\n  console.log(count);\n}",
+        "walkthrough": [
+          "Step 1: Count 1 prints normally.",
+          "Step 2: At 2, continue skips the log but still runs count++, making 3.",
+          "Step 3: Counts 3 and 4 print; the loop stops at 5. Removing continue would visibly add a 2 line."
+        ],
+        "output": "1\n3\n4"
+      },
+      {
+        "title": "for...of: read each value",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const names = ['Asha', 'Ravi'];\nfor (const name of names) {\n  console.log(name);\n}",
+        "walkthrough": [
+          "Step 1: names is a list with two values.",
+          "Step 2: The first turn gives name the value Asha; the second gives it Ravi.",
+          "Step 3: No manual index is needed; stop when there are no more values."
+        ],
+        "output": "Asha\nRavi"
+      },
+      {
+        "title": "Later: read an object's own keys",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const user = { name: 'Asha', city: 'Pune' };\nfor (const key in user) {\n  if (Object.hasOwn(user, key)) {\n    console.log(key + ': ' + user[key]);\n  }\n}",
+        "walkthrough": [
+          "Step 1: After the Objects lesson, revisit how key receives property names.",
+          "Step 2: Object.hasOwn keeps directly stored properties; user[key] reads each matching value."
+        ],
+        "output": "name: Asha\ncity: Pune"
       }
     ],
     "keyPoints": [
-      "if chooses code from a condition.",
-      "switch uses strict equality for cases.",
-      "for, while, and for...of repeat work.",
-      "Every loop needs a reliable stopping path.",
-      "break exits and continue skips one iteration."
+      "Use if/else for decisions and switch for exact options.",
+      "Trace setup, check, body and update for each for loop.",
+      "while can run zero times; do...while runs at least once.",
+      "break ends the loop; continue skips the remaining body.",
+      "Read for...in after learning objects and prototypes."
     ],
     "commonMistakes": [
-      "Forgetting break in a switch case when fallthrough is not intended.",
-      "Writing a loop whose condition never becomes false.",
-      "Using for...in to get array values instead of for...of."
+      "Using = to assign when you meant === to compare.",
+      "Using <= when < is needed, causing one extra turn.",
+      "Skipping a while-loop update with continue.",
+      "Forgetting break when switch fallthrough is not intended."
     ],
     "links": [
       {
@@ -925,109 +1011,64 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-functions",
-    "summary": "Functions package reusable work behind a name or value. Parameters let callers supply data, while default and rest parameters make calls flexible.",
+    "summary": "Define a small function, call it, supply arguments and return a value. Learn alternate function forms only after that basic flow is clear.",
     "syntax": [
       {
-        "title": "Declaration with default and rest parameters",
+        "title": "Define and call",
         "language": "javascript",
-        "code": "function process(first = defaultValue, ...remaining) {\n  /* function body */\n  return result;\n}",
+        "code": "function add(left, right) {\n  return left + right;\n}\nconst sum = add(2, 3);",
         "parts": [
           {
-            "part": "function process",
-            "meaning": "Declares a named function."
+            "part": "left, right",
+            "meaning": "Parameters receiving the caller's argument values."
           },
           {
-            "part": "first = defaultValue",
-            "meaning": "Uses defaultValue when the first argument is omitted or undefined."
+            "part": "return left + right",
+            "meaning": "Send the computed value back and end this call."
           },
           {
-            "part": "...remaining",
-            "meaning": "Collects further arguments into an array; the rest parameter must be last."
-          },
-          {
-            "part": "return result",
-            "meaning": "Ends the function and supplies its return value."
-          }
-        ]
-      },
-      {
-        "title": "Function expression",
-        "language": "javascript",
-        "code": "const process = function (input) {\n  /* function body */\n  return result;\n};",
-        "parts": [
-          {
-            "part": "const process",
-            "meaning": "Stores the function in a binding."
-          },
-          {
-            "part": "function (input)",
-            "meaning": "Creates a function expression receiving input."
-          },
-          {
-            "part": "return result",
-            "meaning": "Returns the computed result to the caller."
-          }
-        ]
-      },
-      {
-        "title": "Arrow expression and block bodies",
-        "language": "javascript",
-        "code": "const shortForm = input => transform(input);\nconst blockForm = (first, second) => {\n  /* function body */\n  return result;\n};",
-        "parts": [
-          {
-            "part": "input => transform(input)",
-            "meaning": "Creates an arrow function that implicitly returns the transform call result and inherits surrounding this."
-          },
-          {
-            "part": "transform(input)",
-            "meaning": "The expression evaluated and returned by the short body."
-          },
-          {
-            "part": "(first, second) =>",
-            "meaning": "Starts an arrow function with two parameters."
-          },
-          {
-            "part": "return result",
-            "meaning": "Explicitly returns a value from a block body."
+            "part": "add(2, 3)",
+            "meaning": "Call the function with two arguments."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Reusable recipes",
+        "heading": "1. Define, then call",
         "points": [
-          "A function is a reusable set of statements. It is like a recipe: define the steps once, then run them whenever needed.",
-          "A function declaration uses function name() {} and creates a named function. Its declaration is available throughout its scope.",
-          "A function expression puts a function value into a variable, such as const add = function () {}. It is available after that assignment runs.",
-          "Calling a function means using parentheses to run it. A function can return a value with return, ending that call."
+          "A function groups reusable instructions. function greet() { ... } defines the instructions; greet() calls them and runs the body.",
+          "Parentheses after a function name mean call it. Without parentheses, the name refers to the function value, which can be stored or passed elsewhere."
         ]
       },
       {
-        "heading": "Inputs and outputs",
+        "heading": "2. Parameters receive arguments",
         "points": [
-          "A parameter is a named input inside a function. An argument is the actual value supplied at a call.",
-          "A default parameter supplies a value when the corresponding argument is undefined or omitted. Passing null does not use the default.",
-          "A rest parameter, written ...values, gathers remaining arguments into a real array. It must be the last parameter.",
-          "Functions can return any value, including another function or an object. Without return, the result is undefined."
+          "In function greet(name), name is a parameter: a local name for incoming data. In greet(\"Asha\"), Asha is the argument supplied by the caller.",
+          "Each call receives its own parameter values. Supply two arguments for two parameters, in the same order. An omitted argument normally gives that parameter undefined."
         ]
       },
       {
-        "heading": "Arrow functions",
+        "heading": "3. Return a value",
         "points": [
-          "An arrow function is a shorter function expression, written with =>. It can have an expression body that returns that expression automatically.",
-          "Arrow functions do not have their own this or arguments. They inherit this from surrounding code, which differs from regular functions.",
-          "Use arrows for small callbacks and expressions. Use a regular function when you need its own this, arguments, or generator behavior.",
-          "A concise arrow body returning an object needs parentheses around the object literal, so JavaScript does not read braces as a block."
+          "return ends the current call and sends a value to its caller. The caller can store that result in a variable.",
+          "console.log displays something; it does not replace returning it. A function without an explicit return value produces undefined.",
+          "An early return exits before later statements in that function. It does not end the whole program."
         ]
       },
       {
-        "heading": "Good function design",
+        "heading": "4. Expressions and arrows",
         "points": [
-          "Give a function one clear job and a descriptive verb name. Small functions are easier to test and reuse.",
-          "Avoid changing unrelated outside values when a returned result will do. This makes the recipe easier to predict.",
-          "In the code, ...scores gathers all supplied scores like ingredients in one bowl, then reduce adds them. The default label handles an omitted name.",
-          "Validate inputs at the edge of a program when incorrect values would cause misleading results."
+          "A function expression stores a function value in a variable. An arrow is a shorter expression form; it is not needed for the first examples.",
+          "An arrow expression such as number => number * 2 returns its expression automatically. An arrow with a braces body needs return to supply a result.",
+          "Arrow functions have different this and arguments behaviour. Revisit that in the this lesson rather than using arrows as a universal replacement."
+        ]
+      },
+      {
+        "heading": "5. Defaults, then rest",
+        "points": [
+          "A default parameter supplies a value when its argument is omitted or undefined. null is a supplied value, so it does not use the default.",
+          "A rest parameter collects extra arguments into an array and must come last. The last example totals that list with a familiar loop, not an array method you have not learned yet."
         ]
       }
     ],
@@ -1059,43 +1100,107 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "A default greeting",
+        "title": "Define and call",
         "environment": "node",
-        "code": "function greet(name = 'Guest') {\n  return `Hello, ${name}`;\n}\nconsole.log(greet());",
+        "language": "javascript",
+        "code": "function greet() {\n  console.log('Hello');\n}\ngreet();",
         "walkthrough": [
-          "Step 1: greet is declared with a default name.",
-          "Step 2: return builds the greeting when greet is called.",
-          "Step 3: The call omits an argument, so the default is used and logged.",
-          "Step 4: The output is Hello, Guest."
+          "Step 1: Defining greet does not execute its body.",
+          "Step 2: greet() enters the body and prints Hello."
         ],
-        "output": "Hello, Guest"
+        "output": "Hello"
       },
       {
-        "title": "Total several scores",
+        "title": "Supply a parameter",
         "environment": "node",
-        "code": "const report = (label = 'Scores', ...scores) => {\n  const total = scores.reduce((sum, score) => sum + score, 0);\n  return `${label}: ${total}`;\n};\nconsole.log(report('Round', 4, 7, 9));",
+        "language": "javascript",
+        "code": "function greet(name) {\n  console.log('Hello, ' + name);\n}\ngreet('Asha');\ngreet('Ravi');",
         "walkthrough": [
-          "Step 1: report declares a default label and a rest array of scores.",
-          "Step 2: reduce adds each score starting from zero.",
-          "Step 3: return creates the final text.",
-          "Step 4: The function definition ends.",
-          "Step 5: The call supplies a label and three scores, then the log prints its return value.",
-          "Step 6: The output is Round: 20."
+          "Step 1: The first call supplies Asha to name.",
+          "Step 2: The second call supplies Ravi; each call runs independently."
         ],
-        "output": "Round: 20"
+        "output": "Hello, Asha\nHello, Ravi"
+      },
+      {
+        "title": "Return and store a result",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function add(left, right) {\n  return left + right;\n}\nconst result = add(2, 3);\nconsole.log(result);",
+        "walkthrough": [
+          "Step 1: The parameters receive 2 and 3.",
+          "Step 2: return supplies 5 to the caller; result stores it.",
+          "Step 3: The caller logs the returned value."
+        ],
+        "output": "5"
+      },
+      {
+        "title": "Logging is not returning",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function show() {\n  console.log('Hello');\n}\nconst result = show();\nconsole.log(result);",
+        "walkthrough": [
+          "Step 1: show logs Hello inside the function.",
+          "Step 2: There is no return value, so result becomes undefined."
+        ],
+        "output": "Hello\nundefined"
+      },
+      {
+        "title": "A function expression",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const add = function (left, right) {\n  return left + right;\n};\nconsole.log(add(2, 3));",
+        "walkthrough": [
+          "Step 1: Create a function and assign it to add.",
+          "Step 2: Call it after that assignment; it returns 5."
+        ],
+        "output": "5"
+      },
+      {
+        "title": "Arrow expression versus braces",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const double = number => number * 2;\nconst triple = number => {\n  return number * 3;\n};\nconsole.log(double(4));\nconsole.log(triple(4));",
+        "walkthrough": [
+          "Step 1: The expression body automatically returns 8.",
+          "Step 2: The braces body explicitly returns 12."
+        ],
+        "output": "8\n12"
+      },
+      {
+        "title": "Defaults replace undefined, not null",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function choose(name = 'Guest') {\n  return name;\n}\nconsole.log(choose());\nconsole.log(choose(undefined));\nconsole.log(choose(null));",
+        "walkthrough": [
+          "Step 1: No argument and an undefined argument both use Guest.",
+          "Step 2: The explicit null is returned unchanged."
+        ],
+        "output": "Guest\nGuest\nnull"
+      },
+      {
+        "title": "Rest collects several numbers",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function total(...numbers) {\n  let sum = 0;\n  for (const number of numbers) {\n    sum += number;\n  }\n  return sum;\n}\nconsole.log(total(2, 3, 4));",
+        "walkthrough": [
+          "Step 1: The rest parameter collects [2, 3, 4].",
+          "Step 2: The loop changes sum from 0 to 2, then 5, then 9.",
+          "Step 3: Return the final total to the log."
+        ],
+        "output": "9"
       }
     ],
     "keyPoints": [
-      "Functions package reusable behavior.",
-      "Parameters are names; arguments are passed values.",
-      "Default parameters apply only to undefined or missing arguments.",
-      "Rest parameters create an array of remaining arguments.",
-      "Arrow functions inherit this from outside."
+      "A definition creates a function; a call executes it.",
+      "Parameters are names; arguments are supplied values.",
+      "Return sends a result; logging only displays it.",
+      "Default parameters handle undefined; rest collects extra arguments."
     ],
     "commonMistakes": [
-      "Expecting a function to return a value without return.",
-      "Putting a rest parameter anywhere except last.",
-      "Using an arrow function when a method needs its own this."
+      "Passing function() when an API needs the function value.",
+      "Forgetting return in an arrow braces body.",
+      "Confusing logging with returning.",
+      "Using rest before another parameter."
     ],
     "links": [
       {
@@ -1109,75 +1214,64 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-objects",
-    "summary": "Objects group related values under named properties. Dot and bracket access retrieve those properties, while shorthand and computed keys make object creation concise.",
+    "summary": "Start with a small record, read and change its properties, then learn shorthand and names chosen from variables.",
     "syntax": [
       {
-        "title": "Literal, access and property changes",
+        "title": "Create and read",
         "language": "javascript",
-        "code": "const object = { name, [propertyKey]: value };\nconst namedValue = object.name;\nconst computedValue = object[propertyKey];\nobject.extra = newValue;\ndelete object.extra;",
+        "code": "const user = { name: 'Asha' };\nuser.name;\nuser['name'];",
         "parts": [
           {
-            "part": "name",
-            "meaning": "Shorthand for a property named name whose value comes from the name binding."
+            "part": "name:",
+            "meaning": "A property key followed by its value."
           },
           {
-            "part": "[propertyKey]: value",
-            "meaning": "Computes the property key from propertyKey and assigns value."
+            "part": "user.name",
+            "meaning": "Read the property literally called name."
           },
           {
-            "part": "object.name",
-            "meaning": "Reads a property whose literal name is name."
-          },
-          {
-            "part": "object[propertyKey]",
-            "meaning": "Reads a property using a computed string or symbol key."
-          },
-          {
-            "part": "object.extra = newValue",
-            "meaning": "Adds or updates the extra property when the object permits it."
-          },
-          {
-            "part": "delete object.extra",
-            "meaning": "Removes an own configurable property; nonconfigurable properties cannot be deleted."
+            "part": "user['name']",
+            "meaning": "Read a property using the bracket expression."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "A labelled cabinet",
+        "heading": "1. Create a record",
         "points": [
-          "An object stores related data as properties. A property is a key and its associated value, like a labelled drawer in a cabinet.",
-          "Create an object literal with braces, such as { name: 'Asha' }. A property value can be a string, number, array, function, or another object.",
-          "Objects are mutable, meaning their properties can be added, changed, or removed after creation. A const object name still allows property changes.",
-          "Each property key is a string or symbol. Numeric-looking keys are converted to strings when used as ordinary property keys."
+          "An object groups related values. In { name: 'Asha', age: 25 }, name and age are property keys; Asha and 25 are their values.",
+          "Braces create the object, a colon separates each key from its value, and commas separate properties. A variable such as user refers to that object."
         ]
       },
       {
-        "heading": "Read and write",
+        "heading": "2. Read with a dot or brackets",
         "points": [
-          "Dot notation, user.name, reads a property with a known identifier-like key. Bracket notation, user['name'], reads using a string expression.",
-          "Bracket notation is required for keys with spaces, dashes, or a variable key. user[key] uses the current value of key, not the letters k-e-y.",
-          "Reading a missing property produces undefined. Optional chaining, user?.name, stops safely when user is null or undefined.",
-          "Use delete object.key to remove a property, but prefer clear data updates over frequent deletion in normal program flow."
+          "user.name reads the property literally called name. user['name'] reads the same property using text inside brackets.",
+          "If const key = 'name', user[key] reads name, but user.key looks for a property literally called key. A missing property gives undefined.",
+          "Use brackets for dynamic names or names such as 'home-city'. You cannot write user.home-city to read that one key."
         ]
       },
       {
-        "heading": "Build keys cleanly",
+        "heading": "3. Add, change and remove",
         "points": [
-          "Property shorthand lets { name } mean { name: name } when the key and variable name match. It reduces repeated text.",
-          "A computed property key is written in brackets inside an object literal, such as { [field]: value }. JavaScript evaluates field to choose the key.",
-          "A method is a function property, and method shorthand is written greet() {}. It is useful for behavior tied to an object.",
-          "Object destructuring takes chosen properties into variables, such as const { name } = user. Give a new name with const { name: userName } = user."
+          "Assign user.city to add a property or replace its current value. delete user.city removes that property.",
+          "const prevents reassigning user to another object; it does not prevent changing user.name. Two variables can refer to the same object and see the same changes."
         ]
       },
       {
-        "heading": "References matter",
+        "heading": "4. Shorter creation forms",
         "points": [
-          "An object variable stores a reference, a route to the object, rather than a copied cabinet. Assigning it to another variable shares the same object.",
-          "The spread syntax { ...user } makes a shallow copy: top-level properties are copied, but nested objects are still shared.",
-          "In the code, [field] creates the chosen property name, and shorthand stores the title variable. The cabinet labels are created from data.",
-          "Do not use dot notation when the key comes from a variable; it will look for the literal property name instead."
+          "When const name = 'Asha', { name } is shorthand for { name: name }. Expand the long form in your head first.",
+          "A computed key is chosen while creating an object: if field is 'status', { [field]: 'open' } creates a property named status. This is different from { field: 'open' }.",
+          "Learn destructuring and spread in their dedicated lesson. They are not required to create or read a basic object."
+        ]
+      },
+      {
+        "heading": "Later: methods and unusual properties",
+        "points": [
+          "A method is a function stored on an object. Revisit how it uses this after learning ordinary functions.",
+          "Ordinary keys are strings or symbols. Some properties cannot be deleted because their configuration forbids it; property descriptors are later detail, not part of basic record editing."
         ]
       }
     ],
@@ -1209,42 +1303,95 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Read a property",
+        "title": "Create and read a record",
         "environment": "node",
-        "code": "const user = { name: 'Asha' };\nconsole.log(user.name);",
+        "language": "javascript",
+        "code": "const user = { name: 'Asha', age: 25 };\nconsole.log(user.name);\nconsole.log(user.age);",
         "walkthrough": [
-          "Step 1: user stores an object with a name property.",
-          "Step 2: Dot notation reads that property and prints it.",
-          "Step 3: The output is Asha."
+          "Step 1: Create two properties with explicit key: value pairs.",
+          "Step 2: Read each known key through user with a dot."
         ],
-        "output": "Asha"
+        "output": "Asha\n25"
       },
       {
-        "title": "Build a dynamic record",
+        "title": "Dot versus a variable key",
         "environment": "node",
-        "code": "const field = 'status';\nconst title = 'Task';\nconst item = { title, [field]: 'open' };\nconsole.log(item.title);\nconsole.log(item[field]);",
+        "language": "javascript",
+        "code": "const user = { name: 'Asha', key: 'literal key' };\nconst key = 'name';\nconsole.log(user[key]);\nconsole.log(user.key);",
         "walkthrough": [
-          "Step 1: field stores the property name to calculate.",
-          "Step 2: title stores a value whose name matches its future property.",
-          "Step 3: shorthand creates title and the computed key creates status.",
-          "Step 4: Dot notation prints the known title property.",
-          "Step 5: Bracket notation uses field to print status.",
-          "Step 6: The output has Task then open."
+          "Step 1: key stores name, so user[key] reads user.name.",
+          "Step 2: user.key ignores that variable and reads the property called key."
         ],
-        "output": "Task\nopen"
+        "output": "Asha\nliteral key"
+      },
+      {
+        "title": "A key containing a dash",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const user = { 'home-city': 'Pune' };\nconsole.log(user['home-city']);\nconsole.log(user.missing);",
+        "walkthrough": [
+          "Step 1: The unusual property name is quoted during creation.",
+          "Step 2: Bracket access reads it; reading an absent property returns undefined."
+        ],
+        "output": "Pune\nundefined"
+      },
+      {
+        "title": "Add, update and delete",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const user = { name: 'Asha' };\nuser.city = 'Pune';\nuser.name = 'Ravi';\nconsole.log(user.name + ': ' + user.city);\ndelete user.city;\nconsole.log(user.city);",
+        "walkthrough": [
+          "Step 1: Add city, then update the existing name.",
+          "Step 2: The const binding still refers to the original object.",
+          "Step 3: Deleting city removes it, so the later read gives undefined."
+        ],
+        "output": "Ravi: Pune\nundefined"
+      },
+      {
+        "title": "Shorthand after the long form",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const name = 'Asha';\nconst longForm = { name: name };\nconst shortForm = { name };\nconsole.log(longForm.name);\nconsole.log(shortForm.name);",
+        "walkthrough": [
+          "Step 1: Both forms use the variable name as the property value.",
+          "Step 2: The shorthand saves repeated text; it does not change the property key."
+        ],
+        "output": "Asha\nAsha"
+      },
+      {
+        "title": "Computed property during creation",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const field = 'status';\nconst item = { [field]: 'open' };\nconsole.log(item.status);\nconsole.log(item.field);",
+        "walkthrough": [
+          "Step 1: Evaluate field first: its value is status.",
+          "Step 2: The object has status, not a property named field."
+        ],
+        "output": "open\nundefined"
+      },
+      {
+        "title": "Assignment shares the object",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const first = { name: 'Asha' };\nconst second = first;\nsecond.name = 'Ravi';\nconsole.log(first.name);",
+        "walkthrough": [
+          "Step 1: second receives a reference to the existing object, not a copy.",
+          "Step 2: Editing through second is visible through first too."
+        ],
+        "output": "Ravi"
       }
     ],
     "keyPoints": [
-      "Objects store key-value properties.",
-      "Use dot notation for known simple keys.",
-      "Use brackets for dynamic or unusual keys.",
-      "Shorthand copies a matching variable name into an object.",
-      "Object assignments can share one reference."
+      "A property has a key and a value.",
+      "Dot notation uses a literal name; brackets evaluate an expression.",
+      "Shorthand reuses a variable name as its property key.",
+      "Computed keys choose the name during creation.",
+      "const does not freeze the object."
     ],
     "commonMistakes": [
-      "Using object.key when key is a variable.",
-      "Thinking const makes an object's properties immutable.",
-      "Expecting a spread copy to deeply copy nested objects."
+      "Confusing user.key with user[key].",
+      "Using shorthand before declaring the value variable.",
+      "Assuming assignment makes an independent copy."
     ],
     "links": [
       {
@@ -1258,114 +1405,82 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-arrays",
-    "summary": "Arrays hold ordered lists of values, and array methods transform, select, or inspect those lists. Knowing which methods mutate the original array prevents many bugs.",
+    "summary": "Learn array positions first. Then practise one method at a time: transform, select, find, test, combine and sort.",
     "syntax": [
       {
-        "title": "Transform, filter and accumulate",
+        "title": "Read a position",
         "language": "javascript",
-        "code": "const mapped = array.map((item, index) => transform(item, index));\nconst filtered = array.filter((item, index) => predicate(item, index));\nconst reduced = array.reduce((accumulator, item) => combine(accumulator, item), initialValue);",
+        "code": "const names = ['Asha', 'Ravi'];\nconst first = names[0];",
         "parts": [
           {
-            "part": "array.map",
-            "meaning": "Returns a new array containing callback results for existing elements."
-          },
-          {
-            "part": "(item, index)",
-            "meaning": "Receives the current element and its index."
-          },
-          {
-            "part": "transform(item, index)",
-            "meaning": "Computes the mapped value."
-          },
-          {
-            "part": "array.filter",
-            "meaning": "Returns a new array of elements whose callback results are truthy."
-          },
-          {
-            "part": "predicate(item, index)",
-            "meaning": "Tests whether to retain the element."
-          },
-          {
-            "part": "array.reduce",
-            "meaning": "Combines elements into one accumulated result."
-          },
-          {
-            "part": "combine(accumulator, item)",
-            "meaning": "Computes the next accumulator from its previous value and the current element."
-          },
-          {
-            "part": "initialValue",
-            "meaning": "Supplies the starting accumulator, including when the array is empty."
+            "part": "names[0]",
+            "meaning": "Read the first position; indexes start at zero."
           }
         ]
       },
       {
-        "title": "Search, test and sort",
+        "title": "One transformation",
         "language": "javascript",
-        "code": "const found = array.find(item => predicate(item));\nconst anyMatch = array.some(item => predicate(item));\nconst allMatch = array.every(item => predicate(item));\narray.sort((left, right) => compare(left, right));",
+        "code": "const doubled = numbers.map(number => number * 2);",
         "parts": [
           {
-            "part": "array.find",
-            "meaning": "Returns the first matching element, or undefined when none matches."
+            "part": "number => number * 2",
+            "meaning": "Receive one item and return its transformed value."
           },
           {
-            "part": "predicate(item)",
-            "meaning": "Returns a truthy value when the element satisfies the test."
-          },
-          {
-            "part": "array.some",
-            "meaning": "Returns true when at least one element passes; returns false for an empty array."
-          },
-          {
-            "part": "array.every",
-            "meaning": "Returns true when every visited element passes, including for an empty array."
-          },
-          {
-            "part": "array.sort",
-            "meaning": "Sorts the original array in place and returns that array."
-          },
-          {
-            "part": "compare(left, right)",
-            "meaning": "Returns a negative number, zero or a positive number to order left before, equal to or after right."
+            "part": "doubled",
+            "meaning": "A new array containing the callback results."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "An ordered list",
+        "heading": "1. Store a list and read positions",
         "points": [
-          "An array is an ordered collection of values. Think of a numbered shelf: each item has a position called an index.",
-          "Indexes start at 0, so the first item is array[0]. length is one more than the highest normal position and reports the list size.",
-          "Arrays can hold mixed value types, but one consistent kind usually makes code easier to understand. const arrays can still have items changed.",
-          "for...of reads each array value in order. It is a clear default when you only need values rather than indexes."
+          "An array is an ordered list, written with square brackets. Its first index is 0, its next is 1, and so on.",
+          "For a simple dense list, length is the number of items. It also counts empty positions in the index range, so an array with gaps or a manually increased length can have fewer present items than its length.",
+          "Where an example uses JSON.stringify to print a list or object, it only creates predictable display text. The later JSON lesson explains that conversion; it is not part of how the array method works.",
+          "Use items[index] to read or replace a position. push adds at the end and pop removes from the end; both change the original array."
         ]
       },
       {
-        "heading": "Create a new list",
+        "heading": "2. Understand the callback before the methods",
         "points": [
-          "map calls a callback for every item and returns a new array of the callback results. A callback is a function a method calls for each item.",
-          "filter returns a new array containing only items whose callback result is truthy. find returns the first matching item or undefined.",
-          "some returns true if at least one item matches; every returns true only if all items match. These methods do not change the original array.",
-          "reduce combines items into one value, such as a sum or object. Its accumulator is the running result, and an initial value makes the result predictable."
+          "A callback is a function passed to a method. In numbers.map(double), pass double without parentheses; map calls it with each item.",
+          "The short form number => number * 2 takes one number and returns its double. Expand it to a named function if the arrow is hard to read.",
+          "These ordinary array callbacks run synchronously during the method call; callback does not automatically mean asynchronous."
         ]
       },
       {
-        "heading": "Changing order",
+        "heading": "3. Transform, select or find",
         "points": [
-          "sort rearranges the original array and also returns it. Without a compare function, it compares items as strings.",
-          "For numeric sorting, use (a, b) => a - b for ascending order. A negative result puts a before b, and a positive result puts b before a.",
-          "push and pop change the end of an array; shift and unshift change the beginning. These mutating methods alter the numbered shelf.",
-          "Use toSorted when available and you need a sorted copy instead of changing the original. It returns a new array."
+          "map returns one transformed value for each present item in a new array. filter keeps items whose callback returns a truthy result.",
+          "find returns the first matching item, not an array. If nothing matches it returns undefined. Keep their return shapes distinct."
         ]
       },
       {
-        "heading": "A useful pipeline",
+        "heading": "4. Ask yes/no questions",
         "points": [
-          "Method chaining applies one array method after another. Read it as a pipeline: take items, select them, then transform them.",
-          "In the code, filter keeps scores at least 60, map adds a label, and join makes one printable string. Each stage has one job.",
-          "Do not use map only for side effects such as logging; use forEach for that. map should use its returned array.",
-          "Do not forget reduce's initial value when an array might be empty, because there would be no safe first accumulator."
+          "some returns true as soon as one item passes. every returns false as soon as one item fails. Neither needs to visit the remaining items once the answer is decided.",
+          "For an empty array, some returns false and every returns true. Neither callback runs because there are no items."
+        ]
+      },
+      {
+        "heading": "5. Combine with reduce",
+        "points": [
+          "reduce passes a running result, called the accumulator, and the current item to a callback. The returned value becomes the next accumulator.",
+          "For [2, 3, 4] with initial value 0: total 0 and item 2 return 2; total 2 and item 3 return 5; total 5 and item 4 return 9. Final result: 9.",
+          "Supplying an initial value makes an empty array safe: summing [] with 0 returns 0. Without an initial value, reduce uses the first present item and throws if there is no such item."
+        ]
+      },
+      {
+        "heading": "6. Sort and notice mutation",
+        "points": [
+          "sort changes the original array. Without a comparison function, values are compared as strings, so [2, 10, 3] becomes [10, 2, 3].",
+          "For ascending numbers use (a, b) => a - b. A negative result orders a before b; positive orders it after b; zero treats them as tied.",
+          "map and filter create new outer arrays, but they do not deeply copy contained objects. Their callbacks can still mutate objects if you explicitly write such a change.",
+          "After each method is clear, chaining combines steps. Do not start by memorising a chain. Read filter -> map as keep matching items -> transform those items."
         ]
       }
     ],
@@ -1397,45 +1512,120 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Double each number",
+        "title": "Read and update a list",
         "environment": "node",
-        "code": "const numbers = [1, 2, 3];\nconst doubled = numbers.map(number => number * 2);\nconsole.log(doubled.join(', '));",
+        "language": "javascript",
+        "code": "const names = ['Asha', 'Ravi'];\nconsole.log(names[0]);\nconsole.log(names.length);\nnames[1] = 'Mina';\nnames.push('Lee');\nconsole.log(JSON.stringify(names));",
         "walkthrough": [
-          "Step 1: numbers stores three values.",
-          "Step 2: map creates a new array with every number doubled.",
-          "Step 3: join makes printable text and the log prints it.",
-          "Step 4: The output is 2, 4, 6."
+          "Step 1: Index 0 reads the first item; length is 2.",
+          "Step 2: Replace index 1 and push a new final item. The same array changes."
         ],
-        "output": "2, 4, 6"
+        "output": "Asha\n2\n[\"Asha\",\"Mina\",\"Lee\"]"
       },
       {
-        "title": "Prepare passing scores",
+        "title": "map with a named callback",
         "environment": "node",
-        "code": "const scores = [45, 72, 91, 58];\nconst passed = scores\n  .filter(score => score >= 60)\n  .map(score => `Pass: ${score}`);\nconsole.log(passed.join(' | '));",
+        "language": "javascript",
+        "code": "const numbers = [1, 2, 3];\nfunction double(number) {\n  return number * 2;\n}\nconst doubled = numbers.map(double);\nconsole.log(JSON.stringify(doubled));\nconsole.log(JSON.stringify(numbers));",
         "walkthrough": [
-          "Step 1: scores stores four results.",
-          "Step 2: passed starts a chain using scores.",
-          "Step 3: filter creates a list containing 72 and 91.",
-          "Step 4: map creates a label for each kept score.",
-          "Step 5: The statement ends with the new array in passed.",
-          "Step 6: join creates one string and the log prints it.",
-          "Step 7: The output is Pass: 72 | Pass: 91."
+          "Step 1: map calls double(1), double(2), then double(3).",
+          "Step 2: The returned values 2, 4 and 6 form the new array.",
+          "Step 3: The original numbers stay unchanged."
         ],
-        "output": "Pass: 72 | Pass: 91"
+        "output": "[2,4,6]\n[1,2,3]"
+      },
+      {
+        "title": "filter keeps matching values",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const scores = [45, 72, 91];\nconst passing = scores.filter(score => score >= 60);\nconsole.log(JSON.stringify(passing));",
+        "walkthrough": [
+          "Step 1: 45 >= 60 is false, so omit 45.",
+          "Step 2: 72 and 91 pass the condition; keep their original values."
+        ],
+        "output": "[72,91]"
+      },
+      {
+        "title": "find returns one value or undefined",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const scores = [45, 72, 91];\nconsole.log(scores.find(score => score >= 60));\nconsole.log(scores.find(score => score > 100));",
+        "walkthrough": [
+          "Step 1: Stop at the first passing value, 72.",
+          "Step 2: The second search has no match, so it returns undefined."
+        ],
+        "output": "72\nundefined"
+      },
+      {
+        "title": "some asks whether any item passes",
+        "environment": "node",
+        "language": "javascript",
+        "code": "console.log([45, 72].some(score => score >= 60));\nconsole.log([10, 20].some(score => score >= 60));\nconsole.log([].some(score => score >= 60));",
+        "walkthrough": [
+          "Step 1: The first list contains one passing score.",
+          "Step 2: The other lists have no passing score; an empty list also returns false."
+        ],
+        "output": "true\nfalse\nfalse"
+      },
+      {
+        "title": "every asks whether all items pass",
+        "environment": "node",
+        "language": "javascript",
+        "code": "console.log([72, 91].every(score => score >= 60));\nconsole.log([45, 72].every(score => score >= 60));\nconsole.log([].every(score => score >= 60));",
+        "walkthrough": [
+          "Step 1: Both scores pass in the first list; 45 fails in the second.",
+          "Step 2: The empty list has no failing item, so every returns true."
+        ],
+        "output": "true\nfalse\ntrue"
+      },
+      {
+        "title": "reduce traces a running total",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const numbers = [2, 3, 4];\nconst sum = numbers.reduce((total, number) => {\n  console.log(total + ' + ' + number);\n  return total + number;\n}, 0);\nconsole.log('sum: ' + sum);\nconsole.log([].reduce((total, number) => total + number, 0));",
+        "walkthrough": [
+          "Step 1: The supplied 0 is the first total.",
+          "Step 2: Return 2, then 5, then 9; each returned result becomes the next total.",
+          "Step 3: With no items, the initial 0 is returned without calling the callback."
+        ],
+        "output": "0 + 2\n2 + 3\n5 + 4\nsum: 9\n0"
+      },
+      {
+        "title": "sort strings versus numeric order",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const defaultOrder = [2, 10, 3];\ndefaultOrder.sort();\nconst numericOrder = [2, 10, 3];\nconst result = numericOrder.sort((a, b) => a - b);\nconsole.log(JSON.stringify(defaultOrder));\nconsole.log(JSON.stringify(numericOrder));\nconsole.log(result === numericOrder);",
+        "walkthrough": [
+          "Step 1: Default sort compares text forms: 10 comes before 2.",
+          "Step 2: The numeric comparator orders by numeric difference.",
+          "Step 3: sort returns the same array it changed, not a new array."
+        ],
+        "output": "[10,2,3]\n[2,3,10]\ntrue"
+      },
+      {
+        "title": "After the individual methods: chain two steps",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const scores = [45, 72, 91];\nconst messages = scores\n  .filter(score => score >= 60)\n  .map(score => 'Pass: ' + score);\nconsole.log(JSON.stringify(messages));",
+        "walkthrough": [
+          "Step 1: filter first produces [72, 91].",
+          "Step 2: map then converts each retained number into a message."
+        ],
+        "output": "[\"Pass: 72\",\"Pass: 91\"]"
       }
     ],
     "keyPoints": [
-      "Array indexes start at zero.",
-      "map and filter return new arrays.",
-      "find returns one item or undefined.",
-      "some and every return booleans.",
-      "sort mutates and needs a compare function for numbers.",
-      "reduce combines to one result."
+      "map transforms; filter keeps matching items.",
+      "find returns one item; some and every return booleans.",
+      "reduce passes each returned result to the next callback.",
+      "sort mutates the source; numeric order needs a comparator.",
+      "A new array does not imply deeply copied items."
     ],
     "commonMistakes": [
-      "Expecting sort() to sort numbers numerically by default.",
-      "Using map but ignoring its returned array.",
-      "Forgetting that filter does not change the original array."
+      "Ignoring the return value of map or filter.",
+      "Expecting find to return an array.",
+      "Forgetting the empty-array case with reduce.",
+      "Assuming default sort compares numbers numerically."
     ],
     "links": [
       {
@@ -1590,94 +1780,71 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-destructuring-spread",
-    "summary": "Destructuring takes selected values from an array or object, while spread and rest use ... to expand or collect values. They make copying and function inputs easier to express.",
+    "summary": "Learn three separate operations: destructuring reads selected values, spread expands values into a new place, and rest collects what remains.",
     "syntax": [
       {
-        "title": "Destructure with defaults and renaming",
+        "title": "Take values out",
         "language": "javascript",
-        "code": "const [first = defaultValue, ...remaining] = array;\nconst { sourceKey: localName = defaultValue, ...otherProperties } = object;",
+        "code": "const [first, second] = colors;\nconst { name } = user;",
         "parts": [
           {
-            "part": "first = defaultValue",
-            "meaning": "Binds the first element, substituting defaultValue only when the element is undefined."
+            "part": "[first, second]",
+            "meaning": "New variables receiving values by array position."
           },
           {
-            "part": "...remaining",
-            "meaning": "Collects remaining array elements into a new array."
-          },
-          {
-            "part": "sourceKey: localName = defaultValue",
-            "meaning": "Reads sourceKey into localName, substituting defaultValue only when the property value is undefined."
-          },
-          {
-            "part": "...otherProperties",
-            "meaning": "Copies remaining own enumerable properties into a new object."
+            "part": "{ name }",
+            "meaning": "A new variable receiving the property with that name."
           }
         ]
       },
       {
-        "title": "Spread values and collect arguments",
+        "title": "Expand versus collect",
         "language": "javascript",
-        "code": "const arrayCopy = [...array, addedItem];\nconst objectCopy = { ...object, property: newValue };\nconst result = callback(...argumentsList);\nfunction collect(first, ...remaining) {\n  /* use first and remaining */\n}",
+        "code": "const copy = [...values];\nconst [first, ...others] = values;",
         "parts": [
           {
-            "part": "[...array, addedItem]",
-            "meaning": "Copies iterable elements into a new array and appends addedItem."
+            "part": "[...values]",
+            "meaning": "Spread expands values into a new array."
           },
           {
-            "part": "{ ...object, property: newValue }",
-            "meaning": "Shallowly copies own enumerable properties, then adds or overwrites property."
-          },
-          {
-            "part": "callback(...argumentsList)",
-            "meaning": "Calls callback with iterable values expanded into individual arguments."
-          },
-          {
-            "part": "function collect",
-            "meaning": "Declares a function that accepts a leading argument and further arguments."
-          },
-          {
-            "part": "first",
-            "meaning": "Receives the first argument."
-          },
-          {
-            "part": "...remaining",
-            "meaning": "Collects all later arguments into an array."
+            "part": "...others",
+            "meaning": "Rest gathers values after the first into a new array."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Taking values out",
+        "heading": "1. Array destructuring uses positions",
         "points": [
-          "Destructuring is syntax for taking values from an array or object into named variables. It is like unpacking only the tools you need from a kit.",
-          "An array is an ordered list, so array destructuring uses positions: const [first] = names takes index zero. Skip a position with a comma.",
-          "An object stores values by property name, so object destructuring uses matching names: const { name } = user takes user.name."
+          "Start with ordinary access: const first = colors[0]. Destructuring writes the same selection as const [first] = colors.",
+          "Names inside [] are new variables. Position determines which value they receive. A comma can skip a position."
         ]
       },
       {
-        "heading": "Names and defaults",
+        "heading": "2. Object destructuring uses keys",
         "points": [
-          "Rename an object property with const { name: displayName } = user. The original property stays name; displayName is the new local variable.",
-          "A default value is used only when the selected value is undefined. For example, const { theme = 'light' } = settings provides a fallback.",
-          "Destructuring does not modify the source array or object. Like reading tools from the kit, it only gives your code convenient handles."
+          "const { name } = user reads user.name into a local variable called name. It does not remove that property from user.",
+          "In const { name: displayName } = user, name is the source key and displayName is the new variable. Unlike a normal object literal, this colon renames the variable.",
+          "Defaults such as { theme = \"light\" } apply only when the value is undefined, not null. Learn selection first, then renaming, then defaults."
         ]
       },
       {
-        "heading": "Spread copies outward",
+        "heading": "3. Spread expands into a destination",
         "points": [
-          "The spread syntax, ..., expands an iterable such as an array into separate values, or expands an object's own enumerable properties into another object.",
-          "An iterable is a value that can provide items one by one, such as an array or string. [...items] makes a new outer array, so adding to it does not add to items.",
-          "Object spread is useful for an updated copy: { ...user, active: true }. It is a shallow copy, meaning nested objects are still shared."
+          "[...numbers] makes a new outer array by taking values from numbers. {...user} makes a new outer object by copying its own enumerable properties.",
+          "In {...user, city: \"Delhi\"}, later properties overwrite earlier properties of the same name. Reversing their order can overwrite your change.",
+          "These copies are shallow: nested objects remain shared. A small nested example below makes that visible instead of promising a deep copy.",
+          "Spread in a call, add(...numbers), supplies each array value as an individual argument. This is expansion, not collection."
         ]
       },
       {
-        "heading": "Rest gathers inward",
+        "heading": "4. Rest collects at a destination variable",
         "points": [
-          "Rest syntax also uses ..., but it collects remaining items into one array or object. Its meaning depends on where it appears.",
-          "In const [first, ...others] = list, others receives the remaining array items. In a function parameter, ...numbers collects extra arguments into an array.",
-          "In the code, destructuring chooses the first task, while rest gathers the later tasks. That continues the unpacking-kit comparison without changing the original list."
+          "In const [first, ...others] = list, first receives the first value and others receives a new array of the remaining values.",
+          "In const { name, ...details } = user, details collects the remaining own enumerable properties.",
+          "In function total(...numbers), the rest parameter collects supplied arguments into an array. It must be the final parameter.",
+          "The dots look identical: spread expands an existing value, while rest collects incoming or remaining values. Read the surrounding syntax to tell which job is happening."
         ]
       }
     ],
@@ -1705,43 +1872,118 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Pick two colors",
+        "title": "Array access before destructuring",
         "environment": "node",
-        "code": "const colors = ['red', 'blue'];\nconst [first, second] = colors;\nconsole.log(`${first} and ${second}`);",
+        "language": "javascript",
+        "code": "const colors = ['red', 'blue'];\nconst firstByIndex = colors[0];\nconst [first, second] = colors;\nconsole.log(firstByIndex);\nconsole.log(first + ', ' + second);",
         "walkthrough": [
-          "Step 1: colors stores an ordered array.",
-          "Step 2: Array destructuring assigns its first two positions to variables.",
-          "Step 3: The template literal prints both variables.",
-          "Step 4: The output is red and blue."
+          "Step 1: Index access reads red.",
+          "Step 2: Destructuring assigns red to first and blue to second, by position."
         ],
-        "output": "red and blue"
+        "output": "red\nred, blue"
       },
       {
-        "title": "Keep the first task",
+        "title": "Object selection then renaming",
         "environment": "node",
-        "code": "const tasks = ['email', 'review', 'ship'];\nconst [first, ...later] = tasks;\nconst plan = { first, later };\nconsole.log(plan.first);\nconsole.log(plan.later.join(', '));",
+        "language": "javascript",
+        "code": "const user = { name: 'Asha', age: 25 };\nconst { name } = user;\nconst { name: displayName } = user;\nconsole.log(name);\nconsole.log(displayName);\nconsole.log(user.name);",
         "walkthrough": [
-          "Step 1: tasks stores three ordered task strings.",
-          "Step 2: Destructuring assigns email to first and gathers the other items in later.",
-          "Step 3: plan creates an object using the two variables.",
-          "Step 4: The first log prints the first task.",
-          "Step 5: join makes the remaining tasks into one comma-separated string and prints it.",
-          "Step 6: The output has the two shown lines."
+          "Step 1: Both patterns read the name property.",
+          "Step 2: displayName is a new local variable; the source object still has name."
         ],
-        "output": "email\nreview, ship"
+        "output": "Asha\nAsha\nAsha"
+      },
+      {
+        "title": "Defaults: undefined versus null",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const { theme = 'light' } = {};\nconst { theme: selected = 'light' } = { theme: null };\nconsole.log(theme);\nconsole.log(selected);",
+        "walkthrough": [
+          "Step 1: The missing theme is undefined, so use light.",
+          "Step 2: The explicit null is retained; it does not trigger the default."
+        ],
+        "output": "light\nnull"
+      },
+      {
+        "title": "Spread copies and extends an array",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const original = [1, 2];\nconst copy = [...original, 3];\nconsole.log(JSON.stringify(original));\nconsole.log(JSON.stringify(copy));",
+        "walkthrough": [
+          "Step 1: Expand the two original values into a new array, then add 3.",
+          "Step 2: The original array remains unchanged."
+        ],
+        "output": "[1,2]\n[1,2,3]"
+      },
+      {
+        "title": "Object spread: later property wins",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const user = { name: 'Asha', city: 'Pune' };\nconst moved = { ...user, city: 'Delhi' };\nconsole.log(user.city);\nconsole.log(moved.city);",
+        "walkthrough": [
+          "Step 1: Copy the properties first.",
+          "Step 2: The later city value replaces only the new object's city."
+        ],
+        "output": "Pune\nDelhi"
+      },
+      {
+        "title": "Shallow copy still shares nested objects",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const original = { address: { city: 'Pune' } };\nconst copy = { ...original };\ncopy.address.city = 'Delhi';\nconsole.log(original.address.city);\nconsole.log(copy.address === original.address);",
+        "walkthrough": [
+          "Step 1: Only the outer object is copied.",
+          "Step 2: Both address properties point to the same nested object, so the edit is shared."
+        ],
+        "output": "Delhi\ntrue"
+      },
+      {
+        "title": "Array rest collects the remaining items",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const [first, ...others] = ['email', 'review', 'ship'];\nconsole.log(first);\nconsole.log(JSON.stringify(others));",
+        "walkthrough": [
+          "Step 1: first receives the item at index zero.",
+          "Step 2: Rest collects the later two items into a new array."
+        ],
+        "output": "email\n[\"review\",\"ship\"]"
+      },
+      {
+        "title": "Object rest collects remaining properties",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const { name, ...details } = { name: 'Asha', age: 25, city: 'Pune' };\nconsole.log(name);\nconsole.log(JSON.stringify(details));",
+        "walkthrough": [
+          "Step 1: Select name into its own variable.",
+          "Step 2: Collect age and city into details; the source is not changed."
+        ],
+        "output": "Asha\n{\"age\":25,\"city\":\"Pune\"}"
+      },
+      {
+        "title": "Function rest collects; call spread expands",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function total(...numbers) {\n  let sum = 0;\n  for (const number of numbers) sum += number;\n  return sum;\n}\nconst values = [2, 3];\nconsole.log(total(2, 3));\nconsole.log(total(...values));",
+        "walkthrough": [
+          "Step 1: The rest parameter gathers arguments into numbers.",
+          "Step 2: The loop totals the collected numbers.",
+          "Step 3: At the second call, spread expands values into the same two arguments."
+        ],
+        "output": "5\n5"
       }
     ],
     "keyPoints": [
-      "Array destructuring follows position.",
-      "Object destructuring follows property names.",
-      "Spread expands values or properties.",
-      "Rest collects remaining values.",
-      "Object and array spread copies only one level deeply."
+      "Destructure arrays by position and objects by property name.",
+      "Renaming changes the local variable, not the source key.",
+      "Defaults replace undefined, not null.",
+      "Spread expands; rest collects.",
+      "Spread copies only the outer container."
     ],
     "commonMistakes": [
-      "Assuming a spread copy also copies nested objects.",
-      "Using rest anywhere except the final element of an array destructuring pattern.",
-      "Expecting a destructuring default to replace null as well as undefined."
+      "Mixing up a property name with the renamed variable.",
+      "Expecting spread to copy nested objects.",
+      "Putting a rest parameter before another parameter.",
+      "Placing an overriding property before the spread that overwrites it."
     ],
     "links": [
       {
@@ -2054,7 +2296,7 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-closures",
-    "summary": "A closure is a function that can still use variables from where it was created. It matters because callbacks and function factories often need to remember data later.",
+    "summary": "An inner function can keep using variables from its creation scope. Trace the outer call, returned function and later reads before learning loop and stale-value cases.",
     "explanation": [
       {
         "heading": "The simple idea",
@@ -2089,7 +2331,7 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
           "A callback is a function saved to run later. A loop may finish before its callbacks run.",
           "With var, loop iterations share one function-scoped variable, so delayed callbacks commonly see its final value.",
           "With let in a for loop, each iteration gets its own loop variable, so delayed callbacks can see 0, 1, and 2.",
-          "A stale closure is a callback that reads an old or unwanted value because it kept the wrong variable or was not recreated when data changed."
+          "A stale result can come from retaining an earlier derived value. Compare readOld and readNow below: they close over different variables, not snapshots of one magically frozen variable."
         ]
       }
     ],
@@ -2117,26 +2359,63 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "A remembered counter",
+        "title": "Create first, call later",
         "environment": "node",
-        "code": "function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();\nconsole.log(next());\nconsole.log(next());",
+        "language": "javascript",
+        "code": "function makeGreeting(name) {\n  return function () {\n    return 'Hello, ' + name;\n  };\n}\nconst greetAsha = makeGreeting('Asha');\nconsole.log(greetAsha());",
         "walkthrough": [
-          "Step 1: makeCounter creates local count with 0.",
-          "Step 2: It returns an arrow function that can still reach count.",
-          "Step 3: Each call to next increases that same count and prints it."
+          "Step 1: Call makeGreeting with name equal to Asha.",
+          "Step 2: Return the inner function, without executing its body; greetAsha stores it.",
+          "Step 3: The outer call has finished, but greetAsha() can still read that name."
         ],
-        "output": "1\n2"
+        "output": "Hello, Asha"
       },
       {
-        "title": "Loop callbacks",
+        "title": "Two counters keep separate state",
         "environment": "node",
-        "code": "const jobs = [];\nfor (let i = 0; i < 3; i++) {\n  jobs.push(() => console.log(`job ${i}`));\n}\nfor (const job of jobs) {\n  job();\n}",
+        "language": "javascript",
+        "code": "function makeCounter() {\n  let count = 0;\n  return function () {\n    count += 1;\n    return count;\n  };\n}\nconst first = makeCounter();\nconst second = makeCounter();\nconsole.log(first());\nconsole.log(first());\nconsole.log(second());",
         "walkthrough": [
-          "Step 1: The first loop creates three callbacks.",
-          "Step 2: let gives each loop turn its own i value.",
-          "Step 3: The second loop calls each callback, which finds its remembered i."
+          "Step 1: Each makeCounter call creates its own count variable.",
+          "Step 2: The first returned function updates its count from 0 to 1, then 2.",
+          "Step 3: The second returned function starts from its independent 0."
         ],
-        "output": "job 0\njob 1\njob 2"
+        "output": "1\n2\n1"
+      },
+      {
+        "title": "Read the variable, not a frozen snapshot",
+        "environment": "node",
+        "language": "javascript",
+        "code": "let count = 0;\nconst read = () => count;\ncount = 3;\nconsole.log(read());",
+        "walkthrough": [
+          "Step 1: The closure retains access to count, not a frozen copy of zero.",
+          "Step 2: The later call reads its current value, 3."
+        ],
+        "output": "3"
+      },
+      {
+        "title": "Compare shared var with per-iteration let",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const varJobs = [];\nfor (var i = 0; i < 3; i++) {\n  varJobs.push(() => i);\n}\nconst letJobs = [];\nfor (let j = 0; j < 3; j++) {\n  letJobs.push(() => j);\n}\nconsole.log(varJobs.map(job => job()).join(','));\nconsole.log(letJobs.map(job => job()).join(','));",
+        "walkthrough": [
+          "Step 1: Create the callbacks first; call them only after both loops finish.",
+          "Step 2: All var callbacks read the same i, whose final value is 3.",
+          "Step 3: Each let iteration gives its callback a different j binding."
+        ],
+        "output": "3,3,3\n0,1,2"
+      },
+      {
+        "title": "A computed message can go stale",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function createCounter() {\n  let count = 0;\n  const initialMessage = 'Count: ' + count;\n  return {\n    increment() { count += 1; },\n    readOld() { return initialMessage; },\n    readNow() { return 'Count: ' + count; }\n  };\n}\nconst counter = createCounter();\ncounter.increment();\nconsole.log(counter.readOld());\nconsole.log(counter.readNow());",
+        "walkthrough": [
+          "Step 1: initialMessage is computed once when count is zero.",
+          "Step 2: increment changes count, but does not recompute the separate string.",
+          "Step 3: readOld sees the original string; readNow computes from the current count. Closures did not freeze count."
+        ],
+        "output": "Count: 0\nCount: 1"
       }
     ],
     "keyPoints": [
@@ -2163,75 +2442,75 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-this-binding",
-    "summary": "this is a value chosen by how a regular function is called. call, apply, and bind let you choose it explicitly, while arrow functions take it from outside.",
+    "summary": "First compare a method call with a detached call. Then choose this with call, apply or bind, and finally contrast arrow functions.",
     "syntax": [
       {
-        "title": "Call, apply and bind",
+        "title": "A method call",
         "language": "javascript",
-        "code": "const directResult = fn.call(thisArg, first, second);\nconst arrayResult = fn.apply(thisArg, [first, second]);\nconst boundFunction = fn.bind(thisArg, first);\nconst boundResult = boundFunction(second);",
+        "code": "user.say();",
         "parts": [
           {
-            "part": "fn",
-            "meaning": "The function whose receiver or leading arguments are being supplied."
+            "part": "user",
+            "meaning": "The receiver supplied as this for this regular-method call."
+          }
+        ]
+      },
+      {
+        "title": "Run now or prepare for later",
+        "language": "javascript",
+        "code": "greet.call(person, 'Hi');\ngreet.apply(person, ['Hi']);\nconst later = greet.bind(person);\nlater('Hi');",
+        "parts": [
+          {
+            "part": "call",
+            "meaning": "Run immediately with separate arguments."
           },
           {
-            "part": "call(thisArg, first, second)",
-            "meaning": "Invokes fn immediately with two separate arguments."
+            "part": "apply",
+            "meaning": "Run immediately with an array-like argument list."
           },
           {
-            "part": "thisArg",
-            "meaning": "The requested this value; arrows ignore it, and non-strict functions may convert it."
-          },
-          {
-            "part": "apply(thisArg, [first, second])",
-            "meaning": "Invokes fn immediately using the elements of an array-like argument list."
-          },
-          {
-            "part": "bind(thisArg, first)",
-            "meaning": "Creates a function with a fixed receiver and a prefilled first argument for ordinary calls."
-          },
-          {
-            "part": "boundFunction(second)",
-            "meaning": "Calls the bound function with second appended after its prefilled argument."
+            "part": "bind",
+            "meaning": "Return a function to call later with a fixed receiver."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "The receiver",
+        "heading": "1. A method gets its receiver from the call",
         "points": [
-          "this is a special value available in regular functions. It often refers to the object that called the method.",
-          "A method is a function stored on an object. In object.method(), this is that object for this call.",
-          "Think of this as the return address on a letter: the call form tells the function who sent it.",
-          "The function definition alone does not permanently decide this; the actual invocation decides it."
+          "A method is a function stored on an object. In user.say(), the value immediately before the method call supplies this: here it is user.",
+          "this is not automatically the object where a function was originally written. The same function can be used by two objects and receive a different this in each call."
         ]
       },
       {
-        "heading": "It depends on the call",
+        "heading": "2. A detached call loses that receiver",
         "points": [
-          "The same regular function can be called through different objects, so its this can change.",
-          "Taking a method out of an object and calling it as a plain function loses that object receiver.",
-          "In strict mode, a plain regular-function call has this set to undefined.",
-          "A callback API usually calls your function later as a plain function, so save the receiver before passing it."
+          "const say = user.say copies the function value. Calling say() has no user before the call, so it does not automatically keep user as this.",
+          "The examples use strict mode explicitly. In a plain strict-mode function call, this is undefined. Reading this.name then throws a TypeError.",
+          "Callback APIs have different this rules. Check the API; do not assume that handing it user.say preserves user. Binding or an explicit wrapper can retain the intended object."
         ]
       },
       {
-        "heading": "Choose this yourself",
+        "heading": "3. call and apply execute immediately",
         "points": [
-          "call runs a function now and takes the chosen this value first, followed by normal arguments.",
-          "apply also runs now, but takes its arguments as one array-like value.",
-          "bind does not run the function now. It returns a new function with this fixed for later use.",
-          "In the code, bind creates a reusable greeting that keeps the person as its return address."
+          "greet.call(person, 'Hi', '!') runs greet immediately, supplying person as this and two separate arguments.",
+          "greet.apply(person, ['Hi', '!']) does the same work but accepts an array-like argument list. Neither call nor apply creates a function for later."
         ]
       },
       {
-        "heading": "Arrow functions",
+        "heading": "4. bind prepares a later function",
         "points": [
-          "An arrow function has no this of its own. It reads this from the surrounding non-arrow code.",
-          "This makes arrows useful inside a method callback when the callback should keep the method's this.",
-          "Do not use an arrow as an object method when you need that method call to provide this.",
-          "call, apply, and bind cannot replace the inherited this of an arrow function."
+          "greet.bind(person) returns a new function. It has not called greet yet; calling the returned function runs it with person as this.",
+          "bind can also prefill initial arguments. Later call arguments follow those prefilled arguments. For ordinary calls, rebinding does not replace the already bound this."
+        ]
+      },
+      {
+        "heading": "5. Arrows inherit this from their enclosing code",
+        "points": [
+          "An arrow function does not choose its own this when called. It reads the surrounding this from where the arrow was created.",
+          "An arrow created inside a regular method can keep that method call's this for a callback. An arrow placed directly in an object literal does not automatically receive that object.",
+          "call, apply and bind cannot change an arrow's inherited this. Constructors and sloppy-mode conversions are later details; master these explicit strict-mode calls first."
         ]
       }
     ],
@@ -2259,40 +2538,96 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Method receiver",
+        "title": "The same method through two objects",
         "environment": "node",
-        "code": "const user = {\n  name: 'Mina',\n  say() { console.log(this.name); }\n};\nuser.say();",
+        "language": "javascript",
+        "code": "'use strict';\nfunction say() { console.log(this.name); }\nconst first = { name: 'Asha', say };\nconst second = { name: 'Ravi', say };\nfirst.say();\nsecond.say();",
         "walkthrough": [
-          "Step 1: user has a name and a regular method.",
-          "Step 2: user.say() calls the method through user.",
-          "Step 3: this is user, so the method prints its name."
+          "Step 1: Both objects store the same function.",
+          "Step 2: first.say() supplies first as this; second.say() supplies second."
         ],
-        "output": "Mina"
+        "output": "Asha\nRavi"
       },
       {
-        "title": "Call, apply, and bind",
+        "title": "Detached method: reproduce the missing receiver",
         "environment": "node",
-        "code": "function greet(greeting, mark) {\n  console.log(`${greeting}, ${this.name}${mark}`);\n}\nconst person = { name: 'Ravi' };\ngreet.call(person, 'Hi', '!');\ngreet.apply(person, ['Hello', '.']);\nconst later = greet.bind(person, 'Welcome');\nlater('!');",
+        "language": "javascript",
+        "code": "'use strict';\nconst user = {\n  name: 'Asha',\n  say() { console.log(this.name); }\n};\nconst detached = user.say;\ntry {\n  detached();\n} catch (error) {\n  console.log(error.name);\n}",
         "walkthrough": [
-          "Step 1: greet reads this.name and two arguments.",
-          "Step 2: call runs it now with person and separate arguments.",
-          "Step 3: apply runs it now with person and an argument array.",
-          "Step 4: bind returns later, which keeps person and the first argument."
+          "Step 1: The assignment stores the method function without binding user.",
+          "Step 2: detached() has this equal to undefined in strict mode.",
+          "Step 3: Reading this.name fails; catch prints only the stable error name."
         ],
-        "output": "Hi, Ravi!\nHello, Ravi.\nWelcome, Ravi!"
+        "output": "TypeError"
+      },
+      {
+        "title": "call: supply separate arguments",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function greet(word, mark) { console.log(word + ', ' + this.name + mark); }\nconst person = { name: 'Ravi' };\ngreet.call(person, 'Hi', '!');",
+        "walkthrough": [
+          "Step 1: call runs greet now with person as this.",
+          "Step 2: Hi and ! become the two normal parameters."
+        ],
+        "output": "Hi, Ravi!"
+      },
+      {
+        "title": "apply: supply an argument array",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function greet(word, mark) { console.log(word + ', ' + this.name + mark); }\nconst person = { name: 'Ravi' };\ngreet.apply(person, ['Hello', '.']);",
+        "walkthrough": [
+          "Step 1: apply runs now, just like call.",
+          "Step 2: The argument array is unpacked into word and mark."
+        ],
+        "output": "Hello, Ravi."
+      },
+      {
+        "title": "bind: create now and call later",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function greet(word, mark) { console.log(word + ', ' + this.name + mark); }\nconst later = greet.bind({ name: 'Ravi' }, 'Welcome');\nconsole.log('Before call');\nlater('!');",
+        "walkthrough": [
+          "Step 1: bind stores the receiver and Welcome without executing greet.",
+          "Step 2: The first line prints before the greeting.",
+          "Step 3: Calling later supplies ! after the prefilled Welcome argument."
+        ],
+        "output": "Before call\nWelcome, Ravi!"
+      },
+      {
+        "title": "Arrow callback keeps the surrounding method this",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const user = {\n  name: 'Asha',\n  greetAll() {\n    ['Hi', 'Hello'].forEach(word => {\n      console.log(word + ', ' + this.name);\n    });\n  }\n};\nuser.greetAll();",
+        "walkthrough": [
+          "Step 1: user.greetAll() gives the regular method this equal to user.",
+          "Step 2: The arrow callback uses that surrounding this for both calls."
+        ],
+        "output": "Hi, Asha\nHello, Asha"
+      },
+      {
+        "title": "An arrow is not bound by the object literal",
+        "environment": "node",
+        "language": "javascript",
+        "code": "'use strict';\nfunction makeUser() {\n  return {\n    name: 'Asha',\n    read: () => this.name\n  };\n}\nconst user = makeUser.call({ name: 'Outer' });\nconsole.log(user.read());\nconsole.log(user.read.call({ name: 'Other' }));",
+        "walkthrough": [
+          "Step 1: makeUser runs with the explicit outer object as this.",
+          "Step 2: The arrow captures that surrounding this, not the returned user object.",
+          "Step 3: Calling the arrow with another this cannot replace the captured value."
+        ],
+        "output": "Outer\nOuter"
       }
     ],
     "keyPoints": [
-      "Regular-function this comes from the call form.",
-      "object.method() gives the method that object as this.",
-      "call and apply run immediately.",
-      "bind returns a later callable function.",
-      "Arrow functions inherit this from outside."
+      "Read the call expression to determine regular-function this.",
+      "Detached methods do not retain their receiver automatically.",
+      "call and apply execute; bind returns a function.",
+      "Arrows inherit this where they are created."
     ],
     "commonMistakes": [
-      "Assuming this means the object where a function was written.",
-      "Passing a method as a callback without preserving its receiver.",
-      "Expecting call or bind to give an arrow function its own this."
+      "Assuming the definition location permanently chooses regular-function this.",
+      "Calling bind and expecting the original function to run immediately.",
+      "Using an arrow method while expecting the containing object as this."
     ],
     "links": [
       {
@@ -2309,33 +2644,13 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     "summary": "A prototype is an object JavaScript consults when a property is missing. Prototype chains let objects share behavior without copying it onto every object.",
     "syntax": [
       {
-        "title": "Constructor, shared method and direct prototype",
+        "title": "Link one object to another",
         "language": "javascript",
-        "code": "function Constructor(value) {\n  this.value = value;\n}\nConstructor.prototype.method = function () {\n  return this.value;\n};\nconst instance = new Constructor(initialValue);\nconst derivedObject = Object.create(prototypeObject);",
+        "code": "const animal = { sound: 'chirp' };\nconst bird = Object.create(animal);",
         "parts": [
           {
-            "part": "function Constructor(value)",
-            "meaning": "Declares a constructor function receiving an initial value."
-          },
-          {
-            "part": "this.value = value",
-            "meaning": "Stores a property on the constructed receiver."
-          },
-          {
-            "part": "Constructor.prototype.method",
-            "meaning": "Defines a method shared by instances through their prototype chain."
-          },
-          {
-            "part": "return this.value",
-            "meaning": "Returns value from the receiver used to call the method."
-          },
-          {
-            "part": "new Constructor(initialValue)",
-            "meaning": "Creates an instance linked to Constructor.prototype and runs the constructor."
-          },
-          {
-            "part": "Object.create(prototypeObject)",
-            "meaning": "Creates an object whose immediate prototype is prototypeObject, which must be an object or null."
+            "part": "Object.create(animal)",
+            "meaning": "Create a new object whose prototype is animal."
           }
         ]
       }
@@ -2372,6 +2687,13 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
           "Do not change a shared prototype for data each object should own. Every object using the shared instruction card could see that change.",
           "In the code, bird finds move on animal through the chain, but its kind is its own property. One shared method can work with many objects."
         ]
+      },
+      {
+        "heading": "Connect the two construction styles",
+        "points": [
+          "Object.create chooses an existing object as a prototype directly. A constructor called with new normally uses Constructor.prototype as the new instance's prototype.",
+          "The function property named prototype is different from an instance's internal prototype link. Object.getPrototypeOf(instance) lets you compare those links explicitly."
+        ]
       }
     ],
     "terms": [
@@ -2398,31 +2720,39 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Read from a prototype",
+        "title": "Read an inherited property",
         "environment": "node",
-        "code": "const animal = { sound: 'chirp' };\nconst bird = Object.create(animal);\nconsole.log(bird.sound);",
+        "language": "javascript",
+        "code": "const animal = { sound: 'chirp' };\nconst bird = Object.create(animal);\nconsole.log(bird.sound);\nconsole.log(Object.hasOwn(bird, 'sound'));\nconsole.log(Object.getPrototypeOf(bird) === animal);",
         "walkthrough": [
-          "Step 1: animal has its own sound property.",
-          "Step 2: Object.create makes bird with animal as its prototype.",
-          "Step 3: bird has no own sound, so lookup finds and prints animal's sound.",
-          "Step 4: The output is chirp."
+          "Step 1: bird has no own sound property, so the lookup continues to animal.",
+          "Step 2: The false own-property check and true prototype check identify where sound came from."
         ],
-        "output": "chirp"
+        "output": "chirp\nfalse\ntrue"
       },
       {
-        "title": "Share a method",
+        "title": "Own properties shadow inherited ones",
         "environment": "node",
-        "code": "const animal = {\n  move() { return `${this.kind} moves`; }\n};\nconst bird = Object.create(animal);\nbird.kind = 'Bird';\nconsole.log(bird.move());",
+        "language": "javascript",
+        "code": "const animal = { sound: 'chirp' };\nconst bird = Object.create(animal);\nbird.sound = 'tweet';\nconsole.log(bird.sound);\nconsole.log(animal.sound);\ndelete bird.sound;\nconsole.log(bird.sound);",
         "walkthrough": [
-          "Step 1: animal stores a shared move method.",
-          "Step 2: The method builds text using the calling object's kind.",
-          "Step 3: The object literal ends.",
-          "Step 4: bird is created with animal as its prototype.",
-          "Step 5: bird receives its own kind property.",
-          "Step 6: Lookup finds move on animal, and the call prints its returned text.",
-          "Step 7: The output is Bird moves."
+          "Step 1: Assigning bird.sound creates its own property for this ordinary data-property example.",
+          "Step 2: That property hides the inherited chirp without editing animal.",
+          "Step 3: Deleting the own property reveals the inherited value again."
         ],
-        "output": "Bird moves"
+        "output": "tweet\nchirp\nchirp"
+      },
+      {
+        "title": "A constructor uses its prototype property",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function Bird(name) {\n  this.name = name;\n}\nBird.prototype.speak = function () {\n  return this.name + ' chirps';\n};\nconst bird = new Bird('Pip');\nconsole.log(bird.speak());\nconsole.log(Object.hasOwn(bird, 'name'));\nconsole.log(Object.hasOwn(bird, 'speak'));\nconsole.log(Object.getPrototypeOf(bird) === Bird.prototype);",
+        "walkthrough": [
+          "Step 1: new creates bird and links it to Bird.prototype, then the constructor sets its own name.",
+          "Step 2: speak is inherited from the prototype; the method call still uses bird as this.",
+          "Step 3: The checks distinguish an instance's own data from a shared method."
+        ],
+        "output": "Pip chirps\ntrue\nfalse\ntrue"
       }
     ],
     "keyPoints": [
@@ -2449,71 +2779,24 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-classes",
-    "summary": "A class is syntax for creating objects with shared methods and setup. Inheritance lets a child class reuse and extend a parent class.",
+    "summary": "Create one instance with a constructor first, then add methods, static helpers and finally a small inheritance example.",
     "syntax": [
       {
-        "title": "Constructor, method, getter and static method",
+        "title": "One class and instance",
         "language": "javascript",
-        "code": "class Base {\n  constructor(value) { this.value = value; }\n  method(input) { /* method body */ }\n  get current() { return this.value; }\n  static create(value) { return new Base(value); }\n}",
+        "code": "class User {\n  constructor(name) { this.name = name; }\n  greet() { return this.name; }\n}\nconst user = new User(\"Asha\");",
         "parts": [
           {
-            "part": "class Base",
-            "meaning": "Declares a class and its constructor binding."
+            "part": "constructor(name)",
+            "meaning": "Receive setup data when a new instance is created."
           },
           {
-            "part": "constructor(value)",
-            "meaning": "Initializes each new instance with the supplied value."
+            "part": "this.name",
+            "meaning": "Store data on that new instance."
           },
           {
-            "part": "this.value = value",
-            "meaning": "Stores the supplied value on the instance."
-          },
-          {
-            "part": "method(input)",
-            "meaning": "Defines an instance method receiving input."
-          },
-          {
-            "part": "get current()",
-            "meaning": "Defines a getter invoked by reading instance.current."
-          },
-          {
-            "part": "static create(value)",
-            "meaning": "Defines a factory method called on Base itself."
-          },
-          {
-            "part": "new Base(value)",
-            "meaning": "Constructs a new Base instance."
-          }
-        ]
-      },
-      {
-        "title": "Inheritance and super",
-        "language": "javascript",
-        "code": "class Derived extends Base {\n  constructor(value) {\n    super(value);\n    this.extra = value;\n  }\n  method(input) { return super.method(input); }\n}",
-        "parts": [
-          {
-            "part": "class Derived extends Base",
-            "meaning": "Declares a class inheriting from Base."
-          },
-          {
-            "part": "constructor(value)",
-            "meaning": "Declares the derived instance initializer."
-          },
-          {
-            "part": "super(value)",
-            "meaning": "Calls the parent constructor before accessing this."
-          },
-          {
-            "part": "this.extra = value",
-            "meaning": "Adds an instance property after the parent constructor completes."
-          },
-          {
-            "part": "method(input)",
-            "meaning": "Overrides the inherited instance method."
-          },
-          {
-            "part": "super.method(input)",
-            "meaning": "Calls the parent method with the current instance as this."
+            "part": "new User(\"Asha\")",
+            "meaning": "Create one instance with its own name."
           }
         ]
       }
@@ -2548,7 +2831,7 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
         "points": [
           "Use a class when objects truly share a clear shape and behavior. Do not use one only because every value must fit in a class.",
           "Favor small focused classes and composition, meaning combining useful objects, when a deep family tree would become hard to understand.",
-          "In the code, Dog reuses Animal's constructor and overrides speak. Each dog keeps its own name while the methods are shared."
+          "Read inheritance last. In the final example, Dog calls the parent constructor with super, reuses name and overrides an existing speak method."
         ]
       }
     ],
@@ -2576,35 +2859,49 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Create an instance",
+        "title": "Constructor and two instances",
         "environment": "node",
-        "code": "class Lamp {\n  shine() { return 'light'; }\n}\nconst lamp = new Lamp();\nconsole.log(lamp.shine());",
+        "language": "javascript",
+        "code": "class User {\n  constructor(name) { this.name = name; }\n  greet() { return 'Hello, ' + this.name; }\n}\nconst first = new User('Asha');\nconst second = new User('Ravi');\nconsole.log(first.greet());\nconsole.log(second.greet());",
         "walkthrough": [
-          "Step 1: Lamp declares a class.",
-          "Step 2: shine declares a shared instance method.",
-          "Step 3: The class body ends.",
-          "Step 4: new creates a Lamp instance.",
-          "Step 5: The method call returns and prints light.",
-          "Step 6: The output is light."
+          "Step 1: Each new call runs the constructor and stores a separate name.",
+          "Step 2: The shared greet method reads the receiver's name."
         ],
-        "output": "light"
+        "output": "Hello, Asha\nHello, Ravi"
       },
       {
-        "title": "Extend a parent",
+        "title": "A static helper belongs to the class",
         "environment": "node",
-        "code": "class Animal {\n  constructor(name) { this.name = name; }\n}\nclass Dog extends Animal {\n  speak() { return `${this.name} barks`; }\n}\nconst dog = new Dog('Rex');\nconsole.log(dog.speak());",
+        "language": "javascript",
+        "code": "class User {\n  constructor(name) { this.name = name; }\n  static guest() { return new User('Guest'); }\n}\nconst guest = User.guest();\nconsole.log(guest.name);\nconsole.log(typeof guest.guest);",
         "walkthrough": [
-          "Step 1: Animal declares the parent class.",
-          "Step 2: Its constructor stores the received name.",
-          "Step 3: The Animal class body ends.",
-          "Step 4: Dog declares a child class.",
-          "Step 5: Dog declares its speak method.",
-          "Step 6: The Dog class body ends.",
-          "Step 7: new Dog uses the inherited constructor to store Rex.",
-          "Step 8: The method returns and prints the dog message.",
-          "Step 9: The output is Rex barks."
+          "Step 1: Call the helper on User itself.",
+          "Step 2: It returns an instance; the instance does not receive the static method."
         ],
-        "output": "Rex barks"
+        "output": "Guest\nundefined"
+      },
+      {
+        "title": "A field and a getter",
+        "environment": "node",
+        "language": "javascript",
+        "code": "class Counter {\n  count = 0;\n  get doubled() { return this.count * 2; }\n}\nconst counter = new Counter();\ncounter.count = 3;\nconsole.log(counter.doubled);",
+        "walkthrough": [
+          "Step 1: The field starts each new instance with count zero.",
+          "Step 2: Reading doubled invokes the getter; no call parentheses are used."
+        ],
+        "output": "6"
+      },
+      {
+        "title": "Inheritance: setup and method override",
+        "environment": "node",
+        "language": "javascript",
+        "code": "class Animal {\n  constructor(name) { this.name = name; }\n  speak() { return this.name + ' makes a sound'; }\n}\nclass Dog extends Animal {\n  constructor(name) {\n    super(name);\n    this.kind = 'dog';\n  }\n  speak() { return super.speak() + ': bark'; }\n}\nconst dog = new Dog('Rex');\nconsole.log(dog.kind);\nconsole.log(dog.speak());",
+        "walkthrough": [
+          "Step 1: super(name) runs parent setup before the child uses this.",
+          "Step 2: The child adds kind and overrides the existing speak method.",
+          "Step 3: super.speak() reuses parent behaviour with the same dog receiver."
+        ],
+        "output": "dog\nRex makes a sound: bark"
       }
     ],
     "keyPoints": [
@@ -2631,78 +2928,51 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-higher-order",
-    "summary": "A higher-order function takes a function, returns one, or both. A callback is a function passed in so another function can decide when to run it.",
+    "summary": "A function can receive another function or return one. Build those two forms yourself before recognising them in map and timers.",
     "syntax": [
       {
-        "title": "Accept a callback",
+        "title": "Pass a named callback",
         "language": "javascript",
-        "code": "function process(value, callback) {\n  return callback(value);\n}",
+        "code": "function run(value, callback) {\n  return callback(value);\n}\nrun(3, double);",
         "parts": [
-          {
-            "part": "function process(value, callback)",
-            "meaning": "Declares a function receiving a value and another function."
-          },
-          {
-            "part": "return",
-            "meaning": "Passes the callback result back to the caller."
-          },
           {
             "part": "callback(value)",
-            "meaning": "Invokes the supplied callback with value."
-          }
-        ]
-      },
-      {
-        "title": "Return a function",
-        "language": "javascript",
-        "code": "function createProcessor(configuration) {\n  return function (value) {\n    return transform(value, configuration);\n  };\n}",
-        "parts": [
-          {
-            "part": "createProcessor(configuration)",
-            "meaning": "Receives configuration to retain for later calls."
+            "meaning": "Call the function received from the caller."
           },
           {
-            "part": "return function (value)",
-            "meaning": "Returns a function whose closure retains access to configuration."
-          },
-          {
-            "part": "transform(value, configuration)",
-            "meaning": "Computes a result using the later argument and retained configuration."
+            "part": "double",
+            "meaning": "Pass the function itself; do not call it before passing."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Functions as values",
+        "heading": "1. A function is a value",
         "points": [
-          "In JavaScript, a function is a value that can be stored in a variable, property, or array. This lets code pass behavior around just like data.",
-          "A higher-order function is a function that receives another function, returns another function, or does both. Think of it as a kitchen tool that accepts a recipe card.",
-          "A callback is a function given to another function to run later or under a chosen condition. The receiving function controls the timing."
+          "You can store a function in a variable, just as you can store a number. A name without call parentheses refers to the function itself.",
+          "A higher-order function accepts a function, returns a function, or both. A callback is the function supplied to another operation."
         ]
       },
       {
-        "heading": "Common array tools",
+        "heading": "2. The receiving function chooses when to call",
         "points": [
-          "map calls a callback for every array item and returns a new array of its returned values. It is useful for transforming each item.",
-          "filter calls a callback for every item and returns a new array containing items where the callback result is truthy. It selects without changing the input array.",
-          "reduce combines array items into one result. Its callback receives an accumulator, the running result, and the current item."
+          "Passing double to run does not itself call double. Inside run, callback(value) performs that call.",
+          "Callbacks are not automatically asynchronous. The first example calls its callback before run returns; a timer calls its callback later."
         ]
       },
       {
-        "heading": "Callbacks and timing",
+        "heading": "3. Returning a function",
         "points": [
-          "Some callbacks run immediately, such as the callback passed to map. Others run later, such as a timer callback.",
-          "A synchronous callback runs before the current function returns. An asynchronous callback runs later after an outside event or scheduled task.",
-          "Name reusable callbacks when their job needs explaining. Small inline arrow functions are clearer when the action is obvious."
+          "A function factory returns a function configured with a value. makeAdder(2) returns a new function that remembers 2 through a closure.",
+          "The first call creates the configured function. A later call runs it. Keep those calls on separate lines until the flow is familiar."
         ]
       },
       {
-        "heading": "Safe use",
+        "heading": "4. Recognise the pattern in array methods",
         "points": [
-          "Read the callback's expected arguments before using an API. A callback's parameter order differs between APIs.",
-          "Do not call a callback before passing it when the API expects the function itself. Pass doWork, not doWork().",
-          "In the code, map receives the recipe card double and calls it for each item. It returns a new transformed array while values stays unchanged."
+          "map is higher-order because it accepts a callback. The callback receives each value, and its result goes into the new array.",
+          "Write a small named callback before converting it to an inline arrow. This makes the function being passed visible."
         ]
       }
     ],
@@ -2730,29 +3000,50 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Pass a callback",
+        "title": "Call a supplied function synchronously",
         "environment": "node",
-        "code": "const values = [1, 2];\nconst doubled = values.map(value => value * 2);\nconsole.log(doubled.join(', '));",
+        "language": "javascript",
+        "code": "function double(number) {\n  return number * 2;\n}\nfunction run(value, callback) {\n  return callback(value);\n}\nconsole.log(run(3, double));",
         "walkthrough": [
-          "Step 1: values stores two numbers.",
-          "Step 2: map calls the arrow callback for each number and stores its returned values in a new array.",
-          "Step 3: join makes text and console.log prints it.",
-          "Step 4: The output is 2, 4."
+          "Step 1: run receives 3 and the double function.",
+          "Step 2: callback(3) calls double(3), which returns 6.",
+          "Step 3: run returns that result to console.log."
         ],
-        "output": "2, 4"
+        "output": "6"
       },
       {
-        "title": "Filter then total",
+        "title": "Return a function for later",
         "environment": "node",
-        "code": "const orders = [5, 12, 8];\nconst large = orders.filter(value => value >= 10);\nconst total = large.reduce((sum, value) => sum + value, 0);\nconsole.log(total);",
+        "language": "javascript",
+        "code": "function makeAdder(amount) {\n  return function (number) {\n    return number + amount;\n  };\n}\nconst addTwo = makeAdder(2);\nconsole.log(addTwo(5));",
         "walkthrough": [
-          "Step 1: orders stores three amounts.",
-          "Step 2: filter calls its callback and returns an array containing only 12.",
-          "Step 3: reduce starts at 0 and combines the kept value into total.",
-          "Step 4: console.log prints total.",
-          "Step 5: The output is 12."
+          "Step 1: makeAdder(2) creates a returned function with access to amount equal to 2.",
+          "Step 2: addTwo stores that function, not a numeric result.",
+          "Step 3: addTwo(5) combines 5 with the remembered amount and returns 7."
         ],
-        "output": "12"
+        "output": "7"
+      },
+      {
+        "title": "The same callback with map",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function double(number) { return number * 2; }\nconst result = [1, 2, 3].map(double);\nconsole.log(JSON.stringify(result));",
+        "walkthrough": [
+          "Step 1: Pass double to map without calling it yourself.",
+          "Step 2: map supplies 1, 2 and 3 in turn and collects the returned values."
+        ],
+        "output": "[2,4,6]"
+      },
+      {
+        "title": "A timer callback runs later",
+        "environment": "node",
+        "language": "javascript",
+        "code": "console.log('before');\nsetTimeout(() => console.log('callback'), 0);\nconsole.log('after');",
+        "walkthrough": [
+          "Step 1: Register the callback; do not run it immediately.",
+          "Step 2: The current synchronous code prints after before the timer callback runs."
+        ],
+        "output": "before\nafter\ncallback"
       }
     ],
     "keyPoints": [
@@ -3283,121 +3574,79 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-json-dates-regex",
-    "summary": "JSON moves simple data as text, Date represents a moment in time, and regular expressions describe text patterns. Each is useful only when you know its limits and conversions.",
+    "summary": "Treat this as three short lessons: convert JSON data text, represent a date/time, then build a small text pattern. Practise them separately before combining them.",
     "syntax": [
       {
-        "title": "JSON serialization and a reviver",
+        "title": "JSON: object to text and back",
         "language": "javascript",
-        "code": "const json = JSON.stringify(value);\nconst restored = JSON.parse(json, function (key, value) {\n  return revive(key, value);\n});",
+        "code": "const text = JSON.stringify(user);\nconst restored = JSON.parse(text);",
         "parts": [
           {
-            "part": "JSON.stringify(value)",
-            "meaning": "Serializes supported data to JSON; some values are omitted or unsupported."
+            "part": "JSON.stringify",
+            "meaning": "Produce JSON text from supported data."
           },
           {
-            "part": "JSON.parse(json, function (key, value)",
-            "meaning": "Parses JSON and calls the reviver for properties and the root."
-          },
-          {
-            "part": "key, value",
-            "meaning": "The property name and parsed value; the root key is empty and child properties are revived first."
-          },
-          {
-            "part": "revive(key, value)",
-            "meaning": "Returns the replacement value; returning undefined removes the property or replaces the root with undefined."
+            "part": "JSON.parse",
+            "meaning": "Read valid JSON text into a JavaScript value."
           }
         ]
       },
       {
-        "title": "Construct dates",
+        "title": "One precise instant",
         "language": "javascript",
-        "code": "const now = new Date();\nconst fromTimestamp = new Date(timestampMilliseconds);\nconst fromText = new Date(isoDateTime);\nconst fromParts = new Date(year, monthIndex, day, hours, minutes, seconds, milliseconds);",
+        "code": "const date = new Date('2026-01-15T10:00:00Z');",
         "parts": [
           {
-            "part": "new Date()",
-            "meaning": "Creates a Date representing the current instant."
-          },
-          {
-            "part": "new Date(timestampMilliseconds)",
-            "meaning": "Creates a Date from milliseconds since the Unix epoch."
-          },
-          {
-            "part": "new Date(isoDateTime)",
-            "meaning": "Parses an ISO date-time string; include an explicit offset when the intended instant must be unambiguous."
-          },
-          {
-            "part": "new Date(year, monthIndex, day, hours, minutes, seconds, milliseconds)",
-            "meaning": "Constructs a date using local time components; years zero through 99 map to 1900 through 1999."
-          },
-          {
-            "part": "monthIndex",
-            "meaning": "The zero-based month, with January represented by zero."
+            "part": "Z",
+            "meaning": "The input time is in UTC, not the computer's local time zone."
           }
         ]
       },
       {
-        "title": "Regular expression and string operations",
+        "title": "One text-pattern test",
         "language": "javascript",
-        "code": "const regex = /pattern/i;\nconst matches = regex.test(text);\nconst match = text.match(regex);\nconst replaced = text.replace(regex, replacement);",
+        "code": "const exactlyThreeDigits = /^\\d{3}$/;\nexactlyThreeDigits.test(text);",
         "parts": [
           {
-            "part": "/pattern/i",
-            "meaning": "A regular expression literal; replace pattern with the required expression and i enables case-insensitive matching."
+            "part": "^",
+            "meaning": "Start of the input for this pattern."
           },
           {
-            "part": "regex.test(text)",
-            "meaning": "Returns whether the expression matches the string."
+            "part": "\\d{3}",
+            "meaning": "Exactly three digit characters."
           },
           {
-            "part": "text.match(regex)",
-            "meaning": "Returns match information or null; a global expression instead returns all full matches."
-          },
-          {
-            "part": "text.replace(regex, replacement)",
-            "meaning": "Returns a new string with the first match replaced; a global expression replaces every match."
-          },
-          {
-            "part": "replacement",
-            "meaning": "A replacement string or callback returning replacement text."
+            "part": "$",
+            "meaning": "End of input, also permitted before a final line terminator without the multiline flag; use an explicit length check for this fixed format."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "JSON is data text",
+        "heading": "1. JSON is text, not a live object",
         "points": [
-          "JSON, short for JavaScript Object Notation, is a text format for exchanging structured data. It looks like object and array syntax but follows stricter rules.",
-          "JSON.stringify converts supported JavaScript data into JSON text. JSON.parse converts valid JSON text back into JavaScript values.",
-          "JSON object keys and strings require double quotes. JSON cannot directly represent undefined, functions, Map, Set, or a cyclic object that refers back to itself.",
-          "Think of JSON as a shipping label: it carries basic information, not the live object with all its JavaScript behavior."
+          "An object can be used directly by JavaScript. JSON is a text format used when saving or exchanging suitable data.",
+          "JSON.stringify converts supported data to text. JSON.parse reads valid JSON text back into values. JSON keys and string values must use double quotes.",
+          "Malformed JSON throws SyntaxError, so catch parse failures for external input. JSON is not a general clone: functions, undefined, cycles, Map and Set do not round-trip as normal object data."
         ]
       },
       {
-        "heading": "Dates need care",
+        "heading": "2. A Date represents an instant",
         "points": [
-          "A Date object represents one time value measured in milliseconds from a standard starting point. It can display that instant in different local or UTC forms.",
-          "new Date('2026-01-15T10:00:00Z') reads an ISO 8601 time string with Z meaning UTC. Use ISO text when storing or exchanging a precise instant.",
-          "Date objects become ISO strings during JSON.stringify because Date provides toJSON. After JSON.parse, that value is still a string, so construct a Date again when needed.",
-          "Month numbers in numeric Date constructors start at zero, so 0 means January. ISO date text uses the familiar 01 through 12 months."
+          "new Date with an ISO date/time ending in Z specifies an instant in UTC. toISOString returns its UTC representation.",
+          "The same instant can display as different local clock times. ISO text avoids depending on the reader's local display.",
+          "In new Date(year, monthIndex, day), monthIndex starts at zero. In ISO date text, months are 01 through 12. Do not confuse those two input forms.",
+          "A date-only booking day is not always an instant. For a calendar label, preserve the date components instead of accidentally shifting days with time-zone conversion."
         ]
       },
       {
-        "heading": "Patterns with regex",
+        "heading": "3. Read regex symbols individually",
         "points": [
-          "A regular expression, or regex, is a pattern used to search or test text. Write one as /pattern/flags or construct one with new RegExp.",
-          "The test method returns true or false for a match. The match method can return matching text and details.",
-          "Anchors ^ and $ mean the start and end of the whole string. They help validate that every character fits the pattern, not merely part of it.",
-          "In the shipping-label comparison, a regex checks whether a field has the required label shape before it is sent."
-        ]
-      },
-      {
-        "heading": "Keep parsing deliberate",
-        "points": [
-          "Validate user input before trusting it, but remember that a simple regex can check shape without proving a real calendar date or email address.",
-          "Use try...catch around JSON.parse for text from outside your program because malformed JSON throws a SyntaxError.",
-          "Avoid the global g flag with repeated regex.test calls unless you understand lastIndex, because that flag can make successive tests move through the string.",
-          "For dates across users, decide whether the data means an instant, a date-only value, or local clock time before choosing a format."
+          "A regular expression describes a text pattern. /cat/ tests whether cat appears somewhere; test returns true or false.",
+          "In /^\\d{3}$/, ^ starts the match, \\d means a digit, {3} repeats it exactly three times, and $ marks an ending position. The example also checks length to reject a trailing newline.",
+          "A match checks shape, not business truth: 9999-99-99 has a date-like shape but is not a real date.",
+          "Learn the simple pattern first. Flags such as g add behaviour; repeated test calls on one global regex can change lastIndex and therefore the next result."
         ]
       }
     ],
@@ -3425,31 +3674,60 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "JSON round trip",
+        "title": "JSON: inspect the two value types",
         "environment": "node",
-        "code": "const text = JSON.stringify({ name: 'Lee', active: true });\nconst user = JSON.parse(text);\nconsole.log(user.name);",
+        "language": "javascript",
+        "code": "const user = { name: 'Asha', active: true };\nconst text = JSON.stringify(user);\nconst restored = JSON.parse(text);\nconsole.log(typeof text);\nconsole.log(typeof restored);\nconsole.log(restored.name);",
         "walkthrough": [
-          "Step 1: stringify creates JSON text from a simple object.",
-          "Step 2: parse creates a new JavaScript object from that text.",
-          "Step 3: The log prints the parsed name.",
-          "Step 4: The output is Lee."
+          "Step 1: stringify makes text, so typeof text is string.",
+          "Step 2: parse reconstructs an object; read name on that object, not on the JSON string."
         ],
-        "output": "Lee"
+        "output": "string\nobject\nAsha"
       },
       {
-        "title": "Check an ISO date shape",
+        "title": "JSON: catch invalid input",
         "environment": "node",
-        "code": "const text = '2026-01-15';\nconst datePattern = /^\\d{4}-\\d{2}-\\d{2}$/;\nconst isIsoDate = datePattern.test(text);\nconst date = new Date(`${text}T00:00:00Z`);\nconsole.log(isIsoDate);\nconsole.log(date.toISOString());",
+        "language": "javascript",
+        "code": "try {\n  JSON.parse('{bad}');\n} catch (error) {\n  console.log(error.name);\n}",
         "walkthrough": [
-          "Step 1: text stores a date-only string.",
-          "Step 2: datePattern requires four digits, a dash, two digits, a dash, and two digits.",
-          "Step 3: test stores whether the whole text matches that shape.",
-          "Step 4: A UTC time suffix makes a Date from the text.",
-          "Step 5: The first log prints the pattern result.",
-          "Step 6: The second log prints the Date in ISO form.",
-          "Step 7: The output is true followed by the UTC midnight timestamp."
+          "Step 1: The text is not valid JSON.",
+          "Step 2: Parsing throws; catch prints SyntaxError instead of ending the script."
         ],
-        "output": "true\n2026-01-15T00:00:00.000Z"
+        "output": "SyntaxError"
+      },
+      {
+        "title": "Date: use an explicit UTC instant",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const date = new Date('2026-01-15T10:00:00Z');\nconsole.log(date.toISOString());\nconsole.log(date.getUTCMonth());",
+        "walkthrough": [
+          "Step 1: Read the explicit UTC instant.",
+          "Step 2: toISOString displays UTC; the zero-based UTC month getter gives 0 for January."
+        ],
+        "output": "2026-01-15T10:00:00.000Z\n0"
+      },
+      {
+        "title": "Regex: substring versus a whole fixed shape",
+        "environment": "node",
+        "language": "javascript",
+        "code": "console.log(/cat/.test('a cat naps'));\nconst code = '123';\nconst pattern = /^\\d{3}$/;\nconsole.log(code.length === 3 && pattern.test(code));\nconsole.log(pattern.test('12x'));",
+        "walkthrough": [
+          "Step 1: The unanchored cat pattern finds text inside the sentence.",
+          "Step 2: The second test requires the complete three-character digit code.",
+          "Step 3: The letter x fails the digit rule."
+        ],
+        "output": "true\ntrue\nfalse"
+      },
+      {
+        "title": "Regex: a shape check is not date validation",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const text = '2026-99-99';\nconst shaped = text.length === 10 && /^\\d{4}-\\d{2}-\\d{2}$/.test(text);\nconsole.log(shaped);\nconsole.log(Number.isNaN(new Date(text + 'T00:00:00Z').getTime()));",
+        "walkthrough": [
+          "Step 1: The regex checks only the four-two-two digit shape.",
+          "Step 2: The impossible month cannot form this ISO instant. Real date validation must check calendar rules too."
+        ],
+        "output": "true\ntrue"
       }
     ],
     "keyPoints": [
@@ -3761,102 +4039,58 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-promises",
-    "summary": "A promise is an object for a result that will arrive later or fail. It lets code handle success and errors in a clear chain.",
+    "summary": "Start by consuming a successful promise, then follow a value through a chain, handle rejection and run cleanup. Construct a promise only after those steps are clear.",
     "syntax": [
       {
-        "title": "Construct a promise",
+        "title": "Handle a future value or failure",
         "language": "javascript",
-        "code": "const promise = new Promise((resolve, reject) => {\n  startOperation(\n    value => resolve(value),\n    error => reject(error)\n  );\n});",
+        "code": "promise\n  .then(value => console.log(value))\n  .catch(error => console.log(error.message));",
         "parts": [
           {
-            "part": "new Promise((resolve, reject) =>",
-            "meaning": "Creates a promise and immediately calls its executor synchronously."
+            "part": "then",
+            "meaning": "Register what to do with a fulfilled value; return a new promise."
           },
           {
-            "part": "resolve",
-            "meaning": "Resolves with a value or adopts a promise or thenable."
-          },
-          {
-            "part": "reject",
-            "meaning": "Rejects the promise with a reason."
-          },
-          {
-            "part": "startOperation",
-            "meaning": "A placeholder operation accepting success and failure callbacks."
-          },
-          {
-            "part": "value => resolve(value)",
-            "meaning": "Forwards the successful result to resolve."
-          },
-          {
-            "part": "error => reject(error)",
-            "meaning": "Forwards the failure reason to reject."
-          }
-        ]
-      },
-      {
-        "title": "Chain fulfillment, rejection and cleanup",
-        "language": "javascript",
-        "code": "const chained = promise\n  .then(value => nextOperation(value))\n  .then(result => consume(result))\n  .catch(error => handleError(error))\n  .finally(() => cleanup());",
-        "parts": [
-          {
-            "part": "promise",
-            "meaning": "The promise from which the chain starts."
-          },
-          {
-            "part": ".then(value => nextOperation(value))",
-            "meaning": "Runs on fulfillment; its return value or returned promise determines the next promise."
-          },
-          {
-            "part": ".then(result => consume(result))",
-            "meaning": "Receives the preceding fulfillment result and forwards its own return value."
-          },
-          {
-            "part": ".catch(error => handleError(error))",
-            "meaning": "Handles preceding rejections; returning a value recovers, while throwing rejects the next promise."
-          },
-          {
-            "part": ".finally(() => cleanup())",
-            "meaning": "Runs after settlement; preserves the outcome unless cleanup throws or returns a rejecting promise."
+            "part": "catch",
+            "meaning": "Register how to handle a rejection in the preceding chain."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "A result later",
+        "heading": "1. A future outcome",
         "points": [
-          "A promise is like a restaurant order slip: it is pending while work is happening, then succeeds or fails later.",
-          "A promise can be pending, fulfilled with a value, or rejected with a reason. Once settled, it cannot change state again.",
-          "Asynchronous work is work whose result is handled later, such as a timer, file read, or network request.",
-          "The promise is the receipt for the future result; it is not the result itself while work is pending."
+          "A promise is an object representing one outcome: pending, fulfilled with a value, or rejected with a reason. Once settled, it does not change to another outcome.",
+          "Promise.resolve(4) gives an already fulfilled promise. Its then callback still runs later, after the current synchronous code, not during registration."
         ]
       },
       {
-        "heading": "Create one",
+        "heading": "2. Return the next value",
         "points": [
-          "new Promise creates a promise and immediately runs its executor, the function passed to the constructor.",
-          "The executor receives resolve and reject functions. Call resolve(value) for success or reject(error) for failure.",
-          "Use new Promise mainly to adapt an existing callback-style API, rather than wrapping code that already returns a promise.",
-          "If the executor throws before settlement, JavaScript turns that thrown error into a rejection."
+          "then returns a new promise. Return a plain value from its callback to fulfil the next step with that value.",
+          "Return another promise to make the next step wait for its result. Forgetting return can pass undefined or let work run without being awaited by the chain."
         ]
       },
       {
-        "heading": "Use and chain",
+        "heading": "3. Handle errors",
         "points": [
-          "then registers a success handler and returns a new promise, which makes chaining possible.",
-          "Return a value from then to pass it to the next then. Return a promise to make the chain wait for it.",
-          "catch handles a rejection or an error thrown earlier in the chain. finally runs after settlement for cleanup and normally passes the original result onward.",
-          "Put catch near the end when one error handler should cover several earlier chain steps."
+          "A rejection skips success handlers until a rejection handler is reached. Throwing inside a then callback also rejects its returned promise.",
+          "catch may recover by returning a fallback, or rethrow to keep the chain rejected. It does not automatically mean the overall work succeeded."
         ]
       },
       {
-        "heading": "Wrap a callback",
+        "heading": "4. Cleanup with finally",
         "points": [
-          "A callback-style function reports later by calling a function you give it. A wrapper can return a promise instead.",
-          "Inside the wrapper callback, call reject for an error and resolve for the useful result.",
-          "The caller can then use one then/catch chain instead of nesting callbacks.",
-          "Always ensure every callback path settles the wrapper, otherwise callers can wait forever on a pending promise."
+          "finally runs after either outcome. Use it to release resources or reset a loading flag.",
+          "It normally preserves the earlier value or rejection. If cleanup throws or returns a rejecting promise, it replaces that outcome. Avoid return-based result handling here."
+        ]
+      },
+      {
+        "heading": "Later: create a promise for a callback API",
+        "points": [
+          "new Promise immediately runs its executor, receiving resolve and reject functions. These settle the promise with success or failure.",
+          "A wrapper is useful for a callback API that produces one result. Do not wrap an existing promise-returning API just to return the same result."
         ]
       }
     ],
@@ -3888,25 +4122,84 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Resolve then use",
+        "title": "A handler runs after synchronous code",
         "environment": "node",
-        "code": "const result = Promise.resolve(4);\nresult.then(value => {\n  console.log(value * 2);\n});",
+        "language": "javascript",
+        "code": "console.log('start');\nPromise.resolve(4).then(value => console.log(value));\nconsole.log('end');",
         "walkthrough": [
-          "Step 1: Promise.resolve creates an already fulfilled promise with 4.",
-          "Step 2: then schedules its success handler.",
-          "Step 3: The handler multiplies 4 and prints 8."
+          "Step 1: The first log runs immediately.",
+          "Step 2: then registers a callback; it does not block the final synchronous log.",
+          "Step 3: The promise handler runs after end and receives 4."
+        ],
+        "output": "start\nend\n4"
+      },
+      {
+        "title": "Return a value through two steps",
+        "environment": "node",
+        "language": "javascript",
+        "code": "Promise.resolve(4)\n  .then(value => value * 2)\n  .then(value => value + 1)\n  .then(value => console.log(value));",
+        "walkthrough": [
+          "Step 1: The first callback receives 4 and returns 8.",
+          "Step 2: The next receives 8 and returns 9.",
+          "Step 3: The final callback prints 9."
+        ],
+        "output": "9"
+      },
+      {
+        "title": "A returned promise is followed",
+        "environment": "node",
+        "language": "javascript",
+        "code": "Promise.resolve(4)\n  .then(value => Promise.resolve(value * 2))\n  .then(value => console.log(value));",
+        "walkthrough": [
+          "Step 1: The first handler returns another promise.",
+          "Step 2: The next handler receives its fulfilled value, 8, rather than the promise object."
         ],
         "output": "8"
       },
       {
-        "title": "Wrap a callback",
+        "title": "Handle rejection and recover",
         "environment": "node",
-        "code": "function readLater(callback) {\n  setTimeout(() => callback(null, 'done'), 0);\n}\nfunction readPromise() {\n  return new Promise((resolve, reject) => {\n    readLater((error, value) => error ? reject(error) : resolve(value));\n  });\n}\nreadPromise().then(value => console.log(value)).catch(console.error);",
+        "language": "javascript",
+        "code": "Promise.reject(new Error('offline'))\n  .catch(error => {\n    console.log(error.message);\n    return 'cached';\n  })\n  .then(value => console.log(value));",
         "walkthrough": [
-          "Step 1: readPromise creates a promise and starts the callback API.",
-          "Step 2: readLater later calls its callback with a value and no error.",
-          "Step 3: The wrapper calls resolve with that value.",
-          "Step 4: then receives the fulfilled value and prints it."
+          "Step 1: The rejection reaches catch.",
+          "Step 2: Returning cached recovers the chain with a normal value.",
+          "Step 3: The following then receives that fallback."
+        ],
+        "output": "offline\ncached"
+      },
+      {
+        "title": "Thrown errors also reach catch",
+        "environment": "node",
+        "language": "javascript",
+        "code": "Promise.resolve(4)\n  .then(() => { throw new Error('bad data'); })\n  .catch(error => console.log(error.message));",
+        "walkthrough": [
+          "Step 1: The throw rejects the promise returned by then.",
+          "Step 2: catch handles that rejection."
+        ],
+        "output": "bad data"
+      },
+      {
+        "title": "finally cleans up after success and failure",
+        "environment": "node",
+        "language": "javascript",
+        "code": "Promise.resolve('saved')\n  .finally(() => console.log('success cleanup'))\n  .then(value => console.log(value));\nPromise.reject(new Error('offline'))\n  .finally(() => console.log('failure cleanup'))\n  .catch(error => console.log(error.message));",
+        "walkthrough": [
+          "Step 1: Both settled promises schedule their cleanup handlers in registration order.",
+          "Step 2: Cleanup returns normally, so each chain preserves its earlier outcome.",
+          "Step 3: The later handlers receive saved and the offline rejection respectively."
+        ],
+        "output": "success cleanup\nfailure cleanup\nsaved\noffline"
+      },
+      {
+        "title": "Later: adapt one callback result",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function readLater(callback) {\n  setTimeout(() => callback(null, 'done'), 0);\n}\nfunction readPromise() {\n  return new Promise((resolve, reject) => {\n    readLater((error, value) => {\n      if (error) reject(error);\n      else resolve(value);\n    });\n  });\n}\nreadPromise().then(value => console.log(value)).catch(console.error);",
+        "walkthrough": [
+          "Step 1: The executor starts readLater immediately.",
+          "Step 2: The timer later calls back with no error and value done.",
+          "Step 3: resolve fulfils the wrapper; then prints the result."
         ],
         "output": "done"
       }
@@ -4356,7 +4649,7 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-promise-combinators",
-    "summary": "Promise combinators wait for a group of promises using different success rules. Choose all, allSettled, race, or any based on whether you need every result, every report, the first settlement, or the first success.",
+    "summary": "Ask one question at a time: do I need every value, every outcome, the first outcome or the first success? Practise the four built-ins before writing an all-like helper.",
     "syntax": [
       {
         "title": "Collect fulfillment values or all outcomes",
@@ -4445,6 +4738,14 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
           "Handle an empty input deliberately: Promise.all([]) fulfills immediately with an empty array, while Promise.race([]) stays pending.",
           "Use built-ins in production unless a custom rule is genuinely different; they are clearer and cover tricky edge cases."
         ]
+      },
+      {
+        "heading": "Read the examples before the custom helper",
+        "points": [
+          "all -> every value required; allSettled -> every success/failure report; race -> first settlement, even a rejection; any -> first fulfilment, unless all fail.",
+          "Empty input differs: all and allSettled fulfil with [], race stays pending, and any rejects with AggregateError. None of these methods cancels the remaining operations.",
+          "The final allValues helper accepts a dense array only, unlike the native methods which accept iterables. It handles ordinary values, promises, empty input and first rejection; it is a learning helper, not a full polyfill."
+        ]
       }
     ],
     "terms": [
@@ -4471,37 +4772,81 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Keep input order with all",
+        "title": "all: preserve input order",
         "environment": "node",
-        "code": "const slow = new Promise(resolve => setTimeout(() => resolve('slow'), 5));\nconst fast = Promise.resolve('fast');\nPromise.all([slow, fast]).then(values => console.log(values.join(', ')));",
+        "language": "javascript",
+        "code": "const slow = new Promise(resolve => setTimeout(() => resolve('slow'), 10));\nconst fast = Promise.resolve('fast');\nPromise.all([slow, fast]).then(values => console.log(JSON.stringify(values)));",
         "walkthrough": [
-          "Step 1: slow creates a promise that fulfills later.",
-          "Step 2: fast creates an already-fulfilled promise.",
-          "Step 3: all waits for both and prints values in input order.",
-          "Step 4: The output is slow, fast."
+          "Step 1: fast fulfils before slow.",
+          "Step 2: all waits for both, then arranges values in their original input order."
         ],
-        "output": "slow, fast"
+        "output": "[\"slow\",\"fast\"]"
       },
       {
-        "title": "Write an all-like helper",
+        "title": "all: one rejection rejects the result",
         "environment": "node",
-        "code": "function allValues(items) {\n  return new Promise((resolve, reject) => {\n    const results = [];\n    let remaining = items.length;\n    if (remaining === 0) resolve(results);\n    items.forEach((item, index) => Promise.resolve(item).then(value => {\n      results[index] = value;\n      remaining -= 1;\n      if (remaining === 0) resolve(results);\n    }, reject));\n  });\n}\nallValues([Promise.resolve('A'), 'B']).then(values => console.log(values.join('-')));",
+        "language": "javascript",
+        "code": "Promise.all([Promise.resolve('A'), Promise.reject(new Error('B failed'))])\n  .catch(error => console.log(error.message));",
         "walkthrough": [
-          "Step 1: allValues declares an all-like helper.",
-          "Step 2: It creates the promise returned to the caller.",
-          "Step 3: results will hold values at their input positions.",
-          "Step 4: remaining counts unfinished inputs.",
-          "Step 5: An empty list resolves immediately.",
-          "Step 6: forEach begins handling each input.",
-          "Step 7: Promise.resolve turns each item into a promise and waits for its value.",
-          "Step 8: A fulfilled value is stored at its original index.",
-          "Step 9: remaining decreases after one success.",
-          "Step 10: When no inputs remain, the helper resolves with results.",
-          "Step 11: A rejection rejects the helper immediately.",
-          "Step 12: The executor ends.",
-          "Step 13: The function body ends.",
-          "Step 14: The helper receives one promise and one plain value, then prints both results.",
-          "Step 15: The output is A-B."
+          "Step 1: A succeeds, but all requires every input to succeed.",
+          "Step 2: The B rejection makes the combined promise reject."
+        ],
+        "output": "B failed"
+      },
+      {
+        "title": "allSettled: report both outcomes",
+        "environment": "node",
+        "language": "javascript",
+        "code": "Promise.allSettled([Promise.resolve('A'), Promise.reject('B failed')])\n  .then(results => {\n    for (const result of results) {\n      console.log(result.status);\n      if (result.status === 'fulfilled') console.log(result.value);\n      else console.log(result.reason);\n    }\n  });",
+        "walkthrough": [
+          "Step 1: Wait for both outcomes rather than rejecting at B.",
+          "Step 2: Each report has status and either value or reason."
+        ],
+        "output": "fulfilled\nA\nrejected\nB failed"
+      },
+      {
+        "title": "race: the first settlement can be a failure",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const later = new Promise(resolve => setTimeout(() => resolve('later success'), 10));\nPromise.race([Promise.reject(new Error('first failure')), later])\n  .catch(error => console.log(error.message));",
+        "walkthrough": [
+          "Step 1: The immediate rejection settles first.",
+          "Step 2: race rejects without waiting for the later success; that timer still runs."
+        ],
+        "output": "first failure"
+      },
+      {
+        "title": "any: skip rejections and accept success",
+        "environment": "node",
+        "language": "javascript",
+        "code": "Promise.any([Promise.reject('unavailable'), Promise.resolve('backup')])\n  .then(value => console.log(value));",
+        "walkthrough": [
+          "Step 1: One failure is not enough to reject any.",
+          "Step 2: The successful backup value fulfils the combined promise."
+        ],
+        "output": "backup"
+      },
+      {
+        "title": "any: all failures produce AggregateError",
+        "environment": "node",
+        "language": "javascript",
+        "code": "Promise.any([Promise.reject('A'), Promise.reject('B')])\n  .catch(error => {\n    console.log(error.name);\n    console.log(error.errors.join(','));\n  });",
+        "walkthrough": [
+          "Step 1: Both inputs reject, so there is no successful result.",
+          "Step 2: The error holds reasons in input order."
+        ],
+        "output": "AggregateError\nA,B"
+      },
+      {
+        "title": "Later: build an all-like helper for dense arrays",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function allValues(items) {\n  return new Promise((resolve, reject) => {\n    const results = [];\n    let remaining = items.length;\n    if (remaining === 0) {\n      resolve(results);\n      return;\n    }\n    items.forEach((item, index) => {\n      Promise.resolve(item).then(value => {\n        results[index] = value;\n        remaining -= 1;\n        if (remaining === 0) resolve(results);\n      }, reject);\n    });\n  });\n}\nallValues([Promise.resolve('A'), 'B'])\n  .then(values => console.log(values.join('-')));",
+        "walkthrough": [
+          "Step 1: Allocate one results array and count the unfinished inputs.",
+          "Step 2: Promise.resolve lets a plain value and promise use the same handler.",
+          "Step 3: Store results by index, not completion order.",
+          "Step 4: The last success resolves the array; any rejection reaches reject."
         ],
         "output": "A-B"
       }
@@ -4567,6 +4912,14 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
           "Clear timers when later work is no longer wanted, such as when a screen is removed. Otherwise the callback can run after its feature is gone.",
           "Test a single call, many quick calls, and calls after the delay. The code examples show the receptionist rule with visible output."
         ]
+      },
+      {
+        "heading": "Trace a timeline before reading the helper",
+        "points": [
+          "Debounce with delay 300: call A at 0ms, call B at 100ms, then no calls. A is cancelled; B becomes eligible at 400ms. These are conceptual times, not exact timer guarantees.",
+          "Leading-only throttle with delay 300: A at 0ms runs; B at 100ms is ignored; C after the gate reopens runs. This version has no trailing call.",
+          "Read the basic debounce first, then its optional receiver-preserving form. Reuse the same wrapper; creating a new wrapper for every event creates unrelated timers."
+        ]
       }
     ],
     "terms": [
@@ -4597,41 +4950,40 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Debounce keeps the last call",
+        "title": "Basic debounce: restart the waiting period",
         "environment": "node",
-        "code": "function debounce(fn, delay) {\n  let timer;\n  return function (...args) { clearTimeout(timer); timer = setTimeout(() => fn.apply(this, args), delay); };\n}\nconst report = debounce(function (value) { console.log(`${this.label}:${value}`); }, 10);\nreport.call({ label: 'last' }, 'A');\nreport.call({ label: 'last' }, 'B');",
+        "language": "javascript",
+        "code": "function debounce(fn, delay) {\n  let timer;\n  return function (value) {\n    clearTimeout(timer);\n    timer = setTimeout(() => {\n      fn(value);\n    }, delay);\n  };\n}\nconst search = debounce(value => console.log(value), 10);\nsearch('A');\nsearch('B');",
         "walkthrough": [
-          "Step 1: debounce receives original work and its delay.",
-          "Step 2: timer stores the latest scheduled action.",
-          "Step 3: The wrapper cancels its old timer and schedules fn with the caller's this and arguments.",
-          "Step 4: The debounce declaration ends.",
-          "Step 5: report becomes a debounced function that prints its caller label and value.",
-          "Step 6: The first call schedules a report for A.",
-          "Step 7: The second call replaces that timer with a report for B.",
-          "Step 8: The output is the one shown line after the delay."
+          "Step 1: Create the wrapper once; timer belongs to that closure.",
+          "Step 2: A schedules work, then B cancels it and schedules replacement work.",
+          "Step 3: After the quiet period, the replacement logs only B."
         ],
-        "output": "last:B"
+        "output": "B"
       },
       {
-        "title": "Throttle allows one call per interval",
+        "title": "Basic leading-only throttle: allow the first call",
         "environment": "node",
-        "code": "function throttle(fn, delay) {\n  let waiting = false;\n  return function (...args) {\n    if (waiting) return;\n    waiting = true;\n    fn.apply(this, args);\n    setTimeout(() => { waiting = false; }, delay);\n  };\n}\nconst report = throttle(value => console.log(value), 10);\nreport('first');\nreport('second');",
+        "language": "javascript",
+        "code": "function throttle(fn, delay) {\n  let waiting = false;\n  return function (value) {\n    if (waiting) return;\n    waiting = true;\n    fn(value);\n    setTimeout(() => { waiting = false; }, delay);\n  };\n}\nconst report = throttle(value => console.log(value), 10);\nreport('first');\nreport('ignored');\nsetTimeout(() => report('later'), 30);",
         "walkthrough": [
-          "Step 1: throttle receives original work and its interval length.",
-          "Step 2: waiting records whether an interval is active.",
-          "Step 3: A wrapper function is returned.",
-          "Step 4: Calls during an active interval leave immediately.",
-          "Step 5: An allowed call starts the interval.",
-          "Step 6: apply runs the original with the current call details.",
-          "Step 7: A timer will allow a later call after the delay.",
-          "Step 8: The wrapper declaration ends.",
-          "Step 9: The throttle declaration ends.",
-          "Step 10: report becomes a throttled logging function.",
-          "Step 11: The first call is allowed and starts the interval.",
-          "Step 12: The second call is ignored during that interval.",
-          "Step 13: The output is the shown line."
+          "Step 1: first runs immediately and closes the gate.",
+          "Step 2: The immediate second call sees waiting true and is ignored.",
+          "Step 3: The gate-reset timer is scheduled before the later-call timer; later is accepted when it runs."
         ],
-        "output": "first"
+        "output": "first\nlater"
+      },
+      {
+        "title": "Later: debounce preserving this, arguments and cancellation",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function debounce(fn, delay) {\n  let timer;\n  function wrapped(...args) {\n    clearTimeout(timer);\n    timer = setTimeout(() => {\n      fn.apply(this, args);\n    }, delay);\n  }\n  wrapped.cancel = function () { clearTimeout(timer); };\n  return wrapped;\n}\nconst user = { name: 'Asha' };\nuser.report = debounce(function (word) {\n  console.log(word + ', ' + this.name);\n}, 10);\nuser.report('Hi');",
+        "walkthrough": [
+          "Step 1: The regular wrapper receives user as its call-time this.",
+          "Step 2: The timer arrow retains that receiver and the latest args.",
+          "Step 3: apply forwards them to the original function. Call report.cancel() during teardown to cancel pending work."
+        ],
+        "output": "Hi, Asha"
       }
     ],
     "keyPoints": [
@@ -4655,76 +5007,58 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
         "language": "English",
         "why": "It explains quiet-period behavior with a small practical task."
       }
+    ],
+    "syntax": [
+      {
+        "title": "Use a wrapper, not the original directly",
+        "language": "javascript",
+        "code": "const delayedSearch = debounce(search, 300);\ndelayedSearch(\"react\");",
+        "parts": [
+          {
+            "part": "debounce(search, 300)",
+            "meaning": "Create one reusable wrapper; 300 is the quiet period in milliseconds."
+          },
+          {
+            "part": "delayedSearch(\"react\")",
+            "meaning": "Call the wrapper so it controls when search runs."
+          }
+        ]
+      }
     ]
   },
   {
     "topicId": "js-fetch-abort",
-    "summary": "fetch sends an HTTP request and returns a promise for a response. Check HTTP status yourself and use AbortController to cancel work that is no longer needed.",
+    "summary": "Make a real request, check its HTTP status, then read JSON. Next compare an HTTP error with cancellation. Each example uses its own tiny local Node server.",
     "syntax": [
       {
-        "title": "Send JSON and check HTTP status",
+        "title": "Request, check, read",
         "language": "javascript",
-        "code": "async function request(url, payload) {\n  const options = {\n    method: 'POST',\n    headers: { 'Content-Type': 'application/json' },\n    body: JSON.stringify(payload)\n  };\n  const response = await fetch(url, options);\n  if (!response.ok) throw new Error(String(response.status));\n  return await response.json();\n}",
+        "code": "const response = await fetch(url);\nif (!response.ok) throw new Error('HTTP ' + response.status);\nconst data = await response.json();",
         "parts": [
           {
-            "part": "async function request(url, payload)",
-            "meaning": "Declares a request function receiving an address and JSON-serializable data."
-          },
-          {
-            "part": "method: 'POST'",
-            "meaning": "Selects POST as the HTTP request method."
-          },
-          {
-            "part": "headers: { 'Content-Type': 'application/json' }",
-            "meaning": "Identifies the request body as JSON."
-          },
-          {
-            "part": "body: JSON.stringify(payload)",
-            "meaning": "Serializes the payload into the request body."
-          },
-          {
-            "part": "await fetch(url, options)",
-            "meaning": "Waits for response headers; HTTP error statuses alone do not reject fetch."
+            "part": "await fetch(url)",
+            "meaning": "Receive response headers/status; a 404 still produces a Response."
           },
           {
             "part": "response.ok",
-            "meaning": "Reports whether the HTTP status is between 200 and 299."
-          },
-          {
-            "part": "throw new Error(String(response.status))",
-            "meaning": "Turns an unsuccessful HTTP status into a thrown error."
+            "meaning": "True for HTTP status 200 through 299."
           },
           {
             "part": "await response.json()",
-            "meaning": "Consumes the response body and parses JSON; rejects if reading or parsing fails."
-          }
-        ]
-      },
-      {
-        "title": "Abort a request",
-        "language": "javascript",
-        "code": "const controller = new AbortController();\nconst pending = fetch(url, { signal: controller.signal });\ncontroller.abort();\npending.catch(error => handleError(error));",
-        "parts": [
-          {
-            "part": "new AbortController()",
-            "meaning": "Creates a controller for canceling operations that accept its signal."
-          },
-          {
-            "part": "fetch(url, { signal: controller.signal })",
-            "meaning": "Starts a request attached to the controller signal."
-          },
-          {
-            "part": "controller.abort()",
-            "meaning": "Signals cancellation; an unfinished fetch or body read normally rejects with AbortError."
-          },
-          {
-            "part": "pending.catch(error => handleError(error))",
-            "meaning": "Handles cancellation or another request failure."
+            "meaning": "Read the body and parse its JSON, which can also fail."
           }
         ]
       }
     ],
     "explanation": [
+      {
+        "heading": "Before running these examples",
+        "points": [
+          "Use Node 18 or newer and save each example as its own .mjs file. Run node filename.mjs. The import and server setup create an isolated local fixture, not a fake fetch replacement.",
+          "Focus first on the lines inside try: request -> status check -> JSON read. In a browser the same fetch calls are available, but the Node server setup would run separately.",
+          "finally closes the local server even if a request fails. No API key, live account or internet connection is needed for these loopback requests."
+        ]
+      },
       {
         "heading": "A request and response",
         "points": [
@@ -4782,31 +5116,41 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Check a response",
+        "title": "Fetch real JSON from a local HTTP endpoint",
         "environment": "node",
-        "code": "const response = { ok: true, status: 200 };\nif (!response.ok) throw new Error(`HTTP ${response.status}`);\nconsole.log('ready');",
+        "language": "javascript",
+        "code": "import { createServer } from 'node:http';\n\n// Local lesson server; no external service is called.\nconst server = createServer((request, response) => {\n  response.writeHead(200, { 'Content-Type': 'application/json', 'Connection': 'close' });\n  response.end(\"{\\\"name\\\":\\\"Asha\\\"}\");\n});\nawait new Promise(resolve => server.listen(0, '127.0.0.1', resolve));\nconst url = 'http://127.0.0.1:' + server.address().port;\n\ntry {\n  const response = await fetch(url);\n  if (!response.ok) throw new Error('HTTP ' + response.status);\n  const user = await response.json();\n  console.log(response.status);\n  console.log(user.name);\n} finally {\n  await new Promise(resolve => server.close(resolve));\n}",
         "walkthrough": [
-          "Step 1: A small Response-like object represents a successful reply.",
-          "Step 2: The condition is false, so no error is thrown.",
-          "Step 3: The log prints the successful path.",
-          "Step 4: The output is the shown line."
+          "Step 1: Start the tiny HTTP server on a free local port.",
+          "Step 2: fetch actually requests that address and receives a Response.",
+          "Step 3: Check status before parsing; json() produces the user object.",
+          "Step 4: Print the status and name, then close the server."
         ],
-        "output": "ready"
+        "output": "200\nAsha"
       },
       {
-        "title": "Abort a pending operation",
+        "title": "HTTP failure: fetch resolves but ok is false",
         "environment": "node",
-        "code": "const controller = new AbortController();\nconst work = new Promise((resolve, reject) => {\n  controller.signal.addEventListener('abort', () => reject(new Error('cancelled')));\n});\nwork.catch(error => console.log(error.message));\ncontroller.abort();",
+        "language": "javascript",
+        "code": "import { createServer } from 'node:http';\n\n// Local lesson server; no external service is called.\nconst server = createServer((request, response) => {\n  response.writeHead(404, { 'Content-Type': 'application/json', 'Connection': 'close' });\n  response.end(\"{\\\"message\\\":\\\"Not found\\\"}\");\n});\nawait new Promise(resolve => server.listen(0, '127.0.0.1', resolve));\nconst url = 'http://127.0.0.1:' + server.address().port;\n\ntry {\n  const response = await fetch(url);\n  console.log(response.ok);\n  if (!response.ok) throw new Error('HTTP ' + response.status);\n  console.log(await response.json());\n} catch (error) {\n  console.log(error.message);\n} finally {\n  await new Promise(resolve => server.close(resolve));\n}",
         "walkthrough": [
-          "Step 1: A controller and its signal are created.",
-          "Step 2: A pending promise is created.",
-          "Step 3: The signal listener rejects when cancellation happens.",
-          "Step 4: The promise executor ends.",
-          "Step 5: catch prepares to print a rejection message.",
-          "Step 6: abort sends the abort event.",
-          "Step 7: The output is the shown line."
+          "Step 1: The server sends a genuine 404 response.",
+          "Step 2: fetch resolves normally; response.ok is false.",
+          "Step 3: The explicit throw routes the HTTP failure to catch; the success-body log is skipped."
         ],
-        "output": "cancelled"
+        "output": "false\nHTTP 404"
+      },
+      {
+        "title": "Cancel an actual fetch request",
+        "environment": "node",
+        "language": "javascript",
+        "code": "import { createServer } from 'node:http';\n\n// Local lesson server; no external service is called.\nconst server = createServer((request, response) => {\n  response.writeHead(200, { 'Content-Type': 'application/json', 'Connection': 'close' });\n  response.end(\"{\\\"name\\\":\\\"Asha\\\"}\");\n});\nawait new Promise(resolve => server.listen(0, '127.0.0.1', resolve));\nconst url = 'http://127.0.0.1:' + server.address().port;\n\ntry {\n  const controller = new AbortController();\n  const pending = fetch(url, { signal: controller.signal });\n  controller.abort();\n  await pending;\n} catch (error) {\n  console.log(error.name);\n} finally {\n  server.closeAllConnections();\n  await new Promise(resolve => server.close(resolve));\n}",
+        "walkthrough": [
+          "Step 1: Pass the signal to the real fetch call.",
+          "Step 2: Abort immediately before the promise can complete; awaiting it throws AbortError.",
+          "Step 3: This is expected cancellation, not an HTTP status failure. Close any fixture connection and its server."
+        ],
+        "output": "AbortError"
       }
     ],
     "keyPoints": [
@@ -5011,76 +5355,33 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-dom-events",
-    "summary": "Browser events report user actions and can travel through nested elements. Understanding their path lets code delegate work, prevent defaults, and stop unwanted propagation.",
+    "summary": "Start with one real button click. Then trace nested clicks, delegate from a parent, and compare cancelling a default action with stopping propagation.",
     "syntax": [
       {
-        "title": "Register, inspect and remove a listener",
+        "title": "One button listener",
         "language": "javascript",
-        "code": "const options = { capture: true, passive: false };\nfunction handler(event) {\n  const origin = event.target;\n  const listenerElement = event.currentTarget;\n  event.preventDefault();\n  event.stopPropagation();\n}\nelement.addEventListener(type, handler, options);\nelement.removeEventListener(type, handler, options);",
+        "code": "const button = document.querySelector('#save');\nbutton.addEventListener('click', event => {\n  console.log('clicked');\n});",
         "parts": [
           {
-            "part": "{ capture: true, passive: false }",
-            "meaning": "Enables capture and permits cancellation; capture false listens during bubbling for events that bubble."
+            "part": "addEventListener",
+            "meaning": "Register a callback; it runs when the event happens, not during registration."
           },
           {
-            "part": "handler(event)",
-            "meaning": "The listener function receives the dispatched event object."
-          },
-          {
-            "part": "event.target",
-            "meaning": "The dispatch target as exposed to this listener, possibly retargeted across shadow boundaries."
-          },
-          {
-            "part": "event.currentTarget",
-            "meaning": "The element whose listener is currently running."
-          },
-          {
-            "part": "event.preventDefault()",
-            "meaning": "Cancels the default action when the event is cancelable and the listener is not passive."
-          },
-          {
-            "part": "event.stopPropagation()",
-            "meaning": "Prevents further propagation without stopping other listeners on the current element."
-          },
-          {
-            "part": "element.addEventListener(type, handler, options)",
-            "meaning": "Registers handler for the event type string using the supplied options."
-          },
-          {
-            "part": "element.removeEventListener(type, handler, options)",
-            "meaning": "Removes the matching listener; event type, function identity and capture setting must match."
-          }
-        ]
-      },
-      {
-        "title": "Delegate a bubbling event",
-        "language": "javascript",
-        "code": "container.addEventListener('click', event => {\n  if (!(event.target instanceof Element)) return;\n  const matched = event.target.closest(selector);\n  if (!matched || !container.contains(matched)) return;\n  handleMatch(matched, event);\n});",
-        "parts": [
-          {
-            "part": "container.addEventListener('click', event =>",
-            "meaning": "Listens on a stable ancestor for click events bubbling from descendants."
-          },
-          {
-            "part": "event.target instanceof Element",
-            "meaning": "Checks that the event target supports element methods."
-          },
-          {
-            "part": "event.target.closest(selector)",
-            "meaning": "Finds the nearest matching element, including the target itself."
-          },
-          {
-            "part": "!matched || !container.contains(matched)",
-            "meaning": "Rejects missing matches and matches outside the delegation container."
-          },
-          {
-            "part": "handleMatch(matched, event)",
-            "meaning": "Calls the application handler with the matched element and event."
+            "part": "event",
+            "meaning": "The browser-supplied object describing the action."
           }
         ]
       }
     ],
     "explanation": [
+      {
+        "heading": "Start here: register, then trigger",
+        "points": [
+          "addEventListener stores a function to run when the event happens. First try a real button with the mouse or keyboard.",
+          "The sample code uses button.click() only to make the shown output repeatable. When exploring manually, remove that last line and click the button yourself.",
+          "For a form submit, event.preventDefault() keeps the browser from navigating away. This does not automatically stop the submit event from bubbling."
+        ]
+      },
       {
         "heading": "An event travels",
         "points": [
@@ -5146,39 +5447,79 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "See capture and bubble order",
+        "title": "One real button click",
         "environment": "browser",
-        "html": "<div id=\"outer\">\n  <div id=\"inner\"></div>\n</div>",
-        "code": "const outer = document.querySelector('#outer');\nconst inner = document.querySelector('#inner');\nouter.addEventListener('click', () => console.log('outer capture'), true);\ninner.addEventListener('click', () => console.log('inner target'));\nouter.addEventListener('click', () => console.log('outer bubble'));\ninner.dispatchEvent(new MouseEvent('click', { bubbles: true }));",
+        "language": "javascript",
+        "code": "const button = document.querySelector('#save');\nbutton.addEventListener('click', () => {\n  console.log('Saved');\n});\nbutton.click();",
         "walkthrough": [
-          "Step 1: querySelector finds the real outer element.",
-          "Step 2: querySelector finds its real inner element.",
-          "Step 3: A capture listener is registered on outer.",
-          "Step 4: A normal listener is registered on inner for the target phase.",
-          "Step 5: A normal bubbling listener is registered on outer.",
-          "Step 6: A bubbling click is dispatched from inner, so listeners run along its route.",
-          "Step 7: The output is the three shown lines in event order."
+          "Step 1: Select the actual button from the HTML fixture.",
+          "Step 2: Register a click handler without calling it.",
+          "Step 3: click() triggers one real DOM click event and the handler logs Saved."
         ],
-        "output": "outer capture\ninner target\nouter bubble"
+        "output": "Saved",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><button id=\"save\" type=\"button\">Save</button></body></html>"
       },
       {
-        "title": "Delegate a link click",
+        "title": "Read target versus currentTarget",
         "environment": "browser",
-        "html": "<ul id=\"menu\">\n  <li><a href=\"/docs\">Docs</a></li>\n  <li><a href=\"/api\">API</a></li>\n</ul>",
-        "code": "const menu = document.querySelector('#menu');\nmenu.addEventListener('click', event => {\n  const link = event.target.closest('a');\n  if (!link || !menu.contains(link)) return;\n  event.preventDefault();\n  event.stopPropagation();\n  console.log(`chosen:${link.textContent}`);\n});\nmenu.querySelector('a').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));",
+        "language": "javascript",
+        "code": "const outer = document.querySelector('#outer');\nconst inner = document.querySelector('#inner');\nouter.addEventListener('click', event => {\n  console.log(event.target.id);\n  console.log(event.currentTarget.id);\n});\ninner.click();",
         "walkthrough": [
-          "Step 1: querySelector finds the real menu element.",
-          "Step 2: One click listener is registered on the menu for delegation.",
-          "Step 3: closest finds the clicked link or a link containing the clicked target.",
-          "Step 4: The guard ignores clicks that are not menu links.",
-          "Step 5: preventDefault cancels the link navigation.",
-          "Step 6: stopPropagation prevents the click from reaching outer listeners.",
-          "Step 7: The selected link text is printed.",
-          "Step 8: The listener function ends.",
-          "Step 9: A real bubbling, cancelable click is dispatched from the menu link.",
-          "Step 10: The output is the shown line."
+          "Step 1: The click starts on inner and bubbles to outer.",
+          "Step 2: target is still inner; currentTarget is outer because its listener is currently running."
         ],
-        "output": "chosen:Docs"
+        "output": "inner\nouter",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><div id=\"outer\"><button id=\"inner\" type=\"button\">Save</button></div></body></html>"
+      },
+      {
+        "title": "Trace capture, target and bubble",
+        "environment": "browser",
+        "language": "javascript",
+        "code": "const outer = document.querySelector('#outer');\nconst inner = document.querySelector('#inner');\nouter.addEventListener('click', () => console.log('capture'), true);\ninner.addEventListener('click', () => console.log('target'));\nouter.addEventListener('click', () => console.log('bubble'));\ninner.click();",
+        "walkthrough": [
+          "Step 1: The outer capturing listener runs on the way toward the target.",
+          "Step 2: Run the target listener, then the outer bubbling listener."
+        ],
+        "output": "capture\ntarget\nbubble",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><div id=\"outer\"><button id=\"inner\" type=\"button\">Save</button></div></body></html>"
+      },
+      {
+        "title": "Cancel submission without stopping propagation",
+        "environment": "browser",
+        "language": "javascript",
+        "code": "const form = document.querySelector('#signup');\nconst outer = document.querySelector('#outer');\nform.addEventListener('submit', event => {\n  event.preventDefault();\n  console.log('navigation prevented: ' + event.defaultPrevented);\n});\nouter.addEventListener('submit', () => console.log('still bubbles'));\nform.requestSubmit();",
+        "walkthrough": [
+          "Step 1: requestSubmit performs the normal submit-event path.",
+          "Step 2: preventDefault cancels form navigation.",
+          "Step 3: The event still reaches the containing element's listener."
+        ],
+        "output": "navigation prevented: true\nstill bubbles",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><div id=\"outer\"><form id=\"signup\"><button type=\"submit\">Sign up</button></form></div></body></html>"
+      },
+      {
+        "title": "Stop propagation without claiming to cancel a default",
+        "environment": "browser",
+        "language": "javascript",
+        "code": "const outer = document.querySelector('#outer');\nconst inner = document.querySelector('#inner');\nouter.addEventListener('click', () => console.log('outer'));\ninner.addEventListener('click', event => {\n  event.stopPropagation();\n  console.log('inner');\n});\ninner.click();",
+        "walkthrough": [
+          "Step 1: The inner handler logs and stops the event from reaching outer.",
+          "Step 2: This button has no submit/navigation action; stopPropagation itself does not cancel browser defaults."
+        ],
+        "output": "inner",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><div id=\"outer\"><button id=\"inner\" type=\"button\">Save</button></div></body></html>"
+      },
+      {
+        "title": "Delegate clicks, including nested text",
+        "environment": "browser",
+        "language": "javascript",
+        "code": "const menu = document.querySelector('#menu');\nmenu.addEventListener('click', event => {\n  const button = event.target.closest('button[data-action]');\n  if (!button || !menu.contains(button)) return;\n  console.log(button.dataset.action);\n});\nmenu.querySelector('span').click();",
+        "walkthrough": [
+          "Step 1: The deepest clicked element is the span, not the button.",
+          "Step 2: closest finds its button, and the containment guard checks the intended menu.",
+          "Step 3: Read the action from the matched button. The parent listener can also handle buttons added later."
+        ],
+        "output": "save",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><div id=\"menu\"><button type=\"button\" data-action=\"save\"><span>Save</span></button></div></body></html>"
       }
     ],
     "keyPoints": [
@@ -5206,133 +5547,68 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-web-storage",
-    "summary": "Web storage saves strings in the browser, while cookies can also be sent with HTTP requests. Use storage for appropriate small data and never treat it as secret storage.",
+    "summary": "Use the real browser APIs to store a small preference, retrieve JSON safely and create/delete a lesson cookie. Compare what survives a reload and a new tab.",
     "syntax": [
       {
-        "title": "Store strings in local or session storage",
+        "title": "Store and retrieve text",
         "language": "javascript",
-        "code": "const storage = localStorage;\nconst session = sessionStorage;\nstorage.setItem(key, text);\nconst savedText = storage.getItem(key);\nstorage.removeItem(key);\nstorage.clear();\nsession.setItem(key, text);",
+        "code": "localStorage.setItem('lesson.theme', 'dark');\nconst theme = localStorage.getItem('lesson.theme');",
         "parts": [
           {
-            "part": "localStorage",
-            "meaning": "Origin-scoped string storage that normally persists across browser sessions."
+            "part": "setItem",
+            "meaning": "Store a string under a key for this origin."
           },
           {
-            "part": "sessionStorage",
-            "meaning": "String storage scoped to the origin and browser tab session."
-          },
-          {
-            "part": "storage.setItem(key, text)",
-            "meaning": "Stores text under key, replacing an existing value."
-          },
-          {
-            "part": "storage.getItem(key)",
-            "meaning": "Returns the stored string or null if the key does not exist."
-          },
-          {
-            "part": "storage.removeItem(key)",
-            "meaning": "Removes the entry for key."
-          },
-          {
-            "part": "storage.clear()",
-            "meaning": "Removes all entries from this storage area."
-          },
-          {
-            "part": "session.setItem(key, text)",
-            "meaning": "Uses the same Storage methods on session storage."
+            "part": "getItem",
+            "meaning": "Read the string or null if the key is missing."
           }
         ]
       },
       {
-        "title": "JSON round trip for objects",
+        "title": "Remove one key",
         "language": "javascript",
-        "code": "localStorage.setItem(key, JSON.stringify(object));\nconst json = localStorage.getItem(key);\nconst restored = json === null ? null : JSON.parse(json);",
+        "code": "localStorage.removeItem('lesson.theme');",
         "parts": [
           {
-            "part": "localStorage.setItem(key, JSON.stringify(object))",
-            "meaning": "Serializes a JSON-compatible object and stores the resulting string."
-          },
-          {
-            "part": "localStorage.getItem(key)",
-            "meaning": "Retrieves the stored JSON string or null when absent."
-          },
-          {
-            "part": "json === null ? null : JSON.parse(json)",
-            "meaning": "Keeps missing data as null; otherwise parses the saved JSON, which may throw if malformed."
-          }
-        ]
-      },
-      {
-        "title": "Write, read and expire a cookie",
-        "language": "javascript",
-        "code": "document.cookie = `${cookieName}=${encodeURIComponent(value)}; Path=/; SameSite=Lax; Secure`;\nconst cookies = document.cookie;\ndocument.cookie = `${cookieName}=; Max-Age=0; Path=/; SameSite=Lax; Secure`;",
-        "parts": [
-          {
-            "part": "document.cookie =",
-            "meaning": "Writes one cookie without replacing all other cookies."
-          },
-          {
-            "part": "cookieName",
-            "meaning": "A valid cookie name; use a cookie-safe token."
-          },
-          {
-            "part": "encodeURIComponent(value)",
-            "meaning": "Encodes the value so separators do not change the cookie assignment."
-          },
-          {
-            "part": "Path=/",
-            "meaning": "Scopes the cookie to the site root path."
-          },
-          {
-            "part": "SameSite=Lax",
-            "meaning": "Restricts cookie delivery on cross-site requests while allowing qualifying top-level navigations."
-          },
-          {
-            "part": "Secure",
-            "meaning": "Limits cookie transmission to secure connections, with browser exceptions such as localhost."
-          },
-          {
-            "part": "const cookies = document.cookie",
-            "meaning": "Reads accessible cookies as semicolon-separated name-value pairs; HttpOnly cookies are excluded."
-          },
-          {
-            "part": "Max-Age=0",
-            "meaning": "Expires the cookie; its name, path and domain must match the cookie being removed."
+            "part": "removeItem",
+            "meaning": "Delete only the selected key, not every saved value."
           }
         ]
       }
     ],
     "explanation": [
       {
-        "heading": "Two storage areas",
+        "heading": "1. Run these in a real browser page",
         "points": [
-          "localStorage and sessionStorage store key-value pairs for one origin. An origin is the protocol, host, and port combination for a page.",
-          "localStorage normally survives closing the browser, while sessionStorage normally lasts for one tab session. Both keep only strings as keys and values.",
-          "Think of localStorage as a locker at one building and sessionStorage as a desk drawer for one visit. Neither locker is a secure vault."
+          "Use a normal HTTP/HTTPS page rather than relying on file:// storage behaviour. These examples use real localStorage, sessionStorage and document.cookie, not a Map substitute.",
+          "An origin is the combination of scheme, host and port. Storage for localhost:5173 is separate from another port or the deployed website.",
+          "The lesson uses keys starting with lesson. Do not call clear() on an app origin just to test; that removes unrelated saved values too."
         ]
       },
       {
-        "heading": "Read and write",
+        "heading": "2. localStorage and sessionStorage",
         "points": [
-          "setItem stores a string and getItem returns a string or null when the key is missing. removeItem removes one key and clear removes all values in that storage area.",
-          "Use JSON.stringify to turn an object into storage text. Use JSON.parse to rebuild suitable data, with error handling for missing or broken text.",
-          "The locker comparison matters in code: choose stable labels for keys and package structured values clearly instead of relying on automatic string conversion."
+          "Both store strings; getItem returns null for a missing key. setItem replaces the value under that key.",
+          "localStorage normally survives reloads and closing/reopening the browser. sessionStorage survives reloads within its tab session, but a separately opened tab normally has a separate session area.",
+          "A new tab opened by another page can initially receive a copy of that page's sessionStorage. They then remain separate; do not equate all new-tab cases with an empty store.",
+          "Storage may be blocked, full or cleared. Use try/catch where storage is optional, and treat recovered data as input that may be outdated or malformed."
         ]
       },
       {
-        "heading": "Cookie basics",
+        "heading": "3. Store structured data as JSON text",
         "points": [
-          "A cookie is small browser data that may be sent with matching HTTP requests. Cookie attributes set lifetime, path, Secure transmission, and SameSite cross-site rules.",
-          "Unlike cookies, web storage is not automatically included with requests. JavaScript cannot read an HttpOnly cookie, which can help protect it from scripts.",
-          "Cookies often support a server need, while local preferences usually fit web storage. Security rules require server decisions as well as client code."
+          "setItem does not store a live object. JSON.stringify packages suitable data into text; JSON.parse reconstructs it.",
+          "A null result means no saved key. Invalid JSON throws; handle that case and use a fallback instead of crashing.",
+          "Parsing success does not validate the shape. Check required fields before using saved data."
         ]
       },
       {
-        "heading": "Safe choices",
+        "heading": "4. Cookies have a different job",
         "points": [
-          "Do not casually save passwords, private information, or security tokens in readable web storage. Scripts running on the same origin can read normal storage.",
-          "Storage can be full, blocked, cleared, or outdated. Treat a stored value like outside input and validate it before using it.",
-          "Store small preferences and drafts with a versioned shape. Remove or migrate old values deliberately when the application format changes."
+          "Cookies can be included automatically on matching HTTP requests; web storage is not automatically sent to the server.",
+          "document.cookie can create a small script-readable cookie and reads the script-accessible cookies for the page. It cannot read or create an HttpOnly cookie.",
+          "Path and lifetime affect where a cookie applies and when it expires. Deleting one requires its name and matching path/domain scope.",
+          "The plain HTTP lesson cookie is deliberately not an authentication cookie. Production authentication normally needs server-set HttpOnly, Secure and appropriate SameSite attributes; JavaScript storage is not a safe place for passwords or session secrets."
         ]
       }
     ],
@@ -5360,29 +5636,67 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Store a theme",
-        "environment": "node",
-        "code": "const store = new Map();\nstore.set('theme', 'dark');\nconsole.log(store.get('theme'));",
+        "title": "Save a preference in localStorage",
+        "environment": "browser",
+        "language": "javascript",
+        "code": "localStorage.setItem('lesson.theme', 'dark');\nconsole.log(localStorage.getItem('lesson.theme'));\nconsole.log(localStorage.getItem('lesson.missing.key'));",
         "walkthrough": [
-          "Step 1: Map stands in for browser storage.",
-          "Step 2: A theme string is stored.",
-          "Step 3: The stored string is printed.",
-          "Step 4: The output is the shown line."
+          "Step 1: Store dark under a lesson-only key.",
+          "Step 2: Read the stored text; reading a never-created key gives null.",
+          "Step 3: Reloading the same origin does not normally remove lesson.theme. Clean up afterward with removeItem."
         ],
-        "output": "dark"
+        "output": "dark\nnull",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><p>Run on an HTTP page. Reload afterward and inspect lesson.theme in DevTools Application/Storage.</p></body></html>"
       },
       {
-        "title": "Save JSON text",
-        "environment": "node",
-        "code": "const store = new Map();\nstore.set('settings', JSON.stringify({ size: 16 }));\nconst settings = JSON.parse(store.get('settings'));\nconsole.log(settings.size);",
+        "title": "Read and remove a sessionStorage key",
+        "environment": "browser",
+        "language": "javascript",
+        "code": "sessionStorage.setItem('lesson.draft', 'hello');\nconsole.log(sessionStorage.getItem('lesson.draft'));\nsessionStorage.removeItem('lesson.draft');\nconsole.log(sessionStorage.getItem('lesson.draft'));",
         "walkthrough": [
-          "Step 1: Map represents storage.",
-          "Step 2: An object becomes JSON text and is stored.",
-          "Step 3: The text becomes an object again.",
-          "Step 4: The restored value is printed.",
-          "Step 5: The output is the shown line."
+          "Step 1: Store and retrieve text using the actual sessionStorage API.",
+          "Step 2: Remove the one lesson key; getItem now returns null."
         ],
-        "output": "16"
+        "output": "hello\nnull",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><p>sessionStorage belongs to this tab session. Use DevTools to compare it with localStorage.</p></body></html>"
+      },
+      {
+        "title": "Store JSON and validate its shape",
+        "environment": "browser",
+        "language": "javascript",
+        "code": "localStorage.setItem('lesson.settings', JSON.stringify({ size: 16 }));\nconst text = localStorage.getItem('lesson.settings');\ntry {\n  const settings = text === null ? null : JSON.parse(text);\n  if (!settings || typeof settings.size !== 'number') {\n    throw new Error('Invalid settings');\n  }\n  console.log(settings.size);\n} catch {\n  console.log('Use default settings');\n}\nlocalStorage.removeItem('lesson.settings');",
+        "walkthrough": [
+          "Step 1: Serialize the object before saving.",
+          "Step 2: Read text, parse it and verify size before use.",
+          "Step 3: Remove only the temporary settings key."
+        ],
+        "output": "16",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><p>A small saved settings record.</p></body></html>"
+      },
+      {
+        "title": "Recover from malformed saved JSON",
+        "environment": "browser",
+        "language": "javascript",
+        "code": "localStorage.setItem('lesson.settings', '{bad}');\ntry {\n  JSON.parse(localStorage.getItem('lesson.settings'));\n} catch {\n  console.log('Use default settings');\n}\nlocalStorage.removeItem('lesson.settings');",
+        "walkthrough": [
+          "Step 1: The saved string is deliberately malformed.",
+          "Step 2: catch selects the fallback; cleanup removes the lesson key."
+        ],
+        "output": "Use default settings",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><p>Corrupt lesson data should not crash a page.</p></body></html>"
+      },
+      {
+        "title": "Create and delete a script-readable cookie",
+        "environment": "browser",
+        "language": "javascript",
+        "code": "document.cookie = 'lessonTheme=dark; Path=/; SameSite=Lax';\nconsole.log(document.cookie.split('; ').includes('lessonTheme=dark'));\ndocument.cookie = 'lessonTheme=; Max-Age=0; Path=/; SameSite=Lax';\nconsole.log(document.cookie.split('; ').includes('lessonTheme=dark'));",
+        "walkthrough": [
+          "Step 1: Create a cookie scoped to the current host and root path.",
+          "Step 2: The cookie is readable because it is not HttpOnly.",
+          "Step 3: Expire it with the same name and path, then confirm it is absent."
+        ],
+        "output": "true\nfalse",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><p>Run on localhost HTTP or HTTPS. This is a preference example, not an authentication design.</p></body></html>"
       }
     ],
     "keyPoints": [
@@ -5409,7 +5723,7 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-memory",
-    "summary": "JavaScript collects objects that can no longer be reached, but references you keep accidentally can cause memory leaks. Release listeners, timers, and caches when their work ends.",
+    "summary": "A feature can stop being useful while a listener still retains its data. Reproduce that ownership mistake, then remove the exact listener during cleanup.",
     "explanation": [
       {
         "heading": "Automatic collection",
@@ -5442,6 +5756,14 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
           "Do not depend on a specific moment when garbage collection runs. It is automatic and engine-controlled, so program correctness must not require immediate collection.",
           "First fix ownership: decide who creates each listener or timer and who disposes it. Small cleanup functions make the lifecycle clear and testable."
         ]
+      },
+      {
+        "heading": "What these examples prove",
+        "points": [
+          "A listener still firing after a feature closes demonstrates missed cleanup. It does not measure how many bytes were retained or when garbage collection ran.",
+          "Compare the leaking and cleaned-up examples before using heap snapshots. In DevTools, repeated open/close actions and retaining paths help investigate actual memory growth.",
+          "Dropping one variable does not guarantee an object is unreachable: other references may still exist. Garbage collection timing is not a deterministic test assertion."
+        ]
       }
     ],
     "terms": [
@@ -5468,32 +5790,52 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Release a reference",
-        "environment": "node",
-        "code": "let box = { name: 'draft' };\nconsole.log(box.name);\nbox = null;\nconsole.log(box);",
+        "title": "Problem: a closed feature still has a listener",
+        "environment": "browser",
+        "language": "javascript",
+        "code": "const button = document.querySelector('#update');\nfunction openPanel() {\n  const panelData = { title: 'Old panel' };\n  button.addEventListener('click', () => {\n    console.log(panelData.title);\n  });\n}\nopenPanel();\n// The UI feature is considered closed, but no listener was removed.\nbutton.click();",
         "walkthrough": [
-          "Step 1: box refers to an object.",
-          "Step 2: The object name is printed.",
-          "Step 3: The reference is removed.",
-          "Step 4: The log prints the empty reference.",
-          "Step 5: The output is the two shown lines."
+          "Step 1: Register a callback that closes over panelData.",
+          "Step 2: Even after openPanel returns and the UI feature is considered closed, the live button retains the callback.",
+          "Step 3: The callback can still reach panelData; the stale log reveals the missing cleanup."
         ],
-        "output": "draft\nnull"
+        "output": "Old panel",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><button id=\"update\" type=\"button\">Update</button></body></html>"
       },
       {
-        "title": "Stop a repeating task",
-        "environment": "node",
-        "code": "let count = 0;\nconst timer = setInterval(() => {\n  count += 1;\n  console.log(count);\n  clearInterval(timer);\n}, 1);",
+        "title": "Fix: return a cleanup function",
+        "environment": "browser",
+        "language": "javascript",
+        "code": "const button = document.querySelector('#update');\nfunction openPanel() {\n  const panelData = { title: 'Active panel' };\n  function onUpdate() { console.log(panelData.title); }\n  button.addEventListener('click', onUpdate);\n  return function closePanel() {\n    button.removeEventListener('click', onUpdate);\n  };\n}\nconst closePanel = openPanel();\nbutton.click();\nclosePanel();\nbutton.click();",
         "walkthrough": [
-          "Step 1: count starts at zero.",
-          "Step 2: A repeating timer is created.",
-          "Step 3: Its callback increases count.",
-          "Step 4: The callback prints count.",
-          "Step 5: The callback clears its own timer.",
-          "Step 6: The callback definition ends.",
-          "Step 7: The output is the shown line."
+          "Step 1: Retain the named callback so removal uses the identical function.",
+          "Step 2: The first click logs once while the feature is active.",
+          "Step 3: Cleanup removes the listener; the second click produces no stale update. Collection remains up to the engine."
+        ],
+        "output": "Active panel",
+        "html": "<!doctype html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>JavaScript lesson</title></head><body><button id=\"update\" type=\"button\">Update</button></body></html>"
+      },
+      {
+        "title": "Stop a repeating timer",
+        "environment": "node",
+        "language": "javascript",
+        "code": "let count = 0;\nconst timer = setInterval(() => {\n  count += 1;\n  console.log(count);\n  clearInterval(timer);\n}, 10);",
+        "walkthrough": [
+          "Step 1: The interval callback runs and logs once.",
+          "Step 2: clearInterval cancels future callbacks; no repeated work remains."
         ],
         "output": "1"
+      },
+      {
+        "title": "Dropping one reference does not drop every reference",
+        "environment": "node",
+        "language": "javascript",
+        "code": "let first = { name: 'draft' };\nconst second = first;\nfirst = null;\nconsole.log(second.name);",
+        "walkthrough": [
+          "Step 1: Both variables originally refer to the same object.",
+          "Step 2: Setting first to null leaves second referring to it, so it remains usable."
+        ],
+        "output": "draft"
       }
     ],
     "keyPoints": [
@@ -5520,42 +5862,35 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-polyfills",
-    "summary": "A polyfill supplies a standard feature when an older JavaScript environment does not have it. Writing small learning versions shows how array callbacks and fixed this values work.",
+    "summary": "Build readable map-like, filter-like, reduce-like and bind-like helpers. State their limits: these teaching functions are not complete native-method polyfills.",
     "explanation": [
       {
-        "heading": "Why polyfills exist",
+        "heading": "1. A learning helper versus a polyfill",
         "points": [
-          "A polyfill is code that adds a standard feature missing from an older environment, meaning the place where JavaScript runs.",
-          "Think of an adapter that lets an old wall socket accept a newer plug. The adapter gives old code a missing connection.",
-          "Feature detection means checking whether a capability already exists before adding one. This avoids replacing a working built-in method.",
-          "A production polyfill must follow detailed standard rules. A short learning helper should clearly say which unusual cases it does not handle."
+          "A polyfill supplies a missing standard feature. A correct production polyfill must follow its full contract, including unusual inputs and property behaviour.",
+          "These standalone helpers teach the core loops without modifying built-in prototypes. Use native methods or a tested compatibility library in an application.",
+          "Array helpers below accept dense ordinary arrays only, not sparse arrays, inherited index properties, generic array-like receivers or an optional thisArg. They pass value, index and array to the callback."
         ]
       },
       {
-        "heading": "Transform and choose",
+        "heading": "2. map versus filter",
         "points": [
-          "A callback is a function passed into another function so that the other function can run it later. Array helpers call a callback once for each item.",
-          "A map-style helper creates a new array from callback results. In the example, each number enters the adapter and comes out doubled.",
-          "A filter-style helper keeps items when its callback returns a truthy value, meaning a value JavaScript treats as true.",
-          "A reduce-style helper combines items into one accumulator, which is the running result. It is useful for totals, groups, and other single answers."
+          "map stores the callback's returned value for each item. filter stores the original item only when the callback returns a truthy result.",
+          "Both create a fresh result array. A callback can still mutate shared objects; returning a new array is not a deep-copy guarantee."
         ]
       },
       {
-        "heading": "Fix this with bind",
+        "heading": "3. reduce has a running result",
         "points": [
-          "this is the object value selected when a normal function is called. The selected value can change with the way the function is invoked.",
-          "bind returns a new function with a fixed this value and optional starting arguments. This is useful when passing a method elsewhere.",
-          "apply calls a function with a chosen this value and an array of arguments. A learning myBind can use apply inside its returned function.",
-          "Arrow functions keep this from the surrounding code, so call-time binding does not change them. Use a normal function when binding must control this."
+          "With an explicit initial value, begin with that value and visit every item. Without one, use the first item and begin at index 1.",
+          "An empty array with no initial value throws TypeError. Distinguish an omitted initial value from an explicitly supplied undefined by checking arguments.length."
         ]
       },
       {
-        "heading": "Keep helpers honest",
+        "heading": "4. bind returns a wrapper",
         "points": [
-          "A prototype is an object where instances can find shared methods. Adding methods there affects every matching value.",
-          "If adding a prototype helper, make it non-enumerable so ordinary property loops do not unexpectedly see it. Native array methods behave that way.",
-          "Check that a callback is a function before calling it, and decide how empty arrays or missing initial values behave. These choices matter for reduce-like helpers.",
-          "Prefer native methods or tested compatibility tools in application code. Hand-written versions are best treated as learning tools unless fully tested."
+          "The bind-like helper returns a regular function that forwards calls using apply. It combines prefilled and later arguments.",
+          "This helper supports ordinary calls only. It does not reproduce native bound-function constructor behaviour, length/name properties or every function edge case. Native bind should remain the application default."
         ]
       }
     ],
@@ -5587,33 +5922,51 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Map and filter from scratch",
+        "title": "Map-like helper: collect transformed values",
         "environment": "node",
-        "code": "function myMap(items, fn) { const result = []; for (const item of items) result.push(fn(item)); return result; }\nfunction myFilter(items, fn) { const result = []; for (const item of items) if (fn(item)) result.push(item); return result; }\nconst doubled = myMap([1, 2, 3], number => number * 2);\nconst even = myFilter(doubled, number => number % 2 === 0);\nconsole.log(even.join(','));",
+        "language": "javascript",
+        "code": "function myMap(items, callback) {\n  const result = [];\n  for (let index = 0; index < items.length; index++) {\n    const mapped = callback(items[index], index, items);\n    result.push(mapped);\n  }\n  return result;\n}\nconst doubled = myMap([1, 2, 3], number => number * 2);\nconsole.log(JSON.stringify(doubled));",
         "walkthrough": [
-          "Step 1: myMap receives an array and callback, builds a fresh array with a loop, and returns each callback result.",
-          "Step 2: myFilter receives an array and callback, keeps only items whose callback result is true, and returns them.",
-          "Step 3: myMap calls its callback for every number and creates doubled values.",
-          "Step 4: myFilter keeps the doubled numbers that are even.",
-          "Step 5: The log prints the selected values as text.",
-          "Step 6: The output is the shown line."
+          "Step 1: Create a new result array.",
+          "Step 2: Call the callback with each item and store the returned transformed value.",
+          "Step 3: Return the completed array without replacing source items."
         ],
-        "output": "2,4,6"
+        "output": "[2,4,6]"
       },
       {
-        "title": "Bind a greeting from scratch",
+        "title": "Filter-like helper: keep the original matching items",
         "environment": "node",
-        "code": "function myBind(fn, thisValue, ...firstArgs) {\n  return function (...laterArgs) { return fn.apply(thisValue, [...firstArgs, ...laterArgs]); };\n}\nfunction greet(punctuation) { console.log(`${this.name}${punctuation}`); }\nconst greetLee = myBind(greet, { name: 'Lee' });\ngreetLee('!');",
+        "language": "javascript",
+        "code": "function myFilter(items, callback) {\n  const result = [];\n  for (let index = 0; index < items.length; index++) {\n    const item = items[index];\n    if (callback(item, index, items)) {\n      result.push(item);\n    }\n  }\n  return result;\n}\nconsole.log(JSON.stringify(myFilter([1, 2, 3], number => number >= 2)));",
         "walkthrough": [
-          "Step 1: myBind receives the original function, its fixed this value, and any first arguments.",
-          "Step 2: It returns a wrapper that uses apply to call the original with the fixed this and all arguments.",
-          "Step 3: The myBind function declaration ends.",
-          "Step 4: greet reads name from this and prints a greeting.",
-          "Step 5: myBind creates a function whose this value will be the object named Lee.",
-          "Step 6: Calling the returned function supplies the punctuation.",
-          "Step 7: The output is the shown line."
+          "Step 1: For 1 the predicate is false, so store nothing.",
+          "Step 2: For 2 and 3 it is true; store those original values, not the boolean results."
         ],
-        "output": "Lee!"
+        "output": "[2,3]"
+      },
+      {
+        "title": "Reduce-like helper: initial value and empty input",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function myReduce(items, callback, initialValue) {\n  const hasInitial = arguments.length >= 3;\n  if (items.length === 0 && !hasInitial) {\n    throw new TypeError('Empty array without initial value');\n  }\n  let total = hasInitial ? initialValue : items[0];\n  let index = hasInitial ? 0 : 1;\n  for (; index < items.length; index++) {\n    total = callback(total, items[index], index, items);\n  }\n  return total;\n}\nconst add = (total, number) => total + number;\nconsole.log(myReduce([2, 3], add, 0));\nconsole.log(myReduce([2, 3], add));\nconsole.log(myReduce([], add, 0));\ntry { myReduce([], add); } catch (error) { console.log(error.name); }",
+        "walkthrough": [
+          "Step 1: Check whether an initial argument was actually supplied.",
+          "Step 2: Start from the initial value or the first item, then carry each callback result forward.",
+          "Step 3: The empty list returns its supplied 0; without an initial argument it throws."
+        ],
+        "output": "5\n5\n0\nTypeError"
+      },
+      {
+        "title": "Bind-like helper for ordinary calls",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function myBind(fn, thisValue, ...firstArgs) {\n  return function (...laterArgs) {\n    const args = [...firstArgs, ...laterArgs];\n    return fn.apply(thisValue, args);\n  };\n}\nfunction greet(word, mark) {\n  return word + ', ' + this.name + mark;\n}\nconst greetAsha = myBind(greet, { name: 'Asha' }, 'Hi');\nconsole.log(greetAsha('!'));",
+        "walkthrough": [
+          "Step 1: Keep the receiver and firstArgs in the closure.",
+          "Step 2: A later call supplies !; combine arguments in their original order.",
+          "Step 3: apply executes greet with the stored receiver and combined arguments."
+        ],
+        "output": "Hi, Asha!"
       }
     ],
     "keyPoints": [
@@ -5641,38 +5994,37 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-deep-clone-equal",
-    "summary": "Deep cloning copies nested supported data, while deep equality compares nested values. Both need clear rules because JavaScript has many value types and cycles.",
+    "summary": "First see why assignment shares an object. Then separate cloning from comparison, and trace a bounded recursive helper with explicit base cases.",
     "explanation": [
       {
-        "heading": "References first",
+        "heading": "1. Sharing, copying and comparing differ",
         "points": [
-          "Objects and arrays are held through references, which are routes from a variable to a value. Copying an object variable normally copies the route, not the nested object.",
-          "A shallow copy makes a new outer object but shares nested references. A deep clone makes independent nested copies for the types it supports.",
-          "Think of a folder containing folders. A shallow copy duplicates the cover, while a deep copy duplicates the folders inside as well."
+          "Assignment copies a reference to the same object. A shallow copy creates another outer object while sharing nested objects.",
+          "A deep clone copies nested supported data independently. Deep equality answers whether contents match; it does not create a copy."
         ]
       },
       {
-        "heading": "Cloning choices",
+        "heading": "2. Start with structuredClone",
         "points": [
-          "structuredClone can deeply copy many built-in values and circular structures, where an object eventually refers back to itself. It cannot clone functions.",
-          "JSON stringify and parse is not a general clone: it loses undefined and functions, changes Date objects to strings, and fails on cycles. Use it only for suitable JSON data.",
-          "The folder comparison reaches code when a copied nested address can change without changing the original address. Verify the supported types before choosing a clone method."
+          "structuredClone copies supported nested values, including arrays, plain objects and cycles. It cannot clone functions and is not a universal replacement for every custom class or host object.",
+          "JSON stringify/parse is only suitable for JSON-compatible data; it changes or loses other kinds of values. Choose based on the actual input contract."
         ]
       },
       {
-        "heading": "Deep equality",
+        "heading": "3. Understand recursion before the helpers",
         "points": [
-          "Deep equality asks whether two values have matching contents, not merely whether two references are identical. === compares object references, so two separate but similar objects are not ===.",
-          "A recursive function calls itself to compare nested arrays or plain objects. It needs base cases for primitives, null, and different types.",
-          "Real equality rules must specify treatment for Date, Map, Set, prototypes, symbols, property descriptors, and cycles. A small helper should say it handles only JSON-like data."
+          "A recursive function calls itself to solve the same question on a smaller part, such as one nested property.",
+          "A base case stops recursion: return primitive values directly when cloning, or decide whether simple values match when comparing.",
+          "For { address: { city: \"Pune\" } }, the outer call reaches address, the next call reaches city, and the string is the stopping point. Results then return through the waiting outer calls."
         ]
       },
       {
-        "heading": "Use carefully",
+        "heading": "4. Read the helper contract",
         "points": [
-          "Cloning everything can be slow and can hide unclear ownership. Prefer copying only the branch you will change when that meets the feature need.",
-          "For tests, deep equality is useful for comparing expected plain data. For identity-sensitive work, deliberately compare references instead.",
-          "Do not assume object key order changes equality semantics. Compare key sets and values by key, and prevent endless recursion when cycles are allowed."
+          "The hand-written examples expect acyclic JSON-like data: null, booleans, finite numbers, strings, dense arrays and plain objects with own enumerable string keys. They are not general validators for arbitrary JavaScript input.",
+          "Functions, undefined, symbols, Date, Map, Set, custom prototypes, descriptors and cyclic data are outside that teaching contract. Use a suitable tested implementation when those types matter.",
+          "For equality, reject an array-versus-object pair even if both have zero keys. Compare key membership, not just matching key counts, before descending into each value.",
+          "For very deeply nested data, recursive calls can exceed the stack limit. Do not treat these small helpers as hardened production utilities."
         ]
       }
     ],
@@ -5700,47 +6052,55 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Copy a nested array",
+        "title": "Assignment shares; deep cloning separates",
         "environment": "node",
-        "code": "const original = [[1]];\nconst copy = structuredClone(original);\ncopy[0][0] = 2;\nconsole.log(original[0][0]);\nconsole.log(copy[0][0]);",
+        "language": "javascript",
+        "code": "const original = { address: { city: 'Pune' } };\nconst alias = original;\nconst copy = structuredClone(original);\ncopy.address.city = 'Delhi';\nconsole.log(alias === original);\nconsole.log(original.address.city);\nconsole.log(copy.address.city);",
         "walkthrough": [
-          "Step 1: original contains a nested array.",
-          "Step 2: structuredClone makes independent supported values.",
-          "Step 3: Only the copied nested number changes.",
-          "Step 4: The first log reads the original number.",
-          "Step 5: The second log reads the copied number.",
-          "Step 6: The output is the two shown lines."
+          "Step 1: alias points to the exact original object.",
+          "Step 2: structuredClone makes an independent nested address for copy.",
+          "Step 3: Changing the clone leaves the original city unchanged."
         ],
-        "output": "1\n2"
+        "output": "true\nPune\nDelhi"
       },
       {
-        "title": "Compare plain values",
+        "title": "Later: clone acyclic JSON-like data recursively",
         "environment": "node",
-        "code": "function deepEqual(a, b) {\n  if (a === b) return true;\n  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;\n  const keys = Object.keys(a);\n  return keys.length === Object.keys(b).length && keys.every(key => deepEqual(a[key], b[key]));\n}\nconsole.log(deepEqual({ x: [1] }, { x: [1] }));",
+        "language": "javascript",
+        "code": "function deepClone(value) {\n  if (value === null || typeof value !== 'object') return value;\n  if (Array.isArray(value)) {\n    return value.map(item => deepClone(item));\n  }\n  const copy = {};\n  for (const key of Object.keys(value)) {\n    Object.defineProperty(copy, key, {\n      value: deepClone(value[key]),\n      enumerable: true, writable: true, configurable: true\n    });\n  }\n  return copy;\n}\nconst original = { address: { city: 'Pune' } };\nconst copy = deepClone(original);\ncopy.address.city = 'Delhi';\nconsole.log(original.address.city);\nconsole.log(copy.address.city);",
         "walkthrough": [
-          "Step 1: deepEqual receives two values.",
-          "Step 2: Identical primitive values finish early.",
-          "Step 3: Nonmatching non-objects finish as false.",
-          "Step 4: Keys from the first object are collected.",
-          "Step 5: Matching key counts and recursive values decide the result.",
-          "Step 6: The function declaration ends.",
-          "Step 7: Two equal plain objects are compared.",
-          "Step 8: The output is the shown line."
+          "Step 1: At the outer object, visit its own address key.",
+          "Step 2: Recursively clone address; the city string is returned as a primitive base case.",
+          "Step 3: defineProperty creates an own data property even for a key such as __proto__, instead of invoking the legacy prototype setter.",
+          "Step 4: The completed nested copy can change independently. This helper assumes the stated JSON-like contract."
         ],
-        "output": "true"
+        "output": "Pune\nDelhi"
+      },
+      {
+        "title": "Later: compare acyclic JSON-like values",
+        "environment": "node",
+        "language": "javascript",
+        "code": "function deepEqual(a, b) {\n  if (a === b) return true;\n  if (a === null || b === null) return false;\n  if (typeof a !== 'object' || typeof b !== 'object') return false;\n  if (Array.isArray(a) !== Array.isArray(b)) return false;\n  const keysA = Object.keys(a);\n  const keysB = Object.keys(b);\n  if (keysA.length !== keysB.length) return false;\n  for (const key of keysA) {\n    if (!Object.hasOwn(b, key)) return false;\n    if (!deepEqual(a[key], b[key])) return false;\n  }\n  return true;\n}\nconsole.log(deepEqual({ x: [1] }, { x: [1] }));\nconsole.log(deepEqual({ x: [1] }, { x: [2] }));\nconsole.log(deepEqual([], {}));\nconsole.log(deepEqual([1], { '0': 1 }));\nconsole.log(deepEqual({ a: 1 }, { b: 1 }));",
+        "walkthrough": [
+          "Step 1: Equal primitive values finish immediately; null and different primitive values are handled before property access.",
+          "Step 2: Array.isArray prevents arrays being confused with plain objects.",
+          "Step 3: Check equal key counts and require the same own key on b.",
+          "Step 4: Compare each pair of nested values recursively, returning false as soon as one differs."
+        ],
+        "output": "true\nfalse\nfalse\nfalse\nfalse"
       }
     ],
     "keyPoints": [
-      "Object assignment shares references.",
-      "A shallow copy shares nested objects.",
-      "structuredClone supports many values.",
-      "JSON cloning has limits.",
-      "Deep equality needs defined rules."
+      "Assignment shares a reference; cloning creates new containers.",
+      "Cloning and equality answer different questions.",
+      "Recursion needs stopping cases and a supported-data contract.",
+      "Check array kind and own key membership before comparing nested values."
     ],
     "commonMistakes": [
-      "Using JSON cloning for Date or cyclic data.",
-      "Calling separate equal objects strictly equal.",
-      "Writing recursive comparison without cycle handling."
+      "Treating matching key counts as matching structures.",
+      "Comparing an array and a plain object without checking their kinds.",
+      "Passing cycles or unsupported values into a JSON-like teaching helper.",
+      "Assuming a shallow copy separates nested objects."
     ],
     "links": [
       {
@@ -5754,38 +6114,35 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
   },
   {
     "topicId": "js-array-utilities",
-    "summary": "Small utilities can flatten nested arrays, group records, and remove duplicates. Make each utility's input, output, order, and equality rules explicit.",
+    "summary": "Practise flattening, grouping and duplicate removal separately. Use a Map for grouping keys, then choose an explicit first- or last-record rule for duplicates.",
     "explanation": [
       {
-        "heading": "Transform collections",
+        "heading": "1. Flatten one level at a time",
         "points": [
-          "An array is an ordered list of values, while an object maps property names to values. Utilities turn raw collections into shapes that a feature can use.",
-          "Flattening turns nested arrays into one list. Think of unpacking small boxes from larger boxes until all items sit on one table.",
-          "Array.prototype.flat(depth) handles a chosen nesting depth, and flat(Infinity) handles all depths. For known data, prefer a clear built-in method over a clever loop."
+          "flat() removes one nesting level by default. flat(2) removes up to two, and flat(Infinity) removes all finite nesting levels in the input.",
+          "Check the desired output shape first: flattening is about moving values out of nested arrays, not grouping or deduplicating them."
         ]
       },
       {
-        "heading": "Group records",
+        "heading": "2. Group with a straightforward loop",
         "points": [
-          "Grouping places items into buckets based on a key, such as orders by status. A bucket is simply the array stored for one group.",
-          "reduce visits items and returns an accumulator, the running result. Start with an empty object or Map, then create a bucket when a key first appears.",
-          "The table comparison applies: each record is placed in the labeled box for its status. Keep the original item rather than losing information by storing only a count too early."
+          "A group is an array of records sharing a key, such as status. Begin with an empty Map and create a bucket when a key first appears.",
+          "Then push the current record into that bucket. Keep entire records unless the requirement explicitly asks for IDs or counts.",
+          "Map safely accepts string keys such as __proto__ without treating them as ordinary-object prototype operations. Learn the loop before rewriting grouping with reduce or ??=."
         ]
       },
       {
-        "heading": "Remove duplicates",
+        "heading": "3. Remove primitive duplicates",
         "points": [
-          "A Set stores each distinct value once according to JavaScript's SameValueZero equality rule. For primitive strings and numbers, new Set(values) is a simple unique utility.",
-          "Separate object literals are different references even if their visible properties match. To make objects unique by id, keep a Set of seen ids or use a Map keyed by id.",
-          "Decide whether first or last duplicate wins and whether output order matters. State that decision in the utility name or documentation."
+          "new Set(values) keeps each primitive value once under Set equality rules, preserving first insertion order. Spread converts the Set into an array.",
+          "Distinct objects remain distinct even when they contain matching properties. Deduplicating records therefore needs a chosen key such as id."
         ]
       },
       {
-        "heading": "Practical choices",
+        "heading": "4. Decide which duplicate record wins",
         "points": [
-          "Avoid mutating input unless the function clearly promises it. Methods such as map, filter, reduce, flat, and Array.from can return new arrays.",
-          "Validate missing keys and unexpected non-array values at the boundary where data enters. A grouping key like '__proto__' needs care with ordinary objects; Map accepts arbitrary keys safely.",
-          "Test empty arrays, one item, duplicates, and nested empty arrays. Small utilities become reliable building blocks when their edge cases are deliberate."
+          "A Map keyed by id can keep the last record while preserving each id's first insertion position. Only set a missing key if the first record should win instead.",
+          "State the rule before coding and test it with conflicting records. Empty lists should also produce sensible empty results."
         ]
       }
     ],
@@ -5813,33 +6170,50 @@ export const JAVASCRIPT_NOTES: TopicNotes[] = [
     ],
     "examples": [
       {
-        "title": "Flatten values",
+        "title": "Flatten a chosen depth",
         "environment": "node",
-        "code": "const nested = [1, [2, 3]];\nconst flat = nested.flat();\nconsole.log(flat.join(','));",
+        "language": "javascript",
+        "code": "const nested = [1, [2, [3]]];\nconsole.log(JSON.stringify(nested.flat()));\nconsole.log(JSON.stringify(nested.flat(2)));",
         "walkthrough": [
-          "Step 1: nested has a smaller array inside it.",
-          "Step 2: flat removes one level of nesting.",
-          "Step 3: The log prints the flat array values.",
-          "Step 4: The output is the shown line."
+          "Step 1: The default removes one nesting level but leaves [3] nested.",
+          "Step 2: Depth 2 also removes that remaining inner level."
         ],
-        "output": "1,2,3"
+        "output": "[1,2,[3]]\n[1,2,3]"
       },
       {
-        "title": "Group and make unique",
+        "title": "Group records with a Map and a loop",
         "environment": "node",
-        "code": "const orders = [{ status: 'new', id: 1 }, { status: 'new', id: 2 }, { status: 'done', id: 1 }];\nconst groups = orders.reduce((result, order) => {\n  (result[order.status] ??= []).push(order.id);\n  return result;\n}, {});\nconst ids = [...new Set(orders.map(order => order.id))];\nconsole.log(groups.new.join(','));\nconsole.log(ids.join(','));",
+        "language": "javascript",
+        "code": "const orders = [\n  { status: 'new', id: 1 },\n  { status: 'done', id: 2 },\n  { status: 'new', id: 3 },\n  { status: '__proto__', id: 4 }\n];\nconst groups = new Map();\nfor (const order of orders) {\n  if (!groups.has(order.status)) {\n    groups.set(order.status, []);\n  }\n  groups.get(order.status).push(order);\n}\nconsole.log(groups.get('new').map(order => order.id).join(','));\nconsole.log(groups.get('__proto__')[0].id);",
         "walkthrough": [
-          "Step 1: orders contains records with status and id.",
-          "Step 2: reduce begins building group buckets.",
-          "Step 3: The matching status bucket receives an id.",
-          "Step 4: The running grouping object is returned.",
-          "Step 5: reduce receives an empty initial object.",
-          "Step 6: Set removes repeated primitive ids.",
-          "Step 7: The first log prints the new bucket.",
-          "Step 8: The second log prints unique ids.",
-          "Step 9: The output is the two shown lines."
+          "Step 1: The first new order creates an empty bucket and enters it.",
+          "Step 2: done creates a different bucket; the next new order reuses its existing bucket.",
+          "Step 3: The __proto__ key behaves like an ordinary Map key, so the fourth record is safely grouped."
         ],
-        "output": "1,2\n1,2"
+        "output": "1,3\n4"
+      },
+      {
+        "title": "Unique primitive values",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const tags = ['js', 'web', 'js'];\nconst unique = [...new Set(tags)];\nconsole.log(JSON.stringify(unique));",
+        "walkthrough": [
+          "Step 1: The repeated js adds no second entry to the Set.",
+          "Step 2: Spread converts its ordered values back into an array."
+        ],
+        "output": "[\"js\",\"web\"]"
+      },
+      {
+        "title": "Unique records: last record wins",
+        "environment": "node",
+        "language": "javascript",
+        "code": "const records = [\n  { id: 'a', name: 'Old' },\n  { id: 'b', name: 'Other' },\n  { id: 'a', name: 'Updated' }\n];\nconst byId = new Map();\nfor (const record of records) {\n  byId.set(record.id, record);\n}\nconsole.log(JSON.stringify([...byId.values()]));",
+        "walkthrough": [
+          "Step 1: The first two IDs establish order a, b.",
+          "Step 2: Setting a again replaces its record without moving its insertion position.",
+          "Step 3: The output therefore keeps the updated a followed by b."
+        ],
+        "output": "[{\"id\":\"a\",\"name\":\"Updated\"},{\"id\":\"b\",\"name\":\"Other\"}]"
       }
     ],
     "keyPoints": [

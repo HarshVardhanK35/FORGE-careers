@@ -1,7 +1,6 @@
-// The React topic notes (30 topics, in the order of data/roadmap.ts): 23 deep notes (9 of them extra deep, 8 with a "How to decide" section) and 7 light notes.
-// Written with Codex, then checked: every example was rendered in jsdom with react and react-dom and its clicks, typing and timers
-// were run; every link was opened; every fact was read. Four links were replaced by hand. The server component example is an illustration and cannot run.
-// A correction is made here, in the data, with no change to the code.
+// React notes: 30 topics in roadmap order.
+// Reviewed and revised by Codex for clear syntax, individual examples and explicit runtime requirements.
+// Server Components retain a clearly labelled framework-only illustration.
 
 import type { TopicNotes } from "../../content/types";
 
@@ -10,6 +9,25 @@ export const REACT_NOTES: TopicNotes[] = [
       "topicId": "react-jsx-rendering",
       "summary": "JSX describes the screen inside JavaScript. React calls component functions to find out what should appear.",
       "syntax": [
+        {
+          "title": "Start with a concrete JSX value",
+          "language": "jsx",
+          "code": "const subject = \"React\";\nconst element = <h1 className=\"title\">Learn {subject}</h1>;",
+          "parts": [
+            {
+              "part": "<h1>...</h1>",
+              "meaning": "A built-in browser element described by JSX."
+            },
+            {
+              "part": "className=\"title\"",
+              "meaning": "A fixed CSS class name; styling still needs a matching CSS rule."
+            },
+            {
+              "part": "{subject}",
+              "meaning": "Insert the current JavaScript value, producing Learn React."
+            }
+          ]
+        },
         {
           "title": "Elements, expressions and a Fragment",
           "language": "jsx",
@@ -142,6 +160,17 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 10: The screen shows heading \"Reading\", paragraph \"Minutes: 15\", and an input containing \"One chapter\". The console prints nothing."
           ],
           "output": "The screen shows heading \"Reading\", paragraph \"Minutes: 15\", and an input containing \"One chapter\". The console prints nothing."
+        },
+        {
+          "title": "A Fragment groups without adding a wrapper",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "export default function App() {\n  return <><h1>React</h1><p>One topic at a time.</p></>;\n}",
+          "walkthrough": [
+            "The Fragment lets one component return neighboring elements.",
+            "Inspect the mounted #root: h1 and p are direct children. There is no extra Fragment element in the DOM."
+          ],
+          "output": "A React heading and a paragraph appear as siblings, without an extra wrapper."
         }
       ],
       "keyPoints": [
@@ -170,6 +199,21 @@ export const REACT_NOTES: TopicNotes[] = [
       "topicId": "react-components-props",
       "summary": "Components split a screen into reusable pieces. Props carry values and functions from a parent to a child.",
       "syntax": [
+        {
+          "title": "Read one prop before destructuring",
+          "language": "jsx",
+          "code": "function Greeting(props) {\n  return <p>Hello, {props.name}</p>;\n}\nconst element = <Greeting name=\"Reader\" />;",
+          "parts": [
+            {
+              "part": "props",
+              "meaning": "The one object React supplies as component inputs."
+            },
+            {
+              "part": "props.name",
+              "meaning": "Read the field named name; destructuring is an alternative spelling, not a separate data flow."
+            }
+          ]
+        },
         {
           "title": "Define and use a component",
           "language": "jsx",
@@ -647,6 +691,18 @@ export const REACT_NOTES: TopicNotes[] = [
           "output": "The screen shows \"Ready\" once. The hidden notice adds no content, and the console prints nothing."
         },
         {
+          "title": "Ternary and the zero trap",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useState } from \"react\";\nexport default function App() {\n  const [count, setCount] = useState(0);\n  return <>\n    <button onClick={() => setCount(c => c + 1)}>Add</button>\n    <p>{count > 0 ? \"Has items\" : \"Empty\"}</p>\n    <div>Unsafe: {count && <span>Items</span>}</div>\n    <div>Safe: {count > 0 && <span>Items</span>}</div>\n  </>;\n}",
+          "walkthrough": [
+            "At zero the ternary chooses Empty. The unsafe expression returns the number 0, which React renders.",
+            "The comparison count > 0 returns false, so the safe expression adds no content.",
+            "After Add, both optional expressions show Items and the ternary chooses Has items. Use a boolean condition for optional JSX."
+          ],
+          "output": "Initially: Empty, Unsafe: 0, Safe:. After Add: Has items, and both lines show Items."
+        },
+        {
           "title": "Switch an item list",
           "language": "jsx",
           "environment": "browser",
@@ -884,6 +940,18 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 15: Initially the screen shows \"Label:\", an empty input, buttons \"Save\" and \"Use Book\", and \"Saved: Nothing\". Typing \"Notes\" fills the input while the paragraph stays \"Saved: Nothing\". Clicking \"Save\" shows \"Saved: Notes\" without navigation. Clicking \"Use Book\" changes the input to \"Book\" while \"Saved: Notes\" remains. Clicking \"Save\" again shows \"Saved: Book\". The console prints nothing."
           ],
           "output": "Initially the screen shows \"Label:\", an empty input, buttons \"Save\" and \"Use Book\", and \"Saved: Nothing\". Typing \"Notes\" fills the input while the paragraph stays \"Saved: Nothing\". Clicking \"Save\" shows \"Saved: Notes\" without navigation. Clicking \"Use Book\" changes the input to \"Book\" while \"Saved: Notes\" remains. Clicking \"Save\" again shows \"Saved: Book\". The console prints nothing."
+        },
+        {
+          "title": "Bubbling and the element whose handler is running",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useState } from \"react\";\nexport default function App() {\n  const [message, setMessage] = useState(\"Ready\");\n  const [parentClicks, setParentClicks] = useState(0);\n  function handleClick(event) {\n    event.stopPropagation();\n    setMessage(`Target: ${event.target.tagName}; handler: ${event.currentTarget.tagName}`);\n  }\n  return <>\n    <div onClick={() => setParentClicks(c => c + 1)}>\n      <button type=\"button\" onClick={handleClick}><span>Choose</span></button>\n    </div>\n    <p>{message}</p><p>Parent clicks: {parentClicks}</p>\n  </>;\n}",
+          "walkthrough": [
+            "Click the word Choose inside the span. target is SPAN because it started this click; currentTarget is BUTTON because that handler is running.",
+            "stopPropagation prevents this click from reaching the outer div handler. Parent clicks stays zero.",
+            "Remove stopPropagation to compare: the same click also increments the parent. preventDefault would solve a different problem, such as preventing navigation."
+          ],
+          "output": "Clicking the span shows Target: SPAN; handler: BUTTON. Parent clicks stays 0."
         }
       ],
       "keyPoints": [
@@ -1072,6 +1140,18 @@ export const REACT_NOTES: TopicNotes[] = [
       ],
       "examples": [
         {
+          "title": "Start with one visible state value",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useState } from \"react\";\nexport default function App() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(c => c + 1)}>Count: {count}</button>;\n}",
+          "walkthrough": [
+            "useState(0) gives this component count=0 and its setter.",
+            "A click queues the next count, then React calls the component again with that value.",
+            "Two separate App instances would have separate state. A normal local variable alone would not request a render or remember state in this way."
+          ],
+          "output": "Count: 0 becomes Count: 1 after one click."
+        },
+        {
           "title": "A snapshot stays fixed",
           "language": "jsx",
           "environment": "browser",
@@ -1133,6 +1213,18 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 16: Count: 0 becomes Count: 1 after Buggy +2, then Count: 3 after Fixed +2."
           ],
           "output": "The screen starts with \"Count: 0\", \"Buggy +2\", and \"Fixed +2\". Click Buggy +2 once: \"Count: 1\" appears. Then click Fixed +2 once: \"Count: 3\" appears. Nothing is printed to the console."
+        },
+        {
+          "title": "Copy the nested branch you change",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useState } from \"react\";\nexport default function App() {\n  const [profile, setProfile] = useState({ name: \"Reader\", address: { city: \"Hyderabad\", country: \"India\" } });\n  function move() {\n    setProfile(p => ({ ...p, address: { ...p.address, city: \"Pune\" } }));\n  }\n  return <><p>{profile.name}: {profile.address.city}, {profile.address.country}</p><button onClick={move}>Move</button></>;\n}",
+          "walkthrough": [
+            "The outer spread copies the profile object; it does not deep-clone address.",
+            "The inner spread creates a new address and preserves country while replacing city.",
+            "Both earlier objects remain unchanged. Mutating p.address.city would change the old state snapshot."
+          ],
+          "output": "Reader: Hyderabad, India becomes Reader: Pune, India."
         }
       ],
       "keyPoints": [
@@ -1401,37 +1493,40 @@ export const REACT_NOTES: TopicNotes[] = [
       "summary": "useRef keeps a value between renders without causing a render when it changes. Use it for a page element or a timer handle.",
       "syntax": [
         {
-          "title": "Keep a ref and attach it to the DOM",
+          "title": "Create a ref and focus after mounting",
           "language": "jsx",
-          "code": "const ref = useRef(null);\nfunction handler() {\n  ref.current?.focus();\n}\nconst element = <input ref={ref} onFocus={handler} />;",
+          "code": "const inputRef = useRef(null);\nconst fields = <>\n  <input ref={inputRef} aria-label=\"Name\" />\n  <button onClick={() => inputRef.current?.focus()}>Focus</button>\n</>;",
           "parts": [
             {
-              "part": "ref",
-              "meaning": "The stable object used to hold the DOM reference."
-            },
-            {
               "part": "useRef(null)",
-              "meaning": "Creates a ref with an initial null value at the top level of a component or custom Hook."
+              "meaning": "Creates a stable ref object at the top level of a component."
             },
             {
-              "part": "handler",
-              "meaning": "An event handler that accesses the ref after the DOM element exists."
+              "part": "ref={inputRef}",
+              "meaning": "React attaches the actual input node after commit and clears it on removal."
             },
             {
-              "part": "ref.current",
-              "meaning": "The mutable current value; changing it does not trigger rendering."
+              "part": "inputRef.current?.focus()",
+              "meaning": "The click handler focuses the mounted node; optional chaining tolerates null."
+            }
+          ]
+        },
+        {
+          "title": "Store and clear a timer handle",
+          "language": "jsx",
+          "code": "const timerRef = useRef(null);\nfunction start() {\n  clearTimeout(timerRef.current);\n  timerRef.current = setTimeout(finish, 1000);\n}\nuseEffect(() => () => clearTimeout(timerRef.current), []);",
+          "parts": [
+            {
+              "part": "timerRef.current",
+              "meaning": "Stores the latest timeout handle without requesting a render."
             },
             {
-              "part": "?.focus()",
-              "meaning": "Calls focus only when the current input node exists."
+              "part": "clearTimeout",
+              "meaning": "Cancels the previous handle before replacement or unmount."
             },
             {
-              "part": "ref={ref}",
-              "meaning": "Lets React store the input node in ref.current and clear it when detached."
-            },
-            {
-              "part": "onFocus={handler}",
-              "meaning": "Calls the handler when the input receives focus."
+              "part": "finish",
+              "meaning": "The application callback to run when the timeout finishes."
             }
           ]
         }
@@ -1541,6 +1636,18 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 18: Idle becomes Waiting after Start; Cancel before one second shows Cancelled, which remains after the timer would have finished."
           ],
           "output": "Initially the page shows \"Idle\", \"Start\", and \"Cancel\". Click Start: \"Waiting\" appears. Click Cancel before one second: \"Cancelled\" appears and remains after one second. Click Start again and wait one second: \"Done\" appears. Nothing is printed to the console."
+        },
+        {
+          "title": "Changing a ref does not redraw the screen",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useRef, useState } from \"react\";\nexport default function App() {\n  const clicks = useRef(0);\n  const [reported, setReported] = useState(\"Not reported\");\n  return <>\n    <button onClick={() => { clicks.current += 1; }}>Remember click</button>\n    <button onClick={() => setReported(`Remembered: ${clicks.current}`)}>Report</button>\n    <p>{reported}</p>\n  </>;\n}",
+          "walkthrough": [
+            "Remember click updates only the ref in a handler. There is no state update, so Not reported stays visible.",
+            "Report reads the ref in another handler and puts that value into state. React now renders the new message.",
+            "The JSX never reads the mutable ref directly; visible output comes from reported state."
+          ],
+          "output": "After two Remember click actions the message is still Not reported. Report then shows Remembered: 2."
         }
       ],
       "keyPoints": [
@@ -1573,7 +1680,7 @@ export const REACT_NOTES: TopicNotes[] = [
         {
           "title": "Create context and provide a value",
           "language": "jsx",
-          "code": "const ValueContext = createContext(defaultValue);\nfunction Provider({ value, children }) {\n  return <ValueContext.Provider value={value}>{children}</ValueContext.Provider>;\n}",
+          "code": "const ValueContext = createContext(defaultValue);\nfunction Provider({ value, children }) {\n  return <ValueContext.Provider value={value}>{children}</ValueContext.Provider>;\n}\n// React 19 also supports: <ValueContext value={value}>{children}</ValueContext>",
           "parts": [
             {
               "part": "ValueContext",
@@ -1598,6 +1705,10 @@ export const REACT_NOTES: TopicNotes[] = [
             {
               "part": "ValueContext.Provider",
               "meaning": "The explicit provider syntax, supported in React 19; ValueContext itself also works as the provider."
+            },
+            {
+              "part": "<ValueContext value={value}>",
+              "meaning": "React 19 shorthand for providing the value; .Provider remains supported."
             }
           ]
         },
@@ -1726,6 +1837,19 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 15: Two Theme: light labels become two Theme: dark labels after one Toggle theme click."
           ],
           "output": "The page shows \"Toggle theme\" and two separate lines saying \"Theme: light\". After one Toggle theme click, both lines say \"Theme: dark\". Nothing is printed to the console."
+        },
+        {
+          "title": "Nearest provider and the default are different cases",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { createContext, useContext } from \"react\";\nconst Theme = createContext(\"light\");\nfunction Label({ name }) {\n  return <p>{name}: {String(useContext(Theme))}</p>;\n}\nexport default function App() {\n  return <>\n    <Label name=\"Outside\" />\n    <Theme value=\"dark\"><Label name=\"Outer\" /><Theme value=\"blue\"><Label name=\"Inner\" /></Theme></Theme>\n    <Theme value={undefined}><Label name=\"Explicit\" /></Theme>\n  </>;\n}",
+          "walkthrough": [
+            "Outside has no provider and reads the fixed light default.",
+            "Outer sees dark; Inner sees blue because the nearest provider wins.",
+            "Explicit sees undefined because a provider exists and supplied it. The default is not a fallback for every empty value.",
+            "String converts undefined into visible text only for this demonstration."
+          ],
+          "output": "Outside: light; Outer: dark; Inner: blue; Explicit: undefined."
         }
       ],
       "keyPoints": [
@@ -1919,6 +2043,18 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 16: Quantity: 0 | Status: Empty becomes Quantity: 1 | Status: Changed after Add, then resets after Reset."
           ],
           "output": "The page starts with \"Quantity: 0 | Status: Empty\", \"Add\", and \"Reset\". After one Add click, it says \"Quantity: 1 | Status: Changed\". After Reset, it says \"Quantity: 0 | Status: Empty\" again. Nothing is printed to the console."
+        },
+        {
+          "title": "An action can carry a value",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useReducer } from \"react\";\nfunction reducer(state, action) {\n  switch (action.type) {\n    case \"added\": return { quantity: state.quantity + action.amount };\n    case \"reset\": return { quantity: 0 };\n    default: throw new Error(\"Unknown action\");\n  }\n}\nexport default function App() {\n  const [cart, dispatch] = useReducer(reducer, { quantity: 0 });\n  return <><p>Quantity: {cart.quantity}</p><button onClick={() => dispatch({ type: \"added\", amount: 3 })}>Add three</button><button onClick={() => dispatch({ type: \"reset\" })}>Reset</button></>;\n}",
+          "walkthrough": [
+            "type selects the reducer branch; amount is application-defined data, not a special React field.",
+            "Add three sends an event with amount:3. The pure reducer returns a fresh object with quantity increased by three.",
+            "Reset returns the initial quantity. The reducer never mutates its inputs or starts a request."
+          ],
+          "output": "Quantity: 0 becomes Quantity: 3 after Add three, then 0 after Reset."
         }
       ],
       "keyPoints": [
@@ -2098,19 +2234,17 @@ export const REACT_NOTES: TopicNotes[] = [
       ],
       "examples": [
         {
-          "title": "Cache a small total",
-          "language": "jsx",
+          "title": "Cache a calculation with a real dependency",
           "environment": "browser",
-          "code": "import { useMemo, useState } from \"react\";\nexport default function App() {\n  const [count, setCount] = useState(0);\n  const total = useMemo(() => 2 + 3, []);\n  return <button onClick={() => setCount(c => c + 1)}>Total: {total}; clicks: {count}</button>;\n}",
+          "language": "jsx",
+          "code": "import { useMemo, useState } from \"react\";\nconst foods = [\"Pear\", \"Peach\", \"Plum\"];\nexport default function App() {\n  const [query, setQuery] = useState(\"Pe\");\n  const [clicks, setClicks] = useState(0);\n  const matches = useMemo(() => foods.filter(food => food.startsWith(query)), [query]);\n  return <><label>Prefix <input value={query} onChange={e => setQuery(e.target.value)} /></label><p>{matches.join(\", \") || \"No matches\"}</p><button onClick={() => setClicks(c => c + 1)}>Other: {clicks}</button></>;\n}",
           "walkthrough": [
-            "Step 1: Import the hooks used to cache a value and trigger an unrelated update.",
-            "Step 2: Keep the calculation and unrelated counter together so reuse is easy to see.",
-            "Step 3: Use this counter to cause renders without changing the calculation’s inputs.",
-            "Step 4: Cache 5 with no changing inputs; this tiny calculation illustrates the syntax only.",
-            "Step 5: Change the click count while the cached total remains 5.",
-            "Step 6: Initially the button says \"Total: 5; clicks: 0\". After one click it says \"Total: 5; clicks: 1\". Nothing is logged to the console."
+            "Filtering produces an array from the current query; query is therefore a dependency.",
+            "Other changes unrelated state. React may reuse the cached array while query is unchanged.",
+            "Change the prefix to Pl: the dependency changes and the new answer is Plum.",
+            "This tiny list illustrates dependency-driven caching, not a measured performance win. An ordinary filter would be simpler without a proven bottleneck."
           ],
-          "output": "Initially the button says \"Total: 5; clicks: 0\". After one click it says \"Total: 5; clicks: 1\". Nothing is logged to the console."
+          "output": "Initially Pear, Peach. Other updates its counter without changing that answer. Prefix Pl shows Plum."
         },
         {
           "title": "Keep list props stable",
@@ -2245,7 +2379,7 @@ export const REACT_NOTES: TopicNotes[] = [
           "heading": "Build useful hooks",
           "points": [
             "useToggle can keep a boolean, a value that is either true or false. Its toggle function uses the previous value to choose the opposite.",
-            "useLocalStorage can keep a value in browser storage, which remembers text between page visits. Accept a stable key and an initial fallback value.",
+            "A storage Hook can keep a value across browser visits. This lesson implements useStoredString for string choices only, with a fixed key and a string initial value.",
             "Serialization means turning a value into text for storage. Use JSON.stringify when saving and JSON.parse when reading, with handling for invalid saved text.",
             "A small useFetch can accept an address and return data, loading, and error. Its effect starts work and cleans up when that address changes."
           ]
@@ -2317,23 +2451,13 @@ export const REACT_NOTES: TopicNotes[] = [
           "title": "Remember a saved choice",
           "language": "jsx",
           "environment": "browser",
-          "code": "import { useEffect, useState } from \"react\";\nfunction useLocalStorage(key, initial) {\n  const [value, setValue] = useState(() => {\n    try {\n      const saved = localStorage.getItem(key);\n      return saved === null ? initial : JSON.parse(saved);\n    } catch { return initial; }\n  });\n  useEffect(() => {\n    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}\n  }, [key, value]);\n  return [value, setValue];\n}\nexport default function App() {\n  const [choice, setChoice] = useLocalStorage(\"snack-choice\", \"Pear\");\n  return <><p>Snack: {choice}</p><button onClick={() => setChoice(\"Plum\")}>Choose Plum</button></>;\n}",
+          "code": "import { useEffect, useState } from \"react\";\nfunction useStoredString(key, initial) {\n  const [value, setValue] = useState(() => {\n    try {\n      const saved = localStorage.getItem(key);\n      if (saved === null) return initial;\n      const parsed = JSON.parse(saved);\n      return typeof parsed === \"string\" ? parsed : initial;\n    } catch { return initial; }\n  });\n  useEffect(() => {\n    try { localStorage.setItem(key, JSON.stringify(value)); } catch {}\n  }, [key, value]);\n  return [value, setValue];\n}\nexport default function App() {\n  const [choice, setChoice] = useStoredString(\"snack-choice\", \"Pear\");\n  return <><p>Snack: {choice}</p><button onClick={() => setChoice(\"Plum\")}>Choose Plum</button></>;\n}",
           "walkthrough": [
-            "Step 1: Use state for the current choice and an effect to save committed changes.",
-            "Step 2: Accept a storage key that callers keep fixed and a fallback value.",
-            "Step 3: Read storage only when this hook call initializes its state.",
-            "Step 4: Handle unavailable storage or invalid saved text without stopping the screen.",
-            "Step 5: Read text stored under this hook call’s key.",
-            "Step 6: Use the fallback when nothing is saved, or turn saved text back into a value.",
-            "Step 7: Use the fallback if reading or parsing fails.",
-            "Step 8: Save after rendering rather than writing to storage during rendering.",
-            "Step 9: Turn the value into text and tolerate storage failure while keeping the choice usable.",
-            "Step 10: Save again when the current value changes.",
-            "Step 11: Expose the current value and its setter while keeping storage work inside the hook.",
-            "Step 12: Use the saved choice in an ordinary component.",
-            "Step 13: Use a fixed key and start with Pear if no valid saved value exists.",
-            "Step 14: Change the choice through the returned setter so the saving effect follows automatically.",
-            "Step 15: With no saved snack-choice value, the screen says \"Snack: Pear\" and \"Choose Plum\". Click Choose Plum: \"Snack: Plum\" appears. Reloading still shows \"Snack: Plum\" when storage works. If storage is blocked, the choice still changes but cannot be remembered. Nothing is logged to the console."
+            "This learning Hook supports strings, a fixed key and browser-only rendering. It is not a generic persisted store or a multi-tab synchronizer.",
+            "Read storage in the initializer. Missing, blocked, malformed or valid JSON of the wrong type all use the initial string.",
+            "JSON.parse alone is not validation: {\"fruit\":\"Pear\"} parses successfully but cannot be rendered as a string choice. The type check prevents that failure.",
+            "The saving effect serializes committed values, tolerating storage failure. The UI still works if persistence is blocked.",
+            "Choose Plum updates state; reload the same origin and the saved string is restored. Do not change this Hook's key without defining a migration/reset policy."
           ],
           "output": "With no saved snack-choice value, the screen says \"Snack: Pear\" and \"Choose Plum\". Click Choose Plum: \"Snack: Plum\" appears. Reloading still shows \"Snack: Plum\" when storage works. If storage is blocked, the choice still changes but cannot be remembered. Nothing is logged to the console."
         },
@@ -2341,10 +2465,11 @@ export const REACT_NOTES: TopicNotes[] = [
           "title": "Fix cleanup in a small data hook",
           "language": "jsx",
           "environment": "browser",
-          "code": "import { useEffect, useState } from \"react\";\nconst fruits = { Slow: \"Pear\", Fast: \"Plum\" };\nfunction useFetch(name) {\n  const [result, setResult] = useState({ data: null, loading: true, error: \"\" });\n  useEffect(() => {\n    setResult({ data: null, loading: true, error: \"\" });\n    const timer = setTimeout(() => {\n      setResult({ data: fruits[name] ?? null, loading: false, error: fruits[name] ? \"\" : \"Fruit not found\" });\n    }, name === \"Slow\" ? 200 : 20);\n    // Bug: without cleanup, the older result can replace the newer result.\n    return () => clearTimeout(timer);\n  }, [name]);\n  return result;\n}\nexport default function App() {\n  const [name, setName] = useState(\"Slow\");\n  const { data, loading, error } = useFetch(name);\n  return <><button onClick={() => setName(\"Fast\")}>Load Plum</button><p>{loading ? \"Loading...\" : error || `Fruit: ${data}`}</p></>;\n}",
+          "code": "import { useEffect, useState } from \"react\";\nconst fruits = { Slow: \"Pear\", Fast: \"Plum\" };\nfunction useFruit(name) {\n  const [result, setResult] = useState({ data: null, loading: true, error: \"\" });\n  useEffect(() => {\n    setResult({ data: null, loading: true, error: \"\" });\n    const timer = setTimeout(() => {\n      setResult({ data: fruits[name] ?? null, loading: false, error: fruits[name] ? \"\" : \"Fruit not found\" });\n    }, name === \"Slow\" ? 200 : 20);\n    // Bug: without cleanup, the older result can replace the newer result.\n    return () => clearTimeout(timer);\n  }, [name]);\n  return result;\n}\nexport default function App() {\n  const [name, setName] = useState(\"Slow\");\n  const { data, loading, error } = useFruit(name);\n  return <><button onClick={() => setName(\"Fast\")}>Load Plum</button><p>{loading ? \"Loading...\" : error || `Fruit: ${data}`}</p></>;\n}",
           "walkthrough": [
+            "This Hook simulates delayed local data with timers. It is deliberately named useFruit, not useFetch: there is no HTTP request. Actual Fetch appears in the fetching topic.",
             "Step 1: Use an effect inside the custom hook to manage delayed data and its cleanup.",
-            "Step 2: Use fixed data so this small useFetch needs no outside request.",
+            "Step 2: Use fixed data so this small useFruit needs no outside request.",
             "Step 3: Accept the requested name as the hook’s changing input.",
             "Step 4: Keep this call’s data, progress, and error together behind the hook interface.",
             "Step 5: Start new delayed work when the requested name changes.",
@@ -2363,6 +2488,17 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 18: Initially the button says \"Load Plum\" and the message says \"Loading...\". Click Load Plum before 200 milliseconds pass. After the fast timer finishes, the message says \"Fruit: Plum\" and stays there after the original slow deadline. Without that click, the first request finishes with \"Fruit: Pear\". Nothing is logged to the console."
           ],
           "output": "Initially the button says \"Load Plum\" and the message says \"Loading...\". Click Load Plum before 200 milliseconds pass. After the fast timer finishes, the message says \"Fruit: Plum\" and stays there after the original slow deadline. Without that click, the first request finishes with \"Fruit: Pear\". Nothing is logged to the console."
+        },
+        {
+          "title": "Two calls share logic, not state",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useState } from \"react\";\nfunction useToggle(initial = false) {\n  const [on, setOn] = useState(initial);\n  return [on, () => setOn(v => !v)];\n}\nexport default function App() {\n  const [left, toggleLeft] = useToggle();\n  const [right, toggleRight] = useToggle();\n  return <><button onClick={toggleLeft}>Left: {String(left)}</button><button onClick={toggleRight}>Right: {String(right)}</button></>;\n}",
+          "walkthrough": [
+            "Both calls follow the same Hook instructions but have separate state slots.",
+            "Click Left; Right remains false. Sharing a function is different from sharing a provider/store state value."
+          ],
+          "output": "Both start false; clicking Left changes only Left to true."
         }
       ],
       "keyPoints": [
@@ -2469,19 +2605,26 @@ export const REACT_NOTES: TopicNotes[] = [
       ],
       "explanation": [
         {
-          "heading": "Connect fields and choose priorities",
+          "heading": "Learn the three tools separately",
           "points": [
-            "Think of a label and input sharing a matching name tag on a page with several separate fields. useId gives them an ID, a unique text identifier, to share.",
-            "Put that ID in the label's htmlFor and the input's id. Clicking the label then focuses its matching input, even with several copies.",
-            "A transition is a state change that can wait behind urgent work. useTransition returns startTransition to mark updates this way and isPending to show waiting."
+            "useId generates a stable accessibility identifier for a component instance. Connect label htmlFor with input id; use record IDs for list keys instead.",
+            "useTransition marks state updates as lower-priority rendering work. useDeferredValue lets a received value lag behind its current source. These two tools address rendering priority, not debounce intervals or automatic request cancellation."
           ]
         },
         {
-          "heading": "Keep recent content visible",
+          "heading": "Keep typing urgent",
           "points": [
-            "Keep input state urgent so each typed letter appears promptly. Put a slower results update inside startTransition; React can pause that work for more typing.",
-            "A deferred value is a value allowed to lag behind its source. useDeferredValue keeps the old value visible while React prepares the new view.",
-            "Choose useTransition when you control the state update, or useDeferredValue when you receive the changing value. Neither sets a fixed delay or makes slow code faster."
+            "Update a controlled input's state immediately. Put a slower results state change in startTransition, or pass a deferred version of the input to a suitable results child.",
+            "startTransition runs its function immediately; it does not move arbitrary synchronous JavaScript to a worker thread. React can interrupt rendering between components, not the middle of one long blocking calculation.",
+            "A small example may finish before pending/stale content is noticeable. Do not add fake delays and claim those prove React became faster."
+          ]
+        },
+        {
+          "heading": "Read the examples without timing promises",
+          "points": [
+            "The transition example keeps query urgent and updates a separate results query in a transition. isPending can label ongoing rendering; no fixed spinner duration is promised.",
+            "The deferred example uses memo so unchanged deferred props can let the results child skip the urgent render. It still needs measurement on a real expensive list.",
+            "For async Actions, React can track awaited work, but state setters after await currently need a further startTransition to mark those updates as transitions. Neither API solves out-of-order network writes by itself."
           ]
         }
       ],
@@ -2519,6 +2662,30 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 11: The screen shows Name beside an input containing Mira. The label and input share the same identifier."
           ],
           "output": "The label shows \"Name\". The input contains \"Mira\"."
+        },
+        {
+          "title": "Urgent input and a transition results update",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useState, useTransition } from \"react\";\nconst foods = [\"Pear\", \"Peach\", \"Plum\"];\nexport default function App() {\n  const [query, setQuery] = useState(\"\");\n  const [resultsQuery, setResultsQuery] = useState(\"\");\n  const [pending, startTransition] = useTransition();\n  function change(event) {\n    const next = event.target.value;\n    setQuery(next);\n    startTransition(() => setResultsQuery(next));\n  }\n  const matches = foods.filter(f => f.toLowerCase().includes(resultsQuery.toLowerCase()));\n  return <><label>Search <input value={query} onChange={change} /></label><p role=\"status\">{pending ? \"Updating results\" : \"Results ready\"}</p><p>{matches.join(\", \") || \"No matches\"}</p></>;\n}",
+          "walkthrough": [
+            "setQuery stays outside the transition, so the field follows each keystroke.",
+            "The separate resultsQuery update is marked as transition work. The callback itself still runs immediately.",
+            "Type Pl: the eventual result is Plum. On this short list pending may be too brief to see; this is API behaviour, not a performance benchmark."
+          ],
+          "output": "The field shows the typed search; after rendering catches up, Pl yields Plum and Results ready."
+        },
+        {
+          "title": "A deferred value for a memoized results child",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { memo, useDeferredValue, useState } from \"react\";\nconst foods = [\"Pear\", \"Peach\", \"Plum\"];\nconst Results = memo(function Results({ query }) {\n  const matches = foods.filter(f => f.toLowerCase().includes(query.toLowerCase()));\n  return <p>{matches.join(\", \") || \"No matches\"}</p>;\n});\nexport default function App() {\n  const [query, setQuery] = useState(\"\");\n  const deferredQuery = useDeferredValue(query);\n  return <><label>Search <input value={query} onChange={e => setQuery(e.target.value)} /></label><p>{query !== deferredQuery ? \"Showing earlier results\" : \"Results current\"}</p><Results query={deferredQuery} /></>;\n}",
+          "walkthrough": [
+            "The controlled field always uses query. Results uses deferredQuery, which may temporarily retain the earlier value.",
+            "memo allows the child to skip the urgent render when its query prop is still the same. Later background rendering uses the new value.",
+            "This is not a fixed-time debounce and does not suppress requests by itself. Fast rendering may make the earlier-result state imperceptible."
+          ],
+          "output": "After typing Pe and rendering settles, Pear, Peach appears with Results current. No lag duration is guaranteed."
         }
       ],
       "keyPoints": [
@@ -2666,6 +2833,27 @@ export const REACT_NOTES: TopicNotes[] = [
           "language": "English",
           "why": "Shows how a parent coordinates two children through props and callbacks."
         }
+      ],
+      "syntax": [
+        {
+          "title": "One parent owns the shared value",
+          "language": "jsx",
+          "code": "function Input({ value, onChange }) {\n  return <input aria-label=\"Shared name\" value={value} onChange={e => onChange(e.target.value)} />;\n}\nfunction Parent() {\n  const [name, setName] = useState(\"\");\n  return <><Input value={name} onChange={setName} /><p>Hello, {name}</p></>;\n}",
+          "parts": [
+            {
+              "part": "Parent",
+              "meaning": "Keeps the single state value needed by both readers."
+            },
+            {
+              "part": "value / onChange",
+              "meaning": "Pass the current answer down and a callback for requesting its replacement."
+            },
+            {
+              "part": "<p>Hello, {name}</p>",
+              "meaning": "Derives display from the same owner, without storing another copy."
+            }
+          ]
+        }
       ]
     },
     {
@@ -2675,7 +2863,7 @@ export const REACT_NOTES: TopicNotes[] = [
         {
           "title": "Control text and checkbox inputs",
           "language": "jsx",
-          "code": "const [value, setValue] = useState('');\nconst [checked, setChecked] = useState(false);\nconst fields = <>\n  <input value={value} onChange={event => setValue(event.target.value)} />\n  <input type=\"checkbox\" checked={checked} onChange={event => setChecked(event.target.checked)} />\n</>;",
+          "code": "const [value, setValue] = useState('');\nconst [checked, setChecked] = useState(false);\nconst fields = <>\n  <input value={value} onChange={event => setValue(event.target.value)} />\n  <input type=\"checkbox\" checked={checked} onChange={event => setChecked(event.target.checked)} />\n</>;\nconst [size, setSize] = useState(\"small\");\nconst [note, setNote] = useState(\"\");\nconst choices = <>\n  <select value={size} onChange={e => setSize(e.target.value)}><option value=\"small\">Small</option></select>\n  <textarea value={note} onChange={e => setNote(e.target.value)} />\n</>;",
           "parts": [
             {
               "part": "[value, setValue]",
@@ -2708,6 +2896,10 @@ export const REACT_NOTES: TopicNotes[] = [
             {
               "part": "event.target.checked",
               "meaning": "The latest checkbox boolean, copied into state synchronously by onChange."
+            },
+            {
+              "part": "select / textarea value",
+              "meaning": "Control the selected option or multiline text through value and onChange; use a valid option value for select."
             }
           ]
         },
@@ -2747,6 +2939,25 @@ export const REACT_NOTES: TopicNotes[] = [
             {
               "part": "ref={ref}",
               "meaning": "Stores the mounted input node in the ref."
+            }
+          ]
+        },
+        {
+          "title": "Read named fields without a ref",
+          "language": "jsx",
+          "code": "function submit(event) {\n  event.preventDefault();\n  const data = new FormData(event.currentTarget);\n  const name = data.get(\"name\");\n  const updates = data.has(\"updates\");\n}",
+          "parts": [
+            {
+              "part": "event.currentTarget",
+              "meaning": "The form whose submit handler is running."
+            },
+            {
+              "part": "FormData / get / has",
+              "meaning": "Read named submitted fields; unchecked checkboxes are omitted."
+            },
+            {
+              "part": "preventDefault",
+              "meaning": "Stops ordinary browser navigation; it is separate from a React function action."
             }
           ]
         }
@@ -2838,10 +3049,35 @@ export const REACT_NOTES: TopicNotes[] = [
           "output": "Initially the field labeled \"Name\" contains \"Guest\", the button says \"Send\", and the message says \"Not submitted\". Replace Guest with Reader and submit: the message becomes \"Hello, Reader\". Nothing is logged to the console."
         },
         {
+          "title": "One controlled field updates a preview",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useState } from \"react\";\nexport default function App() {\n  const [name, setName] = useState(\"\");\n  return <><label>Name <input value={name} onChange={e => setName(e.target.value)} /></label><p>Preview: {name || \"Guest\"}</p></>;\n}",
+          "walkthrough": [
+            "The value prop reads React state; onChange copies the latest text back into that state.",
+            "Type Reader: a new render updates both the field and the preview.",
+            "A controlled value without an updating handler would be read-only."
+          ],
+          "output": "An empty name shows Preview: Guest. Typing Reader shows Preview: Reader."
+        },
+        {
+          "title": "Control checkbox, select and textarea separately",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useState } from \"react\";\nexport default function App() {\n  const [updates, setUpdates] = useState(false);\n  const [size, setSize] = useState(\"small\");\n  const [note, setNote] = useState(\"\");\n  return <>\n    <label>Updates <input type=\"checkbox\" checked={updates} onChange={e => setUpdates(e.target.checked)} /></label>\n    <label htmlFor=\"size\">Size</label><select id=\"size\" value={size} onChange={e => setSize(e.target.value)}><option value=\"small\">Small</option><option value=\"large\">Large</option></select>\n    <label>Note <textarea value={note} onChange={e => setNote(e.target.value)} /></label>\n    <p>Updates: {String(updates)}; size: {size}; note: {note || \"None\"}</p>\n  </>;\n}",
+          "walkthrough": [
+            "Checkbox selection is a boolean checked value; its textual value is a different concept.",
+            "The select value belongs on select, not a selected attribute on an option.",
+            "Textarea uses value rather than JSX children for controlled text.",
+            "Change each field and compare the preview before combining fields into a validated form."
+          ],
+          "output": "Checking Updates, choosing Large and typing Hello produces Updates: true; size: large; note: Hello."
+        },
+        {
           "title": "Control and validate related fields",
           "language": "jsx",
           "environment": "browser",
-          "code": "import { useState } from \"react\";\nexport default function App() {\n  const [fields, setFields] = useState({ name: \"\", updates: false, size: \"Small\", note: \"\" });\n  const [message, setMessage] = useState(\"Ready\");\n  const change = (key, value) => setFields(previous => ({ ...previous, [key]: value }));\n  function submit(event) {\n    event.preventDefault();\n    setMessage(fields.name.trim() ? `Saved: ${fields.name.trim()}; ${fields.size}; updates: ${fields.updates ? \"yes\" : \"no\"}; note: ${fields.note || \"None\"}` : \"Name is required\");\n  }\n  return <form onSubmit={submit}>\n    <label>Name <input value={fields.name} onChange={e => change(\"name\", e.target.value)} /></label>\n    <label>Updates <input type=\"checkbox\" checked={fields.updates} onChange={e => change(\"updates\", e.target.checked)} /></label>\n    <label>Size <select value={fields.size} onChange={e => change(\"size\", e.target.value)}><option>Small</option><option>Large</option></select></label>\n    <label>Note <textarea value={fields.note} onChange={e => change(\"note\", e.target.value)} /></label>\n    <button>Save</button><p role=\"status\">{message}</p>\n  </form>;\n}",
+          "code": "import { useState } from \"react\";\nexport default function App() {\n  const [fields, setFields] = useState({ name: \"\", updates: false, size: \"Small\", note: \"\" });\n  const [message, setMessage] = useState(\"Ready\");\n  const change = (key, value) => setFields(previous => ({ ...previous, [key]: value }));\n  function submit(event) {\n    event.preventDefault();\n    setMessage(fields.name.trim() ? `Saved: ${fields.name.trim()}; ${fields.size}; updates: ${fields.updates ? \"yes\" : \"no\"}; note: ${fields.note || \"None\"}` : \"Name is required\");\n  }\n  return <form onSubmit={submit}>\n    <label>Name <input value={fields.name} onChange={e => change(\"name\", e.target.value)} /></label>\n    <label>Updates <input type=\"checkbox\" checked={fields.updates} onChange={e => change(\"updates\", e.target.checked)} /></label>\n    <label htmlFor=\"size\">Size</label><select id=\"size\" value={fields.size} onChange={e => change(\"size\", e.target.value)}><option>Small</option><option>Large</option></select>\n    <label>Note <textarea value={fields.note} onChange={e => change(\"note\", e.target.value)} /></label>\n    <button>Save</button><p role=\"status\">{message}</p>\n  </form>;\n}",
           "walkthrough": [
             "Step 1: Keep related field values together for submission and validation.",
             "Step 2: Control text, checkbox, select, and textarea values from one state object.",
@@ -2892,41 +3128,44 @@ export const REACT_NOTES: TopicNotes[] = [
       "summary": "Data fetching brings information into a component after rendering. Track progress, failure, and results, and prevent outdated work from replacing newer answers.",
       "syntax": [
         {
-          "title": "Fetch with state and stale-result cleanup",
+          "title": "Await an HTTP result and validate it",
           "language": "jsx",
-          "code": "const [loading, setLoading] = useState(false), [error, setError] = useState(null), [data, setData] = useState(null);\nuseEffect(() => {\n  let cancelled = false;\n  setLoading(true); setError(null); setData(null);\n  fetch(url).then(response => { if (!response.ok) throw new Error(String(response.status)); return response.json(); })\n    .then(result => { if (!cancelled) setData(result); })\n    .catch(error => { if (!cancelled) setError(error); })\n    .finally(() => { if (!cancelled) setLoading(false); });\n  return () => { cancelled = true; };\n}, [url]);",
+          "code": "async function load(url, signal) {\n  const response = await fetch(url, { signal });\n  if (!response.ok) throw new Error(`HTTP ${response.status}`);\n  const data = await response.json();\n  return data;\n}",
           "parts": [
             {
-              "part": "[loading, setLoading]",
-              "meaning": "The request status and its setter, declared at the component or custom Hook top level."
+              "part": "fetch / await",
+              "meaning": "Start an HTTP request and await its response, then await body parsing."
             },
             {
-              "part": "[error, setError]",
-              "meaning": "The request error and its setter, initially null."
+              "part": "response.ok",
+              "meaning": "Reject non-2xx responses explicitly; fetch alone does not reject them."
             },
             {
-              "part": "[data, setData]",
-              "meaning": "The parsed response data and its setter, initially null."
+              "part": "signal",
+              "meaning": "Allows an AbortController to cancel supported request work."
             },
             {
-              "part": "useEffect",
-              "meaning": "Runs client-side fetching after commit, rerunning when its URL dependency changes."
+              "part": "return data",
+              "meaning": "The caller still checks that parsed data matches the expected application shape."
+            }
+          ]
+        },
+        {
+          "title": "Guard ownership and abort in cleanup",
+          "language": "jsx",
+          "code": "useEffect(() => {\n  let ignore = false;\n  const controller = new AbortController();\n  load(url, controller.signal).then(data => {\n    if (!ignore) setData(data);\n  }).catch(error => {\n    if (!ignore && error.name !== \"AbortError\") setError(\"Could not load\");\n  });\n  return () => { ignore = true; controller.abort(); };\n}, [url]);",
+          "parts": [
+            {
+              "part": "ignore",
+              "meaning": "One flag per setup prevents obsolete completions from owning the screen."
             },
             {
-              "part": "cancelled",
-              "meaning": "A per-effect flag that prevents obsolete requests from updating state; it does not stop network activity."
+              "part": "controller.abort()",
+              "meaning": "Cancels this setup's Fetch; the guard still protects asynchronous work that can continue."
             },
             {
-              "part": "fetch(url)",
-              "meaning": "Requests the resource at url; non-success HTTP responses are explicitly turned into errors before parsing JSON."
-            },
-            {
-              "part": "if (!cancelled)",
-              "meaning": "Guards data, error and loading updates against results from a cleaned-up effect."
-            },
-            {
-              "part": "return () => { cancelled = true; }",
-              "meaning": "Marks this request obsolete before the next setup or when unmounting."
+              "part": "[url]",
+              "meaning": "The effect follows the selected URL. Here load must be a stable external helper reading no other reactive values; include any additional dependencies in real code."
             }
           ]
         }
@@ -2936,9 +3175,9 @@ export const REACT_NOTES: TopicNotes[] = [
           "heading": "Plan the waiting time",
           "points": [
             "Fetching means asking an outside source for data. Think of ordering a meal: you need different messages while waiting, after failure, and after success.",
-            "Keep loading, error, and data as three pieces of state. Loading says work is pending, error explains failure, and data holds the successful answer.",
+            "Track loading, error and data, either as separate state values or one coherent result object. Start with a visible pending state, then distinguish failure, empty success and populated success.",
             "Choose what to show for each state before writing the request, including how the user can recover after failure. An empty successful list should have a helpful message rather than look like loading that never finishes.",
-            "The examples use timers instead of outside requests. Their waiting and cleanup behavior still shows why a result must belong to the current selection."
+            "The first example isolates waiting with a timer. Next, two examples make actual Fetch requests to the supplied local Node fixture. The later timer comparison deliberately makes the race easy to observe."
           ]
         },
         {
@@ -3031,6 +3270,48 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 9: Initially the message says \"Loading...\". After the timer finishes it says \"Fruit: Pear\". Nothing is logged to the console."
           ],
           "output": "Initially the message says \"Loading...\". After the timer finishes it says \"Fruit: Pear\". Nothing is logged to the console."
+        },
+        {
+          "title": "Make a real local HTTP request",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useEffect, useState } from \"react\";\nexport default function App() {\n  const [message, setMessage] = useState(\"Loading...\");\n  useEffect(() => {\n    let ignore = false;\n    const controller = new AbortController();\n    async function load() {\n      try {\n        const response = await fetch(\"http://127.0.0.1:4317/fruit?name=Pear\", { signal: controller.signal });\n        if (!response.ok) throw new Error(`HTTP ${response.status}`);\n        const json = await response.json();\n        if (!Array.isArray(json.items) || !json.items.every(item => typeof item === \"string\")) throw new Error(\"Unexpected fruit data\");\n        if (!ignore) setMessage(`Fruit: ${json.items[0] ?? \"None\"}`);\n      } catch (error) {\n        if (!ignore && error.name !== \"AbortError\") setMessage(\"Could not load fruit\");\n      }\n    }\n    load();\n    return () => { ignore = true; controller.abort(); };\n  }, []);\n  return <p role=\"status\">{message}</p>;\n}",
+          "walkthrough": [
+            "Save the companion as fruit-server.cjs outside src and run node fruit-server.cjs in a second terminal. Keep the Vite React app running as usual. Stop the fixture with Ctrl+C afterward.",
+            "This request really goes to the loopback server on port 4317. The permissive CORS header is for this public local fixture only; use your application's proper API/proxy policy in production.",
+            "Check response.ok before parsing: a 503 response does not reject fetch on its own. Validate the parsed shape before rendering its data.",
+            "Cleanup aborts the request and marks it obsolete. The catch path ignores expected cancellation; a connection or parse failure shows a readable message.",
+            "The effect callback itself stays synchronous and returns cleanup. The nested async load function performs awaits."
+          ],
+          "output": "With the local fixture running, Loading... becomes Fruit: Pear. If it is stopped, Could not load fruit appears.",
+          "files": [
+            {
+              "name": "fruit-server.cjs",
+              "language": "javascript",
+              "code": "// Local teaching fixture only. Run: node fruit-server.cjs\nconst http = require(\"node:http\");\nconst server = http.createServer((request, response) => {\n  response.setHeader(\"Access-Control-Allow-Origin\", \"*\");\n  response.setHeader(\"Content-Type\", \"application/json\");\n  const url = new URL(request.url, \"http://127.0.0.1\");\n  if (url.pathname !== \"/fruit\") {\n    response.writeHead(404); response.end(JSON.stringify({ error: \"Not found\" })); return;\n  }\n  const name = url.searchParams.get(\"name\") || \"Pear\";\n  const timer = setTimeout(() => {\n    if (name === \"Fail\") { response.writeHead(503); response.end(JSON.stringify({ error: \"Fixture failure\" })); }\n    else if (name === \"BadJSON\") { response.end(\"not valid JSON\"); }\n    else if (name === \"WrongShape\") { response.end(JSON.stringify({ items: 42 })); }\n    else { response.end(JSON.stringify({ items: name === \"Empty\" ? [] : [name === \"Slow\" ? \"Pear\" : name] })); }\n  }, name === \"Slow\" ? 400 : 60);\n  response.on(\"close\", () => clearTimeout(timer));\n});\nserver.listen(Number(process.env.FORGE_EXAMPLE_PORT || 4317), \"127.0.0.1\", () => {\n  console.log(\"Fruit fixture listening on \" + server.address().port);\n});"
+            }
+          ]
+        },
+        {
+          "title": "Real loading, errors, empty results and cancellation",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useEffect, useState } from \"react\";\nexport default function App() {\n  const [choice, setChoice] = useState(\"Slow\");\n  const [attempt, setAttempt] = useState(0);\n  const [result, setResult] = useState({ loading: true, error: \"\", items: [] });\n  useEffect(() => {\n    let ignore = false;\n    const controller = new AbortController();\n    setResult({ loading: true, error: \"\", items: [] });\n    async function load() {\n      try {\n        const response = await fetch(`http://127.0.0.1:4317/fruit?name=${encodeURIComponent(choice)}`, { signal: controller.signal });\n        if (!response.ok) throw new Error(`HTTP ${response.status}`);\n        const json = await response.json();\n        if (!Array.isArray(json.items) || !json.items.every(item => typeof item === \"string\")) throw new Error(\"Unexpected fruit data\");\n        if (!ignore) setResult({ loading: false, error: \"\", items: json.items });\n      } catch (error) {\n        if (!ignore && error.name !== \"AbortError\") setResult({ loading: false, error: \"Could not load fruit\", items: [] });\n      }\n    }\n    load();\n    return () => { ignore = true; controller.abort(); };\n  }, [choice, attempt]);\n  return <>\n    <label htmlFor=\"fruit-request\">Request</label><select id=\"fruit-request\" value={choice} onChange={e => setChoice(e.target.value)}>\n      {[\"Slow\", \"Plum\", \"Empty\", \"Fail\", \"BadJSON\", \"WrongShape\"].map(name => <option key={name}>{name}</option>)}\n    </select>\n    <button onClick={() => setAttempt(a => a + 1)}>Retry</button>\n    <p role=\"status\">{result.loading ? \"Loading...\" : result.error || (result.items.length ? `Fruit: ${result.items.join(\", \")}` : \"No fruit found\")}</p>\n  </>;\n}",
+          "walkthrough": [
+            "Run the same companion fruit-server.cjs fixture. Every choice makes an actual HTTP request, not a timer standing in for fetch.",
+            "Start at Slow and quickly choose Plum. Cleanup aborts Slow and guards all subsequent result/error writes; Pear cannot overwrite Plum after its earlier deadline.",
+            "Empty returns a successful empty array. Fail returns HTTP 503. BadJSON returns malformed JSON, and WrongShape parses but fails the application shape check. Each failure ends loading.",
+            "Retry changes attempt without changing choice, so it starts that request again. The fixture's Fail option always fails, so Retry there remains an error; choosing Plum recovers.",
+            "This is a small teaching client, not a cache, production authorization layer or complete schema library. Shared app queries belong in the existing data-fetching tools."
+          ],
+          "output": "Plum gives Fruit: Plum; Empty gives No fruit found; Fail, BadJSON and WrongShape give Could not load fruit. Old/aborted requests cannot replace the current result.",
+          "files": [
+            {
+              "name": "fruit-server.cjs",
+              "language": "javascript",
+              "code": "// Local teaching fixture only. Run: node fruit-server.cjs\nconst http = require(\"node:http\");\nconst server = http.createServer((request, response) => {\n  response.setHeader(\"Access-Control-Allow-Origin\", \"*\");\n  response.setHeader(\"Content-Type\", \"application/json\");\n  const url = new URL(request.url, \"http://127.0.0.1\");\n  if (url.pathname !== \"/fruit\") {\n    response.writeHead(404); response.end(JSON.stringify({ error: \"Not found\" })); return;\n  }\n  const name = url.searchParams.get(\"name\") || \"Pear\";\n  const timer = setTimeout(() => {\n    if (name === \"Fail\") { response.writeHead(503); response.end(JSON.stringify({ error: \"Fixture failure\" })); }\n    else if (name === \"BadJSON\") { response.end(\"not valid JSON\"); }\n    else if (name === \"WrongShape\") { response.end(JSON.stringify({ items: 42 })); }\n    else { response.end(JSON.stringify({ items: name === \"Empty\" ? [] : [name === \"Slow\" ? \"Pear\" : name] })); }\n  }, name === \"Slow\" ? 400 : 60);\n  response.on(\"close\", () => clearTimeout(timer));\n});\nserver.listen(Number(process.env.FORGE_EXAMPLE_PORT || 4317), \"127.0.0.1\", () => {\n  console.log(\"Fruit fixture listening on \" + server.address().port);\n});"
+            }
+          ]
         },
         {
           "title": "Loading, failure, and success",
@@ -3415,6 +3696,18 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 11: Initially the paragraph says \"Bug: 0; fixed: 0\". After one timer tick it says \"Bug: 1; fixed: 1\". After two ticks it says \"Bug: 1; fixed: 2\". Nothing is printed to the console."
           ],
           "output": "Initially the paragraph says \"Bug: 0; fixed: 0\". After one timer tick it says \"Bug: 1; fixed: 1\". After two ticks it says \"Bug: 1; fixed: 2\". Nothing is printed to the console."
+        },
+        {
+          "title": "Refresh a connection when its input changes",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useEffect, useState } from \"react\";\nexport default function App() {\n  const [room, setRoom] = useState(\"Reading\");\n  const [seen, setSeen] = useState(\"Waiting\");\n  useEffect(() => {\n    const id = setTimeout(() => setSeen(`Reminder for ${room}`), 500);\n    return () => clearTimeout(id);\n  }, [room]);\n  return <><button onClick={() => setRoom(\"Practice\")}>Choose Practice</button><p>{seen}</p></>;\n}",
+          "walkthrough": [
+            "The timer reads room, so room belongs in the dependency list.",
+            "Choose Practice before the first reminder. React cancels the old timer, then starts one capturing Practice.",
+            "This is different from a latest-value ref: changing the room deliberately restarts the waiting period."
+          ],
+          "output": "Choose Practice promptly; after 500ms the message is Reminder for Practice, never the canceled Reading reminder."
         }
       ],
       "keyPoints": [
@@ -3437,6 +3730,42 @@ export const REACT_NOTES: TopicNotes[] = [
           "kind": "article",
           "language": "English",
           "why": "Uses delayed actions to explain why earlier handlers keep earlier values."
+        }
+      ],
+      "syntax": [
+        {
+          "title": "A delayed callback captures one render",
+          "language": "jsx",
+          "code": "function capture() {\n  setTimeout(() => setSeen(count), 500);\n}",
+          "parts": [
+            {
+              "part": "count",
+              "meaning": "The value from the render that created this handler; later setters do not rewrite it."
+            },
+            {
+              "part": "setTimeout",
+              "meaning": "Runs the saved callback later, not with automatically refreshed local variables."
+            }
+          ]
+        },
+        {
+          "title": "Choose the fix for the job",
+          "language": "jsx",
+          "code": "useEffect(() => {\n  const id = setInterval(() => setCount(c => c + 1), 1000);\n  return () => clearInterval(id);\n}, []);\nconst latest = useRef(count);\nuseEffect(() => { latest.current = count; }, [count]);",
+          "parts": [
+            {
+              "part": "c => c + 1",
+              "meaning": "Builds from pending state for this counter; it does not refresh other captured variables."
+            },
+            {
+              "part": "[count]",
+              "meaning": "Keeps the latest-value ref synchronized after each relevant commit."
+            },
+            {
+              "part": "latest.current",
+              "meaning": "An installed callback may read this in a handler/effect when it deliberately needs the latest committed value."
+            }
+          ]
         }
       ]
     },
@@ -3577,6 +3906,18 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 9: Initially both sections, \"Bug\" and \"Fixed\", show labels \"One:\" and \"Two:\" with input values \"One\" and \"Two\". Replace the first input in each section with \"Draft\", then click \"Remove first\". Both remaining labels say \"Two:\". The Bug input contains \"Draft\"; the Fixed input contains \"Two\". The button still says \"Remove first\". Nothing is printed to the console."
           ],
           "output": "Initially both sections, \"Bug\" and \"Fixed\", show labels \"One:\" and \"Two:\" with input values \"One\" and \"Two\". Replace the first input in each section with \"Draft\", then click \"Remove first\". Both remaining labels say \"Two:\". The Bug input contains \"Draft\"; the Fixed input contains \"Two\". The button still says \"Remove first\". Nothing is printed to the console."
+        },
+        {
+          "title": "A different prop does not reset the same component",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useState } from \"react\";\nfunction Counter({ label }) {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(c => c + 1)}>{label}: {count}</button>;\n}\nexport default function App() {\n  const [label, setLabel] = useState(\"First\");\n  return <><Counter label={label} /><button onClick={() => setLabel(\"Second\")}>Change label</button></>;\n}",
+          "walkthrough": [
+            "Increment First once, then change its label.",
+            "Counter stays the same type in the same parent position with no changed key. Its count stays 1.",
+            "If this represented a genuinely different draft that should reset, supply an appropriate changed key. Do not reset state merely because any prop changes."
+          ],
+          "output": "First: 1 becomes Second: 1 after Change label."
         }
       ],
       "keyPoints": [
@@ -3599,6 +3940,38 @@ export const REACT_NOTES: TopicNotes[] = [
           "kind": "article",
           "language": "English",
           "why": "Shows how positions, component types, and keys preserve or reset state."
+        }
+      ],
+      "syntax": [
+        {
+          "title": "Keep identity or reset it deliberately",
+          "language": "jsx",
+          "code": "const sameIdentity = <Counter label={label} />;\nconst resetOnChange = <Counter key={personId} label={label} />;",
+          "parts": [
+            {
+              "part": "Same type and position",
+              "meaning": "New props alone normally keep this counter's existing state."
+            },
+            {
+              "part": "key={personId}",
+              "meaning": "A different personId gives the counter a different identity and fresh subtree state."
+            }
+          ]
+        },
+        {
+          "title": "Match records as siblings move",
+          "language": "jsx",
+          "code": "const rows = items.map(item => <Row key={item.id} item={item} />);",
+          "parts": [
+            {
+              "part": "key={item.id}",
+              "meaning": "The stable record ID follows its row through reordering."
+            },
+            {
+              "part": "item={item}",
+              "meaning": "Pass record data explicitly; key itself is not a normal child prop."
+            }
+          ]
         }
       ]
     },
@@ -3919,6 +4292,40 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 10: Initially only the button \"Open report\" appears. Click it: the button remains and a paragraph says \"Loading report...\". After the timer resolves and React commits, the paragraph says \"Saved jobs: 2\". This local delay does not reduce bundle size; real splitting uses a supported dynamic import of another file. Nothing is printed to the console."
           ],
           "output": "Initially only the button \"Open report\" appears. Click it: the button remains and a paragraph says \"Loading report...\". After the timer resolves and React commits, the paragraph says \"Saved jobs: 2\". This local delay does not reduce bundle size; real splitting uses a supported dynamic import of another file. Nothing is printed to the console."
+        },
+        {
+          "title": "Split a real module with dynamic import",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { lazy, Suspense, useState } from \"react\";\nconst Report = lazy(() => import(\"./Report.jsx\"));\nexport default function App() {\n  const [open, setOpen] = useState(false);\n  return <><button onClick={() => setOpen(true)}>Open report</button>{open && <Suspense fallback={<p>Loading report...</p>}><Report /></Suspense>}</>;\n}",
+          "walkthrough": [
+            "In an existing Vite React project save App.jsx and the companion Report.jsx beside it. Keep the template's main.jsx entry point.",
+            "The import returns a module Promise with a default component export. lazy is declared once outside App.",
+            "Before Open report, this example does not render Report. On first use, React starts the loader; Suspense can show its fallback while loading.",
+            "Run the production build and inspect dist/assets: Report is a separate JavaScript chunk for this simple isolated project. Inspect Network with cache disabled to see it requested when opened.",
+            "A fast local or cached import may finish before the fallback is visible. A split chunk is evidence of code splitting, not proof that a real product became faster."
+          ],
+          "output": "Open report reveals Saved jobs: 2. A real Vite production build creates a separate Report chunk; no fixed loading duration is promised.",
+          "files": [
+            {
+              "name": "Report.jsx",
+              "language": "jsx",
+              "code": "export default function Report() {\n  return <p>Saved jobs: 2</p>;\n}"
+            }
+          ]
+        },
+        {
+          "title": "Measure commits with Profiler",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { Profiler, useState } from \"react\";\nfunction report(id, phase, actualDuration) {\n  console.log(`Committed: ${id}; ${phase}`);\n  // Inspect actualDuration with the Profiler; do not expect a fixed number.\n}\nfunction Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(c => c + 1)}>Count: {count}</button>;\n}\nexport default function App() {\n  return <Profiler id=\"Counter\" onRender={report}><Counter /></Profiler>;\n}",
+          "walkthrough": [
+            "Run in a development/profiling-enabled build. Standard production builds disable this profiling callback.",
+            "Mount commits the subtree and reports phase mount; a counter click commits an update and reports update.",
+            "actualDuration measures rendering work for that commit. Use the same interaction before/after a change; it is not total page load, network duration or an exact performance guarantee.",
+            "Extra checks or future scheduling can affect counts/times, so compare meaningful traces rather than treating log count as the user experience."
+          ],
+          "output": "The counter works normally. In this non-Strict development fixture, explicit logs include Committed: Counter; mount and then Committed: Counter; update."
         }
       ],
       "keyPoints": [
@@ -4084,6 +4491,18 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 12: The screen shows Parent clicks: 0, Inside the box, and Outside the box. Click Outside the box to see Parent clicks: 1."
           ],
           "output": "Initially: \"Parent clicks: 0\", \"Inside the box\", and a button labeled \"Outside the box\". Clicking it changes the first line to \"Parent clicks: 1\"."
+        },
+        {
+          "title": "Key a pair without invalid list wrappers",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { Fragment } from \"react\";\nconst entries = [{ id: \"html\", term: \"HTML\", description: \"Structure\" }, { id: \"css\", term: \"CSS\", description: \"Presentation\" }];\nexport default function App() {\n  return <dl>{entries.map(entry => <Fragment key={entry.id}><dt>{entry.term}</dt><dd>{entry.description}</dd></Fragment>)}</dl>;\n}",
+          "walkthrough": [
+            "One record returns a dt/dd pair. Fragment groups that pair for React without inserting a div into dl.",
+            "The explicit imported Fragment accepts key. The short <> form cannot receive it.",
+            "Inspect the DOM: dt, dd, dt, dd are direct children of the description list."
+          ],
+          "output": "HTML - Structure and CSS - Presentation, with four direct dl children."
         }
       ],
       "keyPoints": [
@@ -4175,6 +4594,21 @@ export const REACT_NOTES: TopicNotes[] = [
               "meaning": "Keeps the handle stable because it reads only the stable local ref."
             }
           ]
+        },
+        {
+          "title": "Legacy code: forwardRef",
+          "language": "jsx",
+          "code": "const TextInput = forwardRef(function TextInput(props, ref) {\n  return <input {...props} ref={ref} />;\n});",
+          "parts": [
+            {
+              "part": "forwardRef",
+              "meaning": "Imports from react; wraps the render function for the older ref convention."
+            },
+            {
+              "part": "(props, ref)",
+              "meaning": "Receives normal props plus the separate forwarded ref."
+            }
+          ]
         }
       ],
       "explanation": [
@@ -4232,6 +4666,31 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 14: The screen shows an input containing Mira and a Focus name button. Clicking the button moves focus into the input."
           ],
           "output": "An input contains \"Mira\", beside a button labeled \"Focus name\". Clicking the button focuses the input without changing its text."
+        },
+        {
+          "title": "Expose a small custom handle",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useImperativeHandle, useRef } from \"react\";\nfunction NameField({ ref }) {\n  const input = useRef(null);\n  useImperativeHandle(ref, () => ({\n    focus() { input.current?.focus(); },\n    clear() { if (input.current) input.current.value = \"\"; }\n  }), []);\n  return <input ref={input} aria-label=\"Name\" defaultValue=\"Mira\" />;\n}\nexport default function App() {\n  const field = useRef(null);\n  return <><NameField ref={field} /><button onClick={() => field.current?.focus()}>Focus</button><button onClick={() => field.current?.clear()}>Clear</button></>;\n}",
+          "walkthrough": [
+            "The private ref holds the actual input. The parent receives only an object with focus and clear methods.",
+            "useImperativeHandle is called at the component top level; its factory reads only the stable local ref, so [] is sufficient.",
+            "Clear changes this uncontrolled input's browser value. For a controlled input, clear its owning state through a callback instead of writing the DOM value.",
+            "Prefer ordinary props/callbacks for normal data changes; a custom ref handle is an escape hatch for narrow imperative actions."
+          ],
+          "output": "Focus moves to Name. Clear empties this uncontrolled input; the parent is not given the entire DOM node."
+        },
+        {
+          "title": "Recognize the older forwardRef wrapper",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { forwardRef, useRef } from \"react\";\nconst NameField = forwardRef(function NameField(props, ref) {\n  return <input {...props} ref={ref} />;\n});\nexport default function App() {\n  const input = useRef(null);\n  return <><NameField ref={input} aria-label=\"Name\" /><button onClick={() => input.current?.focus()}>Focus</button></>;\n}",
+          "walkthrough": [
+            "This older wrapper accepts the ref as a second argument rather than a props field.",
+            "It remains useful when reading React 18-era code. React 19 supports the simpler ref-prop example shown first; do not introduce the wrapper unnecessarily.",
+            "Forward other input props too, including its accessible name."
+          ],
+          "output": "Focus reaches the child input through the legacy wrapper."
         }
       ],
       "keyPoints": [
@@ -4382,7 +4841,7 @@ export const REACT_NOTES: TopicNotes[] = [
             "Compound components are related components designed to work together. Tabs and Tab form one control while letting the caller arrange its pieces.",
             "Context means sharing a value with components below a provider without forwarding props through every layer. Tabs can provide the selected value to Tab.",
             "Choose children for a flexible wrapper, named slots for several regions, and compound components for cooperating controls. Composition removes unnecessary forwarding, not every sharing problem.",
-            "The second example shares selection through context and uses ordinary buttons. A complete accessible tab control also needs keyboard behavior and correct accessibility attributes."
+            "The compound-choice example shares selection through context and uses ordinary aria-pressed buttons. It is not a complete ARIA tabs widget; a true tab control also needs appropriate tab/panel relationships and keyboard behaviour."
           ]
         }
       ],
@@ -4428,21 +4887,33 @@ export const REACT_NOTES: TopicNotes[] = [
           "output": "The screen shows the heading \"Reminder\" and the paragraph \"Bring water.\" The console prints nothing."
         },
         {
-          "title": "Tabs share their selected value",
+          "title": "A render prop receives the owner's value",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useState } from \"react\";\nfunction Counter({ render }) {\n  const [count, setCount] = useState(0);\n  return <section><button onClick={() => setCount(c => c + 1)}>Add</button>{render(count)}</section>;\n}\nexport default function App() {\n  return <Counter render={count => <strong>Current value: {count}</strong>} />;\n}",
+          "walkthrough": [
+            "Counter owns the count. Its caller cannot read that local state directly.",
+            "The render prop is a pure function supplied by App; Counter calls it with the current count while rendering.",
+            "The function returns JSX, so App chooses the display while Counter keeps the update logic. An uncalled function would not be renderable content."
+          ],
+          "output": "Add changes Current value: 0 to Current value: 1."
+        },
+        {
+          "title": "Compound choices share their selected value",
           "language": "jsx",
           "environment": "browser",
-          "code": "import { createContext, useContext, useState } from \"react\";\nconst Selection = createContext(null);\nfunction Tabs({ children }) {\n  const [active, setActive] = useState(\"Overview\");\n  return <Selection value={{ active, setActive }}>{children}</Selection>;\n}\nfunction Tab({ name, children }) {\n  const { active, setActive } = useContext(Selection);\n  return <section><button onClick={() => setActive(name)}>{name}</button>{active === name && <p>{children}</p>}</section>;\n}\nexport default function App() {\n  return <Tabs><Tab name=\"Overview\">Quick facts</Tab><Tab name=\"Details\">Full notes</Tab></Tabs>;\n}",
+          "code": "import { createContext, useContext, useState } from \"react\";\nconst Selection = createContext(null);\nfunction ChoiceGroup({ children }) {\n  const [active, setActive] = useState(\"Overview\");\n  return <Selection value={{ active, setActive }}>{children}</Selection>;\n}\nfunction Choice({ name, children }) {\n  const { active, setActive } = useContext(Selection);\n  return <section><button aria-pressed={active === name} onClick={() => setActive(name)}>{name}</button>{active === name && <p>{children}</p>}</section>;\n}\nexport default function App() {\n  return <ChoiceGroup><Choice name=\"Overview\">Quick facts</Choice><Choice name=\"Details\">Full notes</Choice></ChoiceGroup>;\n}",
           "walkthrough": [
             "Step 1: Import the tools that create shared context, read it, and keep the selected name.",
             "Step 2: Create Selection with null as the value used when no provider exists above a reader.",
-            "Step 3: Tabs receives the cooperating pieces through children.",
-            "Step 4: Tabs owns selection and starts with Overview selected.",
+            "Step 3: ChoiceGroup receives the cooperating pieces through children.",
+            "Step 4: ChoiceGroup owns selection and starts with Overview selected.",
             "Step 5: The React 19 context provider shares selection and its change function with the pieces inside.",
-            "Step 6: Tab receives its own name and the content associated with that name.",
-            "Step 7: Tab reads the selection owned by Tabs, so intermediate pieces need no selection props.",
+            "Step 6: Choice receives its own name and the content associated with that name.",
+            "Step 7: Choice reads the selection owned by ChoiceGroup, so intermediate pieces need no selection props.",
             "Step 8: Each button selects its name; only the matching piece shows its paragraph.",
             "Step 9: App chooses the cooperating pieces and their content.",
-            "Step 10: Nest both Tab pieces inside Tabs so both can read the same shared selection.",
+            "Step 10: Nest both Choice pieces inside ChoiceGroup so both can read the same shared selection.",
             "Step 11: Initially the screen shows \"Overview\", \"Quick facts\", and \"Details\" in that order. After clicking \"Details\", it shows \"Overview\", \"Details\", and \"Full notes\". The console prints nothing."
           ],
           "output": "Initially the screen shows \"Overview\", \"Quick facts\", and \"Details\" in that order. After clicking \"Details\", it shows \"Overview\", \"Details\", and \"Full notes\". The console prints nothing."
@@ -4538,7 +5009,7 @@ export const REACT_NOTES: TopicNotes[] = [
           "points": [
             "Boundaries catch descendant rendering failures and failures in React-managed setup or cleanup work. They cannot catch failures in their own fallback or boundary code.",
             "Event handlers run after rendering, so their thrown errors are outside this protection. Handle a risky click operation with try/catch near that operation.",
-            "Async code runs later, such as a timer callback or a rejected promise. Its errors are not automatically caught by a surrounding boundary.",
+            "Ordinary timer callbacks and detached Promise rejections do not automatically reach a boundary. React-managed Actions, including errors thrown in a useTransition action, are an important supported exception. A rejected Promise read through use also reaches a boundary.",
             "Server rendering means producing HTML before it reaches the browser. These boundaries do not catch server-rendering failures; handle those through the server framework."
           ]
         },
@@ -4629,12 +5100,12 @@ export const REACT_NOTES: TopicNotes[] = [
         "A handwritten boundary uses a class; the surrounding components can stay functions.",
         "getDerivedStateFromError selects fallback state; componentDidCatch handles logging.",
         "Boundaries protect descendants rather than their own code.",
-        "Event-handler and ordinary async failures need separate handling.",
+        "Catch ordinary event/async failures locally; supported React Actions and use(promise) can propagate failures to a boundary.",
         "Resetting a boundary succeeds only when the failure cause is gone."
       ],
       "commonMistakes": [
         "Putting try/catch around returned child JSX does not catch a later child render failure.",
-        "Expecting a boundary to catch a thrown timer or click-handler error leaves that error unhandled.",
+        "Expecting a boundary to catch an ordinary timer or click-handler exception without passing it through a supported React mechanism leaves it unhandled.",
         "Resetting error state without fixing the cause makes the section fail again."
       ],
       "links": [
@@ -4700,7 +5171,7 @@ export const REACT_NOTES: TopicNotes[] = [
           "heading": "Keep the wrapper predictable",
           "points": [
             "Create the wrapped component once, outside other components. Creating it during rendering gives React a different component type each time, which can reset state below it.",
-            "A custom hook is a function starting with use that shares logic using hooks. Custom hooks replaced most HOC uses for sharing stateful behavior in function components.",
+            "A custom Hook is a use-named function sharing Hook-based logic. It is often simpler for new function components that mainly need reusable values and operations.",
             "An HOC still makes sense when you need the same surrounding display for several components. Prefer a custom hook when callers mainly need shared values and functions."
           ]
         }
@@ -4747,7 +5218,7 @@ export const REACT_NOTES: TopicNotes[] = [
         "An HOC takes a component and returns a component.",
         "Forward unrelated props to the wrapped component.",
         "Create wrapped components outside other components.",
-        "Custom hooks replaced most uses for shared stateful logic."
+        "Prefer custom Hooks for sharing values/operations when a wrapper is not needed."
       ],
       "commonMistakes": [
         "Creating the wrapped component inside App can reset its children's state on later renders.",
@@ -4820,6 +5291,31 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 13: The screen shows Count: 0 on a button. Clicking once changes it to Count: 1."
           ],
           "output": "A button shows \"Count: 0\". After one click, it shows \"Count: 1\"."
+        },
+        {
+          "title": "Split actual files without changing the behaviour",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import CounterButton from \"./CounterButton.jsx\";\nexport default function App() {\n  return <CounterButton />;\n}",
+          "walkthrough": [
+            "In an existing Vite React project save App.jsx and both companion files in src. Keep the existing main.jsx that mounts App.",
+            "useCounter.js exports reusable logic; CounterButton.jsx imports it and owns the display. App imports the default component.",
+            "These three files can later move together into a counter feature folder; update import paths when moving them.",
+            "There is no universal mandatory folder tree. Group files that change together, then extract shared code when real reuse appears."
+          ],
+          "output": "Count: 0 becomes Count: 1, using real imports between three files.",
+          "files": [
+            {
+              "name": "useCounter.js",
+              "language": "javascript",
+              "code": "import { useState } from \"react\";\nexport function useCounter() {\n  const [count, setCount] = useState(0);\n  return { count, increment: () => setCount(c => c + 1) };\n}"
+            },
+            {
+              "name": "CounterButton.jsx",
+              "language": "jsx",
+              "code": "import { useCounter } from \"./useCounter.js\";\nexport default function CounterButton() {\n  const { count, increment } = useCounter();\n  return <button onClick={increment}>Count: {count}</button>;\n}"
+            }
+          ]
         }
       ],
       "keyPoints": [
@@ -4850,7 +5346,7 @@ export const REACT_NOTES: TopicNotes[] = [
         {
           "title": "Declare nested routes inside a browser router",
           "language": "jsx",
-          "code": "const routes = (\n  <BrowserRouter>\n    <Routes>\n      <Route path=\"/items\" element={<Layout />}>\n        <Route path=\":id\" element={<Details />} />\n      </Route>\n      <Route path=\"/private\" element={<Protected allowed={allowed}><Private /></Protected>} />\n      <Route path=\"/login\" element={<Login />} />\n    </Routes></BrowserRouter>\n);",
+          "code": "const routes = (\n  <BrowserRouter>\n    <Routes>\n      <Route path=\"/items\" element={<Layout />}>\n        <Route index element={<p>Choose an item</p>} />\n        <Route path=\":id\" element={<Details />} />\n      </Route>\n      <Route path=\"/private\" element={<Protected allowed={allowed}><Private /></Protected>} />\n      <Route path=\"*\" element={<p>Page not found</p>} />\n      <Route path=\"/login\" element={<Login />} />\n    </Routes></BrowserRouter>\n);",
           "parts": [
             {
               "part": "BrowserRouter",
@@ -4883,13 +5379,17 @@ export const REACT_NOTES: TopicNotes[] = [
             {
               "part": "element={<Login />}",
               "meaning": "Renders the login page at /login."
+            },
+            {
+              "part": "index / path=\"*\"",
+              "meaning": "An index route is the parent's default child; * matches remaining paths."
             }
           ]
         },
         {
           "title": "Link, read params and render nested content",
           "language": "jsx",
-          "code": "function Layout() {\n  return <><Link to=\"/items\">Items</Link><Outlet /></>;\n}\nfunction Details() {\n  const { id } = useParams();\n  return <span>{id}</span>;\n}",
+          "code": "function Layout() {\n  return <><Link to=\"/items\">Items</Link><Outlet /></>;\n}\nfunction Details() {\n  const { id } = useParams();\n  return <span>{id}</span>;\n}\nfunction Filters() {\n  const [params, setParams] = useSearchParams();\n  const sort = params.get(\"sort\") ?? \"name\";\n  return <button onClick={() => {\n    const next = new URLSearchParams(params);\n    next.set(\"sort\", \"price\");\n    setParams(next);\n  }}>{sort}</button>;\n}",
           "parts": [
             {
               "part": "Layout",
@@ -4918,6 +5418,10 @@ export const REACT_NOTES: TopicNotes[] = [
             {
               "part": "useParams()",
               "meaning": "Reads matched dynamic URL parameters at the route component top level."
+            },
+            {
+              "part": "useSearchParams / URLSearchParams / setParams",
+              "meaning": "Read address query values and update a copy, preserving unrelated parameters."
             }
           ]
         },
@@ -4958,7 +5462,7 @@ export const REACT_NOTES: TopicNotes[] = [
           "heading": "Match an address to a screen",
           "points": [
             "A route connects an address pattern to content. Think of a building directory: a room number tells you which room to open.",
-            "Use react-router-dom version 7 for these notes. BrowserRouter connects routing to browser history, the list of addresses visited in the current tab.",
+            "These examples target the React Router 7 APIs installed in FORGE, imported from react-router-dom. BrowserRouter uses browser history; examples use MemoryRouter so they can run without taking over the surrounding app's address bar.",
             "Routes chooses the best matching route branch, while Route describes a path and its element. The path is the address part such as /products.",
             "MemoryRouter keeps its address history in memory instead of the address bar. The examples use initialEntries to choose their starting address."
           ]
@@ -5038,6 +5542,18 @@ export const REACT_NOTES: TopicNotes[] = [
           "output": "Initially the screen shows the link \"About\" and heading \"Home\". After clicking \"About\", the heading becomes \"About page\" and the link remains. The browser address bar does not change. The console prints nothing."
         },
         {
+          "title": "Index child and shareable search parameters",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { MemoryRouter, Routes, Route, Link, Outlet, useSearchParams } from \"react-router-dom\";\nfunction Layout() {\n  return <><Link to=\"/items\">Items</Link><Outlet /></>;\n}\nfunction Items() {\n  const [params, setParams] = useSearchParams();\n  const sort = params.get(\"sort\") ?? \"name\";\n  function byPrice() {\n    const next = new URLSearchParams(params);\n    next.set(\"sort\", \"price\");\n    setParams(next);\n  }\n  return <><p>Sort: {sort}; page: {params.get(\"page\") ?? \"1\"}</p><button onClick={byPrice}>Sort by price</button></>;\n}\nexport default function App() {\n  return <MemoryRouter initialEntries={[\"/items?page=2\"]}><Routes><Route path=\"items\" element={<Layout />}><Route index element={<Items />} /></Route><Route path=\"*\" element={<p>Not found</p>} /></Routes></MemoryRouter>;\n}",
+          "walkthrough": [
+            "At /items the index route fills Layout's Outlet; it has index instead of its own path.",
+            "useSearchParams reads the router's current search string. Clone it before changing one field so page=2 is preserved.",
+            "Sort by price updates router state to include sort=price. With BrowserRouter this would update the shareable URL; MemoryRouter deliberately keeps it internal here."
+          ],
+          "output": "Sort: name; page: 2 becomes Sort: price; page: 2. MemoryRouter does not change the address bar."
+        },
+        {
           "title": "Nested details and a protected account",
           "language": "jsx",
           "environment": "browser",
@@ -5097,7 +5613,7 @@ export const REACT_NOTES: TopicNotes[] = [
         {
           "title": "Submit a form with action state",
           "language": "jsx",
-          "code": "async function fn(previousState, formData) {\n  return await save(previousState, formData);\n}\nfunction ActionForm({ initial }) {\n  const [state, formAction, isPending] = useActionState(fn, initial);\n  return <form action={formAction}>\n    <input name=\"value\" /><button disabled={isPending}>Submit</button><output>{state}</output>\n  </form>;\n}",
+          "code": "async function fn(previousState, formData) {\n  return await save(previousState, formData);\n}\nfunction ActionForm({ initial }) {\n  const [state, formAction, isPending] = useActionState(fn, initial);\n  return <form action={formAction}>\n    <input name=\"value\" /><button disabled={isPending}>Submit</button><output>{state}</output>\n  </form>;\n}\n// In a child rendered INSIDE the form:\nfunction Submit() {\n  const { pending } = useFormStatus();\n  return <button disabled={pending}>Save</button>;\n}",
           "parts": [
             {
               "part": "fn",
@@ -5130,6 +5646,10 @@ export const REACT_NOTES: TopicNotes[] = [
             {
               "part": "action={formAction}",
               "meaning": "Runs the function action on submission with FormData; a plain function action receives only FormData."
+            },
+            {
+              "part": "useFormStatus()",
+              "meaning": "Imported from react-dom and called in a descendant of the submitting form, reads its pending status."
             }
           ]
         },
@@ -5206,19 +5726,35 @@ export const REACT_NOTES: TopicNotes[] = [
       ],
       "explanation": [
         {
-          "heading": "Submit work and keep its result",
+          "heading": "First understand a form function",
           "points": [
-            "Think of submitting a form as handing over a filled paper slip. A form action is a function supplied to <form action={save}> that handles that submission.",
-            "The action receives FormData, an object holding submitted field names and values. Use data.get(\"name\") to read a named input; successful actions reset inputs whose values React state does not control.",
-            "useActionState keeps an action's latest returned result and provides a wrapped action plus a pending flag. Its action receives the previous result before the submitted data, which helps build the next result."
+            "A function action receives FormData when its form submits. A useActionState action additionally receives previous state first, then the submitted data.",
+            "React manages function-action submission as an Action. A successfully completed function action resets uncontrolled fields to their initial values; controlled fields still follow state.",
+            "A returned error message is still a successful function return from React's perspective. If a failed validation must keep typed values, control those values or explicitly design how they are restored."
           ]
         },
         {
-          "heading": "Show waiting work clearly",
+          "heading": "Add pending and failure states",
           "points": [
-            "useOptimistic shows a temporary expected result while an action runs. Change its value inside an action, then update the real state when the work succeeds.",
-            "A Promise represents a result that will arrive later. use reads a Promise's result or context, which supplies a shared value from a parent provider.",
-            "An unresolved Promise makes use wait behind Suspense, a component showing temporary fallback content. Unlike ordinary hooks, use can run conditionally, but only inside components or hooks."
+            "useActionState returns the latest returned state, an action dispatcher and a pending flag. Keep the action in a form action prop or an appropriate transition context.",
+            "useFormStatus comes from react-dom and reads the nearest parent form's status. Call it in a descendant, not the component that merely returns that form.",
+            "The examples simulate saves with local delays. They teach UI state transitions, not an authenticated backend or evidence that data was persisted."
+          ]
+        },
+        {
+          "heading": "Then try an optimistic prediction",
+          "points": [
+            "useOptimistic temporarily applies a pure update to the authoritative value while an Action is pending. Commit the real value on success; on failure keep the authoritative value and show feedback.",
+            "An optimistic update is not a confirmed save. Handle failures and prevent/coordinate duplicate submissions; overlapping writes need an explicit ordering strategy.",
+            "Call the optimistic updater within an Action or transition. Do not update it during rendering."
+          ]
+        },
+        {
+          "heading": "Read a stable resource with use",
+          "points": [
+            "use(promise) reads a stable Promise: pending work suspends, success gives a value, and rejection goes to an error boundary. Suspense handles waiting, not an ordinary fetching effect.",
+            "Do not create a new pending Promise on every client render. The small example declares one stable local Promise outside rendering; real app resources should come from a supported framework/cache.",
+            "use(context) reads the nearest provider. Unlike useState and ordinary Hooks, use can be conditional, but only inside a component or custom Hook. Never hide its suspension with try/catch."
           ]
         }
       ],
@@ -5264,6 +5800,57 @@ export const REACT_NOTES: TopicNotes[] = [
             "Step 15: The screen initially shows Mira, Save, and Nothing saved. Submit once to see Saved: Mira."
           ],
           "output": "Initially, the input contains \"Mira\", the button shows \"Save\", and the message is \"Nothing saved\". After submission, the message is \"Saved: Mira\" and the input returns to its initial value, \"Mira\"."
+        },
+        {
+          "title": "Pending, expected failure and retry with action state",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useActionState, useState } from \"react\";\nasync function saveName(name) {\n  await new Promise(resolve => setTimeout(resolve, 400));\n  if (name.toLowerCase() === \"fail\") throw new Error(\"Local simulated failure\");\n  return name;\n}\nexport default function App() {\n  const [name, setName] = useState(\"\");\n  const [message, action, pending] = useActionState(async (_previous, data) => {\n    const submitted = String(data.get(\"name\") ?? \"\").trim();\n    if (!submitted) return \"Name is required\";\n    try {\n      const saved = await saveName(submitted);\n      setName(\"\");\n      return `Saved: ${saved}`;\n    } catch { return \"Could not save. Try again.\"; }\n  }, \"Ready\");\n  return <form action={action}><label>Name <input name=\"name\" value={name} onChange={e => setName(e.target.value)} readOnly={pending} /></label><button disabled={pending}>{pending ? \"Saving...\" : \"Save\"}</button><p role=\"status\">{message}</p></form>;\n}",
+          "walkthrough": [
+            "The first action argument is previous state, not FormData. Read the named field from the second argument.",
+            "Submitting fail simulates a rejected save. The action catches it and returns a readable message; the controlled field keeps fail so it can be corrected.",
+            "During the local delay Save is disabled and the field is read-only, preventing a new edit from being cleared by the finishing operation.",
+            "Change the value to Reader and submit again. Only success clears controlled name state. No actual network or persistent save occurs."
+          ],
+          "output": "fail shows Saving..., then Could not save. Try again. while retaining fail. Reader succeeds with Saved: Reader and clears the field."
+        },
+        {
+          "title": "Optimistic success and rollback on failure",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { useOptimistic, useState } from \"react\";\nimport { useFormStatus } from \"react-dom\";\nfunction Controls() {\n  const { pending } = useFormStatus();\n  return <><button name=\"mode\" value=\"save\" disabled={pending}>Like</button><button name=\"mode\" value=\"fail\" disabled={pending}>Fail save</button><p>{pending ? \"Saving...\" : \"Idle\"}</p></>;\n}\nexport default function App() {\n  const [saved, setSaved] = useState(0);\n  const [message, setMessage] = useState(\"Ready\");\n  const [shown, addOptimistic] = useOptimistic(saved, (current, amount) => current + amount);\n  async function action(data) {\n    addOptimistic(1);\n    setMessage(\"Waiting for confirmation\");\n    await new Promise(resolve => setTimeout(resolve, 400));\n    if (data.get(\"mode\") === \"fail\") { setMessage(\"Save failed; restored confirmed count\"); return; }\n    setSaved(count => count + 1);\n    setMessage(\"Saved\");\n  }\n  return <><p>Likes: {shown}; confirmed: {saved}</p><form action={action}><Controls /></form><p role=\"status\">{message}</p></>;\n}",
+          "walkthrough": [
+            "The confirmed count is real local state; the optimistic count adds one immediately inside this form Action.",
+            "Controls is a descendant of form, so useFormStatus can disable both submit buttons while the local simulated save waits.",
+            "Like eventually updates confirmed state. Fail save leaves confirmed unchanged; when that Action ends the temporary increment disappears.",
+            "This is a deterministic local success/failure model. For a real API, validate the response, handle network failures and reconcile with the server rather than assuming success."
+          ],
+          "output": "Like temporarily shows 1/0, then confirms 1/1. A subsequent failed save temporarily shows 2/1, then rolls back to 1/1 with an error message."
+        },
+        {
+          "title": "Read one stable Promise behind Suspense",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { Suspense, use } from \"react\";\nconst lesson = new Promise(resolve => setTimeout(() => resolve(\"React notes\"), 400));\nfunction Lesson() {\n  const title = use(lesson);\n  return <p>{title}</p>;\n}\nexport default function App() {\n  return <Suspense fallback={<p>Waiting for lesson...</p>}><Lesson /></Suspense>;\n}",
+          "walkthrough": [
+            "The local Promise is created once when this module loads, outside all component renders.",
+            "use reads that same Promise. While it is pending, Suspense may display the fallback; once resolved the value becomes React notes.",
+            "This is a local resource illustration, not network fetching or a full resource cache. A cached/fast result may make the fallback too brief to observe.",
+            "If a supported Promise rejects, an error boundary handles it. Suspense alone does not provide error recovery."
+          ],
+          "output": "After the stable Promise resolves, React notes appears. A fixed visible fallback duration is not promised."
+        },
+        {
+          "title": "use can read context after a condition",
+          "environment": "browser",
+          "language": "jsx",
+          "code": "import { createContext, use } from \"react\";\nconst Theme = createContext(\"light\");\nfunction Label({ visible }) {\n  if (!visible) return null;\n  const theme = use(Theme);\n  return <p>Theme: {theme}</p>;\n}\nexport default function App() {\n  return <Theme value=\"dark\"><Label visible={false} /><Label visible={true} /></Theme>;\n}",
+          "walkthrough": [
+            "use reads the nearest Theme provider, giving dark.",
+            "Unlike useState/useContext, this particular API may be called after a conditional return. That exception does not extend to custom Hooks or other Hooks.",
+            "One label is omitted and one reads context; the UI contains one paragraph."
+          ],
+          "output": "Theme: dark appears once."
         }
       ],
       "keyPoints": [
@@ -5271,7 +5858,9 @@ export const REACT_NOTES: TopicNotes[] = [
         "useActionState adds the previous result as the first argument.",
         "useOptimistic values are temporary until real state changes.",
         "use can read a Promise or context.",
-        "Suspense supplies fallback content while use waits."
+        "Suspense supplies fallback content while use waits.",
+        "useFormStatus must read a form above it in the component tree.",
+        "Keep expected failures and optimistic confirmation separate; a returned error result does not itself prevent uncontrolled reset."
       ],
       "commonMistakes": [
         "Reading submitted data from useActionState's first action argument confuses previous state with FormData.",
@@ -5306,6 +5895,15 @@ export const REACT_NOTES: TopicNotes[] = [
             "The 'use client' line marks a file whose exports and imported code belong to the client side. Put it before imports; it does not mean the initial HTML must come only from the browser.",
             "The Next.js App Router is its folder-based page system, with server components by default. It uses them to keep data work near the server and send less component code to browsers.",
             "FORGE and most Vite setups are client-only, meaning their components run in the browser. The example needs server component support; adding async alone cannot turn browser code into a server component."
+          ]
+        },
+        {
+          "heading": "Later: the boundary is not the same as SSR",
+          "points": [
+            "Server-side rendering (SSR) creates initial HTML. Server Components also define where component code and data work run; they are related but different concepts.",
+            "A client boundary follows module imports. A Server Component can pass already prepared content through children to a Client Component without that Client Component importing the server module.",
+            "Props crossing the boundary must use React-supported serializable values, not arbitrary closures or a database connection. A client component still needs authenticated server endpoints for private actions.",
+            "The example below is explicitly an illustration. It is not runnable in FORGE's Vite client and has not been validated as a complete Next.js deployment."
           ]
         }
       ],
@@ -5368,6 +5966,38 @@ export const REACT_NOTES: TopicNotes[] = [
           "kind": "article",
           "language": "English",
           "why": "The beginner lesson separates server preparation from browser interaction."
+        }
+      ],
+      "syntax": [
+        {
+          "title": "Server preparation requires framework support",
+          "language": "jsx",
+          "code": "// In a Next.js App Router server page, not plain Vite:\nexport default async function Page() {\n  const lessons = await Promise.resolve([\"Components\", \"Hooks\"]);\n  return <ul>{lessons.map(name => <li key={name}>{name}</li>)}</ul>;\n}",
+          "parts": [
+            {
+              "part": "async Page",
+              "meaning": "May await server data in a supporting Server Component environment."
+            },
+            {
+              "part": "No useState or browser globals",
+              "meaning": "The server prepares this result without browser interaction state."
+            }
+          ]
+        },
+        {
+          "title": "A client entry for interactive code",
+          "language": "jsx",
+          "code": "\"use client\";\nimport { useState } from \"react\";\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n  return <button onClick={() => setCount(c => c + 1)}>{count}</button>;\n}",
+          "parts": [
+            {
+              "part": "\"use client\"",
+              "meaning": "The directive precedes imports and defines a client module boundary in supporting frameworks."
+            },
+            {
+              "part": "useState / onClick",
+              "meaning": "Interactive state and events run on the client; initial HTML may still be server-rendered."
+            }
+          ]
         }
       ]
     }

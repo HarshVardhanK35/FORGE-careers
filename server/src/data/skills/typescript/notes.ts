@@ -1,8 +1,6 @@
-// The TypeScript topic notes (34 topics, in the order of data/roadmap.ts): 23 deep notes (5 of them extra deep, 5 with a "How to decide" section) and 11 light notes; 61 syntax forms.
-// Written with Codex, then checked: every example was compiled with tsc --strict (TypeScript 5.9 and 7.0, same result) and run, the React examples were rendered in jsdom, every syntax form was parsed,
-// every link was opened and every fact was read. Four links were replaced and ten "does not compile" examples (with the exact compiler message) were added by hand; the notes on tsconfig, @types and strict
-// follow TypeScript 6 and 7 (strict on by default, an empty types list, baseUrl deprecated).
-// A correction is made here, in the data, with no change to the code.
+// TypeScript notes: 34 topics in roadmap order.
+// Reviewed and revised by Codex: separate concepts, concrete configs and runnable boundary examples.
+// Deliberate compiler failures are labelled; other examples require the stated Node/React environment.
 
 import type { TopicNotes } from "../../content/types";
 
@@ -81,7 +79,7 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "points": [
             "The compiler, called tsc, checks source code and can produce JavaScript. Your editor shows the same checking errors when versions and settings match.",
             "Type erasure means type annotations disappear from the JavaScript that runs. Removing the labels leaves ordinary variables, function calls, and calculations behind.",
-            "TypeScript adds no runtime checks, meaning checks performed while code executes. Check outside data with JavaScript before trusting values that arrive during execution."
+            "Annotations do not automatically validate runtime values. Check outside data with JavaScript; some TypeScript features such as enums also emit real code, so do not confuse erased types with every TypeScript construct."
           ]
         }
       ],
@@ -167,6 +165,25 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
       "topicId": "ts-primitives-arrays-tuples",
       "summary": "Primitive types describe simple values. Arrays describe lists, while tuples give particular positions their own types.",
       "syntax": [
+        {
+          "title": "Start with simple values",
+          "language": "typescript",
+          "code": "const name: string = \"Reader\";\nconst count: number = 3;\nconst ready: boolean = true;\nconst large: bigint = 12n;\nconst token: symbol = Symbol(\"lesson\");\nconst absent: null = null;\nconst missing: undefined = undefined;",
+          "parts": [
+            {
+              "part": "string / number / boolean",
+              "meaning": "Text, ordinary numbers and true/false values; use lowercase type names."
+            },
+            {
+              "part": "bigint / symbol",
+              "meaning": "Large whole numbers and unique identifiers; these remain JavaScript runtime values."
+            },
+            {
+              "part": "null / undefined",
+              "meaning": "Two distinct missing-value types."
+            }
+          ]
+        },
         {
           "title": "Arrays and readonly lists",
           "language": "typescript",
@@ -272,6 +289,17 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
       ],
       "examples": [
         {
+          "title": "Simple types do not change JavaScript values",
+          "environment": "node",
+          "language": "typescript",
+          "code": "const name: string = \"Reader\";\nconst count: number = 3;\nconst ready: boolean = true;\nconsole.log(name, count, ready);",
+          "walkthrough": [
+            "Each annotation describes an allowed value; nothing converts the values.",
+            "The emitted JavaScript keeps the same three assignments without their annotations."
+          ],
+          "output": "Reader 3 true"
+        },
+        {
           "title": "A list and a pair",
           "language": "typescript",
           "environment": "node",
@@ -286,22 +314,28 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "output": "red: 2"
         },
         {
-          "title": "A value and its setter",
-          "language": "typescript",
+          "title": "Readonly is a view, not a runtime freeze",
           "environment": "node",
-          "code": "function makeCounter(start: number): [value: number, setValue: (next: number) => void] {\n  let current = start;\n  return [current, (next: number) => { current = next; console.log(current); }];\n}\nconst [value, setValue] = makeCounter(3);\nconst snapshots: readonly number[] = [value];\nconsole.log(snapshots[0]);\nsetValue(8);\nconsole.log(value);",
+          "language": "typescript",
+          "code": "const colors: string[] = [\"red\"];\nconst view: readonly string[] = colors;\ncolors.push(\"blue\");\nconsole.log(view.join(\", \"));",
           "walkthrough": [
-            "Step 1: Declare a named tuple containing a number and a function; void means no useful returned value.",
-            "Step 2: Keep the current count inside the function.",
-            "Step 3: Return a snapshot and a setter that changes and prints the internal count.",
-            "Step 4: Destructure the positions with their separate types.",
-            "Step 5: Expose the snapshot through a readonly list.",
-            "Step 6: Read and print the readonly element.",
-            "Step 7: Call the function from the second tuple position.",
-            "Step 8: Print the original snapshot, which the setter does not replace.",
-            "Step 9: The output is \"3\\n8\\n3\"."
+            "Both variables point at the same array. view rejects writes through its declared type.",
+            "The writable colors reference can still push. Reading through view sees that shared change.",
+            "Object.freeze is a separate runtime mechanism; a readonly annotation does not invoke it."
           ],
-          "output": "3\n8\n3"
+          "output": "red, blue"
+        },
+        {
+          "title": "Tuple positions and an optional value",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type Score = [name: string, points?: number];\nconst first: Score = [\"Mango\"];\nconst second: Score = [\"Pear\", 5];\nfor (const [name, points] of [first, second]) {\n  console.log(`${name}: ${points ?? \"not scored\"}`);\n}",
+          "walkthrough": [
+            "The tuple always has a string first; its numeric second position may be absent.",
+            "Destructuring keeps the position types. points may be undefined, so ?? provides an explicit missing-value message.",
+            "Tuple labels document positions; they do not create .name or .points properties."
+          ],
+          "output": "Mango: not scored\nPear: 5"
         }
       ],
       "keyPoints": [
@@ -445,22 +479,27 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "output": "Guest"
         },
         {
-          "title": "Nested fields and a dictionary",
-          "language": "typescript",
+          "title": "Read one nested shape",
           "environment": "node",
-          "code": "type Product = { title: string; stock: { count: number } };\nconst source = { title: \"Notebook\", stock: { count: 3 }, internal: true };\nconst product: Product = source;\nconst totals: { [key: string]: number } = {};\ntotals[product.title] = product.stock.count;\nconst targets: Record<\"minimum\" | \"maximum\", number> = { minimum: 1, maximum: 5 };\nconsole.log(`${product.title}: ${totals[product.title]}`);\nconsole.log(targets.maximum);",
+          "language": "typescript",
+          "code": "type Product = { title: string; stock: { count: number } };\nconst product: Product = { title: \"Notebook\", stock: { count: 3 } };\nconsole.log(product.title, product.stock.count);",
           "walkthrough": [
-            "Step 1: Name a shape with a nested stock object.",
-            "Step 2: Keep extra information in an existing variable.",
-            "Step 3: Accept the variable because the required fields match.",
-            "Step 4: Describe a dictionary whose chosen keys hold numbers.",
-            "Step 5: Store the nested count under the product title.",
-            "Step 6: Require both known keys using Record and a union.",
-            "Step 7: Print the dictionary entry.",
-            "Step 8: Print one required target value.",
-            "Step 9: The output is \"Notebook: 3\\n5\"."
+            "The outer object requires title and stock.",
+            "The nested stock object independently requires a numeric count. Matching only the outer property names is not enough."
           ],
-          "output": "Notebook: 3\n5"
+          "output": "Notebook 3"
+        },
+        {
+          "title": "A dictionary and a fixed set of keys",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type Counts = { [key: string]: number };\nconst counts: Counts = {};\ncounts.pens = 3;\nconst limits: Record<\"minimum\" | \"maximum\", number> = { minimum: 1, maximum: 5 };\nconsole.log(counts.pens);\nconsole.log(limits.minimum, limits.maximum);",
+          "walkthrough": [
+            "The index signature permits keys chosen later with numeric values.",
+            "Record with this literal key union requires both minimum and maximum.",
+            "An arbitrary dictionary does not guarantee every key exists. Enable noUncheckedIndexedAccess for compiler assistance with possibly missing reads."
+          ],
+          "output": "3\n1 5"
         }
       ],
       "keyPoints": [
@@ -606,6 +645,28 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "output": "Ready"
         },
         {
+          "title": "Extend an interface before combining more tools",
+          "environment": "node",
+          "language": "typescript",
+          "code": "interface Named { name: string }\ninterface Stocked extends Named { count: number }\nconst item: Stocked = { name: \"Pen\", count: 3 };\nconsole.log(item.name, item.count);",
+          "walkthrough": [
+            "Named describes one requirement. Stocked extends it with a count.",
+            "Both fields are required; extends is a type relationship here, not construction of a JavaScript object."
+          ],
+          "output": "Pen 3"
+        },
+        {
+          "title": "Reopen a compatible interface",
+          "environment": "node",
+          "language": "typescript",
+          "code": "interface Profile { name: string }\ninterface Profile { age: number }\nconst profile: Profile = { name: \"Reader\", age: 29 };\nconsole.log(profile.name, profile.age);",
+          "walkthrough": [
+            "The two declarations merge into one Profile with both required fields.",
+            "This does not create or update an actual profile object. A type alias cannot be reopened with a second declaration of the same name."
+          ],
+          "output": "Reader 29"
+        },
+        {
           "title": "Merge, extend, and implement",
           "language": "typescript",
           "environment": "node",
@@ -667,6 +728,21 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
       "topicId": "ts-any-unknown-never",
       "summary": "any skips checking, unknown requires checks before type-specific use, and never represents impossible values. Choose the type that matches what you actually know.",
       "syntax": [
+        {
+          "title": "any accepts an unchecked operation",
+          "language": "typescript",
+          "code": "const unchecked: any = 42;\nconst claimedText: string = unchecked;",
+          "parts": [
+            {
+              "part": "any",
+              "meaning": "Most operations and assignments bypass useful checks for this value."
+            },
+            {
+              "part": "claimedText: string",
+              "meaning": "The annotation does not convert or inspect the actual number."
+            }
+          ]
+        },
         {
           "title": "Check an unknown input",
           "language": "typescript",
@@ -759,6 +835,18 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
         }
       ],
       "examples": [
+        {
+          "title": "any can carry the wrong promise",
+          "environment": "node",
+          "language": "typescript",
+          "code": "const unchecked: any = 42;\nconst claimedText: string = unchecked;\nconsole.log(typeof claimedText);\nconsole.log(claimedText.length);",
+          "walkthrough": [
+            "The any assignment bypasses the normal number-to-string incompatibility.",
+            "The actual value remains a number. A length read produces undefined here; calling a nonexistent method could instead throw.",
+            "Use unknown and a real guard when the contents have not been checked."
+          ],
+          "output": "number\nundefined"
+        },
         {
           "title": "Inspect a parcel",
           "language": "typescript",
@@ -981,6 +1069,28 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 5: The compiler stops with this message."
           ],
           "output": "error TS2345: Argument of type 'string' is not assignable to parameter of type 'Direction'."
+        },
+        {
+          "title": "Choose a writable union instead of one fixed literal",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type Direction = \"up\" | \"down\";\nconst settings: { direction: Direction } = { direction: \"up\" };\nsettings.direction = \"down\";\nconsole.log(settings.direction);",
+          "walkthrough": [
+            "The property is writable but accepts only the two declared choices.",
+            "An as const object would preserve just its initial literal and reject this reassignment through that type."
+          ],
+          "output": "down"
+        },
+        {
+          "title": "A const assertion does not freeze a referenced array",
+          "environment": "node",
+          "language": "typescript",
+          "code": "const values = [1];\nconst wrapped = { values } as const;\nvalues.push(2);\nconsole.log(wrapped.values.join(\",\"));",
+          "walkthrough": [
+            "The literal wrapper has a readonly values property, so that property cannot be replaced through wrapped.",
+            "Its value refers to an existing mutable array, not a newly frozen copy. The push remains visible through wrapped."
+          ],
+          "output": "1,2"
         }
       ],
       "keyPoints": [
@@ -1022,6 +1132,14 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             {
               "part": "as const",
               "meaning": "Keeps literal values and makes object properties readonly in the type."
+            },
+            {
+              "part": "type State = ...",
+              "meaning": "A literal union checks allowed strings and is erased."
+            },
+            {
+              "part": "const States = ...",
+              "meaning": "A normal JavaScript object supplies named values; as const only changes its checked type."
             }
           ]
         }
@@ -1065,6 +1183,28 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
         }
       ],
       "examples": [
+        {
+          "title": "First read a numeric enum",
+          "environment": "node",
+          "language": "typescript",
+          "code": "enum Stage { Waiting, Ready }\nconsole.log(Stage.Waiting, Stage.Ready);\nconsole.log(Stage[1]);",
+          "walkthrough": [
+            "With no explicit initializers the numeric values begin at zero.",
+            "The emitted enum object supports reverse lookup from 1 to Ready. This is runtime code, unlike a type alias."
+          ],
+          "output": "0 1\nReady"
+        },
+        {
+          "title": "A string enum has explicit values",
+          "environment": "node",
+          "language": "typescript",
+          "code": "enum Stage { Waiting = \"waiting\", Ready = \"ready\" }\nconsole.log(Stage.Ready);",
+          "walkthrough": [
+            "Each member explicitly supplies its string value.",
+            "String enums do not provide the numeric reverse mapping shown in the previous example."
+          ],
+          "output": "ready"
+        },
         {
           "title": "Compare named choices",
           "language": "typescript",
@@ -1130,7 +1270,7 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
         {
           "title": "Name and reuse a function type",
           "language": "typescript",
-          "code": "type Formatter = (value: number) => string;\nconst format: Formatter = value => String(value);",
+          "code": "type Formatter = (value: number) => string;\nconst format: Formatter = value => String(value);\nconst sameFormatter: typeof format = format;",
           "parts": [
             {
               "part": "Formatter",
@@ -1139,6 +1279,10 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             {
               "part": "(value: number) => string",
               "meaning": "The function accepts a number and returns a string."
+            },
+            {
+              "part": "typeof format",
+              "meaning": "Reads the existing function's input/result type in a type position."
             }
           ]
         },
@@ -1239,6 +1383,40 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 4: The output is \"8\"."
           ],
           "output": "8"
+        },
+        {
+          "title": "Optional and default arguments are different",
+          "environment": "node",
+          "language": "typescript",
+          "code": "function greet(name = \"Guest\", note?: string): string {\n  return `${name}: ${note ?? \"No note\"}`;\n}\nconsole.log(greet());\nconsole.log(greet(\"Reader\", \"Ready\"));",
+          "walkthrough": [
+            "Omitting name uses its Guest default; inside the function it is a string.",
+            "An omitted note remains undefined, handled by ??. Passing null would not select the default."
+          ],
+          "output": "Guest: No note\nReader: Ready"
+        },
+        {
+          "title": "Rest arguments become one typed array",
+          "environment": "node",
+          "language": "typescript",
+          "code": "function total(...amounts: number[]): number {\n  return amounts.reduce((sum, amount) => sum + amount, 0);\n}\nconsole.log(total(2, 3, 4));\nconsole.log(total());",
+          "walkthrough": [
+            "The rest parameter gathers all supplied numbers into amounts.",
+            "The initial reduce value handles the empty list, so a zero-argument call returns 0."
+          ],
+          "output": "9\n0"
+        },
+        {
+          "title": "A void callback may return a value its caller ignores",
+          "environment": "node",
+          "language": "typescript",
+          "code": "const lengths: number[] = [];\nconst record: (name: string) => void = name => lengths.push(name.length);\nrecord(\"Book\");\nconsole.log(lengths.join(\",\"));",
+          "walkthrough": [
+            "push returns a numeric new length, but the callback contract says its caller ignores that result.",
+            "This differs from an explicitly declared function body returning a number under a :void return annotation.",
+            "Do not call number methods on record's statically void result."
+          ],
+          "output": "4"
         },
         {
           "title": "Build a receipt with typed functions",
@@ -1357,6 +1535,17 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 7: The output is \"3\\n12\"."
           ],
           "output": "3\n12"
+        },
+        {
+          "title": "Use a union when all inputs share one result type",
+          "environment": "node",
+          "language": "typescript",
+          "code": "function size(value: string | readonly unknown[]): number {\n  return value.length;\n}\nconsole.log(size(\"book\"));\nconsole.log(size([1, 2]));",
+          "walkthrough": [
+            "Both alternatives have a numeric length, so a union is enough.",
+            "Overloads are useful when you need different call contracts/results; do not add them merely because two input types are allowed."
+          ],
+          "output": "4\n2"
         }
       ],
       "keyPoints": [
@@ -1384,17 +1573,32 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
       "summary": "Callback types describe functions passed into other functions. A this parameter describes the receiver a regular function expects.",
       "syntax": [
         {
-          "title": "Callback and receiver types",
+          "title": "A callback can ignore a supplied parameter",
           "language": "typescript",
-          "code": "type Visit<T> = (item: T, index: number) => void;\nfunction readTitle(this: Window): string {\n  return this.document.title;\n}",
+          "code": "type Visit = (item: string, index: number) => void;\nconst visit: Visit = item => console.log(item);",
           "parts": [
             {
-              "part": "(item: T, index: number) => void",
-              "meaning": "Describes a callback whose result the receiving code ignores."
+              "part": "(item: string, index: number)",
+              "meaning": "The caller supplies both values; the callback may choose to ignore index."
             },
             {
-              "part": "this: Window",
-              "meaning": "Checks the receiver without adding a real argument."
+              "part": "void",
+              "meaning": "The caller ignores any returned result. Optional parameters mean the caller may omit them, a different promise."
+            }
+          ]
+        },
+        {
+          "title": "A receiver is not an extra runtime argument",
+          "language": "typescript",
+          "code": "function read(this: { value: number }): number {\n  return this.value;\n}\nconst result = read.call({ value: 2 });",
+          "parts": [
+            {
+              "part": "this: { value: number }",
+              "meaning": "An erased receiver annotation for a regular function."
+            },
+            {
+              "part": "read.call(...)",
+              "meaning": "Supplies that receiver; it does not pass a normal first value parameter."
             }
           ]
         }
@@ -1439,22 +1643,27 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
       ],
       "examples": [
         {
-          "title": "Ignore an index and a returned length",
-          "language": "typescript",
+          "title": "Infer a callback input and ignore its index",
           "environment": "node",
-          "code": "function visit<T>(items: T[], callback: (item: T, index: number) => void): void {\n  items.forEach(callback);\n}\nconst lengths: number[] = [];\nvisit([\"cat\", \"bird\"], item => lengths.push(item.length));\nconst counter = { value: 2 };\nfunction read(this: { value: number }): number { return this.value; }\nconsole.log(lengths.join(\",\"));\nconsole.log(read.call(counter));",
+          "language": "typescript",
+          "code": "function visit(items: string[], callback: (item: string, index: number) => void): void {\n  items.forEach(callback);\n}\nconst lengths: number[] = [];\nvisit([\"cat\", \"bird\"], item => { lengths.push(item.length); });\nconsole.log(lengths.join(\",\"));",
           "walkthrough": [
-            "Step 1: Connect each item type to the callback while allowing its result to be ignored.",
-            "Step 2: Give the callback each item and index.",
-            "Step 3: Keep the collected lengths.",
-            "Step 4: Infer item as string; ignore the index and the number returned by push.",
-            "Step 5: Create the object that will act as receiver.",
-            "Step 6: Require a receiver with a numeric value.",
-            "Step 7: Print the lengths collected through the callback.",
-            "Step 8: Supply the receiver explicitly and print its value.",
-            "Step 9: The output is \"3,4\\n2\"."
+            "The receiving callback type makes item a string without another annotation.",
+            "forEach supplies an index too, but this callback does not need to declare it.",
+            "No generic placeholder is needed before learning the basic callback contract."
           ],
-          "output": "3,4\n2"
+          "output": "3,4"
+        },
+        {
+          "title": "Call a regular function with its checked receiver",
+          "environment": "node",
+          "language": "typescript",
+          "code": "function read(this: { value: number }): number {\n  return this.value;\n}\nconsole.log(read.call({ value: 2 }));",
+          "walkthrough": [
+            "The this annotation describes the required receiver and disappears in emitted JavaScript.",
+            "call supplies the actual receiver. An arrow function would capture surrounding this instead of receiving a new one."
+          ],
+          "output": "2"
         }
       ],
       "keyPoints": [
@@ -1599,6 +1808,39 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 7: The output is \"OK\\n4.0\"."
           ],
           "output": "OK\n4.0"
+        },
+        {
+          "title": "Property presence chooses an object alternative",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type Pet = { meow: string } | { bark: string };\nfunction sound(pet: Pet): string {\n  return \"meow\" in pet ? pet.meow : pet.bark;\n}\nconsole.log(sound({ meow: \"mew\" }));\nconsole.log(sound({ bark: \"woof\" }));",
+          "walkthrough": [
+            "Both inputs are already typed objects. in checks a property name to select which field can be read.",
+            "For unknown data, establish a non-null object and check property values too; in by itself does not validate a schema."
+          ],
+          "output": "mew\nwoof"
+        },
+        {
+          "title": "Distinguish an array from text",
+          "environment": "node",
+          "language": "typescript",
+          "code": "function list(value: string | string[]): string {\n  return Array.isArray(value) ? value.join(\", \") : value.toUpperCase();\n}\nconsole.log(list([\"red\", \"blue\"]));\nconsole.log(list(\"green\"));",
+          "walkthrough": [
+            "Array.isArray selects string[] so join is allowed.",
+            "The remaining alternative is string, where toUpperCase is allowed."
+          ],
+          "output": "red, blue\nGREEN"
+        },
+        {
+          "title": "Check an instance before using its methods",
+          "environment": "node",
+          "language": "typescript",
+          "code": "function year(value: Date | string): string {\n  return value instanceof Date ? String(value.getUTCFullYear()) : value;\n}\nconsole.log(year(new Date(\"2025-01-01T00:00:00Z\")));\nconsole.log(year(\"Unknown date\"));",
+          "walkthrough": [
+            "instanceof Date checks the actual prototype relationship in this example.",
+            "Only that branch calls a Date method; fixed UTC data makes its output reproducible."
+          ],
+          "output": "2025\nUnknown date"
         },
         {
           "title": "Handle several kinds of input",
@@ -1800,6 +2042,17 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 10: The output is \"Hello, Reader\\nInvalid user\"."
           ],
           "output": "Hello, Reader\nInvalid user"
+        },
+        {
+          "title": "An assertion function either proves or throws",
+          "environment": "node",
+          "language": "typescript",
+          "code": "function assertString(value: unknown): asserts value is string {\n  if (typeof value !== \"string\") throw new Error(\"Expected text\");\n}\nfunction shout(value: unknown): string {\n  assertString(value);\n  return value.toUpperCase();\n}\nconsole.log(shout(\"reader\"));\ntry { shout(7); } catch (error) {\n  console.log(error instanceof Error ? error.message : \"Unknown error\");\n}",
+          "walkthrough": [
+            "Normal completion of assertString proves the input is a string to the checker.",
+            "Invalid input throws instead of continuing into an unsafe method call. This is different from an erased as string assertion."
+          ],
+          "output": "READER\nExpected text"
         }
       ],
       "keyPoints": [
@@ -1845,6 +2098,21 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             {
               "part": "message: string",
               "meaning": "The error alternative requires its own message."
+            }
+          ]
+        },
+        {
+          "title": "Use never after handling every case",
+          "language": "typescript",
+          "code": "function show(result: Result): string {\n  switch (result.status) {\n    case \"loading\": return \"Loading\";\n    case \"success\": return result.value;\n    case \"error\": return result.message;\n  }\n  const remaining: never = result;\n  throw new Error(String(remaining));\n}",
+          "parts": [
+            {
+              "part": "switch result.status",
+              "meaning": "Each branch gets that case's required fields."
+            },
+            {
+              "part": "remaining: never",
+              "meaning": "Reports a compile error if an allowed case is left unhandled."
             }
           ]
         }
@@ -1949,31 +2217,16 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "output": "Done\nPlease wait"
         },
         {
-          "title": "Render state and reduce actions",
-          "language": "typescript",
+          "title": "Each loading state carries only its own data",
           "environment": "node",
-          "code": "type Load =\n  | { status: \"loading\" }\n  | { status: \"success\"; items: string[] }\n  | { status: \"error\"; message: string };\nfunction describe(state: Load): string {\n  switch (state.status) {\n    case \"loading\": return \"Loading\";\n    case \"success\": return state.items.join(\", \");\n    case \"error\": return state.message;\n  }\n}\ntype Action = { type: \"add\"; amount: number } | { type: \"reset\" };\nfunction reduce(count: number, action: Action): number {\n  switch (action.type) {\n    case \"add\": return count + action.amount;\n    case \"reset\": return 0;\n  }\n}\nconsole.log(describe({ status: \"success\", items: [\"pen\", \"book\"] }));\nconsole.log(reduce(2, { type: \"add\", amount: 3 }));\nconsole.log(reduce(5, { type: \"reset\" }));",
+          "language": "typescript",
+          "code": "type Load =\n  | { status: \"loading\" }\n  | { status: \"success\"; items: string[] }\n  | { status: \"error\"; message: string };\nfunction describe(state: Load): string {\n  switch (state.status) {\n    case \"loading\": return \"Loading\";\n    case \"success\": return state.items.join(\", \");\n    case \"error\": return state.message;\n  }\n}\nconsole.log(describe({ status: \"loading\" }));\nconsole.log(describe({ status: \"success\", items: [\"pen\", \"book\"] }));\nconsole.log(describe({ status: \"error\", message: \"Try again\" }));",
           "walkthrough": [
-            "Step 1: Begin the union describing loading conditions.",
-            "Step 2: Require no result fields while loading.",
-            "Step 3: Require the item array for success.",
-            "Step 4: Require message text for error.",
-            "Step 5: Accept one complete loading condition.",
-            "Step 6: Select the condition by its status label.",
-            "Step 7: Return loading text for loading.",
-            "Step 8: Read items only in the success branch.",
-            "Step 9: Read message only in the error branch.",
-            "Step 10: Describe actions with and without required extra data.",
-            "Step 11: Accept the current count and one complete action.",
-            "Step 12: Select the action by its type label.",
-            "Step 13: Use amount only for the add action.",
-            "Step 14: Reset without requiring an amount.",
-            "Step 15: Print a success state’s items.",
-            "Step 16: Print the count after adding.",
-            "Step 17: Print the count after resetting.",
-            "Step 18: The output is \"pen, book\\n5\\n0\"."
+            "A loading value needs no item array or error message.",
+            "A success value must include items; an error value must include message.",
+            "The switch selects the whole object alternative, not just its text label."
           ],
-          "output": "pen, book\n5\n0"
+          "output": "Loading\npen, book\nTry again"
         },
         {
           "title": "Fix a silently ignored action",
@@ -2040,15 +2293,15 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
         {
           "title": "An impossible default branch",
           "language": "typescript",
-          "code": "function assertNever(value: never): never {\n  throw new Error(\"Unexpected value\");\n}\nfunction label(value: Choice): string {\n  switch (value.kind) {\n    case \"ready\": return \"Ready\";\n    default: { const remaining: never = value; return assertNever(remaining); }\n  }\n}",
+          "code": "type Choice = { kind: \"ready\" } | { kind: \"stop\" };\nfunction assertNever(value: never): never {\n  throw new Error(\"Unexpected value\");\n}\nfunction label(value: Choice): string {\n  switch (value.kind) {\n    case \"ready\": return \"Ready\";\n    case \"stop\": return \"Stopped\";\n    default: return assertNever(value);\n  }\n}",
           "parts": [
             {
               "part": "value: never",
               "meaning": "Accepts only a value that the type checker considers impossible."
             },
             {
-              "part": "const remaining: never = value",
-              "meaning": "Reports an error if an unhandled choice can reach this branch."
+              "part": "assertNever(value)",
+              "meaning": "Only compiles when every alternative was removed by the earlier returning cases."
             }
           ]
         }
@@ -2110,6 +2363,17 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 10: The output is \"Move\\nWait\"."
           ],
           "output": "Move\nWait"
+        },
+        {
+          "title": "See the missing case in the compiler (does not compile)",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type Signal = { kind: \"go\" } | { kind: \"stop\" };\nfunction describe(signal: Signal): string {\n  switch (signal.kind) {\n    case \"go\": return \"Move\";\n    default: { const missing: never = signal; return missing; }\n  }\n}",
+          "walkthrough": [
+            "go is handled, but stop still reaches default.",
+            "The never assignment exposes the actual unhandled object. Add the stop branch rather than asserting it away."
+          ],
+          "output": "error TS2322: Type '{ kind: \"stop\"; }' is not assignable to type 'never'."
         }
       ],
       "keyPoints": [
@@ -2233,6 +2497,17 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 4: The compiler stops with this message."
           ],
           "output": "error TS18048: 'found' is possibly 'undefined'."
+        },
+        {
+          "title": "Check every separately optional receiver",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type User = { address?: { city?: string } };\nfunction city(user: User | null): string {\n  return user?.address?.city ?? \"Unknown city\";\n}\nconsole.log(city(null));\nconsole.log(city({}));\nconsole.log(city({ address: { city: \"Pune\" } }));",
+          "walkthrough": [
+            "The user, address and city can each be absent for a different reason.",
+            "Use ?. at each nullable/optional receiver, then handle the final possibly undefined value."
+          ],
+          "output": "Unknown city\nUnknown city\nPune"
         }
       ],
       "keyPoints": [
@@ -2256,6 +2531,38 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "kind": "article",
           "language": "English",
           "why": "Introduces strict missing-value checks with short examples."
+        }
+      ],
+      "syntax": [
+        {
+          "title": "Guard a missing value",
+          "language": "typescript",
+          "code": "function greet(name: string | null): string {\n  if (name === null) return \"Guest\";\n  return name.toUpperCase();\n}",
+          "parts": [
+            {
+              "part": "string | null",
+              "meaning": "Make possible absence visible to callers and the implementation."
+            },
+            {
+              "part": "name === null",
+              "meaning": "A runtime check removes null on the remaining path."
+            }
+          ]
+        },
+        {
+          "title": "Access only when present, then choose a fallback",
+          "language": "typescript",
+          "code": "type User = { address?: { city?: string } };\nfunction city(user: User | null): string {\n  return user?.address?.city ?? \"Unknown city\";\n}",
+          "parts": [
+            {
+              "part": "?.",
+              "meaning": "Stops this access when its receiver is null or undefined."
+            },
+            {
+              "part": "??",
+              "meaning": "Uses the fallback only for null/undefined, preserving empty text or zero where those types are allowed."
+            }
+          ]
         }
       ]
     },
@@ -2399,23 +2706,26 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "output": "4\ntea"
         },
         {
-          "title": "Pack two different types",
-          "language": "typescript",
+          "title": "A generic shape does not build a value",
           "environment": "node",
-          "code": "type Box<T> = { value: T };\ninterface Label<T> {\n  text: T;\n}\nfunction pair<K, V>(key: K, value: V): [K, V] {\n  return [key, value];\n}\nconst stock: Box<number> = { value: 12 };\nconst label: Label<string> = { text: \"stock\" };\nconst entry = pair(label.text, stock.value);\nconsole.log(entry[0], entry[1]);",
+          "language": "typescript",
+          "code": "type Box<T> = { value: T };\nconst stock: Box<number> = { value: 12 };\nconst name: Box<string> = { value: \"Tea\" };\nconsole.log(stock.value.toFixed(1));\nconsole.log(name.value.toUpperCase());",
           "walkthrough": [
-            "Step 1: Define a box whose value type is supplied later.",
-            "Step 2: Define an interface with its own placeholder.",
-            "Step 3: Use that placeholder for the text property.",
-            "Step 4: Declare two independent parameters and preserve their tuple positions.",
-            "Step 5: Return both input values in those positions.",
-            "Step 6: Choose number for this box.",
-            "Step 7: Choose string for this label.",
-            "Step 8: Infer the pair as a string followed by a number.",
-            "Step 9: Print the two values whose separate types were preserved.",
-            "Step 10: The output is \"stock 12\"."
+            "Box<number> and Box<string> reuse the same outer shape with different field types.",
+            "The object literals create real values; the type alias only checks those objects."
           ],
-          "output": "stock 12"
+          "output": "12.0\nTEA"
+        },
+        {
+          "title": "Two type parameters keep independent positions",
+          "environment": "node",
+          "language": "typescript",
+          "code": "function pair<K, V>(key: K, value: V): [K, V] {\n  return [key, value];\n}\nconst entry = pair(\"stock\", 12);\nconsole.log(entry[0].toUpperCase());\nconsole.log(entry[1].toFixed(1));",
+          "walkthrough": [
+            "K is inferred as string and V as number; they are not forced to match.",
+            "The tuple keeps those separate types, allowing the appropriate method on each position."
+          ],
+          "output": "STOCK\n12.0"
         },
         {
           "title": "Fix lost information from any",
@@ -2585,20 +2895,24 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "output": "7"
         },
         {
-          "title": "Select a property and use a default",
-          "language": "typescript",
+          "title": "Tie the return type to the chosen key",
           "environment": "node",
-          "code": "function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\ntype Field<T extends string | number = string> = { value: T };\nconst user = { id: 7, name: \"Reader\" };\nconst nameField: Field = { value: getProperty(user, \"name\") };\nconst id: Field<number> = { value: getProperty(user, \"id\") };\nconsole.log(nameField.value.toUpperCase());\nconsole.log(id.value.toFixed(1));",
+          "language": "typescript",
+          "code": "function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {\n  return obj[key];\n}\nconst user = { id: 7, name: \"Reader\" };\nconsole.log(getProperty(user, \"name\").toUpperCase());\nconsole.log(getProperty(user, \"id\").toFixed(1));",
           "walkthrough": [
-            "Step 1: Tie the allowed key to the object and retain the selected property type.",
-            "Step 2: Return the selected property without changing its type.",
-            "Step 3: Limit field values to strings or numbers and default to strings.",
-            "Step 4: Supply an object whose keys and property types can be inferred.",
-            "Step 5: Use the default string field with the selected name.",
-            "Step 6: Override the default with a number field for the selected id.",
-            "Step 7: Use the retained string type to uppercase the name.",
-            "Step 8: Use the retained number type to format the id.",
-            "Step 9: The output is \"READER\\n7.0\"."
+            "K must name a property of this T, so a misspelled key is rejected.",
+            "The selected key also determines the result type: name returns string and id returns number."
+          ],
+          "output": "READER\n7.0"
+        },
+        {
+          "title": "A default chooses a type, not a value",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type Field<T extends string | number = string> = { value: T };\nconst name: Field = { value: \"Reader\" };\nconst id: Field<number> = { value: 7 };\nconsole.log(name.value.toUpperCase());\nconsole.log(id.value.toFixed(1));",
+          "walkthrough": [
+            "Omitting the type argument in Field uses string.",
+            "Supplying number overrides that default within the constraint. Both object values still need ordinary JavaScript initializers."
           ],
           "output": "READER\n7.0"
         },
@@ -2769,30 +3083,39 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "output": "item-3, item-5"
         },
         {
-          "title": "Store typed responses",
-          "language": "typescript",
+          "title": "Fix one choice for a whole repository",
           "environment": "node",
-          "code": "interface Repository<T> {\n  getAll(): T[];\n}\nclass Stack<T> {\n  private items: T[] = [];\n  push(item: T): void { this.items.push(item); }\n  pop(): T | undefined { return this.items.pop(); }\n}\ntype ApiResponse<T> = { data: T; status: number };\ntype Result<T, E> = { ok: true; value: T } | { ok: false; error: E };\nconst repository: Repository<string> = { getAll: () => [\"tea\"] };\nconst names: ApiResponse<string[]> = { data: repository.getAll(), status: 200 };\nconst count: ApiResponse<number> = { data: 1, status: 200 };\nconst stack = new Stack<ApiResponse<string[]>>();\nstack.push(names);\nconst result: Result<number, string> = count.data > 0 ? { ok: true, value: count.data } : { ok: false, error: \"empty\" };\nconsole.log(stack.pop()?.data.join(\", \"));\nconsole.log(result.ok ? result.value : result.error);",
+          "language": "typescript",
+          "code": "interface Repository<T> {\n  getAll(): T[];\n  add(item: T): void;\n}\nconst values: string[] = [];\nconst repository: Repository<string> = {\n  getAll: () => [...values],\n  add: item => { values.push(item); }\n};\nrepository.add(\"Tea\");\nconsole.log(repository.getAll().join(\", \"));",
           "walkthrough": [
-            "Step 1: Choose a repository item type at the interface level.",
-            "Step 2: Return an array of that chosen item type.",
-            "Step 3: Declare a stack with one type choice per typed instance.",
-            "Step 4: Store only elements matching that choice.",
-            "Step 5: Accept and store an item of the chosen type.",
-            "Step 6: Return the last item or undefined when empty.",
-            "Step 7: Define a response wrapper with a chosen data type.",
-            "Step 8: Keep success and error types in separate tagged cases.",
-            "Step 9: Implement a repository whose items are strings.",
-            "Step 10: Wrap the returned strings in their response type.",
-            "Step 11: Use the same response shape with numeric data.",
-            "Step 12: Choose a nested response type for the stack.",
-            "Step 13: Store a response that matches the stack element type.",
-            "Step 14: Build either a numeric success or a string error based on the count.",
-            "Step 15: Pop the response and print its data if present.",
-            "Step 16: Select the valid result field using the success tag.",
-            "Step 17: The output is \"tea\\n1\"."
+            "Repository<string> fixes the same item type across both methods.",
+            "The object supplies actual implementations; the interface does not store anything itself.",
+            "Returning a copy here prevents callers from mutating the internal array through getAll. This is an implementation choice, not a generic-type guarantee."
           ],
-          "output": "tea\n1"
+          "output": "Tea"
+        },
+        {
+          "title": "A typed stack can still be empty",
+          "environment": "node",
+          "language": "typescript",
+          "code": "class Stack<T> {\n  private items: T[] = [];\n  push(item: T): void { this.items.push(item); }\n  pop(): T | undefined { return this.items.pop(); }\n}\nconst stack = new Stack<number>();\nstack.push(3);\nstack.push(5);\nconsole.log(stack.pop());\nconsole.log(stack.pop());\nconsole.log(stack.pop());",
+          "walkthrough": [
+            "This instance stores numbers; its most recent item leaves first.",
+            "The final pop has no item, so its return contract includes undefined.",
+            "Class T belongs to instances. Static members cannot use this per-instance type choice."
+          ],
+          "output": "5\n3\nundefined"
+        },
+        {
+          "title": "Keep success and error types distinct",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type Result<T, E> = { ok: true; value: T } | { ok: false; error: E };\nfunction describe(result: Result<number, string>): string {\n  return result.ok ? `Count: ${result.value}` : result.error;\n}\nconsole.log(describe({ ok: true, value: 3 }));\nconsole.log(describe({ ok: false, error: \"Unavailable\" }));",
+          "walkthrough": [
+            "T describes the success payload and E the failure payload.",
+            "Checking ok selects the matching field. The type does not create a request or throw an error."
+          ],
+          "output": "Count: 3\nUnavailable"
         }
       ],
       "keyPoints": [
@@ -3112,6 +3435,72 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
       ],
       "examples": [
         {
+          "title": "Partial allows a subset of fields",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type User = { name: string; age: number };\nconst patch: Partial<User> = { age: 30 };\nconst user: User = { name: \"Reader\", age: 29 };\nconst updated = { ...user, ...patch };\nconsole.log(updated.name, updated.age);",
+          "walkthrough": [
+            "Partial makes top-level fields optional, including allowing an empty patch.",
+            "Object spread performs the real update; the utility does not merge anything at runtime."
+          ],
+          "output": "Reader 30"
+        },
+        {
+          "title": "Pick keeps explicitly named fields",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type User = { id: number; name: string; email: string };\nconst publicUser: Pick<User, \"name\"> = { name: \"Reader\" };\nconsole.log(Object.keys(publicUser).join(\",\"));",
+          "walkthrough": [
+            "The type keeps name and omits other declared fields.",
+            "This object literal actually creates only name. A Pick annotation alone would not strip fields from an existing larger object."
+          ],
+          "output": "name"
+        },
+        {
+          "title": "Omit does not delete a runtime property",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type User = { id: number; name: string };\nconst source: User = { id: 7, name: \"Reader\" };\nconst view: Omit<User, \"id\"> = source;\nconsole.log(view.name);\nconsole.log(Object.keys(view).join(\",\"));",
+          "walkthrough": [
+            "The view type exposes name but not a typed id read.",
+            "Both references still point at the same object, so its runtime keys include id. Build a new object when a response must actually exclude a private field."
+          ],
+          "output": "Reader\nid,name"
+        },
+        {
+          "title": "Record requires each named key",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type State = \"open\" | \"closed\";\nconst counts: Record<State, number> = { open: 2, closed: 1 };\nconsole.log(counts.open, counts.closed);",
+          "walkthrough": [
+            "This fixed key union requires open and closed, both with numeric values.",
+            "Record<string,number> instead describes arbitrary keys; it does not prove every possible key exists."
+          ],
+          "output": "2 1"
+        },
+        {
+          "title": "Required turns an optional field into a requirement",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type Draft = { name: string; email?: string };\nconst complete: Required<Draft> = { name: \"Reader\", email: \"reader@example.test\" };\nconsole.log(complete.email.toUpperCase());",
+          "walkthrough": [
+            "A complete value must now provide email; the utility does not fill it automatically.",
+            "The checked property can be used as a string in this declared source shape."
+          ],
+          "output": "READER@EXAMPLE.TEST"
+        },
+        {
+          "title": "Readonly protects top-level assignments only",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type Profile = { name: string; address: { city: string } };\nconst view: Readonly<Profile> = { name: \"Reader\", address: { city: \"Hyderabad\" } };\nview.address.city = \"Pune\";\nconsole.log(view.name, view.address.city);",
+          "walkthrough": [
+            "Readonly blocks assigning view.name or replacing view.address through this reference.",
+            "The nested address object is still mutable. No deep freeze occurred."
+          ],
+          "output": "Reader Pune"
+        },
+        {
           "title": "Make a small update",
           "language": "typescript",
           "environment": "node",
@@ -3128,30 +3517,16 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "output": "Reader 1"
         },
         {
-          "title": "Derive forms, views, and counts",
-          "language": "typescript",
+          "title": "Union filters describe types without filtering data",
           "environment": "node",
-          "code": "type User = { id: number; name: string; email?: string };\ntype Form = Required<Pick<User, \"name\" | \"email\">>;\ntype Details = Omit<User, \"id\">;\nconst form: Form = { name: \"Reader\", email: \"reader@example.test\" };\nconst details: Details = { name: form.name, email: form.email };\nconst view: Readonly<Details> = details;\nconst counts: Record<\"open\" | \"closed\", number> = { open: 2, closed: 1 };\ntype Email = NonNullable<User[\"email\"]>;\ntype State = \"open\" | \"closed\";\ntype Active = Exclude<State, \"closed\">;\ntype Finished = Extract<State, \"closed\">;\nconst email: Email = form.email;\nconst active: Active = \"open\";\nconst finished: Finished = \"closed\";\nconsole.log(view.name, email);\nconsole.log(counts[active], counts[finished]);",
+          "language": "typescript",
+          "code": "type State = \"open\" | \"closed\";\nconst present: NonNullable<string | null | undefined> = \"Ready\";\nconst active: Exclude<State, \"closed\"> = \"open\";\nconst finished: Extract<State, \"closed\"> = \"closed\";\nconsole.log(present, active, finished);",
           "walkthrough": [
-            "Step 1: Provide a source with an optional email.",
-            "Step 2: Select form fields and require both of them.",
-            "Step 3: Derive details that exclude the id property.",
-            "Step 4: Create a form satisfying the stricter field requirements.",
-            "Step 5: Construct the actual details object explicitly.",
-            "Step 6: Expose the details through a type that rejects reassignment.",
-            "Step 7: Require both state keys and numeric counts.",
-            "Step 8: Remove undefined from the optional email read type.",
-            "Step 9: Describe the shared state choices.",
-            "Step 10: Derive the active state by excluding closed.",
-            "Step 11: Derive the finished state by extracting closed.",
-            "Step 12: Use the required form email where a present string is expected.",
-            "Step 13: Choose the remaining active state.",
-            "Step 14: Choose the extracted finished state.",
-            "Step 15: Print the read-only view name and present email.",
-            "Step 16: Print counts selected by the derived state types.",
-            "Step 17: The output is \"Reader reader@example.test\\n2 1\"."
+            "NonNullable removes null and undefined from a type.",
+            "Exclude removes matching union members; Extract retains matching members.",
+            "These annotations constrain the three initializers. They neither inspect unknown input nor filter a runtime array."
           ],
-          "output": "Reader reader@example.test\n2 1"
+          "output": "Ready open closed"
         },
         {
           "title": "A property that Omit removed (does not compile)",
@@ -3160,7 +3535,7 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "code": "type User = { id: number; name: string };\nconst update: Omit<User, \"id\"> = { id: 1, name: \"Mira\" };",
           "walkthrough": [
             "Step 1: Declare User with an id and a name.",
-            "Step 2: Omit<User, \"id\"> removes id from the type, so an object with an id is rejected.",
+            "This fresh object literal supplies id directly where Omit<User,\"id\"> is expected, triggering an excess property check. Existing larger objects can still be assigned structurally; Omit never deletes their data.",
             "Step 3: The compiler stops with this message."
           ],
           "output": "error TS2353: Object literal may only specify known properties, and 'id' does not exist in type 'Omit<User, \"id\">'."
@@ -3209,6 +3584,14 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             {
               "part": "Parameters<typeof load>",
               "meaning": "Produces an ordered tuple of the function’s parameters."
+            },
+            {
+              "part": "ConstructorParameters<typeof Store>",
+              "meaning": "Reads the argument tuple of the constructor; it does not construct an instance."
+            },
+            {
+              "part": "NonNullable<T>",
+              "meaning": "Removes null/undefined from a type without checking any runtime value."
             }
           ]
         }
@@ -3268,6 +3651,18 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 8: The output is \"7 Mira\"."
           ],
           "output": "7 Mira"
+        },
+        {
+          "title": "Forward a constructor's checked arguments",
+          "environment": "node",
+          "language": "typescript",
+          "code": "class Store {\n  constructor(public name: string, public count: number) {}\n}\ntype Inputs = ConstructorParameters<typeof Store>;\nconst inputs: Inputs = [\"Books\", 3];\nconst store = new Store(...inputs);\nconsole.log(store.name, store.count);",
+          "walkthrough": [
+            "typeof Store is the constructor's type, distinct from the instance type Store.",
+            "ConstructorParameters derives [string,number], so the tuple is checked against the actual constructor.",
+            "new and spread perform the real construction; the helper only describes its inputs."
+          ],
+          "output": "Books 3"
         }
       ],
       "keyPoints": [
@@ -3314,6 +3709,10 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             {
               "part": "as `field_${string & K}`",
               "meaning": "Changes each supported string key into a prefixed name."
+            },
+            {
+              "part": "? / readonly",
+              "meaning": "Add optional or readonly modifiers; -? and -readonly remove them."
             }
           ]
         }
@@ -3370,6 +3769,30 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 5: The output is \"true false\"."
           ],
           "output": "true false"
+        },
+        {
+          "title": "Remove a modifier without changing an existing value",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type Mutable<T> = { -readonly [K in keyof T]: T[K] };\ntype MyRequired<T> = { [K in keyof T]-?: T[K] };\ntype Draft = { readonly name?: string };\nconst complete: Mutable<MyRequired<Draft>> = { name: \"Reader\" };\ncomplete.name = \"Editor\";\nconsole.log(complete.name);",
+          "walkthrough": [
+            "MyRequired removes the optional marker from name.",
+            "Mutable removes readonly. The separately constructed complete object now permits a checked assignment.",
+            "No type transformation copies or unfreezes a JavaScript object."
+          ],
+          "output": "Editor"
+        },
+        {
+          "title": "Remap keys into a new declared shape",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type Prefixed<T> = { [K in keyof T as `field_${string & K}`]: T[K] };\ntype Fields = { name: string; age: number };\nconst fields: Prefixed<Fields> = { field_name: \"Reader\", field_age: 29 };\nconsole.log(fields.field_name, fields.field_age);",
+          "walkthrough": [
+            "K visits the source keys; as changes each declared output key.",
+            "string & K limits this naming expression to string keys.",
+            "The object literal supplies the renamed values explicitly. A mapped type does not rename properties in an existing object."
+          ],
+          "output": "Reader 29"
         }
       ],
       "keyPoints": [
@@ -3466,6 +3889,30 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 7: The output is \"true false pear\"."
           ],
           "output": "true false pear"
+        },
+        {
+          "title": "Compare distribution with a whole-union test",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type IsString<T> = T extends string ? true : false;\ntype AllString<T> = [T] extends [string] ? true : false;\nconst parts: IsString<string | number>[] = [true, false];\nconst whole: AllString<string | number> = false;\nconsole.log(parts.join(\",\"));\nconsole.log(whole);",
+          "walkthrough": [
+            "A bare T distributes: string produces true and number produces false, giving true | false.",
+            "The bracketed test asks if the whole string|number union fits string. It does not, so only false is allowed.",
+            "These are checked types for the assigned values, not a loop over actual runtime types."
+          ],
+          "output": "true,false\nfalse"
+        },
+        {
+          "title": "Extract a readonly array element too",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type ElementOf<T> = T extends readonly (infer Item)[] ? Item : never;\nconst items = [\"Pear\", \"Plum\"] as const;\nconst item: ElementOf<typeof items> = \"Plum\";\nconsole.log(item);",
+          "walkthrough": [
+            "The readonly array pattern also accepts mutable arrays, while the earlier mutable-only pattern does not match this readonly tuple.",
+            "infer captures the element union here: Pear | Plum.",
+            "Nothing reads items at runtime to create this type."
+          ],
+          "output": "Plum"
         }
       ],
       "keyPoints": [
@@ -3505,6 +3952,21 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             {
               "part": "Capitalize<Event>",
               "meaning": "Changes the first character of each event string to uppercase."
+            }
+          ]
+        },
+        {
+          "title": "Four independent letter-case helpers",
+          "language": "typescript",
+          "code": "type Loud = Uppercase<\"ready\">;\ntype Quiet = Lowercase<\"READY\">;\ntype Title = Capitalize<\"rEADY\">;\ntype InitialLower = Uncapitalize<\"READY\">;",
+          "parts": [
+            {
+              "part": "Uppercase / Lowercase",
+              "meaning": "Change the case of every letter in the string type."
+            },
+            {
+              "part": "Capitalize / Uncapitalize",
+              "meaning": "Change only the initial character, keeping the rest as written."
             }
           ]
         }
@@ -3558,6 +4020,18 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 6: The output is \"onSave onClose\"."
           ],
           "output": "onSave onClose"
+        },
+        {
+          "title": "Every combination and each case helper",
+          "environment": "node",
+          "language": "typescript",
+          "code": "type Side = \"left\" | \"right\";\ntype Size = \"small\" | \"large\";\ntype Position = `${Side}-${Size}`;\nconst position: Position = \"right-large\";\nconst loud: Uppercase<\"ready\"> = \"READY\";\nconst quiet: Lowercase<\"READY\"> = \"ready\";\nconst title: Capitalize<\"rEADY\"> = \"READY\";\nconst firstLower: Uncapitalize<\"READY\"> = \"rEADY\";\nconsole.log(position);\nconsole.log(loud, quiet, title, firstLower);",
+          "walkthrough": [
+            "Two sides times two sizes describe four permitted strings. The initializer chooses one, rather than the type generating a runtime list.",
+            "Uppercase/Lowercase alter all letters in the type. Capitalize/Uncapitalize alter only the first.",
+            "The string values still need to be created with ordinary JavaScript."
+          ],
+          "output": "right-large\nREADY ready READY rEADY"
         }
       ],
       "keyPoints": [
@@ -3759,6 +4233,38 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "language": "English",
           "why": "Walks through matching object shapes and function signatures with small examples."
         }
+      ],
+      "syntax": [
+        {
+          "title": "Different names can describe the same shape",
+          "language": "typescript",
+          "code": "type Customer = { name: string };\ntype Contact = { name: string };\nconst customer: Customer = { name: \"Reader\" };\nconst contact: Contact = customer;",
+          "parts": [
+            {
+              "part": "Customer / Contact",
+              "meaning": "Type names alone do not establish different identities."
+            },
+            {
+              "part": "contact = customer",
+              "meaning": "Assignability checks that the provided members meet the receiving shape."
+            }
+          ]
+        },
+        {
+          "title": "Give a domain identifier a separate marker",
+          "language": "typescript",
+          "code": "type UserId = string & { readonly __brand: \"UserId\" };\ntype OrderId = string & { readonly __brand: \"OrderId\" };",
+          "parts": [
+            {
+              "part": "& / __brand",
+              "meaning": "Combine a string with a distinct compile-time marker."
+            },
+            {
+              "part": "Runtime validation still needed",
+              "meaning": "A brand is erased; use a checked constructor, not an assertion on untrusted input."
+            }
+          ]
+        }
       ]
     },
     {
@@ -3850,6 +4356,29 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 3: The compiler stops with this message."
           ],
           "output": "error TS2322: Type '\"blue\"' is not assignable to type '\"dark\" | \"light\"'."
+        },
+        {
+          "title": "An assertion is not a conversion",
+          "environment": "node",
+          "language": "typescript",
+          "code": "const input: unknown = JSON.parse('\"12\"');\nconst claimed = input as number;\nconsole.log(typeof claimed);\nconsole.log(Number(input));",
+          "walkthrough": [
+            "The assertion changes the checker's view, but claimed still contains a string.",
+            "Number is an actual JavaScript conversion. For arbitrary input, validate whether its result is an acceptable finite number."
+          ],
+          "output": "string\n12"
+        },
+        {
+          "title": "Non-null assertions still fail on missing data",
+          "environment": "node",
+          "language": "typescript",
+          "code": "function size(name: string | null): number {\n  return name!.length;\n}\nconsole.log(size(\"Book\"));\ntry { size(null); } catch (error) {\n  console.log(error instanceof TypeError ? \"Missing value still fails\" : \"Other error\");\n}",
+          "walkthrough": [
+            "The ! removes null only from the checked expression's type.",
+            "Passing null still fails at runtime. The surrounding try/catch makes this failure visible without terminating the demonstration.",
+            "Replace the assertion with a meaningful null branch in real code."
+          ],
+          "output": "4\nMissing value still fails"
         }
       ],
       "keyPoints": [
@@ -3878,21 +4407,55 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
       "summary": "Classes group state and behavior into objects. TypeScript adds checks for fields, visibility, and shared contracts.",
       "syntax": [
         {
-          "title": "A checked class contract",
+          "title": "First create fields and an instance",
           "language": "typescript",
-          "code": "interface Named { label(): string }\nabstract class Base {\n  abstract label(): string;\n}\nclass Badge extends Base implements Named {\n  readonly kind: string = \"badge\";\n  constructor(private name: string) { super(); }\n  label(): string { return this.name; }\n}",
+          "code": "class Badge {\n  readonly kind: string = \"badge\";\n  constructor(private name: string) {}\n  public label(): string { return this.name; }\n}\nconst badge = new Badge(\"Guest\");",
           "parts": [
             {
-              "part": "abstract",
-              "meaning": "Requires a subclass to complete behavior and prevents creating this base class directly."
+              "part": "class / new",
+              "meaning": "Define a class, then construct one actual instance."
             },
             {
-              "part": "implements Named",
-              "meaning": "Checks that instances meet the Named interface."
+              "part": "readonly / private / public",
+              "meaning": "Restrict reassignment of kind, keep name accessible only in this class during checking, and expose label to callers."
             },
             {
               "part": "constructor(private name: string)",
-              "meaning": "Creates and initializes a private property from the constructor argument."
+              "meaning": "Declares and initializes the private parameter property."
+            }
+          ]
+        },
+        {
+          "title": "Inheritance and a checked contract",
+          "language": "typescript",
+          "code": "interface Named { label(): string }\nabstract class Base { abstract label(): string; }\nclass Badge extends Base implements Named {\n  protected name = \"Guest\";\n  label(): string { return this.name; }\n}",
+          "parts": [
+            {
+              "part": "extends / super",
+              "meaning": "Inherit a base; a derived constructor calls super before using this."
+            },
+            {
+              "part": "abstract / implements",
+              "meaning": "Require subclass behaviour / check a contract; neither fills in missing implementations."
+            },
+            {
+              "part": "protected",
+              "meaning": "Checked access in this class and subclasses, unlike public or class-only private."
+            }
+          ]
+        },
+        {
+          "title": "Shared members versus runtime-private state",
+          "language": "typescript",
+          "code": "class Counter {\n  static readonly kind = \"counter\";\n  #count = 0;\n  increment(): number { return ++this.#count; }\n}",
+          "parts": [
+            {
+              "part": "static",
+              "meaning": "Belongs to Counter itself rather than every instance."
+            },
+            {
+              "part": "#count",
+              "meaning": "A JavaScript runtime-private field; TypeScript private is a different, compile-time access restriction."
             }
           ]
         }
@@ -3936,6 +4499,42 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
         }
       ],
       "examples": [
+        {
+          "title": "A simple class before abstract inheritance",
+          "environment": "node",
+          "language": "typescript",
+          "code": "class Badge {\n  constructor(public name: string) {}\n  label(): string { return this.name; }\n}\nconst badge = new Badge(\"Guest\");\nconsole.log(badge.name);\nconsole.log(badge.label());",
+          "walkthrough": [
+            "The parameter property stores the constructor argument on this instance.",
+            "new creates the object. Calling its method reads that instance's own name.",
+            "No interface, subclass or abstract method is needed for this basic class."
+          ],
+          "output": "Guest\nGuest"
+        },
+        {
+          "title": "A subclass may read protected state",
+          "environment": "node",
+          "language": "typescript",
+          "code": "class Base {\n  protected name: string;\n  constructor(name: string) { this.name = name; }\n}\nclass Badge extends Base {\n  label(): string { return this.name.toUpperCase(); }\n}\nconsole.log(new Badge(\"Guest\").label());",
+          "walkthrough": [
+            "Base initializes name. Badge inherits its constructor because it does not declare one.",
+            "protected permits the subclass method to read name, but not outside checked callers.",
+            "This is an access rule, not a security mechanism for browser secrets."
+          ],
+          "output": "GUEST"
+        },
+        {
+          "title": "A runtime-private field is different from private",
+          "environment": "node",
+          "language": "typescript",
+          "code": "class Counter {\n  static readonly kind = \"counter\";\n  #count = 0;\n  increment(): number { return ++this.#count; }\n}\nconst counter = new Counter();\nconsole.log(Counter.kind, counter.increment());\nconsole.log(Object.keys(counter).length);",
+          "walkthrough": [
+            "kind belongs to the class, while each instance owns its own #count.",
+            "#count is not a normal enumerable string-keyed property, so Object.keys does not expose it.",
+            "TypeScript private instead restricts checked access and is normally emitted as an ordinary field; do not equate it with # privacy."
+          ],
+          "output": "counter 1\n0"
+        },
         {
           "title": "Combine a base class and a contract",
           "language": "typescript",
@@ -4112,6 +4711,26 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "output": "Ready"
         },
         {
+          "title": "Import a real implementation and erase the type import",
+          "environment": "node",
+          "language": "typescript",
+          "code": "import { formatLabel } from \"./labels.js\";\nimport type { Label } from \"./labels.js\";\nconst label: Label = { text: \"Ready\" };\nconsole.log(formatLabel(label));",
+          "walkthrough": [
+            "Save this as main.ts and the companion as labels.ts in a Node ESM TypeScript project (package.json has type:module).",
+            "NodeNext resolves the written .js import to labels.ts during checking, and the emitted import points to labels.js at runtime.",
+            "formatLabel is a real runtime import. Label is marked type-only and disappears from emitted JavaScript.",
+            "Compile both files through the project configuration, then run emitted main.js. A declaration alone would not supply formatLabel's implementation."
+          ],
+          "output": "READY",
+          "files": [
+            {
+              "name": "labels.ts",
+              "language": "typescript",
+              "code": "export type Label = { text: string };\nexport function formatLabel(label: Label): string {\n  return label.text.toUpperCase();\n}"
+            }
+          ]
+        },
+        {
           "title": "Describe a global and import a built-in type",
           "language": "typescript",
           "environment": "node",
@@ -4159,39 +4778,35 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
       "summary": "A tsconfig.json records which files TypeScript checks and which compiler settings it uses. Strict mode enables a family of stronger checks.",
       "explanation": [
         {
-          "heading": "A shared set of instructions",
+          "heading": "First use one concrete config",
           "points": [
-            "Think of tsconfig.json as a shared checklist for a building inspection. Editors and command-line checks can follow the same settings and file selection.",
-            "Compiler options are settings inside compilerOptions. Run tsc --noEmit to check the selected code without generating JavaScript, including during continuous integration checks.",
-            "Include selects starting files, while exclude filters that selection. Imported files can still enter checking; exclude is not a wall against every dependency.",
-            "RootDir sets the source folder boundary for emitted files; outDir selects their output folder. RootDir does not decide which files are included."
+            "tsconfig.json is a JSON project file. compilerOptions selects how checking/emission work; include chooses starting files. Imports can still bring in dependencies not matched by include.",
+            "Run npx tsc -p tsconfig.json --noEmit for a check, or npx tsc -p tsconfig.json when that project is intended to emit. Choose the project instead of appending source filenames.",
+            "TypeScript 6+ reports TS5112 if you supply source filenames in a directory with tsconfig.json. --ignoreConfig deliberately opts out; older compilers silently ignored that config. Do not teach the older behaviour as current."
           ]
         },
         {
-          "heading": "Match the execution environment",
+          "heading": "Then choose Node or browser tooling",
           "points": [
-            "Target selects the JavaScript version used when emitting code. Lib selects built-in type descriptions, such as modern array methods and browser document APIs.",
-            "Lib provides descriptions, not missing runtime features. The types option lists which @types packages load globally. Since TypeScript 6 it defaults to an empty list, so add \"node\" for Node globals.",
-            "Jsx controls how JSX is preserved or converted. A bundler is a tool that prepares modules for deployment, often converting TypeScript itself.",
-            "Paths describes import aliases, meaning alternate import names, relative to the project. The older baseUrl option is deprecated in TypeScript 6 and unsupported in 7. Paths does not rewrite imports in generated JavaScript."
+            "The Node example emits src/main.ts to dist/main.js and uses package.json type:module with NodeNext settings. Install TypeScript and @types/node in the learning project before checking.",
+            "The Vite React example keeps noEmit:true because Vite builds the browser JavaScript. Its .tsx files need React, React DOM and their type declarations, plus the existing Vite setup.",
+            "target selects emitted language syntax; lib supplies API declarations. Neither installs a missing API or polyfill. rootDir controls output structure, not which imports are checked."
           ]
         },
         {
-          "heading": "Know what strict checks",
+          "heading": "Know what strict does and does not do",
           "points": [
-            "Since TypeScript 6, strict is on by default. Strict enables noImplicitAny, strictNullChecks, strictFunctionTypes, and other related checks. NoImplicitAny reports certain missing types that would otherwise become any without your intention.",
-            "StrictNullChecks keeps null and undefined separate from ordinary values. StrictFunctionTypes checks compatible callback inputs, with an exception for method declarations.",
-            "Other strict checks cover class property initialization, this, bind calls, catch variables, iterator returns, and emitted JavaScript strictness. Individual strict checks can be overridden.",
-            "NoUncheckedIndexedAccess is separate from strict and adds undefined to possibly missing indexed reads. EsModuleInterop adjusts checks and emitted helpers for CommonJS, an older module format. TypeScript 7 no longer allows setting it to false."
+            "Set strict:true explicitly for a clear project contract even though TypeScript 6+ enables it by default. It includes noImplicitAny, strictNullChecks and related safety checks, each of which can be overridden.",
+            "noUncheckedIndexedAccess and exactOptionalPropertyTypes are separate opt-ins. The first makes uncertain indexed reads include undefined; the second distinguishes an absent optional property from explicitly storing undefined.",
+            "TypeScript 6+ defaults types to an empty list of automatic global @types packages. Explicitly choose globals such as node or vite/client; imports may still load their own declarations."
           ]
         },
         {
-          "heading": "Choose settings for the tools",
+          "heading": "Later: resolve imports consistently",
           "points": [
-            "SkipLibCheck skips checking declaration files, trading some accuracy for speed. Browser bundler setups commonly use DOM libraries, bundler resolution, JSX settings, and noEmit.",
-            "A React setup using Vite usually follows that browser pattern. Node projects commonly use Node declarations, matching NodeNext module settings, and output folders when emitting.",
-            "Use tsc --noEmit in CI, meaning automated checks before integration. Passing filenames directly to tsc ignores tsconfig.json; use project selection for shared settings.",
-            "Like an inspection checklist, type checks report problems without adding runtime validation. Emission options can change generated syntax and interoperability, while type annotations disappear."
+            "paths describes type-checker aliases; it does not rewrite runtime imports. Configure the bundler/runtime too. Prefer modern relative paths settings rather than deprecated baseUrl (removed in TypeScript 7).",
+            "skipLibCheck skips declaration-file checking; it is a trade-off, not permission to ignore errors in your own source.",
+            "Compiler defaults change between releases. Use the installed compiler and project settings as the concrete reference, and keep type checking in CI alongside actual runtime tests."
           ]
         }
       ],
@@ -4251,6 +4866,72 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 8: The output is \"3 left\\nOut of stock\"."
           ],
           "output": "3 left\nOut of stock"
+        },
+        {
+          "title": "Compile a real Node project configuration",
+          "environment": "node",
+          "language": "typescript",
+          "code": "import { posix } from \"node:path\";\nconst label: string = posix.join(\"notes\", \"today.txt\");\nconsole.log(label);",
+          "walkthrough": [
+            "Create a separate learning folder with TypeScript and @types/node already installed. Put this code in src/main.ts and save both labelled JSON files at the folder root.",
+            "Run npx tsc -p tsconfig.json. It checks strict types, reads Node declarations and emits dist/main.js.",
+            "Run node dist/main.js. package.json selects Node ESM, matching the emitted module syntax.",
+            "Use npx tsc -p tsconfig.json --noEmit to repeat checking without generating files. None of these commands modifies FORGE's own configuration."
+          ],
+          "output": "notes/today.txt",
+          "files": [
+            {
+              "name": "tsconfig.json",
+              "language": "json",
+              "code": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"NodeNext\",\n    \"moduleResolution\": \"NodeNext\",\n    \"strict\": true,\n    \"types\": [\n      \"node\"\n    ],\n    \"rootDir\": \"src\",\n    \"outDir\": \"dist\"\n  },\n  \"include\": [\n    \"src\"\n  ]\n}"
+            },
+            {
+              "name": "package.json",
+              "language": "json",
+              "code": "{\n  \"type\": \"module\"\n}"
+            }
+          ]
+        },
+        {
+          "title": "Check a real Vite React configuration",
+          "environment": "browser",
+          "language": "tsx",
+          "code": "type GreetingProps = { name: string };\nfunction Greeting({ name }: GreetingProps) {\n  return <h1>Hello, {name}</h1>;\n}\nexport default function App() {\n  return <Greeting name=\"TypeScript\" />;\n}",
+          "walkthrough": [
+            "Use an existing separate Vite React TypeScript template. Keep its main.tsx entry point and dependencies; save this as src/App.tsx.",
+            "The companion tsconfig.json checks src with DOM/React types and noEmit:true. Run npx tsc -p tsconfig.json.",
+            "Run the template's Vite development/build command separately. A successful check alone does not create a browser bundle."
+          ],
+          "output": "The page shows Hello, TypeScript.",
+          "files": [
+            {
+              "name": "tsconfig.json",
+              "language": "json",
+              "code": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"lib\": [\n      \"ES2022\",\n      \"DOM\",\n      \"DOM.Iterable\"\n    ],\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"bundler\",\n    \"jsx\": \"react-jsx\",\n    \"strict\": true,\n    \"noEmit\": true,\n    \"skipLibCheck\": true,\n    \"types\": [\n      \"vite/client\"\n    ]\n  },\n  \"include\": [\n    \"src\"\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "title": "An indexed read with the extra option (does not compile)",
+          "environment": "node",
+          "language": "typescript",
+          "code": "// Check with noUncheckedIndexedAccess: true (in addition to strict).\nconst counts: Record<string, number> = {};\nconsole.log(counts[\"missing\"].toFixed(0));",
+          "walkthrough": [
+            "Enable the separately named compiler option in the learning project.",
+            "A string-keyed dictionary does not guarantee missing exists. Guard the result before using number methods."
+          ],
+          "output": "error TS2532: Object is possibly 'undefined'."
+        },
+        {
+          "title": "An optional field with exact optional checking (does not compile)",
+          "environment": "node",
+          "language": "typescript",
+          "code": "// Check with exactOptionalPropertyTypes: true (in addition to strict).\ntype Profile = { name?: string };\nconst profile: Profile = { name: undefined };",
+          "walkthrough": [
+            "An absent name is allowed, but the declared present value must be a string.",
+            "With exactOptionalPropertyTypes enabled, explicitly assigning undefined requires adding it to the property value type."
+          ],
+          "output": "error TS2375: Type '{ name: undefined; }' is not assignable to type 'Profile' with 'exactOptionalPropertyTypes: true'. Consider adding 'undefined' to the types of the target's properties."
         }
       ],
       "keyPoints": [
@@ -4265,7 +4946,7 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
         "Assuming strict automatically enables noUncheckedIndexedAccess or exactOptionalPropertyTypes.",
         "Expecting lib to install browser APIs or newer JavaScript features.",
         "Using exclude as a guarantee that imported files cannot be checked.",
-        "Passing source filenames to tsc while expecting it to read tsconfig.json."
+        "Passing source filenames with a config present triggers TS5112 on TypeScript 6+; use -p for project checking, or --ignoreConfig deliberately."
       ],
       "links": [
         {
@@ -4274,6 +4955,69 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "kind": "article",
           "language": "English",
           "why": "Explains each compiler option with its defaults and focused examples."
+        }
+      ],
+      "syntax": [
+        {
+          "title": "A Node ESM project that emits JavaScript",
+          "language": "json",
+          "code": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"NodeNext\",\n    \"moduleResolution\": \"NodeNext\",\n    \"strict\": true,\n    \"types\": [\n      \"node\"\n    ],\n    \"rootDir\": \"src\",\n    \"outDir\": \"dist\"\n  },\n  \"include\": [\n    \"src\"\n  ]\n}",
+          "parts": [
+            {
+              "part": "target / module / moduleResolution",
+              "meaning": "Emit suitable JavaScript and match Node's module rules."
+            },
+            {
+              "part": "strict / types: [\"node\"]",
+              "meaning": "Choose strict checking explicitly and load Node declarations."
+            },
+            {
+              "part": "rootDir / outDir / include",
+              "meaning": "Preserve source/output structure and choose the starting source folder."
+            }
+          ]
+        },
+        {
+          "title": "A Vite React project that checks without emitting",
+          "language": "json",
+          "code": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"lib\": [\n      \"ES2022\",\n      \"DOM\",\n      \"DOM.Iterable\"\n    ],\n    \"module\": \"ESNext\",\n    \"moduleResolution\": \"bundler\",\n    \"jsx\": \"react-jsx\",\n    \"strict\": true,\n    \"noEmit\": true,\n    \"skipLibCheck\": true,\n    \"types\": [\n      \"vite/client\"\n    ]\n  },\n  \"include\": [\n    \"src\"\n  ]\n}",
+          "parts": [
+            {
+              "part": "lib / jsx",
+              "meaning": "Load browser declarations and the automatic React JSX transform types."
+            },
+            {
+              "part": "moduleResolution: \"bundler\"",
+              "meaning": "Match a bundler-based project rather than Node's file resolution rules."
+            },
+            {
+              "part": "noEmit",
+              "meaning": "TypeScript checks; Vite handles the browser build."
+            },
+            {
+              "part": "types: [\"vite/client\"]",
+              "meaning": "Include the Vite browser declarations; these do not expose server secrets."
+            }
+          ]
+        },
+        {
+          "title": "Optional checks beyond strict",
+          "language": "json",
+          "code": "{\n  \"compilerOptions\": {\n    \"strict\": true,\n    \"noUncheckedIndexedAccess\": true,\n    \"exactOptionalPropertyTypes\": true\n  }\n}",
+          "parts": [
+            {
+              "part": "noUncheckedIndexedAccess",
+              "meaning": "Includes undefined in potentially missing indexed reads."
+            },
+            {
+              "part": "exactOptionalPropertyTypes",
+              "meaning": "Distinguishes an omitted optional field from explicitly assigning undefined when undefined is not in its declared value type."
+            },
+            {
+              "part": "Add to your chosen environment config",
+              "meaning": "These options supplement the Node/browser settings above; this small reference is not a separate deployment setup."
+            }
+          ]
         }
       ]
     },
@@ -4284,7 +5028,7 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
         {
           "title": "Props, children, and callbacks",
           "language": "tsx",
-          "code": "import type { ReactNode } from \"react\";\ntype PanelProps = {\n  title?: string;\n  children: ReactNode;\n  onChoose: (id: number) => void;\n};\nfunction Panel({ title = \"Details\", children }: PanelProps) {\n  return <section><h2>{title}</h2>{children}</section>;\n}",
+          "code": "import type { ReactNode } from \"react\";\ntype PanelProps = {\n  title?: string;\n  children: ReactNode;\n  onChoose: (id: number) => void;\n};\nfunction Panel({ title = \"Details\", children }: PanelProps) {\n  return <section><h2>{title}</h2>{children}</section>;\n}\n// A wrapper can reuse native button props:\ntype ButtonProps = import(\"react\").ComponentPropsWithoutRef<\"button\">;",
           "parts": [
             {
               "part": "title?: string",
@@ -4301,6 +5045,10 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             {
               "part": "title = \"Details\"",
               "meaning": "Uses a default when title is missing or undefined."
+            },
+            {
+              "part": "ComponentPropsWithoutRef<\"button\">",
+              "meaning": "Reuses native button attributes, event handlers and children while excluding ref."
             }
           ]
         },
@@ -4435,6 +5183,28 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "output": "The screen shows \"Hello, guest! Welcome.\"."
         },
         {
+          "title": "Type one nullable state value",
+          "environment": "browser",
+          "language": "tsx",
+          "code": "import { useState } from \"react\";\ntype User = { name: string };\nexport default function App() {\n  const [user, setUser] = useState<User | null>(null);\n  return <><p>{user === null ? \"No user\" : user.name}</p><button onClick={() => setUser({ name: \"Reader\" })}>Load</button></>;\n}",
+          "walkthrough": [
+            "A null initializer alone would not describe the future User value.",
+            "The explicit union permits both stages. The branch handles the actual null stage before reading name."
+          ],
+          "output": "No user becomes Reader after Load."
+        },
+        {
+          "title": "A named handler knows its element type",
+          "environment": "browser",
+          "language": "tsx",
+          "code": "import { useState } from \"react\";\nimport type { ChangeEvent } from \"react\";\nexport default function App() {\n  const [name, setName] = useState(\"\");\n  function change(event: ChangeEvent<HTMLInputElement>): void {\n    setName(event.currentTarget.value);\n  }\n  return <><label>Name <input value={name} onChange={change} /></label><p>Preview: {name || \"Guest\"}</p></>;\n}",
+          "walkthrough": [
+            "ChangeEvent is imported only as a type; useState is a runtime import.",
+            "HTMLInputElement identifies the currentTarget element and its string value. An inline JSX handler could infer this type instead."
+          ],
+          "output": "Typing Reader shows Preview: Reader."
+        },
+        {
           "title": "Typed form events, nullable state, and a ref",
           "language": "tsx",
           "environment": "browser",
@@ -4479,6 +5249,18 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 8: The button shows \"Waiting\" initially and \"Reader\" after one click."
           ],
           "output": "The button initially shows \"Waiting\". After one click, it shows \"Reader\"."
+        },
+        {
+          "title": "Reuse native button props without copying their types",
+          "environment": "browser",
+          "language": "tsx",
+          "code": "import { useState } from \"react\";\nimport type { ComponentPropsWithoutRef } from \"react\";\nfunction ActionButton(props: ComponentPropsWithoutRef<\"button\">) {\n  return <button {...props} />;\n}\nexport default function App() {\n  const [count, setCount] = useState(0);\n  return <ActionButton type=\"button\" onClick={() => setCount(c => c + 1)}>Count: {count}</ActionButton>;\n}",
+          "walkthrough": [
+            "The extracted type includes native button attributes, children and matching event types, but not ref.",
+            "Spreading props forwards those values, including the caller's text and onClick handler.",
+            "Use the corresponding with-ref contract if this wrapper is intentionally meant to accept and forward a ref."
+          ],
+          "output": "Count: 0 becomes Count: 1 after a click."
         }
       ],
       "keyPoints": [
@@ -4531,7 +5313,7 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
         {
           "title": "State, actions, and dispatch",
           "language": "tsx",
-          "code": "import type { Dispatch } from \"react\";\ntype State = { count: number };\ntype Action = { type: \"add\"; amount: number } | { type: \"reset\" };\ntype Store = { state: State; dispatch: Dispatch<Action> };\nfunction reducer(state: State, action: Action): State {\n  if (action.type === \"add\") return { count: state.count + action.amount };\n  return { count: 0 };\n}",
+          "code": "import type { Dispatch } from \"react\";\ntype State = { count: number };\ntype Action = { type: \"add\"; amount: number } | { type: \"reset\" };\ntype Store = { state: State; dispatch: Dispatch<Action> };\nfunction reducer(state: State, action: Action): State {\n  switch (action.type) {\n    case \"add\": return { count: state.count + action.amount };\n    case \"reset\": return { count: 0 };\n    default: { const remaining: never = action; throw new Error(String(remaining)); }\n  }\n}",
           "parts": [
             {
               "part": "Action",
@@ -4548,21 +5330,25 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           ]
         },
         {
-          "title": "A generic stored-value hook",
-          "language": "tsx",
-          "code": "import { useState } from \"react\";\nfunction useLocalStorage<T>(key: string, initial: T) {\n  const [value, setValue] = useState<T>(initial);\n  const save = (next: T) => {\n    localStorage.setItem(key, JSON.stringify(next));\n    setValue(next);\n  };\n  return [value, save] as const;\n}",
+          "title": "A generic stored-value Hook needs a runtime reader",
+          "language": "typescript",
+          "code": "import { useEffect, useState } from \"react\";\nfunction useStoredValue<T>(key: string, initial: T, read: (input: unknown) => T) {\n  const [value, setValue] = useState<T>(() => {\n    try {\n      const saved = localStorage.getItem(key);\n      return saved === null ? initial : read(JSON.parse(saved) as unknown);\n    } catch { return initial; }\n  });\n  useEffect(() => {\n    try {\n      const text = JSON.stringify(value);\n      if (text !== undefined) localStorage.setItem(key, text);\n    } catch {}\n  }, [key, value]);\n  return [value, setValue] as const;\n}",
           "parts": [
             {
-              "part": "<T>",
-              "meaning": "Connects the initial value, stored state, and accepted save values."
+              "part": "<T> / read: (input: unknown) => T",
+              "meaning": "T connects values; the supplied reader actually validates parsed JSON or throws."
             },
             {
-              "part": "localStorage.setItem(key, JSON.stringify(next))",
-              "meaning": "Stores the next value as text in browser storage."
+              "part": "useState<T> initializer",
+              "meaning": "Reads one browser storage key on initialization, using the initial fallback on failure."
+            },
+            {
+              "part": "useEffect / [key, value]",
+              "meaning": "Attempts to persist committed changes. This teaching Hook requires a fixed key during its lifetime."
             },
             {
               "part": "as const",
-              "meaning": "Keeps the returned pair as a readonly tuple with distinct position types."
+              "meaning": "Keeps the value and setter as distinct readonly tuple positions."
             }
           ]
         }
@@ -4597,9 +5383,9 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
         {
           "heading": "Reuse a hook across value types",
           "points": [
-            "A generic useLocalStorage<T> connects the initial value, state, and save function. A number initial value then prevents saving a string through that hook.",
-            "The syntax example writes serialized values and starts from the provided initial value. Reading existing storage requires error handling and validation of parsed data before that data can safely become the initial state.",
-            "A type parameter cannot validate stored JSON during execution, and storage can fail. Keep these checks in the implementation before trusting data as T."
+            "A generic useStoredValue<T> connects initial state, its setter and a runtime reader. Its type parameter cannot inspect JSON; the reader must check the actual parsed value.",
+            "This browser-only teaching Hook uses a fixed key and an initial fallback. It tolerates unavailable storage; it does not synchronize tabs or implement server rendering, migration or guaranteed persistence.",
+            "Only store JSON-compatible values with this example. A real product should surface persistence failures when the user needs to know that a value was not saved."
           ]
         }
       ],
@@ -4651,7 +5437,7 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "title": "Share a typed reducer through guarded context",
           "language": "tsx",
           "environment": "browser",
-          "code": "import { createContext, useContext, useReducer } from \"react\";\nimport type { Dispatch } from \"react\";\ntype State = { count: number };\ntype Action = { type: \"add\"; amount: number } | { type: \"reset\" };\ntype Store = { state: State; dispatch: Dispatch<Action> };\nconst StoreContext = createContext<Store | undefined>(undefined);\nfunction reducer(state: State, action: Action): State {\n  if (action.type === \"add\") return { count: state.count + action.amount };\n  return { count: 0 };\n}\nfunction useStore(): Store {\n  const store = useContext(StoreContext);\n  if (store === undefined) throw new Error(\"Store provider missing\");\n  return store;\n}\nfunction Counter() {\n  const { state, dispatch } = useStore();\n  return <><p>Count: {state.count}</p><button onClick={() => dispatch({ type: \"add\", amount: 2 })}>Add 2</button><button onClick={() => dispatch({ type: \"reset\" })}>Reset</button></>;\n}\nexport default function App() {\n  const [state, dispatch] = useReducer(reducer, { count: 0 });\n  return <StoreContext.Provider value={{ state, dispatch }}><Counter /></StoreContext.Provider>;\n}",
+          "code": "import { createContext, useContext, useReducer } from \"react\";\nimport type { Dispatch } from \"react\";\ntype State = { count: number };\ntype Action = { type: \"add\"; amount: number } | { type: \"reset\" };\ntype Store = { state: State; dispatch: Dispatch<Action> };\nconst StoreContext = createContext<Store | undefined>(undefined);\nfunction reducer(state: State, action: Action): State {\n  switch (action.type) {\n    case \"add\": return { count: state.count + action.amount };\n    case \"reset\": return { count: 0 };\n    default: { const remaining: never = action; throw new Error(String(remaining)); }\n  }\n}\nfunction useStore(): Store {\n  const store = useContext(StoreContext);\n  if (store === undefined) throw new Error(\"Store provider missing\");\n  return store;\n}\nfunction Counter() {\n  const { state, dispatch } = useStore();\n  return <><p>Count: {state.count}</p><button onClick={() => dispatch({ type: \"add\", amount: 2 })}>Add 2</button><button onClick={() => dispatch({ type: \"reset\" })}>Reset</button></>;\n}\nexport default function App() {\n  const [state, dispatch] = useReducer(reducer, { count: 0 });\n  return <StoreContext.Provider value={{ state, dispatch }}><Counter /></StoreContext.Provider>;\n}",
           "walkthrough": [
             "Step 1: The example combines shared context with reducer-managed state.",
             "Step 2: Dispatch is needed only to describe the context value type.",
@@ -4661,7 +5447,7 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 6: The missing-provider case stays explicit instead of pretending a store already exists.",
             "Step 7: The reducer must accept every Action and return a State.",
             "Step 8: The action label selects the case that has a numeric amount.",
-            "Step 9: The remaining reset action produces another valid State.",
+            "Step 9: Reset is handled explicitly; the never default exposes future unhandled actions instead of silently resetting them.",
             "Step 10: The custom reader promises consumers a present Store.",
             "Step 11: Reading context can still return undefined before the guard.",
             "Step 12: A missing provider fails clearly rather than spreading undefined through consumers.",
@@ -4675,6 +5461,19 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 20: The count text changes from \"Count: 0\" to \"Count: 2\" after \"Add 2\", then returns to \"Count: 0\" after \"Reset\"."
           ],
           "output": "Initially, the screen shows \"Count: 0\", \"Add 2\", and \"Reset\". Clicking \"Add 2\" changes the count text to \"Count: 2\". Clicking \"Reset\" changes it back to \"Count: 0\"."
+        },
+        {
+          "title": "Validate stored data before treating it as T",
+          "environment": "browser",
+          "language": "tsx",
+          "code": "import { useEffect, useState } from \"react\";\nfunction useStoredValue<T>(key: string, initial: T, read: (input: unknown) => T) {\n  const [value, setValue] = useState<T>(() => {\n    try {\n      const saved = localStorage.getItem(key);\n      return saved === null ? initial : read(JSON.parse(saved) as unknown);\n    } catch { return initial; }\n  });\n  useEffect(() => {\n    try {\n      const text = JSON.stringify(value);\n      if (text !== undefined) localStorage.setItem(key, text);\n    } catch {}\n  }, [key, value]);\n  return [value, setValue] as const;\n}\nfunction readChoice(input: unknown): string {\n  if (typeof input !== \"string\") throw new Error(\"Expected a string choice\");\n  return input;\n}\nexport default function App() {\n  const [choice, setChoice] = useStoredValue(\"ts-snack\", \"Pear\", readChoice);\n  return <><p>Choice: {choice}</p><button onClick={() => setChoice(\"Plum\")}>Choose Plum</button></>;\n}",
+          "walkthrough": [
+            "readChoice checks the runtime value, including rejecting valid JSON objects of the wrong shape.",
+            "Choose Plum updates typed state and attempts to persist it. Reload restores the string on the same origin when storage works.",
+            "Missing, malformed, wrong-type or blocked storage falls back to Pear. A generic annotation alone would not provide this protection.",
+            "The key is fixed for this mounted Hook; changing keys needs a deliberate reset/migration design."
+          ],
+          "output": "Initially Choice: Pear. Choose Plum gives Choice: Plum and survives reload when storage works. Invalid stored values use Pear."
         }
       ],
       "keyPoints": [
@@ -4806,7 +5605,7 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Promise.all combines several promises into one promise. With an inline tuple of different types, each returned position keeps its own value type.",
             "The second example combines Result<User> and number. Its first position holds the user outcome; its second holds the count.",
             "Promise.all rejects when an input rejects; it does not cancel other work. A returned failure Result remains an ordinary successful promise value.",
-            "The fake response arrives after a timer, without contacting a server. Its name check shows why a typed ticket alone cannot guarantee contents."
+            "The earlier fake Response isolates promise mechanics. The real HTTP example then requests an isolated local server and exercises successful, wrong-shape and unsuccessful-status responses."
           ]
         }
       ],
@@ -4880,6 +5679,20 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 19: The output is Mira: 3."
           ],
           "output": "Mira: 3"
+        },
+        {
+          "title": "Validate real HTTP results, not just a type argument",
+          "environment": "node",
+          "language": "typescript",
+          "code": "import { createServer } from \"node:http\";\nimport { once } from \"node:events\";\ntype User = { name: string };\nfunction readUser(data: unknown): User {\n  if (typeof data !== \"object\" || data === null || !(\"name\" in data) || typeof data.name !== \"string\") throw new Error(\"Invalid user\");\n  return { name: data.name };\n}\nasync function fetchJson<T>(url: string, read: (data: unknown) => T): Promise<T> {\n  const response = await fetch(url, { headers: { Connection: \"close\" } });\n  if (!response.ok) throw new Error(`HTTP ${response.status}`);\n  const data: unknown = await response.json();\n  return read(data);\n}\nasync function main(): Promise<void> {\n  const server = createServer((request, response) => {\n    response.setHeader(\"Content-Type\", \"application/json\");\n    if (request.url === \"/unavailable\") { response.writeHead(503); response.end(\"{}\"); }\n    else response.end(request.url === \"/invalid\" ? '{\"name\":42}' : '{\"name\":\"Mira\"}');\n  });\n  server.listen(0, \"127.0.0.1\");\n  await once(server, \"listening\");\n  try {\n    const address = server.address();\n    if (address === null || typeof address === \"string\") throw new Error(\"Missing local address\");\n    const base = `http://127.0.0.1:${address.port}`;\n    console.log((await fetchJson(base + \"/user\", readUser)).name);\n    for (const path of [\"/invalid\", \"/unavailable\"]) {\n      try { await fetchJson(base + path, readUser); }\n      catch (error) { console.log(error instanceof Error ? error.message : \"Unknown failure\"); }\n    }\n  } finally {\n    await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));\n  }\n}\nmain().catch(error => { console.error(error); process.exitCode = 1; });",
+          "walkthrough": [
+            "Use Node 18+ with Node declarations and compile this module in a Node ESM learning project. It creates only a loopback HTTP fixture on an automatically chosen port and closes it in finally.",
+            "fetchJson really makes an HTTP request. Its reader determines T and validates each parsed result; fetchJson<User> alone could not establish that shape.",
+            "The valid response returns Mira. The wrong field type throws Invalid user. The 503 response throws HTTP 503 before body parsing.",
+            "Request failures, malformed JSON and validation failures are different failure sources; a caller should handle them appropriately. This fixture needs no credentials or external service.",
+            "The fixture closes each request connection to simplify repeatable local teardown; this is not a recommendation to disable pooling in production."
+          ],
+          "output": "Mira\nInvalid user\nHTTP 503"
         }
       ],
       "keyPoints": [
@@ -4928,6 +5741,44 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
               "meaning": "Describes the function that continues middleware processing."
             }
           ]
+        },
+        {
+          "title": "Keep an unvalidated body unknown",
+          "language": "typescript",
+          "code": "type Reply = { message: string } | { error: string };\nfunction handler(req: Request<{ id: string }, Reply, unknown>, res: Response<Reply>): void {\n  const body = req.body;\n  if (typeof body !== \"object\" || body === null || !(\"name\" in body) || typeof body.name !== \"string\") {\n    res.status(400).json({ error: \"Invalid body\" });\n    return;\n  }\n  res.json({ message: `${req.params.id}:${body.name}` });\n}",
+          "parts": [
+            {
+              "part": "Request<Params, Reply, unknown>",
+              "meaning": "Typed route parameters and replies do not make incoming JSON trusted."
+            },
+            {
+              "part": "Runtime body guard",
+              "meaning": "Validates the actual value before reading its name."
+            },
+            {
+              "part": "return after response",
+              "meaning": "Stops this handler without accidentally sending another response."
+            }
+          ]
+        },
+        {
+          "title": "Describe an added request field and check settings",
+          "language": "typescript",
+          "code": "declare global {\n  namespace Express {\n    interface Request { user?: { id: string } }\n  }\n}\nfunction requireSetting(env: Record<string, string | undefined>, name: string): string {\n  const value = env[name];\n  if (!value) throw new Error(`Missing ${name}`);\n  return value;\n}",
+          "parts": [
+            {
+              "part": "declare global / Express.Request",
+              "meaning": "Inside a module, merges type information only; middleware still must provide req.user."
+            },
+            {
+              "part": "Record<string, string | undefined>",
+              "meaning": "Matches a setting map such as process.env without pretending every key exists."
+            },
+            {
+              "part": "Runtime check",
+              "meaning": "A present returned string follows from the guard, not a non-null assertion."
+            }
+          ]
         }
       ],
       "explanation": [
@@ -4946,7 +5797,7 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Declaration merging combines matching declarations into one type. In a module, declare global { namespace Express { interface Request { user?: User } } } adds a user property.",
             "process.env values are string | undefined. Check required settings once at startup and keep checked values, rather than scattering assertions throughout later code.",
             "Keep a small service function’s input and return types explicit. Request annotations describe your envelope, but they never validate incoming bodies or query strings.",
-            "The example compiles typed handlers without starting a server. It runs only a fixed service call, so no network connection or request is needed."
+            "The first example compiles handler contracts and runs only a service call. The next starts and closes a real local Express server to check typed parameters/query/replies alongside actual request-body validation."
           ]
         }
       ],
@@ -4987,6 +5838,31 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 10: The output is \"7:Mira\"."
           ],
           "output": "7:Mira"
+        },
+        {
+          "title": "Run a typed Express route and reject invalid input",
+          "environment": "node",
+          "language": "typescript",
+          "code": "import express from \"express\";\nimport type { Request, Response } from \"express\";\nimport { once } from \"node:events\";\ntype Params = { id: string };\ntype Query = { preview?: string };\ntype Reply = { message: string } | { error: string };\nfunction handler(req: Request<Params, Reply, unknown, Query>, res: Response<Reply>): void {\n  const body = req.body;\n  if (typeof body !== \"object\" || body === null || !(\"name\" in body) || typeof body.name !== \"string\") {\n    res.status(400).json({ error: \"Invalid body\" });\n    return;\n  }\n  res.json({ message: `${req.params.id}:${body.name}:${req.query.preview === \"1\" ? \"preview\" : \"saved\"}` });\n}\nasync function main(): Promise<void> {\n  const app = express();\n  app.use(express.json());\n  app.post<Params, Reply, unknown, Query>(\"/users/:id\", handler);\n  const server = app.listen(0, \"127.0.0.1\");\n  await once(server, \"listening\");\n  try {\n    const address = server.address();\n    if (address === null || typeof address === \"string\") throw new Error(\"Missing address\");\n    const url = `http://127.0.0.1:${address.port}/users/7?preview=1`;\n    for (const body of [{ name: \"Mira\" }, { name: 42 }]) {\n      const response = await fetch(url, { method: \"POST\", headers: { \"Content-Type\": \"application/json\", Connection: \"close\" }, body: JSON.stringify(body) });\n      const reply: unknown = await response.json();\n      console.log(response.status, JSON.stringify(reply));\n    }\n  } finally {\n    await new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve()));\n  }\n}\nmain().catch(error => { console.error(error); process.exitCode = 1; });",
+          "walkthrough": [
+            "Run in a separate Node ESM teaching project with Express, TypeScript, @types/express and @types/node installed. Use Node 18+ and types:[\"node\"].",
+            "The handler describes path parameters, reply, unknown body and query separately. express.json parses JSON syntax but does not validate this application schema.",
+            "The first local POST passes the body guard and returns a typed message. The second is valid JSON with the wrong name type, so it returns 400.",
+            "The local ephemeral server closes in finally. This is not a production authentication, database or deployment example.",
+            "Connection:close is used only for this short-lived Node test fixture, keeping teardown independent of keep-alive reuse."
+          ],
+          "output": "200 {\"message\":\"7:Mira:preview\"}\n400 {\"error\":\"Invalid body\"}"
+        },
+        {
+          "title": "Validate required settings without reading real secrets",
+          "environment": "node",
+          "language": "typescript",
+          "code": "function requireSetting(env: Record<string, string | undefined>, name: string): string {\n  const value = env[name];\n  if (!value) throw new Error(`Missing ${name}`);\n  return value;\n}\nconsole.log(requireSetting({ APP_NAME: \"FORGE\" }, \"APP_NAME\"));\ntry { requireSetting({}, \"APP_NAME\"); }\ncatch (error) { console.log(error instanceof Error ? error.message : \"Unknown failure\"); }",
+          "walkthrough": [
+            "A real startup can pass process.env. This demonstration passes fixed objects instead and never reads local secrets.",
+            "The guard either returns a present string or throws. A process.env.APP_NAME! assertion would add no such protection."
+          ],
+          "output": "FORGE\nMissing APP_NAME"
         }
       ],
       "keyPoints": [
@@ -5175,6 +6051,18 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
           "output": "Missing name\nUnknown failure"
         },
         {
+          "title": "safeParse returns a checked result",
+          "environment": "node",
+          "language": "typescript",
+          "code": "import * as z from \"zod\";\nconst UserSchema = z.object({ name: z.string(), age: z.number() });\ntype User = z.infer<typeof UserSchema>;\nconst input: unknown = { name: \"Mira\", age: \"29\" };\nconst result = UserSchema.safeParse(input);\nif (result.success) {\n  const user: User = result.data;\n  console.log(user.name);\n} else {\n  console.log(result.error.issues.map(issue => issue.path.join(\".\")).join(\",\"));\n}",
+          "walkthrough": [
+            "The incoming age is text, while z.number requires a number.",
+            "safeParse reports a schema mismatch through success:false; read issues only in that branch.",
+            "z.infer follows the actual schema output. It does not validate anything without calling the schema."
+          ],
+          "output": "age"
+        },
+        {
           "title": "Reject bad input and keep the checked type",
           "language": "typescript",
           "environment": "node",
@@ -5201,6 +6089,18 @@ export const TYPESCRIPT_NOTES: TopicNotes[] = [
             "Step 19: The output is Invalid fields: age, then Mira: 29, then Validation failed on separate lines."
           ],
           "output": "Invalid fields: age\nMira: 29\nValidation failed"
+        },
+        {
+          "title": "Parsing can construct a different output object",
+          "environment": "node",
+          "language": "typescript",
+          "code": "import * as z from \"zod\";\nconst UserSchema = z.object({ name: z.string() });\nconst input = { name: \"Mira\", internal: true };\nconst user = UserSchema.parse(input);\nconsole.log(Object.keys(input).join(\",\"));\nconsole.log(Object.keys(user).join(\",\"));",
+          "walkthrough": [
+            "In this Zod object schema, unknown keys are stripped by default from the parsed output.",
+            "The original input object is unchanged. This runtime parsing behaviour is different from a TypeScript Pick/Omit annotation.",
+            "Choose a strict object schema if unknown keys should be rejected instead of stripped; make the boundary policy explicit."
+          ],
+          "output": "name,internal\nname"
         }
       ],
       "keyPoints": [
