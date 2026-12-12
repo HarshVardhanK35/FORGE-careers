@@ -12,7 +12,7 @@ import SkillRow from "../components/skills/SkillRow";
 import BackToTop from "../components/ui/BackToTop";
 import Button from "../components/ui/Button";
 import ConfirmModal from "../components/ui/ConfirmModal";
-import { HeaderAction, usePageTitle, useSkillsFullScreen } from "../context/PageHeaderContext";
+import { HeaderAction, HeaderTitleAction, usePageTitle, useSkillsFullScreen } from "../context/PageHeaderContext";
 import { useToast } from "../context/ToastContext";
 import { useNow } from "../hooks/useNow";
 import { api, errorMessage } from "../lib/api";
@@ -163,22 +163,24 @@ export default function SkillsPage() {
 
   return (
     <div className={`mx-auto flex flex-col gap-3 ${skillsFullScreen ? "w-full" : "max-w-250"}`}>
+      <HeaderTitleAction>
       <Button data-study-guide variant="secondary" aria-label="Study and notes guide" title="How to study and take notes"
-        className="fixed right-3 top-20 z-20 h-10 w-10 !rounded-full !p-0 text-lg shadow-lg md:right-6" onClick={() => setStudyOpen(true)}>
+        className="h-8 w-8 !rounded-full !p-0 text-base lg:fixed lg:right-6 lg:top-20 lg:z-20 lg:h-10 lg:w-10 lg:text-lg lg:shadow-lg" onClick={() => setStudyOpen(true)}>
         <span aria-hidden="true">?</span>
       </Button>
+      </HeaderTitleAction>
       <HeaderAction>
-        <Button data-skills-fullscreen size="sm" variant="secondary" aria-label="Full screen" title="Full screen" onClick={() => { void enterFullScreen(); }}>
+        <Button data-skills-fullscreen size="sm" variant="secondary" aria-label="Full screen" title="Full screen" className="max-lg:h-8 max-lg:w-8 max-lg:!p-0" onClick={() => { void enterFullScreen(); }}>
           <Maximize size={16} aria-hidden="true" />
           <span className="hidden lg:inline">Full screen</span>
         </Button>
-        <Button size="sm" variant="secondary" aria-label="Daily plan" onClick={() => setPlanOpen(true)}>
+        <Button size="sm" variant="secondary" aria-label="Daily plan" title="Daily plan" className="max-lg:h-8 max-lg:w-8 max-lg:!p-0" onClick={() => setPlanOpen(true)}>
           <CalendarClock size={16} aria-hidden="true" />
-          <span className="hidden sm:inline">Daily plan</span>
+          <span className="hidden lg:inline">Daily plan</span>
         </Button>
-        <Button data-skills-roadmap size="sm" variant="secondary" aria-label="Roadmap" title="How to use Skills" onClick={() => setGuideOpen(true)}>
+        <Button data-skills-roadmap size="sm" variant="secondary" aria-label="Roadmap" title="How to use Skills" className="max-lg:h-8 max-lg:w-8 max-lg:!p-0" onClick={() => setGuideOpen(true)}>
           <Compass size={16} aria-hidden="true" />
-          <span className="hidden sm:inline">Roadmap</span>
+          <span className="hidden lg:inline">Roadmap</span>
         </Button>
       </HeaderAction>
 

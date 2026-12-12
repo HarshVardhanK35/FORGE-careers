@@ -11,6 +11,8 @@ interface PageHeaderValue {
   // the empty box in the header where a page's main button appears
   actionSlot: HTMLElement | null;
   setActionSlot: (element: HTMLElement | null) => void;
+  titleActionSlot: HTMLElement | null;
+  setTitleActionSlot: (element: HTMLElement | null) => void;
   skillsFullScreen: boolean;
   setSkillsFullScreen: (fullScreen: boolean) => void;
 }
@@ -20,10 +22,11 @@ const PageHeaderContext = createContext<PageHeaderValue | null>(null);
 export function PageHeaderProvider({ children }: { children: ReactNode }) {
   const [title, setTitle] = useState("");
   const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null);
+  const [titleActionSlot, setTitleActionSlot] = useState<HTMLElement | null>(null);
   const [skillsFullScreen, setSkillsFullScreen] = useState(false);
 
   return (
-    <PageHeaderContext.Provider value={{ title, setTitle, actionSlot, setActionSlot, skillsFullScreen, setSkillsFullScreen }}>
+    <PageHeaderContext.Provider value={{ title, setTitle, actionSlot, setActionSlot, titleActionSlot, setTitleActionSlot, skillsFullScreen, setSkillsFullScreen }}>
       {children}
     </PageHeaderContext.Provider>
   );
@@ -39,8 +42,8 @@ function usePageHeaderContext(): PageHeaderValue {
 
 // used by the shell to draw the header
 export function usePageHeaderState() {
-  const { title, setActionSlot, skillsFullScreen, setSkillsFullScreen } = usePageHeaderContext();
-  return { title, setActionSlot, skillsFullScreen, setSkillsFullScreen };
+  const { title, setActionSlot, setTitleActionSlot, skillsFullScreen, setSkillsFullScreen } = usePageHeaderContext();
+  return { title, setActionSlot, setTitleActionSlot, skillsFullScreen, setSkillsFullScreen };
 }
 
 export function useSkillsFullScreen() {
@@ -63,4 +66,10 @@ export function usePageTitle(title: string) {
 export function HeaderAction({ children }: { children: ReactNode }) {
   const { actionSlot } = usePageHeaderContext();
   return actionSlot ? createPortal(children, actionSlot) : null;
+}
+
+// Reserve title-row space for page help instead of covering scrolling content.
+export function HeaderTitleAction({ children }: { children: ReactNode }) {
+  const { titleActionSlot } = usePageHeaderContext();
+  return titleActionSlot ? createPortal(children, titleActionSlot) : null;
 }
