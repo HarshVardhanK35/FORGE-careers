@@ -4,6 +4,7 @@
 // FORGE/castwise-revisit/files/practice-project-roadmap.md. Plain pages: React, Express, plain JavaScript and HTML; CSS only for placement.
 
 import type { CastwiseBlock, CastwisePart, CastwiseSection } from "./types";
+import { LAB_GOOGLE_AUTH } from "./labGoogleAuth";
 
 const NOTES_TABLE = (rows: string[][]): CastwiseBlock => ({ type: "table", head: ["Line", "What to write"], rows });
 
@@ -7912,5 +7913,5 @@ export const LAB_PART: CastwisePart = {
   intro:
     "The project that you build yourself, one step at a time, with no assistant. Each page gives the goal, exact commands, an outline with a skeleton that you fill in, a test for \"done\", the errors you are likely to meet, questions to check yourself and a place for your notes. The pages are plain React, Express and HTML, with CSS only for placement. The steps follow the roadmap in the order of the server first, then the client, then continuous integration and delivery.",
   chapters: true,
-  sections: [LAB_STEP_1, LAB_STEP_2, LAB_STEP_3, LAB_STEP_4, LAB_STEP_5, LAB_STEP_6, LAB_STEP_7, LAB_STEP_8, LAB_STEP_9, LAB_STEP_10, LAB_STEP_11, LAB_STEP_12, LAB_STEP_13, LAB_STEP_14, LAB_STEP_15, LAB_STEP_16, LAB_STEP_17, LAB_STEP_18, LAB_STEP_19, LAB_STEP_20, LAB_STEP_21, LAB_STEP_22, LAB_STEP_23, LAB_STEP_24, LAB_STEP_25, LAB_STEP_26, LAB_STEP_27, LAB_STEP_28],
+  sections: [LAB_STEP_1, LAB_STEP_2, LAB_STEP_3, LAB_STEP_4, LAB_STEP_5, LAB_STEP_6, LAB_STEP_7, LAB_STEP_8, LAB_STEP_9, LAB_STEP_10, LAB_STEP_11, LAB_STEP_12, LAB_STEP_13, LAB_STEP_14, LAB_STEP_15, LAB_STEP_16, LAB_STEP_17, LAB_STEP_18, LAB_GOOGLE_AUTH, LAB_STEP_19, LAB_STEP_20, LAB_STEP_21, LAB_STEP_22, LAB_STEP_23, LAB_STEP_24, LAB_STEP_25, LAB_STEP_26, LAB_STEP_27, LAB_STEP_28],
 };

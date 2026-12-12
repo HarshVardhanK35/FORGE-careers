@@ -19,6 +19,7 @@ import FilterChips from "../components/ui/FilterChips";
 import { nextDay } from "../lib/today";
 import { workTimeDayQuery, workTimeKey } from "../lib/queries";
 import { useWorkTime } from "../context/WorkTimeContext";
+import DateNavigation from "../components/ui/DateNavigation";
 
 const REASONS = { active: "Device active", idle: "Device inactive", unavailable: "Inactivity detection unavailable", connection: "Connection gap", closed: "FORGE tabs closed", grace: "Sign-off grace" };
 const PAGE_SIZE = 8;
@@ -59,13 +60,9 @@ export default function TimeLogPage() {
     <div className="mx-auto flex max-w-250 flex-col gap-4">
       <div className="sticky -top-4 -mt-4 z-20 flex items-center justify-between gap-3 bg-canvas pb-2 pt-4 md:-top-8 md:-mt-8 md:pt-8">
         <BackLink to="/" inline className="pb-0!">Home</BackLink>
-        <div className="flex min-w-0 items-center gap-2">
-          <label className="sr-only text-xs text-muted sm:not-sr-only" htmlFor="time-date">India date</label>
-          <input id="time-date" type="date" disabled={!config} value={date} min={earliest} max={today} onChange={(event) => { if (event.target.value) chooseDate(event.target.value); }} className="w-36 min-w-0 rounded-lg border border-line bg-panel p-2 text-sm sm:w-auto" />
-          {date !== today && <Button size="sm" variant="secondary" onClick={() => chooseDate(today)}>Today</Button>}
-        </div>
+        <DateNavigation date={date} minDate={earliest} maxDate={today} onDateChange={chooseDate} label="Time log dates" disabled={!config} />
       </div>
-      <p className="text-xs text-muted">{config ? `Last ${config.retentionDays} India dates only, including today. Older time logs are deleted automatically.` : "Loading tracking settings…"}</p>
+      <p className="text-xs text-muted">{config ? `Browse the last ${config.retentionDays} days, including today. Future dates are unavailable. Older time logs are deleted automatically.` : "Loading tracking settings…"}</p>
       <DetectionNotice />
       {query.isPending && <LoadingText>Loading time log…</LoadingText>}
       {query.isError && <LoadError message="The time log could not be loaded." onRetry={() => query.refetch()} />}

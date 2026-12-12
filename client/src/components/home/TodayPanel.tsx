@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { UseQueryResult } from "@tanstack/react-query";
-import { ChevronLeft, ChevronRight, Pencil, Plus, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import Button from "../ui/Button";
 import ConfirmModal from "../ui/ConfirmModal";
 import LoadError from "../ui/LoadError";
@@ -14,6 +14,8 @@ import type { DailyTask, DayChecklist } from "../../lib/today";
 import { usePanelRows } from "../../hooks/usePanelRows";
 import PanelPager from "./PanelPager";
 import { paginate } from "../../lib/pagination";
+import DateNavigation from "../ui/DateNavigation";
+import { formatIstDate } from "../../lib/dates";
 
 export default function TodayPanel({ date, today, onDateChange, checklist }: {
   date: string;
@@ -44,20 +46,15 @@ export default function TodayPanel({ date, today, onDateChange, checklist }: {
   const tasks = [...(data?.tasks ?? [])].sort((a, b) => TASK_CATEGORIES.indexOf(a.category) - TASK_CATEGORIES.indexOf(b.category));
   const done = tasks.filter((task) => task.done).length + (data?.applications.done ? 1 : 0);
   const { pages, page, entries } = paginate(tasks, rows, pagination.date === date ? pagination.page : 0);
-  const dayTitle = date === today ? "Today" : new Date(`${date}T00:00:00+05:30`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+  const dayTitle = date === today ? "Today" : formatIstDate(date);
   const canAdd = date >= today && date <= nextDay(today);
 
   return (
     <section aria-label={dayTitle} className="flex min-h-0 min-w-0 flex-col gap-3 rounded-xl border border-line bg-panel p-4 lg:h-full lg:gap-2 lg:p-3">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
         <h2 className="order-1 text-xs font-semibold uppercase tracking-wide text-muted">Tasks</h2>
-        <div className="order-3 flex w-full items-center justify-between gap-1 rounded-lg bg-canvas p-1 sm:order-2 sm:w-auto sm:justify-start sm:bg-transparent sm:p-0">
-          <Button size="sm" variant="secondary" aria-label="Previous day" disabled={date <= nextDay(today, -2)} onClick={() => onDateChange(nextDay(date, -1))}><ChevronLeft size={16} /></Button>
-          <div className="flex flex-wrap items-center justify-center gap-1">
-            <span aria-label="Checklist date (India time)" aria-live="polite" className="px-2 py-1.5 text-xs tabular-nums text-fg">{new Date(`${date}T00:00:00+05:30`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" })}</span>
-          </div>
-          <Button size="sm" variant="secondary" aria-label="Next day" disabled={date >= nextDay(today)} onClick={() => onDateChange(nextDay(date))}><ChevronRight size={16} /></Button>
-        </div>
+        <DateNavigation date={date} minDate={nextDay(today, -2)} maxDate={nextDay(today)} onDateChange={onDateChange} label="Task dates"
+          className="order-3 w-full justify-between rounded-lg bg-canvas p-1 sm:order-2 sm:w-auto sm:justify-start sm:bg-transparent sm:p-0" />
         <div className="order-2 ml-auto flex items-center gap-2 sm:order-3 sm:gap-3">
           {data && <span aria-live="polite" className="text-xs text-muted">{done} of {tasks.length + 1} done</span>}
           {canAdd && <Button size="sm" variant="secondary" onClick={() => setEditor({ date, task: null })}><Plus size={14} aria-hidden="true" />Add task</Button>}

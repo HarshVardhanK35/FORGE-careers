@@ -14,6 +14,13 @@ export function istDateKey(iso: string): string {
   return new Date(iso).toLocaleDateString("en-CA", { timeZone: "Asia/Kolkata" });
 }
 
+// A YYYY-MM-DD calendar day, displayed consistently in the tracking time zone.
+export function formatIstDate(day: string): string {
+  return new Date(`${day}T00:00:00+05:30`).toLocaleDateString("en-IN", {
+    timeZone: "Asia/Kolkata", day: "numeric", month: "short", year: "numeric",
+  });
+}
+
 // true when a follow-up date is today or earlier
 export function isDue(followUpDate?: string): boolean {
   if (!followUpDate) return false;

@@ -337,6 +337,19 @@ describe("the section Job search tips", () => {
 describe("the practice project: the Components Lab", () => {
   const part = getCastwisePart("castwise-lab")!;
 
+  it("inserts Google auth after the existing auth pages without changing saved chapter IDs", () => {
+    const ids = part.sections.map((section) => section.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids.filter((id) => id !== "lab-google-auth")).toEqual(
+      Array.from({ length: 28 }, (_, index) => `lab-step-${index + 1}`),
+    );
+    const googleIndex = ids.indexOf("lab-google-auth");
+    expect(googleIndex).toBeGreaterThan(0);
+    expect(ids.slice(googleIndex - 1, googleIndex + 2)).toEqual([
+      "lab-step-18", "lab-google-auth", "lab-step-19",
+    ]);
+  });
+
   it("is a part of pages, one for each step, in the order of the roadmap", () => {
     expect(part.chapters).toBe(true);
     expect(part.sections[0].id).toBe("lab-step-1");

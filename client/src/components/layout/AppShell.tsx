@@ -40,7 +40,7 @@ function tabClass({ isActive }: { isActive: boolean }) {
 }
 
 function Shell() {
-  const { title, setActionSlot, skillsFullScreen, setSkillsFullScreen } = usePageHeaderState();
+  const { title, setActionSlot, setTitleActionSlot, skillsFullScreen, setSkillsFullScreen } = usePageHeaderState();
   const { pathname } = useLocation();
   const { showToast } = useToast();
   const fullScreen = skillsFullScreen && pathname === "/skills";
@@ -120,12 +120,15 @@ function Shell() {
       <div className="flex min-w-0 flex-1 flex-col">
         {/* the header, on a desktop and on a phone: the page title, then the chip,
             the page's main button and the account menu */}
-        <header className={fullScreen ? "hidden" : "relative z-30 flex items-center gap-3 border-b border-line bg-panel px-4 py-3 md:px-8"}>
-          <img src="/favicon.png" alt="" width={28} height={28} className="h-7 w-7 shrink-0 rounded-md border border-line bg-white object-contain md:hidden" />
-          <FitTitle text={title} className="min-w-0 flex-1 font-semibold" />
-          <div className={pathname === "/skills" ? "hidden sm:contents" : "contents"}><AppliedTodayChip /></div>
+        <header className={fullScreen ? "hidden" : `relative z-30 flex items-center border-b border-line bg-panel py-3 ${pathname === "/skills" ? "gap-1.5 px-3 sm:gap-2 md:px-6 lg:gap-3 lg:px-8" : "gap-3 px-4 md:px-8"}`}>
+          <img src="/favicon.png" alt="" width={28} height={28} className={`h-7 w-7 shrink-0 rounded-md border border-line bg-white object-contain md:hidden ${pathname === "/skills" ? "max-[359px]:hidden" : ""}`} />
+          <div className={`flex min-w-0 flex-1 items-center lg:gap-0 ${pathname === "/skills" ? "gap-1.5" : "gap-2"}`}>
+            <FitTitle text={title} className="min-w-0 flex-1 font-semibold" />
+            <div ref={fullScreen ? undefined : setTitleActionSlot} className="flex shrink-0 items-center" />
+          </div>
+          <div className={pathname === "/skills" ? "hidden lg:contents" : "contents"}><AppliedTodayChip /></div>
           {/* an empty box: a page fills it with <HeaderAction> */}
-          <div ref={setActionSlot} className="flex items-center gap-2" />
+          <div ref={setActionSlot} className={`flex shrink-0 items-center ${pathname === "/skills" ? "gap-1.5 lg:gap-2" : "gap-2"}`} />
           <AccountMenu />
         </header>
 
@@ -134,6 +137,7 @@ function Shell() {
             <ArrowLeft size={16} aria-hidden="true" /> Back
           </Button>
           <span className="text-sm font-semibold">Skills</span>
+          <div ref={fullScreen ? setTitleActionSlot : undefined} className="flex shrink-0 items-center" />
           <span className="ml-auto text-xs text-muted">Esc to exit</span>
         </div>}
 
